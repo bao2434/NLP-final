@@ -1,0 +1,127 @@
+# Defaults for every experiment (contracts/experiment-config.md, research R11).
+# Experiment files in configs/experiments/ override these; `--set key.path=value` overrides both.
+seed: 42
+purpose: report
+orderings: 1                      # decided scope: original option order only (paper: 5)
+schedule: ordering_rounds
+datasets: [pubmedqa, medqa, mmlu]
+question_list: full               # or path to a committed subset file
+# Decided scope (docs/experiment-scope.md): 300 questions per dataset.
+# MedQA and MMLU: the first 300 of the stratified 500-question samples that prepare-data wrote
+# (interleaved, so the prefix is stratified too: MMLU by subject, MedQA by USMLE step).
+# PubMedQA*: a seeded random 300 of its 500, computed in memory (nothing to re-upload).
+sample:
+  sizes: {medqa: 500, mmlu: 500, pubmedqa: 300}
+  take: {medqa: 300, mmlu: 300}
+  seed: 2026
+corpus_level: TP                   # textbooks + PubMed (Simple Wikipedia and StatPearls dropped)
+default_backbone: mistral-7b-instruct-v0.1
+
+models:
+  pipeline_llm: mistral-7b-instruct-v0.1
+  qa_models: [mistral-7b-instruct-v0.1]
+  embedder: bge-large-en-v1.5
+  reranker: bge-reranker-v2-gemma
+  ner: en_core_sci_scibert
+
+# No revision pins (constitution v1.2.0): each run records the commit hash it actually loaded.
+model_registry:
+  mistral-7b-instruct-v0.1:
+    kind: llm
+    backend: vllm
+    repo: casperhansen/mistral-7b-instruct-v0.1-awq
+    precision: awq4
+    max_model_len: 8192
+    device: cuda:0
+    gpu_memory_utilization: 0.85
+  biomistral-7b:
+    kind: llm
+    backend: vllm
+    repo: BioMistral/BioMistral-7B-AWQ-QGS128-W4-GEMM
+    precision: awq4
+    max_model_len: 8192
+    device: cuda:0
+    gpu_memory_utilization: 0.85
+  bge-large-en-v1.5:
+    kind: embedder
+    backend: hf
+    repo: BAAI/bge-large-en-v1.5
+    precision: fp16
+    device: cuda:1
+    batch_size: 64
+  bge-reranker-v2-gemma:
+    kind: reranker
+    backend: hf
+    repo: BAAI/bge-reranker-v2-gemma
+    precision: fp16
+    device: cuda:1
+    batch_size: 8
+  en_core_sci_scibert:
+    kind: ner
+    backend: hf
+    repo: en_core_sci_scibert
+    precision: fp32
+    device: cuda:1
+
+generation:
+  temperature: 0.0
+  max_new_tokens: {rewrite: 256, hyde: 512, claims: 1024, triple: 128, entity: 64, relation: 32,
+                   test_summary: 512, summary: 512, qa: 512, extract: 16}
+
+# Paper App. A.1 (LlamaIndex BM25Retriever / VectorIndexRetriever / reciprocal-rank fusion)
+retrieval:
+  per_source_k: 3                 # local corpora: top 3 chunks (PubMed: see pubmed.articles/top_chunks)
+  rrf_k: 60
+  candidate_pool: 20              # each retriever's top 20 -> RRF -> trim to top 3
+  unit: chunk                     # chunk = top chunks (LlamaIndex nodes); document = best chunk of top docs
+  chunks_per_doc: 1               # unit=document only
+  dense_query_instruction: "Represent this question for searching relevant passages: "
+
+chunking:
+  splitter: llamaindex            # builtin = dependency-free equivalent (tests)
+  chunk_size: 1000                # Wikipedia + textbooks: SentenceSplitter(1000, 200)
+  chunk_overlap: 200
+  final_max_tokens: 1024          # all inputs: SentenceSplitter to <= 1024 tokens
+  final_overlap: 200
+  semantic_buffer_size: 1         # PMC full text: SemanticSplitterNodeParser
+  semantic_breakpoint_percentile: 95
+
+pubmed:
+  base_url: https://glkb.dcmb.med.umich.edu/api
+  search_route: search/semantic_search   # GET ?query=&limit=&level= (verified with scripts/probe_glkb.py)
+  query_param: query
+  top_k_param: limit
+  params: {}                      # extra query parameters, e.g. {level: ...}; GLKB default = articles
+  retries: 3
+  timeout_s: 30
+  # GLKB API key: loaded from the Kaggle secret GLKB_API_KEY (CLI --glkb-secret) into the env var
+  # below; sent only to base_url. GLKB accepts it as "Authorization: Bearer <key>" (verified).
+  api_key_env: GLKB_API_KEY
+  api_key_header: Authorization
+  api_key_prefix: "Bearer "
+  api_key_param: null             # e.g. api_key, to send it as a query parameter instead
+  offline_only: false             # true = never call the network; missing -> failed_retrieval
+  max_chunks_per_doc: null        # null = every chunk of each article (full text if in PMC, else abstract)
+  articles: 3                     # GLKB articles per question
+  top_chunks: 6                   # best chunks of the pooled articles (BM25 + dense + RRF); null = all
+
+qa:
+  max_context_tokens: 6000
+
+compression:
+  trigger_tokens: 2000
+  tokens_per_cluster: 1000
+  max_rounds: 5
+
+hardware:
+  required_accelerator: T4x2
+  allow_accelerator_mismatch: false
+
+prompts_version: v1
+deviations:
+  - "Corpus: MedQA textbooks + PubMed only (Simple Wikipedia and StatPearls not used, for compute)"
+  - "4-bit AWQ quantization of all generative 7-8B models (vLLM)"
+  - "Qwen3-8B run with thinking mode disabled (enable_thinking=false)"
+  - "Datasets loaded from the MIRAGE benchmark release"
+  - "Authored prompts (not in paper): question rewrite, triple repair, entity pair, relation"
+  - "Outermost-layer claims keep their original text (summarization starts at the second-outermost layer)"

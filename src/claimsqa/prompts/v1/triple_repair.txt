@@ -1,0 +1,5 @@
+The following output was supposed to contain exactly one triple extracted from the claim, but it is {problem}.
+Claim: {claim}
+Previous output:
+{previous_output}
+Return the corrected triple using "SUBJECT", "PREDICATE", and "OBJECT" on separate lines. All fields must be non-empty and contain content from the claim.

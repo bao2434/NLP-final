@@ -1,0 +1,10 @@
+# Experiment 2: the ONLY experiment that changes the QA backbone. P_0 and P contexts are built once
+# with the default pipeline LLM (the same as Exp 1's, so they come from the cache when the same
+# member ran Exp 1 on these questions) and reused unchanged by every QA-model variant.
+experiment: exp2_models
+datasets: [mmlu]
+varied_factor: qa_model
+variants: [mistral-7b-instruct-v0.1, biomistral-7b]   # Qwen3-8B dropped (scope)
+arms:
+  - {name: P0, method: claims, settings: {preset: P0, k: 10}}
+  - {name: P,  method: claims, settings: {preset: P,  k: 10}}

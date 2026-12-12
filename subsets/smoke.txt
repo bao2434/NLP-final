@@ -1,0 +1,16 @@
+# GPU smoke subset: 5 questions per dataset (15 total), spread over each file.
+medqa:0000
+medqa:0300
+medqa:0600
+medqa:0900
+medqa:1200
+pubmedqa:0000
+pubmedqa:0100
+pubmedqa:0200
+pubmedqa:0300
+pubmedqa:0400
+mmlu:0000
+mmlu:0250
+mmlu:0500
+mmlu:0750
+mmlu:1000

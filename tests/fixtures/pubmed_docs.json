@@ -1,0 +1,8 @@
+[
+  {"pmid": "100001", "title": "Metformin and hepatic glucose", "rank": 1,
+   "chunks": ["Metformin reduces hepatic glucose production. Metformin activates AMPK in the liver."]},
+  {"pmid": "100002", "title": "Aspirin bleeding", "rank": 2,
+   "chunks": ["Aspirin increases bleeding risk. Bleeding risk rises with dose."]},
+  {"pmid": "100003", "title": "Vitamin C trials", "rank": 3,
+   "chunks": ["Vitamin C does not prevent the common cold. Vitamin C may shorten cold duration."]}
+]

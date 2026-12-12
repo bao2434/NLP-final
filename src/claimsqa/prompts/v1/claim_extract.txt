@@ -1,0 +1,29 @@
+Extract ALL claims from this medical text as independent statements. For each claim:
+1. Make it atomic - break apart any grouped findings/measurements into individual claims, even if they were presented together in the text (e.g., if text says 'measurements A, B and C showed improvement', create three separate claims)
+2. Make it standalone by including ALL necessary context within each claim:
+- Study type and time period
+- Population characteristics and sample size
+- Study setting
+- Relevant conditions
+- Statistical Significance if noted
+3. Structure each claim as a complete sentence that:
+- Avoids phrases like 'the study found' or 'results showed'
+- Includes full technical terms with abbreviations
+- Could be understood without any other context
+- Contains all qualifying information
+Example transformations:
+BAD claims (missing context, ambiguous source, or incomplete):
+CLAIM: Blood pressure and heart rate improved.
+CLAIM: The study found improvements in vital signs.
+CLAIM: 30% of patients showed positive outcomes.
+CLAIM: This randomized trial demonstrated efficacy.
+CLAIM: In this study, BMI decreased significantly.
+CLAIM: The present analysis showed improved outcomes..
+GOOD claims:
+CLAIM: The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.
+CLAIM: The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.
+CLAIM: The 2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50 demonstrated hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.
+CLAIM: The 2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial of 180 arthritis patients aged 50-75 showed morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.
+CLAIM: The 2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40 demonstrated body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.
+Format each claim starting with 'CLAIM:' on a new line. Include every finding mentioned in the text, no matter how minor.
+Text: {text}

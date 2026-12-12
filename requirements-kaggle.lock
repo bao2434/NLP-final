@@ -1,0 +1,707 @@
+# Exact versions for the Kaggle Python 3.11 environment. Generated from requirements-kaggle.txt with:
+#   uv pip compile requirements-kaggle.txt --python-version 3.11 --python-platform x86_64-manylinux_2_28 -o requirements-kaggle.lock
+accelerate==1.15.0
+    # via
+    #   flagembedding
+    #   peft
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via
+    #   fsspec
+    #   llama-index-core
+    #   vllm
+aiosignal==1.4.0
+    # via aiohttp
+aiosqlite==0.22.1
+    # via llama-index-core
+annotated-doc==0.0.7
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   httpx
+    #   httpx2
+    #   openai
+    #   starlette
+    #   watchfiles
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   jsonschema
+    #   referencing
+banks==2.5.1
+    # via llama-index-core
+blis==0.7.11
+    # via thinc
+bm25s==0.3.17
+    # via
+    #   -r requirements-kaggle.txt
+    #   llama-index-retrievers-bm25
+catalogue==2.0.10
+    # via
+    #   spacy
+    #   srsly
+    #   thinc
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via
+    #   nltk
+    #   ray
+    #   uvicorn
+cloudpathlib==0.26.0
+    # via weasel
+cloudpickle==3.1.3
+    # via
+    #   joblib
+    #   outlines
+colorama==0.4.6
+    # via griffecli
+compressed-tensors==0.6.0
+    # via vllm
+confection==0.1.5
+    # via
+    #   thinc
+    #   weasel
+conllu==6.1.1
+    # via scispacy
+cymem==2.0.16
+    # via
+    #   preshed
+    #   spacy
+    #   thinc
+dataclasses-json==0.6.7
+    # via llama-index-core
+datasets==4.0.0
+    # via
+    #   flagembedding
+    #   outlines
+defusedxml==0.7.1
+    # via nltk
+deprecated==1.3.1
+    # via
+    #   banks
+    #   llama-index-core
+    #   llama-index-instrumentation
+dill==0.3.8
+    # via
+    #   datasets
+    #   multiprocess
+dirtyjson==1.0.8
+    # via llama-index-core
+diskcache==5.6.3
+    # via outlines
+einops==0.8.2
+    # via vllm
+en-core-sci-scibert @ https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_scibert-0.5.4.tar.gz
+    # via -r requirements-kaggle.txt
+faiss-cpu==1.16.1
+    # via -r requirements-kaggle.txt
+fastapi==0.166.0
+    # via vllm
+filelock==4.4.2
+    # via
+    #   datasets
+    #   huggingface-hub
+    #   ray
+    #   torch
+    #   transformers
+    #   triton
+    #   vllm
+filetype==1.2.0
+    # via
+    #   banks
+    #   llama-index-core
+flagembedding==1.4.2
+    # via -r requirements-kaggle.txt
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2025.3.0
+    # via
+    #   datasets
+    #   huggingface-hub
+    #   llama-index-core
+    #   torch
+gguf==0.10.0
+    # via vllm
+greenlet==3.5.6
+    # via sqlalchemy
+griffe==2.4.1
+    # via banks
+griffecli==2.4.1
+    # via griffe
+griffelib==2.4.1
+    # via
+    #   griffe
+    #   griffecli
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+hf-xet==1.8.2
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.1
+    # via httpx2
+httptools==0.9.0
+    # via uvicorn
+httpx==0.29.0
+    # via
+    #   -r requirements-kaggle.txt
+    #   llama-index-core
+httpx2==2.18.1
+    # via openai
+huggingface-hub==0.36.2
+    # via
+    #   accelerate
+    #   datasets
+    #   peft
+    #   sentence-transformers
+    #   tokenizers
+    #   transformers
+idna==3.21
+    # via
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+    #   yarl
+importlib-metadata==10.2.0
+    # via vllm
+interegular==0.3.3
+    # via
+    #   lm-format-enforcer
+    #   outlines
+ir-datasets==0.6.3
+    # via flagembedding
+jinja2==3.1.6
+    # via
+    #   banks
+    #   outlines
+    #   spacy
+    #   torch
+jiter==0.19.0
+    # via openai
+joblib==1.6.0
+    # via
+    #   nltk
+    #   scikit-learn
+    #   scispacy
+jsonschema==4.26.0
+    # via
+    #   mistral-common
+    #   outlines
+    #   ray
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+langcodes==3.5.1
+    # via spacy
+lark==1.3.1
+    # via outlines
+lazy-importer==0.1.0
+    # via importlib-metadata
+llama-index-core==0.14.26
+    # via
+    #   -r requirements-kaggle.txt
+    #   llama-index-retrievers-bm25
+llama-index-instrumentation==0.6.0
+    # via llama-index-workflows
+llama-index-retrievers-bm25==0.9.0
+    # via -r requirements-kaggle.txt
+llama-index-workflows==2.26.1
+    # via llama-index-core
+llvmlite==0.50.0
+    # via numba
+lm-format-enforcer==0.10.6
+    # via vllm
+lxml==6.2.1
+    # via ir-datasets
+lz4==4.4.5
+    # via ir-datasets
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
+    # via jinja2
+marshmallow==3.26.2
+    # via dataclasses-json
+mdurl==0.1.2
+    # via markdown-it-py
+mistral-common==1.13.1
+    # via vllm
+mpmath==1.3.0
+    # via sympy
+msgpack==1.2.4
+    # via ray
+msgspec==0.23.0
+    # via vllm
+multidict==7.2.1
+    # via
+    #   aiohttp
+    #   yarl
+multiprocess==0.70.16
+    # via datasets
+murmurhash==1.0.16
+    # via
+    #   preshed
+    #   spacy
+    #   thinc
+mypy-extensions==1.2.0
+    # via typing-inspect
+narwhals==2.31.0
+    # via scikit-learn
+nest-asyncio==1.6.0
+    # via
+    #   llama-index-core
+    #   outlines
+networkx==3.6.1
+    # via
+    #   -r requirements-kaggle.txt
+    #   llama-index-core
+    #   torch
+nltk==3.10.4
+    # via llama-index-core
+nmslib-metabrainz==2.1.3
+    # via scispacy
+numba==0.68.1
+    # via outlines
+numpy==1.26.4
+    # via
+    #   -r requirements-kaggle.txt
+    #   accelerate
+    #   blis
+    #   bm25s
+    #   datasets
+    #   faiss-cpu
+    #   gguf
+    #   ir-datasets
+    #   llama-index-core
+    #   mistral-common
+    #   nmslib-metabrainz
+    #   numba
+    #   opencv-python-headless
+    #   outlines
+    #   pandas
+    #   peft
+    #   scikit-learn
+    #   scipy
+    #   scispacy
+    #   sentence-transformers
+    #   spacy
+    #   spacy-transformers
+    #   thinc
+    #   torchvision
+    #   transformers
+    #   vllm
+    #   xformers
+nvidia-cublas-cu12==12.1.3.1
+    # via
+    #   nvidia-cudnn-cu12
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-cuda-cupti-cu12==12.1.105
+    # via torch
+nvidia-cuda-nvrtc-cu12==12.1.105
+    # via torch
+nvidia-cuda-runtime-cu12==12.1.105
+    # via torch
+nvidia-cudnn-cu12==9.1.0.70
+    # via torch
+nvidia-cufft-cu12==11.0.2.54
+    # via torch
+nvidia-curand-cu12==10.3.2.106
+    # via torch
+nvidia-cusolver-cu12==11.4.5.107
+    # via torch
+nvidia-cusparse-cu12==12.1.0.106
+    # via
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-ml-py==13.615.71
+    # via vllm
+nvidia-nccl-cu12==2.20.5
+    # via torch
+nvidia-nvjitlink-cu12==12.9.86
+    # via
+    #   nvidia-cusolver-cu12
+    #   nvidia-cusparse-cu12
+nvidia-nvtx-cu12==12.1.105
+    # via torch
+openai==3.66.0
+    # via vllm
+opencv-python-headless==4.11.0.86
+    # via mistral-common
+opentelemetry-api==1.46.1
+    # via fastapi
+outlines==0.0.46
+    # via vllm
+packaging==26.4
+    # via
+    #   accelerate
+    #   datasets
+    #   faiss-cpu
+    #   huggingface-hub
+    #   lm-format-enforcer
+    #   marshmallow
+    #   peft
+    #   ray
+    #   spacy
+    #   thinc
+    #   transformers
+    #   weasel
+pandas==3.0.6
+    # via
+    #   -r requirements-kaggle.txt
+    #   datasets
+partial-json-parser==0.2.1.1.post7
+    # via vllm
+peft==0.22.0
+    # via flagembedding
+pillow==13.0.0
+    # via
+    #   llama-index-core
+    #   mistral-common
+    #   torchvision
+    #   vllm
+platformdirs==4.14.10
+    # via
+    #   banks
+    #   llama-index-core
+preshed==3.0.16
+    # via
+    #   spacy
+    #   thinc
+prometheus-client==0.26.0
+    # via
+    #   prometheus-fastapi-instrumentator
+    #   vllm
+prometheus-fastapi-instrumentator==8.1.1
+    # via vllm
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==7.37.0
+    # via
+    #   flagembedding
+    #   ray
+    #   vllm
+psutil==7.2.2
+    # via
+    #   accelerate
+    #   nmslib-metabrainz
+    #   peft
+    #   vllm
+py-cpuinfo==9.0.0
+    # via vllm
+pyairports==0.0.1
+    # via outlines
+pyarrow==20.0.0
+    # via
+    #   -r requirements-kaggle.txt
+    #   datasets
+pybind11==3.1.0
+    # via nmslib-metabrainz
+pycountry==26.2.16
+    # via
+    #   outlines
+    #   pydantic-extra-types
+pydantic==2.14.4
+    # via
+    #   -r requirements-kaggle.txt
+    #   banks
+    #   compressed-tensors
+    #   confection
+    #   fastapi
+    #   llama-index-core
+    #   llama-index-instrumentation
+    #   llama-index-workflows
+    #   lm-format-enforcer
+    #   mistral-common
+    #   openai
+    #   outlines
+    #   pydantic-extra-types
+    #   spacy
+    #   thinc
+    #   typer
+    #   vllm
+    #   weasel
+pydantic-core==2.50.5
+    # via pydantic
+pydantic-extra-types==2.11.1
+    # via mistral-common
+pygments==2.21.0
+    # via rich
+pysbd==0.3.4
+    # via scispacy
+pystemmer==2.2.0.3
+    # via
+    #   -r requirements-kaggle.txt
+    #   llama-index-retrievers-bm25
+python-dateutil==4.0.0
+    # via pandas
+python-dotenv==1.2.4
+    # via uvicorn
+pyyaml==6.0.4
+    # via
+    #   -r requirements-kaggle.txt
+    #   accelerate
+    #   datasets
+    #   gguf
+    #   huggingface-hub
+    #   ir-datasets
+    #   llama-index-core
+    #   lm-format-enforcer
+    #   peft
+    #   ray
+    #   transformers
+    #   uvicorn
+    #   vllm
+pyzmq==27.3.0
+    # via vllm
+ray==2.61.0
+    # via vllm
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+    #   outlines
+regex==2026.12.8
+    # via
+    #   nltk
+    #   tiktoken
+    #   transformers
+requests==2.34.2
+    # via
+    #   datasets
+    #   huggingface-hub
+    #   ir-datasets
+    #   llama-index-core
+    #   mistral-common
+    #   outlines
+    #   ray
+    #   scispacy
+    #   spacy
+    #   tiktoken
+    #   transformers
+    #   vllm
+    #   weasel
+rich==15.0.0
+    # via typer
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+safetensors==0.8.0
+    # via
+    #   accelerate
+    #   peft
+    #   spacy-transformers
+    #   transformers
+scikit-learn==1.9.1
+    # via
+    #   -r requirements-kaggle.txt
+    #   scispacy
+    #   sentence-transformers
+scipy==1.17.1
+    # via
+    #   -r requirements-kaggle.txt
+    #   scikit-learn
+    #   scispacy
+    #   sentence-transformers
+scispacy==0.5.5
+    # via -r requirements-kaggle.txt
+sentence-transformers==5.7.0
+    # via
+    #   -r requirements-kaggle.txt
+    #   flagembedding
+sentencepiece==0.2.3
+    # via
+    #   flagembedding
+    #   vllm
+setuptools==84.2.1
+    # via
+    #   llama-index-core
+    #   spacy
+    #   thinc
+shellingham==1.5.4
+    # via typer
+smart-open==7.7.1
+    # via weasel
+sniffio==1.3.1
+    # via openai
+spacy==3.7.5
+    # via
+    #   en-core-sci-scibert
+    #   scispacy
+    #   spacy-transformers
+spacy-alignments==0.9.3
+    # via spacy-transformers
+spacy-legacy==3.0.12
+    # via spacy
+spacy-loggers==1.0.5
+    # via spacy
+spacy-transformers==2.0.3
+    # via
+    #   -r requirements-kaggle.txt
+    #   en-core-sci-scibert
+sqlalchemy==2.1.10
+    # via llama-index-core
+srsly==2.5.6
+    # via
+    #   confection
+    #   spacy
+    #   spacy-transformers
+    #   thinc
+    #   weasel
+starlette==1.10.0
+    # via
+    #   fastapi
+    #   prometheus-fastapi-instrumentator
+sympy==1.14.0
+    # via torch
+tenacity==9.2.1
+    # via llama-index-core
+thinc==8.2.5
+    # via spacy
+threadpoolctl==3.8.0
+    # via scikit-learn
+tiktoken==0.14.0
+    # via
+    #   llama-index-core
+    #   mistral-common
+    #   vllm
+tinytag==2.3.2
+    # via llama-index-core
+tokenizers==0.20.3
+    # via
+    #   sentence-transformers
+    #   transformers
+    #   vllm
+torch==2.4.0
+    # via
+    #   accelerate
+    #   compressed-tensors
+    #   flagembedding
+    #   peft
+    #   sentence-transformers
+    #   spacy-transformers
+    #   torchvision
+    #   vllm
+    #   xformers
+torchvision==0.19.0
+    # via vllm
+tqdm==4.70.1
+    # via
+    #   datasets
+    #   gguf
+    #   huggingface-hub
+    #   ir-datasets
+    #   llama-index-core
+    #   nltk
+    #   outlines
+    #   peft
+    #   sentence-transformers
+    #   spacy
+    #   transformers
+    #   vllm
+transformers==4.46.3
+    # via
+    #   -r requirements-kaggle.txt
+    #   compressed-tensors
+    #   flagembedding
+    #   peft
+    #   sentence-transformers
+    #   spacy-transformers
+    #   vllm
+triton==3.0.0
+    # via torch
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.29.3
+    # via
+    #   spacy
+    #   typer-slim
+typer-slim==0.24.0
+    # via weasel
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   fastapi
+    #   httpx2
+    #   huggingface-hub
+    #   llama-index-core
+    #   llama-index-workflows
+    #   openai
+    #   opentelemetry-api
+    #   outlines
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-extra-types
+    #   referencing
+    #   sentence-transformers
+    #   sqlalchemy
+    #   starlette
+    #   torch
+    #   typing-inspect
+    #   typing-inspection
+    #   vllm
+typing-inspect==0.9.0
+    # via
+    #   dataclasses-json
+    #   llama-index-core
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.0
+    # via requests
+uvicorn==0.56.0
+    # via vllm
+uvloop==0.24.0
+    # via uvicorn
+vllm==0.6.3.post1
+    # via -r requirements-kaggle.txt
+wasabi==1.1.3
+    # via
+    #   spacy
+    #   thinc
+    #   weasel
+watchfiles==1.3.0
+    # via uvicorn
+weasel==0.4.3
+    # via spacy
+websockets==17.4
+    # via uvicorn
+wrapt==2.5.2
+    # via
+    #   deprecated
+    #   llama-index-core
+    #   smart-open
+xformers==0.0.27.post2
+    # via vllm
+xxhash==4.1.0
+    # via datasets
+yarl==1.25.1
+    # via aiohttp
+zipp==4.1.2
+    # via importlib-metadata

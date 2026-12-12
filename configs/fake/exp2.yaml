@@ -1,0 +1,23 @@
+# Fake-backend twin of configs/experiments/exp2.yaml for CPU tests.
+base: ../base.yaml
+experiment: exp2_models
+datasets: [mmlu]
+varied_factor: qa_model
+variants: [mistral-7b-instruct-v0.1, biomistral-7b]
+arms:
+  - {name: P0, method: claims, settings: {preset: P0, k: 3}}
+  - {name: P,  method: claims, settings: {preset: P, k: 3}}
+purpose: dev
+orderings: 1
+# --- fake CPU backends (same model names, so the backbone rule still applies) ---
+model_registry:
+  mistral-7b-instruct-v0.1: {backend: fake, device: null}
+  biomistral-7b: {backend: fake, device: null}
+  bge-large-en-v1.5: {backend: fake, device: null}
+  bge-reranker-v2-gemma: {backend: fake, device: null}
+  en_core_sci_scibert: {backend: fake, device: null}
+hardware: {required_accelerator: any}
+pubmed: {offline_only: true}
+chunking: {splitter: builtin}
+compression: {trigger_tokens: 200, tokens_per_cluster: 100, max_rounds: 3}
+qa: {max_context_tokens: 400}

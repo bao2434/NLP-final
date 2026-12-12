@@ -1,0 +1,4 @@
+Describe the relationship between the two entities in the following claim in a short phrase (a few words). Respond with one line starting with 'RELATION:'.
+Claim: {claim}
+Entity 1: {entity1}
+Entity 2: {entity2}

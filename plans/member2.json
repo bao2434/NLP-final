@@ -1,0 +1,28 @@
+{
+  "plan_version": 1,
+  "plan_id": "team4-v4",
+  "member": "member2",
+  "description": "exp1 pubmedqa [0,300)",
+  "base_config": "configs/base.yaml",
+  "config_overrides": {},
+  "schedule": "ordering_rounds",
+  "orderings": 1,
+  "required_accelerator": "T4x2",
+  "required_inputs": [
+    "claimsqa"
+  ],
+  "items": [
+    {
+      "experiment": "configs/experiments/exp1.yaml",
+      "dataset": "pubmedqa",
+      "range": [
+        0,
+        300
+      ]
+    }
+  ],
+  "estimate": {
+    "gpu_hours": 30.0,
+    "share": 0.26
+  }
+}

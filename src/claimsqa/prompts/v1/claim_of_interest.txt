@@ -1,0 +1,5 @@
+Question: {question}
+Main Claim: {claim}
+Related Claims from Local Community:
+{unique_contexts}
+Please provide a comprehensive analysis of how the main claim relates to the question, considering the context from related claims.

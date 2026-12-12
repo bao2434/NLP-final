@@ -1,0 +1,2 @@
+Identify the two most important entities in the following claim. List each on its own line starting with 'ENTITY:'.
+Claim: {claim}

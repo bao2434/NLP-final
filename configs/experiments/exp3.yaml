@@ -1,0 +1,10 @@
+# Experiment 3: corpus for P_0 and P on MMLU-Med: textbooks only (T) vs textbooks + PubMed (TP).
+# Simple Wikipedia and StatPearls are not used (docs/experiment-scope.md). TP is Exp 1's setting,
+# so it comes from the cache when the same member ran Exp 1 on these questions; only T is new.
+experiment: exp3_corpus
+datasets: [mmlu]
+varied_factor: corpus_level
+variants: [T, TP]
+arms:
+  - {name: P0, method: claims, settings: {preset: P0, k: 10}}
+  - {name: P,  method: claims, settings: {preset: P,  k: 10}}

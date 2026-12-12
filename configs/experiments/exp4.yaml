@@ -1,0 +1,17 @@
+# Experiment 4: the latency experiment. P_0 and P with k = 5 and k = 10 on the first 100 questions
+# of the MMLU-Med sample, measured strictly: one question at a time, models loaded and warmed up
+# first, each method answered separately, its own empty cache (cache-exp4_roots), and every stage
+# time is the stage's own compute (no loading, queueing or waiting). Root summaries do not depend
+# on k, so k = 5 reuses the k = 10 work of the same run and is charged its measured time.
+experiment: exp4_roots
+datasets: [mmlu]
+sample:
+  take: {mmlu: 100}
+strict_latency: true
+varied_factor: k
+# k = 15 dropped (scope). k = 10 first: its work goes to the plain cache, which member4's later
+# Exp 1-3 runs on the same questions reuse (Exp 1 uses k = 10); k = 5 is measured on its own.
+variants: [10, 5]
+arms:
+  - {name: P0, method: claims, settings: {preset: P0}}
+  - {name: P,  method: claims, settings: {preset: P}}

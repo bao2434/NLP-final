@@ -1,0 +1,44 @@
+{
+  "plan_version": 1,
+  "plan_id": "team4-v4",
+  "member": "member3",
+  "description": "exp1 mmlu [100,300); exp3 mmlu [100,300); exp2 mmlu [100,300)",
+  "base_config": "configs/base.yaml",
+  "config_overrides": {},
+  "schedule": "ordering_rounds",
+  "orderings": 1,
+  "required_accelerator": "T4x2",
+  "required_inputs": [
+    "claimsqa"
+  ],
+  "items": [
+    {
+      "experiment": "configs/experiments/exp1.yaml",
+      "dataset": "mmlu",
+      "range": [
+        100,
+        300
+      ]
+    },
+    {
+      "experiment": "configs/experiments/exp3.yaml",
+      "dataset": "mmlu",
+      "range": [
+        100,
+        300
+      ]
+    },
+    {
+      "experiment": "configs/experiments/exp2.yaml",
+      "dataset": "mmlu",
+      "range": [
+        100,
+        300
+      ]
+    }
+  ],
+  "estimate": {
+    "gpu_hours": 29.4,
+    "share": 0.26
+  }
+}

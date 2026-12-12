@@ -1,0 +1,18 @@
+You are tasked with enriching and contextualizing claims using related information. Your goal is to create a comprehensive summary that:
+1. Preserves ALL important information from the original claims
+2. Integrates relevant context from related claims
+3. Makes implicit relationships explicit
+4. Filters out redundant or irrelevant information
+The following summaries provide relevant context. Each represents a claim that leads to or supports the above claims:
+{context_summaries}
+The claims to contextualize are:
+{claims}
+Produce a summary that:
+- MUST preserve the complete meaning and all key details of the original claims
+- Incorporate relevant context that helps understand or validate the claims
+- Make implicit connections explicit (e.g., if context suggests a cause-effect relationship not directly stated)
+- Filter out redundant or tangential information from the context
+- Use clear, precise language
+- Maintain factual accuracy without speculation
+Focus on enriching the claims while ensuring NO important information is lost. When in doubt, include information rather than exclude it.
+Summary:

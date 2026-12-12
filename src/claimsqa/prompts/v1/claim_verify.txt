@@ -1,0 +1,14 @@
+Given these existing claims, find any ADDITIONAL claims from the text that weren't already captured.
+Do NOT modify or restate the existing claims - only add new ones.
+If all claims have already been captured, respond with 'NO_ADDITIONAL_CLAIMS'.
+Each new claim must be self-contained and decontextualized with:
+- All relevant entities and background information
+- Study conditions, populations, and timeframes
+- Statistical significance where mentioned
+- All context needed for independent understanding
+- Clear, single statements (not paragraphs)
+- Be a standalone, self-contained statement that does not reference or depend on any other claims, the original text, or any external context
+Existing claims:
+{claims}
+Text: {text}
+List only NEW claims, starting each with 'CLAIM:' (or respond with 'NO_ADDITIONAL_CLAIMS')

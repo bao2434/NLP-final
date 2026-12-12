@@ -1,0 +1,31 @@
+# Top-level packages for the Kaggle Python 3.11 environment (scripts/install_kaggle.sh).
+# Not installed directly: requirements-kaggle.lock holds the exact resolved versions; regenerate it
+# after editing this file:
+#   uv pip compile requirements-kaggle.txt --python-version 3.11 \
+#       --python-platform x86_64-manylinux_2_28 -o requirements-kaggle.lock
+# vLLM 0.6.3 (torch 2.4) is the vLLM line that still supports T4 GPUs; the caps below keep the rest
+# compatible with it. Checked 2026-12-10: every package except vLLM imports and the test suite
+# passes on Python 3.11 with the locked versions (vLLM itself needs Linux + GPU).
+vllm==0.6.3.post1                 # 4-bit AWQ generation (paper: vLLM); brings lm-format-enforcer
+# lm-format-enforcer: comes with vllm (0.6.3.post1 pins ==0.10.6); used for JSON-constrained answer extraction
+sentence-transformers>=3.2        # bge-large-en-v1.5 embeddings
+FlagEmbedding>=1.3                # bge-reranker-v2-gemma (FlagLLMReranker)
+llama-index-core>=0.11            # SentenceSplitter (paper App. A.1)
+llama-index-retrievers-bm25>=0.4  # BM25Retriever backend: bm25s + PyStemmer
+bm25s>=0.2
+PyStemmer>=2.2
+faiss-cpu>=1.8                    # IndexFlatIP dense search
+scispacy==0.5.5                   # NER fallback for triple extraction (paper App. A.3)
+spacy-transformers                # required by en_core_sci_scibert
+https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_scibert-0.5.4.tar.gz
+# Base packages: the Python 3.11 environment starts empty (it does not use Kaggle's image packages)
+numpy<2                           # vllm 0.6.3 and spaCy 3.7 need numpy 1.x
+pandas
+scipy
+scikit-learn
+networkx
+PyYAML
+httpx
+pydantic>=2
+transformers>=4.45.2,<4.47     # vllm 0.6.3 era; vllm sets no upper bound and newer majors break it
+pyarrow<21                        # pyarrow>=21 needs NumPy 2; vllm 0.6.3 needs NumPy 1

@@ -1,0 +1,13 @@
+# GPU smoke run on Kaggle: 15 questions (5 per dataset), one ordering, real models, all arms
+# including the extensibility demo arm. No time limit; check graph stats and projection after.
+experiment: smoke
+purpose: dev
+orderings: 1
+question_list: subsets/smoke.txt
+arms:
+  - {name: B0, method: no_retrieval}
+  - {name: B1, method: flat_rag, settings: {top_k_chunks: 5}}
+  - {name: B2, method: claim_rag, settings: {top_n_claims: 30}}
+  - {name: P0, method: claims, settings: {preset: P0, k: 10}}
+  - {name: P,  method: claims, settings: {preset: P,  k: 10}}
+  - {name: X3, method: example_top3_chunks, settings: {n: 3}}

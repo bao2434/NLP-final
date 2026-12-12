@@ -1,0 +1,14 @@
+The following will be several examples of claims, and their extraction into subject-predicate-object triples.
+Extract only the single most important relationship from each claim. For research results, focus on the main finding. For factual claims, focus on the central relationship.
+Claim: A correlation exists between histologic chorioamnionitis and the usage of antibiotics.
+SUBJECT: histologic chorioamnionitis
+PREDICATE: correlation
+OBJECT: usage of antibiotics
+Claim: Early cast-related complaints predicted the development of complex regional pain syndrome.
+SUBJECT: early cast-related complaints
+PREDICATE: predict
+OBJECT: development of complex regional pain syndrome
+Given the following claim, identify the single most important relationship.
+List exactly one triple using "SUBJECT", "PREDICATE", and "OBJECT" on separate lines.
+All fields must contain content from the claim.
+Claim: {claim}

@@ -1,0 +1,4 @@
+Consider the following question and answer options. Choose the correct response and explain your decision.
+Question: {question}
+Answer Options: {answer_options}
+Answer:

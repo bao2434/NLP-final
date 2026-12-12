@@ -1,0 +1,4 @@
+Rewrite the following biomedical question into a clear, self-contained search query for retrieving relevant medical literature. Keep all clinically relevant details (patient characteristics, findings, conditions) and key terms. Do not answer the question.
+Question: {question}
+Answer Options: {answer_options}
+Rewritten query:

@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimsqa"
+version = "0.1.0"
+description = "CLAIMS biomedical QA reproduction framework (P_0, P, baselines; Experiments 1-4)"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2",
+    "PyYAML",
+    "httpx",
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "networkx",
+]
+
+[project.optional-dependencies]
+# Kaggle installs these with scripts/install_kaggle.sh (pinned in requirements-kaggle.txt).
+gpu = [
+    "vllm",
+    "transformers",
+    "lm-format-enforcer",
+    "sentence-transformers",
+    "FlagEmbedding",
+    "llama-index-core",
+    "llama-index-retrievers-bm25",
+    "bm25s",
+    "PyStemmer",
+    "faiss-cpu",
+    "scispacy",
+    "spacy-transformers",
+    "datasets",
+    "huggingface_hub",
+]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+claimsqa = "claimsqa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+claimsqa = ["prompts/v1/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m \"not gpu and not network\""
+markers = [
+    "gpu: needs a CUDA GPU and real models (Kaggle)",
+    "network: needs internet access",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008", "B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["claimsqa"]
+known-local-folder = ["conftest", "helpers", "team_helpers"]

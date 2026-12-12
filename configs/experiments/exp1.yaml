@@ -1,0 +1,10 @@
+# Experiment 1: overall comparison of B0/B1/B2/P_0/P on PubMedQA*, MedQA-US, MMLU-Med (corpus TP = textbooks + PubMed; 1 ordering, 300 questions per dataset: docs/experiment-scope.md).
+experiment: exp1_overall
+datasets: [pubmedqa, medqa, mmlu]
+varied_factor: arm
+arms:
+  - {name: B0, method: no_retrieval}
+  - {name: B1, method: flat_rag, settings: {top_k_chunks: 5}}
+  - {name: B2, method: claim_rag, settings: {top_n_claims: 30}}
+  - {name: P0, method: claims, settings: {preset: P0, k: 10}}
+  - {name: P,  method: claims, settings: {preset: P,  k: 10}}
