@@ -1,0 +1,931 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0301 to i0375). Example: i0001,B
+
+=== i0301 ===
+QUESTION: A 40-year-old patient is brought into the emergency department after suffering a motor vehicle crash where he was pinned underneath his motorcycle for about 30 minutes before a passerby called 911. While evaluating him per your institution's trauma guidelines, you discover pain upon palpation of his right lower extremity which is much larger than his left counterpart. The patient admits to decreased sensation over his right lower extremity and cannot move his leg. There are no palpable dorsalis pedis or posterior tibial pulses on this extremity, and it is colder and paler in comparison to his left side. Measured compartment pressure of his distal right leg is 35 mm Hg. What is the next best step in this patient's care?
+OPTIONS:
+  A. Emergent fasciotomy
+  B. Venous doppler
+  C. Arteriogram
+  D. External fixation
+ANSWER: The next best step in this patient's care would be to perform an emergent fasciotomy. The patient's symptoms of pain, decreased sensation, and lack of pulses in his right lower extremity, along with the measured compartment pressure of 35 mm Hg, are consistent with a diagnosis of acute compartment syndrome. Fasciotomy is a surgical procedure that involves cutting the fascia, a layer of tissue that covers the muscles and bones, to relieve pressure on nerves or blood vessels that are compressed by the fascia. Delayed treatment can lead to serious complications, such as nerve damage or tissue death. Therefore, prompt treatment is crucial in this case.
+
+=== i0302 ===
+QUESTION: A 31-year-old man comes to the emergency department because of acute onset neck pain and enlargement. Specifically, he reports that he has been experiencing pain and swelling of the anterior portion of his neck near the midline. Otherwise, he says that he has been getting tired easily and feels cold often. Physical exam reveals a painful diffusely enlarged thyroid gland with many small nodules. A biopsy is obtained showing diffuse cellular hyperplasia with areas of focal colloid hyperplasia. Given these findings, the patient is started on appropriate therapy, and the neck mass becomes smaller over time. Which of the following is most likely associated with the cause of this patient's symptoms?
+OPTIONS:
+  A. HLA-B8 risk factor
+  B. Iodine deficiency
+  C. Presence of embryological remnant
+  D. Proliferation of fibroinflammatory cells
+ANSWER: The most likely cause of this patient's symptoms is the presence of a thyroid nodule or goiter, which is a common complication of Hashimoto's thyroiditis. The patient's history of Hashimoto's thyroiditis and positive thyroid antibodies (TPO, anti-thyroglobulin, anti-microsomal) support this diagnosis. The patient's symptoms of difficulty swallowing, breathing, and speaking are consistent with compressive symptoms caused by the enlarged thyroid gland. The patient's biopsy results of diffuse cellular hyperplasia with areas of focal colloid hyperplasia are consistent with a benign thyroid nodule or goiter. The patient's neck mass became smaller over time with appropriate therapy, which suggests that the treatment was effective in managing the condition.
+
+=== i0303 ===
+QUESTION: A 22-year-old woman with a history of asthma visits her physician for worsening shortness of breath. She states that she feels as though her “lungs are falling apart,” noting that her lung function has been steadily deteriorating. She further states that she has visited a number of other physicians who prescribed several different types of inhalers, but she feels that they have not helped her control her asthma exacerbations. She has experienced 4 episodes of pneumonia in the last 3 years and often suffers from “random” bouts of excessive coughing and wheezing. When asked if her coughing episodes produce sputum, she states, “Yes, the stuff is greenish with specks of red in it.” She also states that her coughing and wheezing episodes are associated with fever, malaise, and occasional expectoration of brown mucous plugs. The vital signs include: blood pressure 122/70 mm Hg, pulse 66/min, respiratory rate 26/min, and temperature 37.0°C (98.6°F). On physical exam, the patient appears frail-looking and in moderate respiratory distress. Auscultation reveals inspiratory crackles in the right lung base and coarse breath sounds in the bilateral upper lung lobes. Chest radiograph, as shown below, reveals atelectasis in the right lung base. There are also branched radiodensities that the radiologist notes as being “glove-finger shadows” (noted by the arrow in the image). Serum immunoglobulin E (IgE) levels are elevated. Which of the following is the most appropriate therapy in this patient?
+OPTIONS:
+  A. Isoniazid
+  B. Fluconazole
+  C. Caspofungin
+  D. Prednisone
+ANSWER: The most appropriate therapy in this patient would be prednisone. The patient's symptoms of cough, wheezing, fever, and malaise, along with the chest radiograph findings of atelectasis in the right lung base and branched radiodensities, suggest a diagnosis of pneumonia. The elevated IgE levels also support this diagnosis. Prednisone is a common treatment for pneumonia and can help to reduce inflammation and improve symptoms. Isoniazid, fluconazole, and caspofungin are not appropriate treatments for pneumonia.
+
+=== i0304 ===
+QUESTION: A 31-year-old woman comes to the physician because of dragging pelvic pain and a 3 kg (6 lb 9 oz) weight loss over the past 6 months. Menses occur at irregular 30- to 45-day intervals; her last menstrual period was 5 weeks ago. Her temperature is 38°C (100.4°F), heart rate is 102/min, and blood pressure is 128/84 mm Hg. Physical examination shows hyperreflexia. Urine pregnancy test is negative. Ultrasonography shows a 6-cm hypoechoic adnexal mass. This adnexal mass is most likely derived from which of the following cell types?
+OPTIONS:
+  A. Germ cells
+  B. Chorionic epithelial cells
+  C. Endometrial cells
+  D. Stromal cells
+ANSWER: The adnexal mass in this case is most likely derived from endometrial cells.
+
+=== i0305 ===
+QUESTION: A 31-year-old woman comes to the physician because of dragging pelvic pain and a 3 kg (6 lb 9 oz) weight loss over the past 6 months. Menses occur at irregular 30- to 45-day intervals; her last menstrual period was 5 weeks ago. Her temperature is 38°C (100.4°F), heart rate is 102/min, and blood pressure is 128/84 mm Hg. Physical examination shows hyperreflexia. Urine pregnancy test is negative. Ultrasonography shows a 6-cm hypoechoic adnexal mass. This adnexal mass is most likely derived from which of the following cell types?
+OPTIONS:
+  A. Germ cells
+  B. Chorionic epithelial cells
+  C. Endometrial cells
+  D. Stromal cells
+ANSWER: The most common type of ovarian tumor is epithelial ovarian tumor (EOT), which accounts for 70% of cases. EOTs are derived from the surface epithelium that lines the ovary and can be benign, borderline, or malignant. The two most common subtypes of EOTs are serous and mucinous, and both are usually cystic. Mucinous tumors are full of mucus-like fluid, while serous tumors are full of watery fluid. Mucinous and serous tumors can be benign, borderline, or malignant. Borderline tumors have features in between benign and malignant tumors and have a better prognosis than clearly malignant tumors. Germ cell tumors (GCTs) are the second most common type of ovarian tumor and account for 15% of cases. GCTs are usually derived from embryonic germ cells and can be benign or malignant. The most common subtypes of GCTs are dysgerminoma and endodermal sinus tumor (EST). Dysgerminoma is a malignant tumor composed of large cells with clear cytoplasm and central nuclei, while EST is a malignant tumor that mimics the yolk sac and is composed of cytotrophoblasts and syncytiotrophoblasts.
+
+=== i0306 ===
+QUESTION: A 67-year old man presents to his primary care physician for his yearly checkup. He has not noticed any major changes in his health over the last year but says that unfortunately, he stopped exercising because he has been stressed by work. His past medical history is significant for obesity, hypertension, diabetes, hypercholesterolemia, and hyperlipidemia. He is taking a number of drugs but does not remember what they are. A panel of metabolic and lipid tests are ordered and show worsening of his metabolic parameters. Based on these findings, his physician prescribes a drug that leads to a large decrease in triglycerides with a much smaller increase in high-density lipoproteins and decrease in low-density lipoproteins. The drug that was most likely prescribed in this case is associated with which of the following side effects?
+OPTIONS:
+  A. Cholelithiasis
+  B. Decreased vitamin D absorption
+  C. Hepatotoxicity
+  D. Teratogenicity
+ANSWER: The drug that was most likely prescribed in this case is associated with cholelithiasis.
+
+=== i0307 ===
+QUESTION: A 67-year old man presents to his primary care physician for his yearly checkup. He has not noticed any major changes in his health over the last year but says that unfortunately, he stopped exercising because he has been stressed by work. His past medical history is significant for obesity, hypertension, diabetes, hypercholesterolemia, and hyperlipidemia. He is taking a number of drugs but does not remember what they are. A panel of metabolic and lipid tests are ordered and show worsening of his metabolic parameters. Based on these findings, his physician prescribes a drug that leads to a large decrease in triglycerides with a much smaller increase in high-density lipoproteins and decrease in low-density lipoproteins. The drug that was most likely prescribed in this case is associated with which of the following side effects?
+OPTIONS:
+  A. Cholelithiasis
+  B. Decreased vitamin D absorption
+  C. Hepatotoxicity
+  D. Teratogenicity
+ANSWER: The drug that was most likely prescribed in this case is associated with the side effect of hepatotoxicity.
+
+=== i0308 ===
+QUESTION: A 38-year-old woman presents to her physician’s clinic for recurrent episodes of chest pain that wakes her from her sleep. While usually occurring late at night, she has also had similar pains during the day at random times, most recently while sitting at her desk in her office and at other times while doing the dishes at home. The pain lasts 10–15 minutes and resolves spontaneously. She is unable to identify any common preceding event to pain onset. The remainder of her history is unremarkable and she takes no regular medications. She works as an accountant. There is no history of smoking or drug use, however, she does consume 5 alcoholic drinks per week. Examination reveals: pulse 70/min, respirations 16/min, and blood pressure 120/70 mm Hg. A physical examination is unremarkable. Which of the following would be effective in reducing her symptoms?
+OPTIONS:
+  A. Aspirin
+  B. Isosorbide dinitrate
+  C. Heparin
+  D. Propranolol
+ANSWER: The most effective treatment for this patient's symptoms of angina pectoris would likely be a combination of medications, including organic nitrates and beta-blockers. Organic nitrates, such as isosorbide dinitrate, work by relaxing the blood vessels and reducing the demand for oxygen in the heart muscle, which can alleviate symptoms and prevent further complications. Beta-blockers, such as propranolol, work by blocking the abnormal electrical impulses that cause the heart to beat irregularly, which can alleviate symptoms.
+It is important to note that these medications may have potential side effects and interactions with other medications. For example, beta-blockers can cause bradycardia and fatigue, while organic nitrates can cause dizziness and headaches. Additionally, these medications may not be suitable for patients with certain medical conditions, such as heart failure or diabetes. Therefore, careful monitoring and dosage adjustments may be necessary to ensure safety and efficacy.
+It is also important to consider the patient's lifestyle and make changes to reduce her risk of angina pectoris. This may include quitting smoking, reducing alcohol consumption, and engaging in regular exercise. Additionally, it may be necessary to refer her to a cardiologist for further evaluation and management of her condition.
+
+=== i0309 ===
+QUESTION: A 38-year-old woman presents to her physician’s clinic for recurrent episodes of chest pain that wakes her from her sleep. While usually occurring late at night, she has also had similar pains during the day at random times, most recently while sitting at her desk in her office and at other times while doing the dishes at home. The pain lasts 10–15 minutes and resolves spontaneously. She is unable to identify any common preceding event to pain onset. The remainder of her history is unremarkable and she takes no regular medications. She works as an accountant. There is no history of smoking or drug use, however, she does consume 5 alcoholic drinks per week. Examination reveals: pulse 70/min, respirations 16/min, and blood pressure 120/70 mm Hg. A physical examination is unremarkable. Which of the following would be effective in reducing her symptoms?
+OPTIONS:
+  A. Aspirin
+  B. Isosorbide dinitrate
+  C. Heparin
+  D. Propranolol
+ANSWER: The most effective treatment for this patient's symptoms would be a combination of Aspirin and Isosorbide dinitrate. Aspirin can help reduce the risk of myocardial infarction and improve survival rates in patients with unstable angina, while Isosorbide dinitrate can help reduce the demand for oxygen in the heart muscle and alleviate symptoms of angina. The patient's alcohol consumption may also contribute to her symptoms, so it is important to monitor her closely and adjust her treatment plan as needed. Propranolol, a beta-blocker, may also be considered as a secondary treatment option if the patient's symptoms persist or worsen. Heparin, a blood thinner, is not typically used for the treatment of angina.
+
+=== i0310 ===
+QUESTION: A 38-year-old woman presents to her physician’s clinic for recurrent episodes of chest pain that wakes her from her sleep. While usually occurring late at night, she has also had similar pains during the day at random times, most recently while sitting at her desk in her office and at other times while doing the dishes at home. The pain lasts 10–15 minutes and resolves spontaneously. She is unable to identify any common preceding event to pain onset. The remainder of her history is unremarkable and she takes no regular medications. She works as an accountant. There is no history of smoking or drug use, however, she does consume 5 alcoholic drinks per week. Examination reveals: pulse 70/min, respirations 16/min, and blood pressure 120/70 mm Hg. A physical examination is unremarkable. Which of the following would be effective in reducing her symptoms?
+OPTIONS:
+  A. Aspirin
+  B. Isosorbide dinitrate
+  C. Heparin
+  D. Propranolol
+ANSWER: The most effective treatment option for this patient's symptoms would be Aspirin. Aspirin is a nonsteroidal anti-inflammatory drug (NSAID) that can help reduce inflammation and pain in the chest. It is commonly used to treat angina pectoris, which is a type of chest pain that occurs when the blood vessels that supply blood to the heart become narrowed or blocked. Aspirin works by inhibiting the production of prostaglandins, which are chemicals that cause inflammation and pain. It is important to note that aspirin should only be taken under the guidance of a healthcare professional, as it can have side effects and interact with other medications.
+
+=== i0311 ===
+QUESTION: A 38-year-old woman presents to her physician’s clinic for recurrent episodes of chest pain that wakes her from her sleep. While usually occurring late at night, she has also had similar pains during the day at random times, most recently while sitting at her desk in her office and at other times while doing the dishes at home. The pain lasts 10–15 minutes and resolves spontaneously. She is unable to identify any common preceding event to pain onset. The remainder of her history is unremarkable and she takes no regular medications. She works as an accountant. There is no history of smoking or drug use, however, she does consume 5 alcoholic drinks per week. Examination reveals: pulse 70/min, respirations 16/min, and blood pressure 120/70 mm Hg. A physical examination is unremarkable. Which of the following would be effective in reducing her symptoms?
+OPTIONS:
+  A. Aspirin
+  B. Isosorbide dinitrate
+  C. Heparin
+  D. Propranolol
+ANSWER: The primary drugs utilized in the treatment of angina pectoris include organic nitrates, beta-adrenoceptor antagonists, Ca2+ antagonists, and the antithrombotic agents aspirin and heparin. The choice of drug depends on the form of angina and the patient's overall health. For stable effort angina, beta-blockers, Ca2+ antagonists, and organic nitrates provide relief from angina pain and improve exercise tolerance primarily through their ability to decrease oxygen demand. The antiplatelet action of aspirin may decrease the incidence of myocardial infarction in these patients. For variant angina, calcium channel blockers and organic nitrates are the drugs of choice. These vasodilators restore blood flow by relieving the coronary vasospasm that triggers the ischemic episode. In unstable angina, aspirin and heparin reduce the risk of myocardial infarction, and aspirin increases survival. Heparin and nitrates alleviate angina pain, and under some circumstances beta-blockers and Ca2+ antagonists have a role in the relief of pain.
+
+=== i0312 ===
+QUESTION: A 34-year-old man comes to the physician with a 2-month history of difficulty concentrating at work. He is worried he may lose his job due to poor performance. He feels constantly tired but attributes his fatigue to waking up early most mornings and being unable to fall back asleep. His wife has noticed that he has been speaking more slowly than usual and his appetite has decreased. He used to enjoy dance classes with her but has not been as interested in this recently. He is a veteran who returned from a deployment to Afghanistan 2 years ago. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Major depressive disorder
+  B. Adjustment disorder
+  C. Acute stress disorder
+  D. Post traumatic stress disorder
+ANSWER: The most likely diagnosis for the 34-year-old man who is experiencing difficulty concentrating, fatigue, changes in appetite, and decreased interest in activities he used to enjoy is Post-Traumatic Stress Disorder (PTSD). The fact that he is a veteran who returned from a deployment to Afghanistan 2 years ago supports this diagnosis. PTSD is a mental health disorder that can develop after experiencing or witnessing a traumatic event, such as a war or combat zone deployment. Symptoms of PTSD can include difficulty concentrating, fatigue, changes in appetite, and decreased interest in activities. It is important to note that PTSD can be a complex and long-lasting condition, and treatment may require ongoing support and therapy.
+
+=== i0313 ===
+QUESTION: A 34-year-old man comes to the physician with a 2-month history of difficulty concentrating at work. He is worried he may lose his job due to poor performance. He feels constantly tired but attributes his fatigue to waking up early most mornings and being unable to fall back asleep. His wife has noticed that he has been speaking more slowly than usual and his appetite has decreased. He used to enjoy dance classes with her but has not been as interested in this recently. He is a veteran who returned from a deployment to Afghanistan 2 years ago. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Major depressive disorder
+  B. Adjustment disorder
+  C. Acute stress disorder
+  D. Post traumatic stress disorder
+ANSWER: The most likely diagnosis for the patient described in the question is Post Traumatic Stress Disorder (PTSD). The patient's symptoms of difficulty concentrating, fatigue, decreased appetite, and decreased interest in activities they used to enjoy are consistent with PTSD symptoms. Additionally, the patient's history of deployment to Afghanistan and the fact that they have been experiencing these symptoms for 2 months are also consistent with a PTSD diagnosis. It is important to note that PTSD can be diagnosed even if the patient does not meet the full criteria for PTSD, and that other mental health conditions such as major depressive disorder, adjustment disorder, and acute stress disorder should also be considered in the differential diagnosis.
+
+=== i0314 ===
+QUESTION: A 55-year-old caucasian male is transferred to a tertiary care hospital from a small county hospital where he presented with jaundice and severe abdominal pain that radiates to the back. While in the county hospital, he did not develop fever, and his vital signs were stable for the 48 hours he spent at there. Initial laboratory tests are given below:
+Total bilirubin 7 mg/dL
+Direct bilirubin 6.4 mg/dL
+AST 100
+ALT 40
+Alkaline phosphatase 480 IU/L
+Glucose 160 mg/dL
+The patient’s medical history is relevant for hypertension and diabetes mellitus. He admits to smoking cigarettes since his early teenage years. Moderate icterus is evident during physical examination, the abdomen is distended and dull to percussion, and there is periumbilical tenderness. Which of the following markers would you expect to be elevated in this patient?
+OPTIONS:
+  A. CA 125
+  B. Desmin
+  C. CA 27-29
+  D. CA 19-9
+ANSWER: The patient's symptoms and laboratory results suggest that he has choledocholithiasis, which is a common cause of jaundice. The elevated alkaline phosphatase level is consistent with this diagnosis. The patient's history of smoking and diabetes mellitus may increase his risk of developing choledocholithiasis. The patient's age and gender are also risk factors for this condition. The patient's medical history of hypertension and diabetes mellitus may also contribute to the development of choledocholithiasis. The patient's elevated direct bilirubin level may be due to the presence of a stone in the common bile duct, which can cause biliary obstruction and subsequent hyperbilirubinemia. The patient's elevated AST and ALT levels may also be due to the presence of a stone in the common bile duct, which can cause inflammation and damage to the bile ducts. The patient's elevated glucose level may be due to the presence of diabetes mellitus, which can increase the risk of choledocholithiasis. The patient's history of smoking and diabetes mellitus may also contribute to the development of choledocholithiasis. The patient's elevated CA 19-9 level may be due to the presence of a malignancy in the bile ducts, but this is unlikely given the patient's stable vital signs and lack of fever.
+
+=== i0315 ===
+QUESTION: A 55-year-old caucasian male is transferred to a tertiary care hospital from a small county hospital where he presented with jaundice and severe abdominal pain that radiates to the back. While in the county hospital, he did not develop fever, and his vital signs were stable for the 48 hours he spent at there. Initial laboratory tests are given below:
+Total bilirubin 7 mg/dL
+Direct bilirubin 6.4 mg/dL
+AST 100
+ALT 40
+Alkaline phosphatase 480 IU/L
+Glucose 160 mg/dL
+The patient’s medical history is relevant for hypertension and diabetes mellitus. He admits to smoking cigarettes since his early teenage years. Moderate icterus is evident during physical examination, the abdomen is distended and dull to percussion, and there is periumbilical tenderness. Which of the following markers would you expect to be elevated in this patient?
+OPTIONS:
+  A. CA 125
+  B. Desmin
+  C. CA 27-29
+  D. CA 19-9
+ANSWER: The patient's symptoms and laboratory results suggest that he may have biliary obstruction, which can be caused by a variety of factors including malignancy or benign disease. One of the key indicators of biliary obstruction is an elevated serum alkaline phosphatase level, which is an enzyme that is produced in the liver and bile ducts. Therefore, the marker that would be expected to be elevated in this patient is alkaline phosphatase (option D).
+
+=== i0316 ===
+QUESTION: A 35-year-old woman arrives to the clinic complaining of progressive urinary leakage that has occurred for the past 1 year. At first, she would notice leakage only during athletic exercise, but now the incontinence occurs even when she laughs or coughs. The patient states that she goes to the bathroom more frequently to try to prevent “wetting myself.” She wakes up once a night to urinate. She denies dysuria, hematuria, abdominal pain, and abnormal vaginal discharge. The patient has bipolar syndrome and takes lithium. She had an uncomplicated vaginal delivery 10 years ago and a cesarean section 4 years ago. She has had no other surgeries. She drinks at least 6 glasses of water a day but may drink more on days she goes for a long run. She also has a large coffee in the morning and another coffee mid-day if she “needs to focus.” The patient denies tobacco, alcohol, and other recreational drug use. Pelvic examination and speculum examination are unremarkable. When that patient is asked to Valsalva, leakage of urine is observed. A urinalysis, including specific gravity, is within normal limits. A beta-human chorionic gonadotropin is negative. Which of the following is the most likely cause of the patient’s symptoms?
+OPTIONS:
+  A. Diabetic polyuria
+  B. Primary polydipsia
+  C. Urethral hypermobility
+  D. Vescicovaginal fistula
+ANSWER: The most likely cause of the patient's symptoms is urethral hypermobility. The patient's history of urinary leakage during athletic exercise and now during everyday activities such as laughing or coughing, along with the need to urinate frequently to prevent wetting herself, are consistent with symptoms of urethral hypermobility. The patient's history of bipolar syndrome and taking lithium may also contribute to the development of this condition. Urethral hypermobility is a common condition characterized by excessive mobility of the urethra, which can lead to urinary incontinence and other symptoms. While some studies suggest that urethral hypermobility may be associated with a higher incidence of incontinence episodes and pad weight, other research has found no such association. The incidence of urethral hypermobility was found to be 32% in the stress urinary incontinence group and 36% in the lower urinary tract symptoms group. However, the difference between the two groups was not significant.
+
+=== i0317 ===
+QUESTION: A 35-year-old woman arrives to the clinic complaining of progressive urinary leakage that has occurred for the past 1 year. At first, she would notice leakage only during athletic exercise, but now the incontinence occurs even when she laughs or coughs. The patient states that she goes to the bathroom more frequently to try to prevent “wetting myself.” She wakes up once a night to urinate. She denies dysuria, hematuria, abdominal pain, and abnormal vaginal discharge. The patient has bipolar syndrome and takes lithium. She had an uncomplicated vaginal delivery 10 years ago and a cesarean section 4 years ago. She has had no other surgeries. She drinks at least 6 glasses of water a day but may drink more on days she goes for a long run. She also has a large coffee in the morning and another coffee mid-day if she “needs to focus.” The patient denies tobacco, alcohol, and other recreational drug use. Pelvic examination and speculum examination are unremarkable. When that patient is asked to Valsalva, leakage of urine is observed. A urinalysis, including specific gravity, is within normal limits. A beta-human chorionic gonadotropin is negative. Which of the following is the most likely cause of the patient’s symptoms?
+OPTIONS:
+  A. Diabetic polyuria
+  B. Primary polydipsia
+  C. Urethral hypermobility
+  D. Vescicovaginal fistula
+ANSWER: The most likely cause of the patient's symptoms is urethral hypermobility. The patient's symptoms of progressive urinary leakage, increased frequency of urination, and nocturia are consistent with stress urinary incontinence, which is often associated with urethral hypermobility. The patient's history of athletic exercise and the fact that the incontinence occurs even when she laughs or coughs suggest that the patient may have urethral hypermobility. The patient's history of bipolar syndrome and lithium use may also contribute to the development of stress urinary incontinence. The patient's history of vaginal delivery and cesarean section may also contribute to the development of stress urinary incontinence. The patient's history of drinking coffee and water may also contribute to the development of stress urinary incontinence. The patient's normal urinalysis and negative beta-human chorionic gonadotropin results suggest that the patient does not have a urinary tract infection or a pregnancy. The patient's normal pelvic examination and speculum examination also suggest that the patient does not have a vesicovaginal fistula.
+
+=== i0318 ===
+QUESTION: A 35-year-old woman arrives to the clinic complaining of progressive urinary leakage that has occurred for the past 1 year. At first, she would notice leakage only during athletic exercise, but now the incontinence occurs even when she laughs or coughs. The patient states that she goes to the bathroom more frequently to try to prevent “wetting myself.” She wakes up once a night to urinate. She denies dysuria, hematuria, abdominal pain, and abnormal vaginal discharge. The patient has bipolar syndrome and takes lithium. She had an uncomplicated vaginal delivery 10 years ago and a cesarean section 4 years ago. She has had no other surgeries. She drinks at least 6 glasses of water a day but may drink more on days she goes for a long run. She also has a large coffee in the morning and another coffee mid-day if she “needs to focus.” The patient denies tobacco, alcohol, and other recreational drug use. Pelvic examination and speculum examination are unremarkable. When that patient is asked to Valsalva, leakage of urine is observed. A urinalysis, including specific gravity, is within normal limits. A beta-human chorionic gonadotropin is negative. Which of the following is the most likely cause of the patient’s symptoms?
+OPTIONS:
+  A. Diabetic polyuria
+  B. Primary polydipsia
+  C. Urethral hypermobility
+  D. Vescicovaginal fistula
+ANSWER: The most likely cause of the patient's symptoms is urethral hypermobility. Urethral hypermobility is a condition in which the urethra is too flexible and moves too easily during activities such as coughing, sneezing, or jumping. This can cause urine to leak out of the bladder and onto the patient's clothing. The patient's symptoms of leakage during activities and the need to urinate frequently to prevent wetting herself are consistent with urethral hypermobility. The patient's history of bipolar disorder and lithium use may also contribute to her symptoms. The patient's history of vaginal delivery and cesarean section may also be relevant, as these surgeries can affect the pelvic floor and contribute to urinary incontinence.
+
+=== i0319 ===
+QUESTION: A one-week-old boy presents with yellow sclerae, severe lethargy, and decreased muscle tone. His mother notes that the symptoms started shortly after birth and have been progressively worsening. The patient is breast fed and takes no medications. His labs are within normal limits with the exception of his liver function tests as follows:
+
+ALT: 8 U/ L
+AST: 10 U/L
+Alkaline phosphatase: 50 U/L
+Albumin: 3.7 g/dL
+Total protein: 6.7 g/dL
+Bilirubin, total: 29.4 mg/dL
+Bilirubin, unconjugated: 29.2 mg/dL
+Bilirubin, conjugated: 0.2 mg/dL
+
+The boy is taken immediately for treatment. What is the most likely underlying cause of his condition?
+OPTIONS:
+  A. Absence of UDP-glucuronosyltransferase-1A1
+  B. Alteration in the ankyrin protein
+  C. Reduction in UDP-glucuronosyltransferase-1A1 activity
+  D. Deficiency in glucocerebrosidase
+ANSWER: The most likely underlying cause of the boy's condition is a deficiency in UDP-glucuronosyltransferase-1A1 (UGT1A1). The patient's bilirubin levels are very high, with an unconjugated bilirubin level of 29.2 mg/dL, which is above the critical level of 340 μmol/L (20 mg/dL) that puts the infant at risk for bilirubin encephalopathy. Additionally, the patient's ALT and AST levels are elevated, which may indicate liver damage. The patient's albumin and total protein levels are within normal limits, which suggests that the liver is not producing excess protein. The patient's bilirubin, conjugated level is very low, which indicates that the liver is not able to conjugate bilirubin properly. These findings are consistent with a deficiency in UGT1A1, which is responsible for the conjugation of bilirubin in the liver.
+
+=== i0320 ===
+QUESTION: A one-week-old boy presents with yellow sclerae, severe lethargy, and decreased muscle tone. His mother notes that the symptoms started shortly after birth and have been progressively worsening. The patient is breast fed and takes no medications. His labs are within normal limits with the exception of his liver function tests as follows:
+
+ALT: 8 U/ L
+AST: 10 U/L
+Alkaline phosphatase: 50 U/L
+Albumin: 3.7 g/dL
+Total protein: 6.7 g/dL
+Bilirubin, total: 29.4 mg/dL
+Bilirubin, unconjugated: 29.2 mg/dL
+Bilirubin, conjugated: 0.2 mg/dL
+
+The boy is taken immediately for treatment. What is the most likely underlying cause of his condition?
+OPTIONS:
+  A. Absence of UDP-glucuronosyltransferase-1A1
+  B. Alteration in the ankyrin protein
+  C. Reduction in UDP-glucuronosyltransferase-1A1 activity
+  D. Deficiency in glucocerebrosidase
+ANSWER: The most likely underlying cause of the boy's condition is a deficiency in UDP-glucuronosyltransferase-1A1 (UGT1A1). UGT1A1 is an enzyme responsible for the conjugation of bilirubin with glucuronic acid, which is necessary for the efficient removal of bilirubin from the blood and organs. In individuals with UGT1A1 deficiency, the enzyme is not functional, leading to a buildup of bilirubin in the blood and organs. This can cause a range of symptoms, including jaundice, liver failure, and neurological problems. The boy's symptoms of yellow sclerae, severe lethargy, and decreased muscle tone, along with his laboratory findings of elevated bilirubin levels and low levels of UGT1A1 activity, are consistent with a diagnosis of UGT1A1 deficiency.
+
+=== i0321 ===
+QUESTION: A one-week-old boy presents with yellow sclerae, severe lethargy, and decreased muscle tone. His mother notes that the symptoms started shortly after birth and have been progressively worsening. The patient is breast fed and takes no medications. His labs are within normal limits with the exception of his liver function tests as follows:
+
+ALT: 8 U/ L
+AST: 10 U/L
+Alkaline phosphatase: 50 U/L
+Albumin: 3.7 g/dL
+Total protein: 6.7 g/dL
+Bilirubin, total: 29.4 mg/dL
+Bilirubin, unconjugated: 29.2 mg/dL
+Bilirubin, conjugated: 0.2 mg/dL
+
+The boy is taken immediately for treatment. What is the most likely underlying cause of his condition?
+OPTIONS:
+  A. Absence of UDP-glucuronosyltransferase-1A1
+  B. Alteration in the ankyrin protein
+  C. Reduction in UDP-glucuronosyltransferase-1A1 activity
+  D. Deficiency in glucocerebrosidase
+ANSWER: The most likely underlying cause of the patient's condition is a deficiency in UDP-glucuronosyltransferase-1A1 (UGT1A1). UGT1A1 is responsible for the conjugation of bilirubin, which is necessary for its elimination from the body. A deficiency in UGT1A1 can lead to an accumulation of unconjugated bilirubin, which can cause bilirubin encephalopathy or kernicterus. The patient's symptoms of yellow sclerae, severe lethargy, and decreased muscle tone are consistent with this diagnosis. The patient's laboratory results, including the elevated bilirubin levels and the low UGT1A1 activity, also support this diagnosis. The patient's age and the fact that he is breastfed are also consistent with this diagnosis, as breast milk contains bilirubin-conjugating enzymes that can inhibit UGT1A1 activity.
+
+=== i0322 ===
+QUESTION: An 8-year-old boy is brought to the physician because he has excessively dry skin. His mother says that he has had dry, scaly skin since he was 6 months old. She says it is worse in winter and better in summer. There is no associated itching, redness, or discharge. Examination reveals generalized fine scales with coarse skin all over the body, except in the skin creases of the neck and in the cubital and popliteal fossae (see image). There are multiple papular elevations at the base of hair follicles and darkening of the palmar and plantar creases. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Psoriasis
+  B. Lichen simplex
+  C. Ichthyosis vulgaris
+  D. Pityriasis versicolor
+ANSWER: The most likely diagnosis for an 8-year-old boy with excessively dry skin, generalized fine scales, and multiple papular elevations at the base of hair follicles is psoriasis. Psoriasis is a chronic inflammatory skin condition that can affect people of all ages, including children. It is characterized by red, scaly, and itchy patches on the skin, which can appear anywhere on the body. Psoriasis can be difficult to diagnose, especially in children who may not have the typical symptoms or may not be able to communicate their symptoms effectively. It is important for healthcare providers to consider psoriasis as a possible diagnosis for children with dry skin and other skin-related symptoms, and to perform a thorough examination to confirm the diagnosis.
+
+=== i0323 ===
+QUESTION: An 8-year-old boy is brought to the physician because he has excessively dry skin. His mother says that he has had dry, scaly skin since he was 6 months old. She says it is worse in winter and better in summer. There is no associated itching, redness, or discharge. Examination reveals generalized fine scales with coarse skin all over the body, except in the skin creases of the neck and in the cubital and popliteal fossae (see image). There are multiple papular elevations at the base of hair follicles and darkening of the palmar and plantar creases. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Psoriasis
+  B. Lichen simplex
+  C. Ichthyosis vulgaris
+  D. Pityriasis versicolor
+ANSWER: The most likely diagnosis for the 8-year-old boy with excessively dry skin is ichthyosis vulgaris. Ichthyosis vulgaris is a common skin condition characterized by dry, scaly skin that can appear all over the body. It is often worse in winter and better in summer. The examination findings of generalized fine scales with coarse skin all over the body, except in the skin creases of the neck and in the cubital and popliteal fossae, as well as multiple papular elevations at the base of hair follicles and darkening of the palmar and plantar creases, are consistent with the diagnosis of ichthyosis vulgaris. Psoriasis, lichen simplex, and pityriasis versicolor do not typically present with these specific symptoms and findings.
+
+=== i0324 ===
+QUESTION: An 8-year-old boy is brought to the physician because he has excessively dry skin. His mother says that he has had dry, scaly skin since he was 6 months old. She says it is worse in winter and better in summer. There is no associated itching, redness, or discharge. Examination reveals generalized fine scales with coarse skin all over the body, except in the skin creases of the neck and in the cubital and popliteal fossae (see image). There are multiple papular elevations at the base of hair follicles and darkening of the palmar and plantar creases. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Psoriasis
+  B. Lichen simplex
+  C. Ichthyosis vulgaris
+  D. Pityriasis versicolor
+ANSWER: The most likely diagnosis for the patient's symptoms is ichthyosis vulgaris. Ichthyosis vulgaris is a common skin condition characterized by dry, scaly skin that can appear all over the body. The patient's symptoms of generalized fine scales, coarse skin, and multiple papular elevations at the base of hair follicles are consistent with this diagnosis. Additionally, the patient's symptoms of dry skin being worse in winter and better in summer are also consistent with ichthyosis vulgaris. It is important to note that ichthyosis vulgaris can be caused by a variety of factors, including genetics, environmental triggers, and certain medications. Treatment options for ichthyosis vulgaris include topical creams, moisturizers, and light therapy.
+
+=== i0325 ===
+QUESTION: A 29-year-old woman, gravida 3, para 2, at 24 weeks' gestation comes to the emergency department because of vaginal bleeding and mild pelvic pain for 2 hours. Her current pregnancy was achieved by means of in vitro fertilization due to azoospermia in her partner. Prenatal course has been uncomplicated with regular prenatal visits. After a period of having avoided sexual intercourse during her early pregnancy, she resumed sexual activity with her partner at week 22 of gestation. Her first child was delivered by lower segment transverse cesarean section because of a nonreassuring fetal heart rate; her other child was delivered vaginally. She has had abnormal Pap smears due to HPV in the past. Her pulse is 82/min, respirations are 18/min, and blood pressure is 134/76 mm Hg. The abdomen is nontender, the uterus is consistent with 24 weeks' gestation, and the fetus is in a cephalic presentation. There are traces of blood on the vulva and the introitus. Speculum examination shows a tender, bruised cervix, with a closed cervical os. Fetal heart rate is 166/min and CTG shows a reassuring fetal heart rate tracing. Ultrasound shows a uniformly echogenic placenta located at the fundal end of the posterior uterine wall. What is the most likely cause of this patient's antepartum bleeding?
+OPTIONS:
+  A. Pedunculated cervical growth
+  B. Inflammation of the cervix
+  C. Cervical trauma
+  D. Premature separation of the placenta
+ANSWER: Obstetric hemorrhage is a common complication of pregnancy and childbirth. It can be classified as antepartum or postpartum, depending on when it occurs. Antepartum hemorrhage can be caused by various factors, including placental abruption, placenta previa, cervical lesions, and trauma. Postpartum hemorrhage is usually caused by uterine atony, genital tract lacerations, or both.
+
+Placental abruption is a serious complication that occurs when the placenta separates from the uterine wall before delivery. It can cause severe bleeding and can lead to fetal distress and even death. Placenta previa is another common cause of antepartum hemorrhage, which occurs when the placenta covers the cervical os. It can also cause severe bleeding and can lead to preterm delivery.
+
+Cervical lesions, such as polyps or cancer, can also cause antepartum hemorrhage. Trauma to the genital tract, such as from forceps or vacuum-assisted vaginal delivery, can also cause bleeding.
+
+Postpartum hemorrhage is usually caused by uterine atony, which occurs when the uterus fails to contract properly after delivery. Genital tract lacerations can also cause postpartum hemorrhage.
+
+Treatment for obstetric hemorrhage depends on the cause and severity of the bleeding. In some cases, medical treatment, such as tocolytics or betamethasone, may be sufficient. In other cases, surgical intervention, such as hysterectomy or salpingectomy, may be necessary.
+
+It is important to diagnose and treat obstetric hemorrhage promptly to prevent severe complications and improve outcomes for both the mother and the fetus.
+
+=== i0326 ===
+QUESTION: A 28-year-old male presents to the emergency department with chest pain. He reports that one hour ago he was climbing the stairs in his home when he suddenly developed excruciating chest pain. He describes the pain as ripping and radiating to the back. The patient’s past medical history is significant for a heart murmur that is being followed by his outpatient cardiologist. He takes no medications. The patient works as a carpenter and reports being monogamous with his wife. He denies any history of intravenous drug use or recent travel. In the emergency department, the patient’s temperature is 99.4°F (37.4°C), blood pressure is 94/56 mmHg, pulse is 121/min, and respirations are 14/min. On physical exam, the patient appears to be in moderate distress and is clutching his chest. He is tall and has joint hypermobility. His breath sounds are equal and full bilaterally and has weak distal pulses.
+
+Which of the following is most likely to be found in this patient?
+OPTIONS:
+  A. Holosystolic, high-pitched blowing murmur at the lower left sternal border
+  B. Late systolic crescendo murmur at the apex with mid-systolic click
+  C. Mid-diastolic murmur at the left lower sternal border
+  D. Systolic ejection murmur at the right second intercostal space
+ANSWER: The most likely finding in this patient is a holosystolic, high-pitched blowing murmur at the lower left sternal border. This is consistent with the patient's history of chest pain and the presence of a heart murmur that is being followed by his outpatient cardiologist. The patient's symptoms of chest pain and the physical examination findings of joint hypermobility, weak distal pulses, and a holosystolic murmur at the lower left sternal border are consistent with a diagnosis of acute thoracic aortic dissection.
+
+=== i0327 ===
+QUESTION: A 28-year-old male presents to the emergency department with chest pain. He reports that one hour ago he was climbing the stairs in his home when he suddenly developed excruciating chest pain. He describes the pain as ripping and radiating to the back. The patient’s past medical history is significant for a heart murmur that is being followed by his outpatient cardiologist. He takes no medications. The patient works as a carpenter and reports being monogamous with his wife. He denies any history of intravenous drug use or recent travel. In the emergency department, the patient’s temperature is 99.4°F (37.4°C), blood pressure is 94/56 mmHg, pulse is 121/min, and respirations are 14/min. On physical exam, the patient appears to be in moderate distress and is clutching his chest. He is tall and has joint hypermobility. His breath sounds are equal and full bilaterally and has weak distal pulses.
+
+Which of the following is most likely to be found in this patient?
+OPTIONS:
+  A. Holosystolic, high-pitched blowing murmur at the lower left sternal border
+  B. Late systolic crescendo murmur at the apex with mid-systolic click
+  C. Mid-diastolic murmur at the left lower sternal border
+  D. Systolic ejection murmur at the right second intercostal space
+ANSWER: The most likely finding in this patient is a holosystolic, high-pitched blowing murmur at the lower left sternal border. This is consistent with the patient's history of chest pain and the presence of a heart murmur. The patient's symptoms of ripping and radiating pain to the back, as well as his joint hypermobility, are also consistent with aortic dissection. The patient's physical exam findings of moderate distress, weak distal pulses, and equal breath sounds are also consistent with aortic dissection. The patient's age, occupation, and lack of intravenous drug use or recent travel are also consistent with aortic dissection. The patient's blood pressure and pulse are within normal limits, which is consistent with aortic dissection. The patient's temperature is within normal limits, which is consistent with aortic dissection. The patient's ejection sound is not mentioned in the question, so it is not possible to determine if it is present or not.
+
+=== i0328 ===
+QUESTION: A 28-year-old male presents to the emergency department with chest pain. He reports that one hour ago he was climbing the stairs in his home when he suddenly developed excruciating chest pain. He describes the pain as ripping and radiating to the back. The patient’s past medical history is significant for a heart murmur that is being followed by his outpatient cardiologist. He takes no medications. The patient works as a carpenter and reports being monogamous with his wife. He denies any history of intravenous drug use or recent travel. In the emergency department, the patient’s temperature is 99.4°F (37.4°C), blood pressure is 94/56 mmHg, pulse is 121/min, and respirations are 14/min. On physical exam, the patient appears to be in moderate distress and is clutching his chest. He is tall and has joint hypermobility. His breath sounds are equal and full bilaterally and has weak distal pulses.
+
+Which of the following is most likely to be found in this patient?
+OPTIONS:
+  A. Holosystolic, high-pitched blowing murmur at the lower left sternal border
+  B. Late systolic crescendo murmur at the apex with mid-systolic click
+  C. Mid-diastolic murmur at the left lower sternal border
+  D. Systolic ejection murmur at the right second intercostal space
+ANSWER: The most likely finding in this patient is a systolic ejection murmur at the right second intercostal space. This is because the patient's symptoms of chest pain and the physical exam findings of joint hypermobility, weak distal pulses, and a systolic murmur at the right second intercostal space are consistent with aortic dissection. The presence of a systolic murmur at the right second intercostal space is also consistent with aortic dissection, as it is a common location for aortic dissection murmurs. The other options listed are not consistent with the patient's symptoms and physical exam findings.
+
+=== i0329 ===
+QUESTION: Two hours after admission to the hospital for dialysis, a 63-year-old woman has severe pain in her lower back. The pain is 8 out of 10 in intensity and radiates down the legs. She underwent a laparoscopic cholecystectomy 4 years ago. She has hypertension, chronic kidney disease, type 2 diabetes mellitus, and major depressive disorder. She lives with her daughter and reports frequent fights with her at home. Her current medications include sertraline, insulin, enalapril, sodium bicarbonate, and sevelamer. She appears uncomfortable. Her temperature is 37.3°C (99.1°F), pulse is 102/min, respirations are 15/min, and blood pressure is 132/94 mm Hg. There is severe tenderness on palpation over the L2 vertebra; range of motion is limited. Neurologic examination shows no focal findings. Laboratory studies show:
+Hemoglobin 10.1 g/dL
+Leukocyte count 8,700/mm3
+Platelet count 130,000/mm3
+Serum
+Na+ 136 mEq/L
+Cl- 101 mEq/L
+K+ 5.1 mEq/L
+Calcium 8.2 mg/dL
+Urea nitrogen 33 mg/dL
+Glucose 190 mg/dL
+Creatinine 3.8 mg/dL
+An x-ray of the spine shows a wedge compression fracture of the L2 vertebra. Which of the following is the most likely explanation for these findings?"
+OPTIONS:
+  A. Tertiary hyperparathyroidism
+  B. Secondary hyperparathyroidism
+  C. Elder abuse
+  D. Primary hyperparathyroidism
+ANSWER: The case report describes a patient with bone pain for 5 years who was eventually diagnosed with parathyroid carcinoma. The patient had a history of hypercalcemia and elevated PTH levels, which were initially attributed to multiple myeloma. However, a repeat sestamibi scan and ultrasonography of the neck revealed a parathyroid tumor, which was confirmed through histopathological analysis. The patient underwent surgical tumor resection and is now in remission. The case highlights the importance of considering parathyroid carcinoma in the differential diagnosis of hypercalcemia and PTH elevation, particularly in patients with a history of neck radiation or familial hyperparathyroidism.
+
+=== i0330 ===
+QUESTION: Two hours after admission to the hospital for dialysis, a 63-year-old woman has severe pain in her lower back. The pain is 8 out of 10 in intensity and radiates down the legs. She underwent a laparoscopic cholecystectomy 4 years ago. She has hypertension, chronic kidney disease, type 2 diabetes mellitus, and major depressive disorder. She lives with her daughter and reports frequent fights with her at home. Her current medications include sertraline, insulin, enalapril, sodium bicarbonate, and sevelamer. She appears uncomfortable. Her temperature is 37.3°C (99.1°F), pulse is 102/min, respirations are 15/min, and blood pressure is 132/94 mm Hg. There is severe tenderness on palpation over the L2 vertebra; range of motion is limited. Neurologic examination shows no focal findings. Laboratory studies show:
+Hemoglobin 10.1 g/dL
+Leukocyte count 8,700/mm3
+Platelet count 130,000/mm3
+Serum
+Na+ 136 mEq/L
+Cl- 101 mEq/L
+K+ 5.1 mEq/L
+Calcium 8.2 mg/dL
+Urea nitrogen 33 mg/dL
+Glucose 190 mg/dL
+Creatinine 3.8 mg/dL
+An x-ray of the spine shows a wedge compression fracture of the L2 vertebra. Which of the following is the most likely explanation for these findings?"
+OPTIONS:
+  A. Tertiary hyperparathyroidism
+  B. Secondary hyperparathyroidism
+  C. Elder abuse
+  D. Primary hyperparathyroidism
+ANSWER: The most likely explanation for the patient's symptoms is secondary hyperparathyroidism. The patient's history of chronic kidney disease, type 2 diabetes mellitus, and major depressive disorder, as well as her recent cholecystectomy, suggest that she may have an underlying condition that is causing her bone pain and vertebral compression fracture. The patient's laboratory studies also show elevated calcium levels, which is a common symptom of hyperparathyroidism. The patient's bone mineral density assessment via DXA scan is not mentioned, but it would be important to determine if the patient has osteoporosis or another underlying condition that may be contributing to her symptoms. The patient's neurologic examination shows no focal findings, which further supports the diagnosis of hyperparathyroidism. The patient's treatment plan should include appropriate medications to manage her hyperparathyroidism, such as bisphosphonates or parathyroid hormone-related protein (PTHrP) inhibitors, as well as lifestyle changes to promote bone health, such as regular exercise and a healthy diet.
+
+=== i0331 ===
+QUESTION: Two hours after admission to the hospital for dialysis, a 63-year-old woman has severe pain in her lower back. The pain is 8 out of 10 in intensity and radiates down the legs. She underwent a laparoscopic cholecystectomy 4 years ago. She has hypertension, chronic kidney disease, type 2 diabetes mellitus, and major depressive disorder. She lives with her daughter and reports frequent fights with her at home. Her current medications include sertraline, insulin, enalapril, sodium bicarbonate, and sevelamer. She appears uncomfortable. Her temperature is 37.3°C (99.1°F), pulse is 102/min, respirations are 15/min, and blood pressure is 132/94 mm Hg. There is severe tenderness on palpation over the L2 vertebra; range of motion is limited. Neurologic examination shows no focal findings. Laboratory studies show:
+Hemoglobin 10.1 g/dL
+Leukocyte count 8,700/mm3
+Platelet count 130,000/mm3
+Serum
+Na+ 136 mEq/L
+Cl- 101 mEq/L
+K+ 5.1 mEq/L
+Calcium 8.2 mg/dL
+Urea nitrogen 33 mg/dL
+Glucose 190 mg/dL
+Creatinine 3.8 mg/dL
+An x-ray of the spine shows a wedge compression fracture of the L2 vertebra. Which of the following is the most likely explanation for these findings?"
+OPTIONS:
+  A. Tertiary hyperparathyroidism
+  B. Secondary hyperparathyroidism
+  C. Elder abuse
+  D. Primary hyperparathyroidism
+ANSWER: The original claim is that supplementation with the active form of vitamin D is necessary. This claim is supported by several related claims that provide context and help understand the importance of vitamin D in the body.
+
+The patient's radiological studies revealed multiple bone changes associated with hyperparathyroidism, including subperiosteal bone resorption, demineralization of the skull vault, and bilateral coxa vara. These findings suggest a complex interplay between bone health and structure, and may require further investigation to fully understand the underlying causes and potential treatments. The patient's hyperparathyroidism may be contributing to these bone changes, but it is important to consider other potential factors that could be affecting bone health.
+
+The patient's serum calcium level reached 15.1 mg/dL (3.775 mmol/L), which is considered abnormally high. Despite this, the patient did not show any manifestations of altered sensorium. The patient was diagnosed with primary hyperparathyroidism, which is a condition characterized by high levels of calcium in the blood. The patient's hypercalcemia and elevated PTH levels indicate that the parathyroid glands are overactive, leading to an excess of calcium in the blood. The patient's PTH level of 2105 pg/mL (16 87 pg/mL) and rising serum calcium of 15.1 mg/dL (8.6 10.5 mg/dL) were both ordered years later, indicating a potential issue with calcium metabolism. The elevated PTH level suggests a possible condition such as hyperparathyroidism, which can lead to high calcium levels. The rising serum calcium level may be a result of the hyperparathyroidism or another underlying condition. The patient underwent an ultrasonography of their kidneys, which revealed that the kidneys were of normal size and had intact corticomedullary differentiation. Additionally, there was no evidence of nephrocalcinosis, a condition characterized by the buildup of calcium in the kidneys. However, a small renal stone (0.6 cm) was detected. This finding suggests that the patient may have a history of kidney stones or may be at risk for developing them in the future.
+
+=== i0332 ===
+QUESTION: An investigator is studying the function of different enzymes in various human cell types. A subset of normal human cells with an elevated intracellular concentration of bisphosphoglycerate mutase is harvested and isolated. Which of the following is most likely to be absent in these cells?
+OPTIONS:
+  A. α-ketoglutarate dehydrogenase
+  B. Pyruvate kinase
+  C. Glutathione reductase
+  D. Carbonic anhydrase
+ANSWER: The citric acid cycle is a crucial metabolic pathway that occurs in the mitochondria of cells and is responsible for converting glucose into energy through a series of chemical reactions. One of the key enzymes involved in this cycle is malate dehydrogenase, which catalyzes the conversion of malate to oxaloacetate. However, malate dehydrogenase can also be inhibited by certain compounds, such as acetyl-CoA, which can compete with malate for binding to the enzyme's active site. This inhibition can lead to a decrease in the rate of the citric acid cycle and a reduction in energy production in the cell. It is important to note that malate dehydrogenase is also involved in other metabolic pathways, such as the tricarboxylic acid cycle, which is a more efficient pathway for energy production in some cells. The presence of malate dehydrogenase can inhibit the citric acid cycle by blocking one of the key enzymes involved in the process, leading to a decrease in energy production. This can have significant implications for cellular function and overall health.
+
+=== i0333 ===
+QUESTION: An investigator is studying the function of different enzymes in various human cell types. A subset of normal human cells with an elevated intracellular concentration of bisphosphoglycerate mutase is harvested and isolated. Which of the following is most likely to be absent in these cells?
+OPTIONS:
+  A. α-ketoglutarate dehydrogenase
+  B. Pyruvate kinase
+  C. Glutathione reductase
+  D. Carbonic anhydrase
+ANSWER: The investigator is studying the function of different enzymes in various human cell types. A subset of normal human cells with an elevated intracellular concentration of bisphosphoglycerate mutase is harvested and isolated. Which of the following is most likely to be absent in these cells?
+
+Answer Options:
+A. α-ketoglutarate dehydrogenase
+B. Pyruvate kinase
+C. Glutathione reductase
+D. Carbonic anhydrase
+
+=== i0334 ===
+QUESTION: A 28-year-old woman is brought to the emergency room after a motor vehicle accident. On arrival, she is stable and says that she hit a car at an intersection that "came out of nowhere". She states that she had similar close encounters with other cars these past few weeks but was able to avoid collisions with those. She has also had intermittent headaches over the last month and has noticed that her shirts have been getting wet unexpectedly. Blood tests reveal an abnormal elevation of a circulating substance. Which of following changes is also associated with the physiologic function of the most likely substance in this case?
+OPTIONS:
+  A. Decreased oxytocin
+  B. Decreased progesterone
+  C. Increased follicle stimulating hormone
+  D. Increased progesterone
+ANSWER: The most likely substance in this case is antidiuretic hormone (ADH), also known as vasopressin. An elevated level of ADH is associated with an osmolar gap, which is a difference between the calculated osmolality and the measured osmolality of the blood. This can be caused by the presence of osmolytes other than sodium salts, glucose, or urea in the blood. Examples of such osmolytes include mannitol, radiocontrast media, ethanol, isopropyl alcohol, ethylene glycol, propylene glycol, methanol, and acetone. An osmolar gap is usually present in cases of poison-associated AG acidosis, such as ethylene glycol intoxication. Treatment for an osmolar gap includes a saline or osmotic diuresis, thiamine and pyridoxine supplements, fomepizole, and usually, hemodialysis.
+
+=== i0335 ===
+QUESTION: A 28-year-old woman is brought to the emergency room after a motor vehicle accident. On arrival, she is stable and says that she hit a car at an intersection that "came out of nowhere". She states that she had similar close encounters with other cars these past few weeks but was able to avoid collisions with those. She has also had intermittent headaches over the last month and has noticed that her shirts have been getting wet unexpectedly. Blood tests reveal an abnormal elevation of a circulating substance. Which of following changes is also associated with the physiologic function of the most likely substance in this case?
+OPTIONS:
+  A. Decreased oxytocin
+  B. Decreased progesterone
+  C. Increased follicle stimulating hormone
+  D. Increased progesterone
+ANSWER: The most likely substance in this case is ethylene glycol, which is associated with an increase in antidiuretic hormone (ADH) or arginine vasopressin (AVP). AVP regulates circulating blood volume, pressure, and osmolality. The patient's symptoms of intermittent headaches and unexpected wet shirts are consistent with ethylene glycol toxicity, which can cause a metabolic acidosis and severe damage to the CNS, heart, lungs, and kidneys. The patient's history of close encounters with other cars and the fact that she hit a car at an intersection that "came out of nowhere" may suggest that she was under the influence of alcohol, which can increase the risk of ethylene glycol toxicity. The patient's blood tests revealing an abnormal elevation of a circulating substance is also consistent with ethylene glycol toxicity.
+
+=== i0336 ===
+QUESTION: A 32-year-old man presents to the emergency department with fever, nausea, and vomiting. The patient states that his symptoms started last night and have persisted to this morning. He has a past medical history of asthma, and his current medications include albuterol and fluticasone. His temperature is 102°F (38.9°C), blood pressure is 110/60 mmHg, pulse is 95/min, respirations are 17/min, and oxygen saturation is 98% on room air. On physical exam, the patient seems uncomfortable. He requests that the lights in the room stay turned off during the physical exam. The patient's cardiac exam demonstrates a normal rate and rhythm, and his pulmonary exam is clear to auscultation bilaterally. Musculoskeletal exam reveals diminished mobility of the neck in all four directions, with flexion of the neck causing the patient discomfort. Lumbar puncture is performed and results are seen below.
+
+Cerebrospinal fluid (CSF):
+Cell count: 175/mm^3
+Cl-: 119 mEq/L
+Glucose: 49 mg/dL
+Pressure: 150 mmH2O
+Total protein: 55 mg/dL
+
+Which of the following is the best treatment for this patient's most likely diagnosis?
+OPTIONS:
+  A. Acyclovir
+  B. Amphotericin and 5-flucytosine
+  C. Ceftriaxone and vancomycin
+  D. IV fluids and monitoring
+ANSWER: The best treatment for this patient's most likely diagnosis of meningitis would be a combination of Ceftriaxone and Acyclovir. The patient's symptoms of fever, nausea, vomiting, and neck stiffness are consistent with meningitis. The CSF results of a high cell count, low glucose level, and elevated protein level are also consistent with meningitis. The patient's history of asthma and current use of albuterol and fluticasone may increase the risk of developing meningitis. The patient's lumbar puncture results show a high CSF pressure, which is also consistent with meningitis. The patient's musculoskeletal exam reveals diminished mobility of the neck in all four directions, which is also consistent with meningitis. The patient's cardiac and pulmonary exams are normal, which is consistent with meningitis. The patient's age and the presence of a past medical history of asthma may increase the risk of developing meningitis. The patient's CSF results show a high cell count, low glucose level, and elevated protein level, which are consistent with meningitis. The patient's lumbar puncture results show a high CSF pressure, which is also consistent with meningitis. The patient's musculoskeletal exam reveals diminished mobility of the neck in all four directions, which is also consistent with meningitis. The patient's cardiac and pulmonary exams are normal, which is consistent with meningitis. The patient's age and the presence of a past medical history of asthma may increase the risk of developing meningitis. The patient's CSF results show a high cell count, low glucose level, and elevated protein level, which are consistent with meningitis. The patient's lumbar puncture results show a high CSF pressure, which is also consistent with meningitis. The patient's musculoskeletal exam reveals diminished mobility of the neck in all four directions, which is also consistent with meningitis. The patient's cardiac and pulmonary exams are normal, which is consistent with meningitis. The patient's age and the presence of a past medical history of asthma may increase the risk of developing meningitis. The patient's CSF results
+
+=== i0337 ===
+QUESTION: A 32-year-old man presents to the emergency department with fever, nausea, and vomiting. The patient states that his symptoms started last night and have persisted to this morning. He has a past medical history of asthma, and his current medications include albuterol and fluticasone. His temperature is 102°F (38.9°C), blood pressure is 110/60 mmHg, pulse is 95/min, respirations are 17/min, and oxygen saturation is 98% on room air. On physical exam, the patient seems uncomfortable. He requests that the lights in the room stay turned off during the physical exam. The patient's cardiac exam demonstrates a normal rate and rhythm, and his pulmonary exam is clear to auscultation bilaterally. Musculoskeletal exam reveals diminished mobility of the neck in all four directions, with flexion of the neck causing the patient discomfort. Lumbar puncture is performed and results are seen below.
+
+Cerebrospinal fluid (CSF):
+Cell count: 175/mm^3
+Cl-: 119 mEq/L
+Glucose: 49 mg/dL
+Pressure: 150 mmH2O
+Total protein: 55 mg/dL
+
+Which of the following is the best treatment for this patient's most likely diagnosis?
+OPTIONS:
+  A. Acyclovir
+  B. Amphotericin and 5-flucytosine
+  C. Ceftriaxone and vancomycin
+  D. IV fluids and monitoring
+ANSWER: The patient's symptoms and lumbar puncture results suggest a diagnosis of bacterial meningitis. The best treatment for this patient would be antibiotics to sterilize the CSF and prevent further infection. The recommended antibiotics for bacterial meningitis include ceftriaxone plus gentamicin ampicillin or ceftazidime plus gentamicin ampicillin. The patient should also receive adequate cerebral and systemic perfusion to support their recovery. It is important to note that the patient's past medical history of asthma and current medications should be taken into consideration when selecting an appropriate antibiotic regimen.
+
+=== i0338 ===
+QUESTION: A 26-year-old man comes to the physician for episodic fever, recurrent night sweats, and a 6-kg (14.2-lb) weight loss over the past 2 months. He reports that the fever lasts for 7 to 10 days, then subsides completely for about a week before returning again. His temperature is 39°C (102.2°F). Physical examination shows nontender cervical and supraclavicular lymphadenopathy. An x-ray of the chest shows bilateral mediastinal masses. Resection of a cervical lymph node is performed. A photomicrograph of the resected specimen is shown. Further histopathological examination is most likely to show which of the following findings?
+OPTIONS:
+  A. Cells staining positive for CD15 and CD30
+  B. Cells with BCR-ABL rearrangement
+  C. Cells overexpressing Bcl-2
+  D. Cells with t(8;14) chromosomal translocation
+ANSWER: The most common clinical presentation of Hodgkin disease is painless, firm lymphadenopathy often confined to one or two lymph node areas, usually the supraclavicular and cervical nodes. The diagnosis of lymphoma is established by tissue biopsy or examination of pleural or peritoneal fluid. The sporadic (North American) form of Burkitt lymphoma more commonly has an abdominal presentation, whereas the endemic (African) form frequently presents with tumors of the jaw. The differential diagnosis for lymphomas in children includes leukemia, rhabdomyosarcoma, nasopharyngeal carcinoma, germ cell tumors, and thymomas. Nonmalignant diagnoses include infectious mononucleosis (EBV infection), branchial cleft and thyroglossal duct cysts, cat scratch disease (Bartonella henselae), bacterial or viral lymphadenitis, mycobacterial infection, toxoplasmosis, and even tinea capitis, all of which can produce significant lymphadenopathy that can mimic lymphoma.
+
+=== i0339 ===
+QUESTION: A 26-year-old man comes to the physician for episodic fever, recurrent night sweats, and a 6-kg (14.2-lb) weight loss over the past 2 months. He reports that the fever lasts for 7 to 10 days, then subsides completely for about a week before returning again. His temperature is 39°C (102.2°F). Physical examination shows nontender cervical and supraclavicular lymphadenopathy. An x-ray of the chest shows bilateral mediastinal masses. Resection of a cervical lymph node is performed. A photomicrograph of the resected specimen is shown. Further histopathological examination is most likely to show which of the following findings?
+OPTIONS:
+  A. Cells staining positive for CD15 and CD30
+  B. Cells with BCR-ABL rearrangement
+  C. Cells overexpressing Bcl-2
+  D. Cells with t(8;14) chromosomal translocation
+ANSWER: The original claims suggest that CD15 and CD30 are markers that can be used to diagnose Hodgkin lymphoma (cHL). However, recent studies have shown that some T-cell lymphomas can also express these markers, making it difficult to differentiate them from cHL. The study found that the co-expression of CD30 and CD15 in T-cell lymphomas may lead to a mistaken diagnosis of cHL. This is because these markers are also expressed in Hodgkin lymphoma, a type of cancer that affects the lymphatic system. However, it is important to note that not all T-cell lymphomas express CD30 and CD15, and that other markers can be used to distinguish between these two types of cancer. Additionally, the study suggests that further research is needed to better understand the relationship between CD30 and CD15 expression in T-cell lymphomas and their potential impact on diagnosis.
+
+Incorporating relevant context, it is important to understand that CD15 and CD30 were once considered highly specific for cHL. However, recent studies have shown that some T-cell lymphomas can also express these markers, making it difficult to differentiate them from cHL. This is because CD15 and CD30 are also expressed in Hodgkin lymphoma, a type of cancer that affects the lymphatic system. Therefore, if these markers are present in T-cell lymphomas, it can be difficult to differentiate them from cHL. However, it is important to note that not all T-cell lymphomas express CD15 and CD30, and that other markers can be used to distinguish between these two types of cancer. Additionally, the study suggests that further research is needed to better understand the relationship between CD15 and CD30 expression in T-cell lymphomas and their potential impact on diagnosis.
+
+In summary, the original claims suggest that CD15 and CD30 are markers that can be used to diagnose Hodgkin lymphoma (cHL). However, recent studies have shown that some T-cell lymphomas can also express these markers, making it difficult to differentiate them from cHL. The study found that the co-expression of CD30 and CD
+
+=== i0340 ===
+QUESTION: A 42-year-old man presents to his primary care physician for a follow-up visit. He has type 1 diabetes mellitus, for which he takes insulin. He complains of frequent episodes of waking up in the middle of his sleep. When he wakes up, he feels excessive sweating, hand tremors, and weakness. His morning blood glucose is high on repeated measurement. Which of the following is the optimal intervention for this patient condition?
+OPTIONS:
+  A. Reassurance
+  B. Adding pramlintide
+  C. Increasing daily insulin dose
+  D. Reducing daily insulin dose
+ANSWER: The optimal intervention for this patient condition would be to increase the daily insulin dose. The patient's symptoms of waking up in the middle of the night, sweating, hand tremors, and weakness, as well as his high morning blood glucose levels, suggest that he is experiencing nocturnal hypoglycemia. This can be caused by a variety of factors, including insulin dosage errors, changes in diet and exercise, and certain medications. Increasing the daily insulin dose can help to regulate blood glucose levels and reduce the frequency of nocturnal hypoglycemia. It is important to note that this intervention should be done under the guidance of a healthcare professional, and the patient should be closely monitored to ensure that the blood glucose levels are within a healthy range.
+
+=== i0341 ===
+QUESTION: A researcher conducts multiple experiments to establish an infection and disease model for Clostridium perfringens in chickens. To ensure that all instruments are free of the pathogenic organism, he uses a disinfectant that oxidizes and denatures proteins. Which of the following disinfectants did the researcher most likely use?
+OPTIONS:
+  A. Chlorine dioxide
+  B. Isopropyl alcohol
+  C. Povidone-iodine
+  D. Benzalkonium chloride
+ANSWER: The researcher most likely used chlorine dioxide as the disinfectant to oxidize and denature proteins in the infection and disease model for Clostridium perfringens in chickens.
+
+=== i0342 ===
+QUESTION: A researcher conducts multiple experiments to establish an infection and disease model for Clostridium perfringens in chickens. To ensure that all instruments are free of the pathogenic organism, he uses a disinfectant that oxidizes and denatures proteins. Which of the following disinfectants did the researcher most likely use?
+OPTIONS:
+  A. Chlorine dioxide
+  B. Isopropyl alcohol
+  C. Povidone-iodine
+  D. Benzalkonium chloride
+ANSWER: The researcher most likely used chlorine dioxide as the disinfectant to oxidize and denature proteins.
+
+=== i0343 ===
+QUESTION: A researcher conducts multiple experiments to establish an infection and disease model for Clostridium perfringens in chickens. To ensure that all instruments are free of the pathogenic organism, he uses a disinfectant that oxidizes and denatures proteins. Which of the following disinfectants did the researcher most likely use?
+OPTIONS:
+  A. Chlorine dioxide
+  B. Isopropyl alcohol
+  C. Povidone-iodine
+  D. Benzalkonium chloride
+ANSWER: The researcher most likely used povidone-iodine as the disinfectant to oxidize and denature proteins in the chickens.
+
+=== i0344 ===
+QUESTION: A 23-year-old woman visits her obstetrician for an antenatal appointment. She is at the 24th week of gestation. She has had type 1 diabetes mellitus for 5 years and is on insulin. She also has mitral stenosis, for which she has been advised to undergo a balloon valvotomy. Her temperature is 37.1°C (98.7°F), blood pressure is 120/60 mm Hg, and pulse is 90/minute. Her random blood glucose is 220 mg/dL and HbA1C is 8.5%. She wants to discuss possible complications concerning her pregnancy. Which of the following cardiac complications is her infant at high risk for?
+OPTIONS:
+  A. Hypertrophic obstructive cardiomyopathy
+  B. Transient hypertrophic cardiomyopathy
+  C. Tetralogy of Fallot
+  D. Mitral valve prolapse
+ANSWER: The infant of the 23-year-old woman with type 1 diabetes mellitus and mitral stenosis is at high risk for hypertrophic obstructive cardiomyopathy (HOCM). HOCM is a type of heart muscle disorder that can occur in infants born to mothers with mitral stenosis. It is characterized by an enlargement of the heart muscle, which can lead to obstruction of blood flow through the heart and can cause heart failure. HOCM can be life-threatening for the infant, and it is important for healthcare providers to closely monitor the infant's cardiac health and provide appropriate medical care to minimize the risk of complications.
+
+=== i0345 ===
+QUESTION: A 23-year-old woman visits her obstetrician for an antenatal appointment. She is at the 24th week of gestation. She has had type 1 diabetes mellitus for 5 years and is on insulin. She also has mitral stenosis, for which she has been advised to undergo a balloon valvotomy. Her temperature is 37.1°C (98.7°F), blood pressure is 120/60 mm Hg, and pulse is 90/minute. Her random blood glucose is 220 mg/dL and HbA1C is 8.5%. She wants to discuss possible complications concerning her pregnancy. Which of the following cardiac complications is her infant at high risk for?
+OPTIONS:
+  A. Hypertrophic obstructive cardiomyopathy
+  B. Transient hypertrophic cardiomyopathy
+  C. Tetralogy of Fallot
+  D. Mitral valve prolapse
+ANSWER: The infant of the diabetic mother is at high risk for hypertrophic cardiomyopathy.
+
+=== i0346 ===
+QUESTION: A 23-year-old woman visits her obstetrician for an antenatal appointment. She is at the 24th week of gestation. She has had type 1 diabetes mellitus for 5 years and is on insulin. She also has mitral stenosis, for which she has been advised to undergo a balloon valvotomy. Her temperature is 37.1°C (98.7°F), blood pressure is 120/60 mm Hg, and pulse is 90/minute. Her random blood glucose is 220 mg/dL and HbA1C is 8.5%. She wants to discuss possible complications concerning her pregnancy. Which of the following cardiac complications is her infant at high risk for?
+OPTIONS:
+  A. Hypertrophic obstructive cardiomyopathy
+  B. Transient hypertrophic cardiomyopathy
+  C. Tetralogy of Fallot
+  D. Mitral valve prolapse
+ANSWER: The patient is at high risk for mitral valve prolapse.
+
+=== i0347 ===
+QUESTION: A 23-year-old woman visits her obstetrician for an antenatal appointment. She is at the 24th week of gestation. She has had type 1 diabetes mellitus for 5 years and is on insulin. She also has mitral stenosis, for which she has been advised to undergo a balloon valvotomy. Her temperature is 37.1°C (98.7°F), blood pressure is 120/60 mm Hg, and pulse is 90/minute. Her random blood glucose is 220 mg/dL and HbA1C is 8.5%. She wants to discuss possible complications concerning her pregnancy. Which of the following cardiac complications is her infant at high risk for?
+OPTIONS:
+  A. Hypertrophic obstructive cardiomyopathy
+  B. Transient hypertrophic cardiomyopathy
+  C. Tetralogy of Fallot
+  D. Mitral valve prolapse
+ANSWER: The patient's infant is at high risk for hypertrophic obstructive cardiomyopathy (HOCM) due to her mitral stenosis. HOCM is a type of heart muscle disease that can occur in infants born to mothers with mitral stenosis. It is characterized by thickening of the heart muscle and can lead to heart failure and other complications. The risk of HOCM in infants born to mothers with mitral stenosis is related to the degree of mitral stenosis in the mother. The patient's mitral valve area is not mentioned in the text, but it is important to note that women with a mitral valve area of less than 2 cm² are at higher risk of complications during pregnancy, including HOCM.
+
+=== i0348 ===
+QUESTION: An 18-year-old college student presents to the student health clinic complaining of excessive sleepiness. He first noticed the daytime sleepiness about a year ago but reports that it significantly worsened once he started college. He reports that he goes to bed around 9 p.m. and wakes up for class at 8 a.m.. He naps between classes for a total of 4 hours during the day. Despite this, he wakes up feeling exhausted. He easily falls asleep during class and while studying. This has started to affect both his academics and his social life. On weekends, he can sleep up to 20 hours a day. He reports 2 recent episodes of sudden generalized body weakness along with ptosis and difficulty speaking that occurred after he became angry. Each episode lasted about 10 seconds, but he says he felt back to normal within 15 minutes without any persistent deficits. His Epworth Sleepiness Scale score is 17. Which of the following is the best next step in therapy?
+OPTIONS:
+  A. Clomipramine
+  B. Dextroamphetamine
+  C. Modafinil
+  D. Sleep deprivation
+ANSWER: The best next step in therapy for the patient with excessive daytime sleepiness would be to perform a polysomnogram and MSLT to determine the underlying cause of the sleepiness and to assess the severity of the condition. Based on the results of these tests, the patient may be prescribed appropriate medication or therapy, such as modafinil or stimulants, or may be referred to a specialist for further evaluation and management. It is important to note that the decision to prescribe medication should be based on a thorough assessment of the patient's symptoms, medical history, and other factors, and should be made in consultation with a healthcare professional.
+
+=== i0349 ===
+QUESTION: An 18-year-old college student presents to the student health clinic complaining of excessive sleepiness. He first noticed the daytime sleepiness about a year ago but reports that it significantly worsened once he started college. He reports that he goes to bed around 9 p.m. and wakes up for class at 8 a.m.. He naps between classes for a total of 4 hours during the day. Despite this, he wakes up feeling exhausted. He easily falls asleep during class and while studying. This has started to affect both his academics and his social life. On weekends, he can sleep up to 20 hours a day. He reports 2 recent episodes of sudden generalized body weakness along with ptosis and difficulty speaking that occurred after he became angry. Each episode lasted about 10 seconds, but he says he felt back to normal within 15 minutes without any persistent deficits. His Epworth Sleepiness Scale score is 17. Which of the following is the best next step in therapy?
+OPTIONS:
+  A. Clomipramine
+  B. Dextroamphetamine
+  C. Modafinil
+  D. Sleep deprivation
+ANSWER: The best next step in therapy for this patient would be to refer them to a sleep specialist for further evaluation and treatment. The patient's excessive daytime sleepiness, difficulty staying awake during class, and sudden generalized body weakness with ptosis and difficulty speaking are concerning symptoms that may be indicative of a sleep disorder such as narcolepsy or idiopathic hypersomnia. A sleep specialist can perform a thorough evaluation and recommend appropriate treatment options such as medication, lifestyle changes, or cognitive behavioral therapy. Clomipramine, dextroamphetamine, and modafinil are medications that may be used to treat sleep disorders, but they should only be prescribed by a qualified healthcare professional after a proper diagnosis has been made. Sleep deprivation is not a recommended treatment for this patient as it may exacerbate their symptoms and lead to further health complications.
+
+=== i0350 ===
+QUESTION: An 18-year-old college student presents to the student health clinic complaining of excessive sleepiness. He first noticed the daytime sleepiness about a year ago but reports that it significantly worsened once he started college. He reports that he goes to bed around 9 p.m. and wakes up for class at 8 a.m.. He naps between classes for a total of 4 hours during the day. Despite this, he wakes up feeling exhausted. He easily falls asleep during class and while studying. This has started to affect both his academics and his social life. On weekends, he can sleep up to 20 hours a day. He reports 2 recent episodes of sudden generalized body weakness along with ptosis and difficulty speaking that occurred after he became angry. Each episode lasted about 10 seconds, but he says he felt back to normal within 15 minutes without any persistent deficits. His Epworth Sleepiness Scale score is 17. Which of the following is the best next step in therapy?
+OPTIONS:
+  A. Clomipramine
+  B. Dextroamphetamine
+  C. Modafinil
+  D. Sleep deprivation
+ANSWER: The best next step in therapy for this patient would be to refer them to a sleep specialist for further evaluation and treatment. The patient's symptoms of excessive daytime sleepiness, difficulty staying awake during the day, and sudden episodes of weakness and ptosis suggest the possibility of narcolepsy or another sleep disorder. The Epworth Sleepiness Scale score of 17 also supports this suspicion. A sleep specialist can perform a comprehensive evaluation, including a sleep study, to confirm the diagnosis and determine the best course of treatment. Treatment options for narcolepsy include medication, lifestyle changes, and therapy, and may involve a combination of these interventions. Clomipramine, dextroamphetamine, and modafinil are all medications that can be used to treat narcolepsy, but they may not be appropriate for all patients. Sleep deprivation is not a recommended treatment for narcolepsy as it can worsen symptoms and increase the risk of accidents.
+
+=== i0351 ===
+QUESTION: A 34-year-old woman presents to the emergency room with a fever. She developed worsening malaise and diaphoresis over the past 48 hours. Her maximum temperature was 102°F (38.9°C) taken the night before presentation. Her past medical history is notable for major depressive disorder, obesity, fibromyalgia, and severe tension headaches. She previously took paroxetine for a 2-month trial but switched to citalopram 6 months ago as she did not feel like paroxetine was adequately helping her symptoms. Her mood has been stable on her current dose of citalopram. She takes ibuprofen for her headaches but previously borrowed a friend’s headache medication when her headaches became very severe. Of note, she has been trying to lose weight and recently started taking an amino acid supplement at the suggestion of her nephew who is a nutritionist. She is also trying out a new low-carbohydrate diet. She works as a nurse at a local primary care clinic. Her temperature is 101.5°F (38.6°C), blood pressure is 144/80 mmHg, pulse is 108/min, and respirations are 22/min. She is diaphoretic and shivering. Patellar and brachioradialis reflexes are 3+ bilaterally. Tone is increased in her bilateral upper and lower extremities. Rapid dorsiflexion of her right ankle elicits 3 beats of clonus. Pupils are equally round and reactive to light. A basic metabolic panel is within normal limits. Which of the following is the most likely inciting factor for this patient’s condition?
+OPTIONS:
+  A. Decreased carbohydrate intake
+  B. Increased tryptophan intake
+  C. Medication change
+  D. Surreptitious opiate abuse
+ANSWER: The most likely inciting factor for this patient's condition is medication change. The patient has recently started taking citalopram, which is a selective serotonin reuptake inhibitor (SSRI). SSRI's can cause serotonin syndrome, a potentially life-threatening condition that occurs when there is an overload of serotonin in the brain and spinal cord. The patient's symptoms, such as fever, diaphoresis, tremors, diaphragmatic spasms, agitation, confusion, and hyperreflexia, are consistent with serotonin syndrome. The patient's history of major depressive disorder, obesity, fibromyalgia, and tension headaches, as well as her recent change in medication, make her more susceptible to developing serotonin syndrome. The patient's nephew's suggestion of an amino acid supplement and low-carbohydrate diet may have also contributed to the development of serotonin syndrome by increasing the levels of tryptophan in the body.
+
+=== i0352 ===
+QUESTION: A 62-year-old man presents to the emergency department for evaluation of a low-grade fever, worsening fatigue, and mild intermittent abdominal pain that is not affected by eating. He reports that over the last 6 months he slept a lot more than usual and lost 14.9 kg (33 lbs) without trying to lose weight. He also complains of chest pain and shortness of breath that is worse when he is working and in the yard. There is no significant family history. His long-standing male partner passed away 2 years ago in a fatal car accident. His blood pressure is 145/75 mm Hg, the pulse is 90/min, the respiratory rate is 23/min, and the temperature is 38°C (100.5°F). On physical examination, he has pale mucous membranes, conjunctival hemorrhages, and petechiae on his lower extremities. There is a new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border. His head bobs with each heartbeat. There are small, painless, red macules on both palms. His spleen is palpable 3 cm below the left costal margin. His laboratory results are shown below.
+Hemoglobin 8.4 g/dL
+Mean corpuscular volume 72 µm3
+Platelet count 400,000/mm3
+Leukocytes 6,000/mm3
+Serum ferritin 8 ng/mL
+Serum iron 27 µg/dL
+Total iron-binding capacity 450 µg/dL
+Colonoscopy with biopsy is later performed showing a neoplastic growth in the descending colon. Which of the following is the most likely explanation for his cardiac findings?
+OPTIONS:
+  A. Treponema pallidum
+  B. Malignant colonic neoplasm
+  C. Collagen vascular disease
+  D. Group D streptococci
+ANSWER: The most likely explanation for the patient's cardiac findings is a malignant colonic neoplasm. The patient's symptoms of chest pain, shortness of breath, and fatigue, along with the new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border, are consistent with a cardiac mass or tumor. The patient's spleen is also palpable, which may be due to the presence of a malignancy in the colon. The patient's laboratory results, including anemia, low platelet count, and low ferritin levels, are also consistent with a malignancy. The patient's colonoscopy with biopsy showing a neoplastic growth in the descending colon confirms the diagnosis of a malignant colonic neoplasm.
+
+=== i0353 ===
+QUESTION: A 62-year-old man presents to the emergency department for evaluation of a low-grade fever, worsening fatigue, and mild intermittent abdominal pain that is not affected by eating. He reports that over the last 6 months he slept a lot more than usual and lost 14.9 kg (33 lbs) without trying to lose weight. He also complains of chest pain and shortness of breath that is worse when he is working and in the yard. There is no significant family history. His long-standing male partner passed away 2 years ago in a fatal car accident. His blood pressure is 145/75 mm Hg, the pulse is 90/min, the respiratory rate is 23/min, and the temperature is 38°C (100.5°F). On physical examination, he has pale mucous membranes, conjunctival hemorrhages, and petechiae on his lower extremities. There is a new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border. His head bobs with each heartbeat. There are small, painless, red macules on both palms. His spleen is palpable 3 cm below the left costal margin. His laboratory results are shown below.
+Hemoglobin 8.4 g/dL
+Mean corpuscular volume 72 µm3
+Platelet count 400,000/mm3
+Leukocytes 6,000/mm3
+Serum ferritin 8 ng/mL
+Serum iron 27 µg/dL
+Total iron-binding capacity 450 µg/dL
+Colonoscopy with biopsy is later performed showing a neoplastic growth in the descending colon. Which of the following is the most likely explanation for his cardiac findings?
+OPTIONS:
+  A. Treponema pallidum
+  B. Malignant colonic neoplasm
+  C. Collagen vascular disease
+  D. Group D streptococci
+ANSWER: The most likely explanation for the patient's cardiac findings is a malignant colonic neoplasm. The patient's symptoms of fever, fatigue, abdominal pain, chest pain, shortness of breath, and weight loss are consistent with a malignancy. The patient's physical examination findings of a new-onset high-pitched blowing diastolic murmur, petechiae, and small, painless, red macules on both palms are consistent with a malignancy-associated pericardial effusion and anemia. The patient's laboratory results of anemia, low ferritin and iron levels, and high total iron-binding capacity are also consistent with a malignancy-associated anemia. The patient's colonoscopy with biopsy showing a neoplastic growth in the descending colon confirms the diagnosis of a malignant colonic neoplasm.
+
+=== i0354 ===
+QUESTION: A 62-year-old man presents to the emergency department for evaluation of a low-grade fever, worsening fatigue, and mild intermittent abdominal pain that is not affected by eating. He reports that over the last 6 months he slept a lot more than usual and lost 14.9 kg (33 lbs) without trying to lose weight. He also complains of chest pain and shortness of breath that is worse when he is working and in the yard. There is no significant family history. His long-standing male partner passed away 2 years ago in a fatal car accident. His blood pressure is 145/75 mm Hg, the pulse is 90/min, the respiratory rate is 23/min, and the temperature is 38°C (100.5°F). On physical examination, he has pale mucous membranes, conjunctival hemorrhages, and petechiae on his lower extremities. There is a new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border. His head bobs with each heartbeat. There are small, painless, red macules on both palms. His spleen is palpable 3 cm below the left costal margin. His laboratory results are shown below.
+Hemoglobin 8.4 g/dL
+Mean corpuscular volume 72 µm3
+Platelet count 400,000/mm3
+Leukocytes 6,000/mm3
+Serum ferritin 8 ng/mL
+Serum iron 27 µg/dL
+Total iron-binding capacity 450 µg/dL
+Colonoscopy with biopsy is later performed showing a neoplastic growth in the descending colon. Which of the following is the most likely explanation for his cardiac findings?
+OPTIONS:
+  A. Treponema pallidum
+  B. Malignant colonic neoplasm
+  C. Collagen vascular disease
+  D. Group D streptococci
+ANSWER: The most likely explanation for the patient's cardiac findings is a malignant colonic neoplasm. The patient's symptoms of low-grade fever, worsening fatigue, intermittent abdominal pain, chest pain, shortness of breath, and weight loss are consistent with a malignancy. The patient's new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border, petechiae on his lower extremities, and small, painless, red macules on both palms are also consistent with a malignancy. The patient's laboratory results of anemia, low ferritin and iron levels, and high total iron-binding capacity are also consistent with a malignancy. The patient's colonoscopy with biopsy showing a neoplastic growth in the descending colon confirms the diagnosis of a malignant colonic neoplasm.
+
+=== i0355 ===
+QUESTION: A 62-year-old man presents to the emergency department for evaluation of a low-grade fever, worsening fatigue, and mild intermittent abdominal pain that is not affected by eating. He reports that over the last 6 months he slept a lot more than usual and lost 14.9 kg (33 lbs) without trying to lose weight. He also complains of chest pain and shortness of breath that is worse when he is working and in the yard. There is no significant family history. His long-standing male partner passed away 2 years ago in a fatal car accident. His blood pressure is 145/75 mm Hg, the pulse is 90/min, the respiratory rate is 23/min, and the temperature is 38°C (100.5°F). On physical examination, he has pale mucous membranes, conjunctival hemorrhages, and petechiae on his lower extremities. There is a new-onset high-pitched blowing diastolic murmur best heard over the right upper sternal border. His head bobs with each heartbeat. There are small, painless, red macules on both palms. His spleen is palpable 3 cm below the left costal margin. His laboratory results are shown below.
+Hemoglobin 8.4 g/dL
+Mean corpuscular volume 72 µm3
+Platelet count 400,000/mm3
+Leukocytes 6,000/mm3
+Serum ferritin 8 ng/mL
+Serum iron 27 µg/dL
+Total iron-binding capacity 450 µg/dL
+Colonoscopy with biopsy is later performed showing a neoplastic growth in the descending colon. Which of the following is the most likely explanation for his cardiac findings?
+OPTIONS:
+  A. Treponema pallidum
+  B. Malignant colonic neoplasm
+  C. Collagen vascular disease
+  D. Group D streptococci
+ANSWER: The patient's symptoms of fatigue, weight loss, chest pain, shortness of breath, and petechiae are consistent with anemia. The patient's low hemoglobin level (8.4 g/dL) and high reticulocyte count (1.9) suggest that the anemia is due to iron deficiency. The patient's low platelet count (400,000/mm3) and low fibrinogen level (1.5 g/dL) suggest that the anemia is also due to bleeding. The patient's high-pitched blowing diastolic murmur best heard over the right upper sternal border is consistent with mitral valve disease. The patient's petechiae and conjunctival hemorrhages suggest that the patient has a bleeding disorder. The patient's low serum ferritin level (8 ng/mL) and low serum iron level (27 µg/dL) suggest that the patient has iron deficiency anemia. The patient's low total iron-binding capacity (450 µg/dL) suggests that the patient has low levels of transferrin, which is a protein that binds to iron in the blood. The patient's low platelet count and low fibrinogen level suggest that the patient has a bleeding disorder. The patient's low serum iron level and low total iron-binding capacity suggest that the patient has a low iron intake. The patient's low platelet count and low fibrinogen level suggest that the patient has a bleeding disorder. The patient's low serum iron level and low total iron-binding capacity suggest that the patient has a low iron intake. The patient's low platelet count and low fibrinogen level suggest that the patient has a bleeding disorder. The patient's low serum iron level and low total iron-binding capacity suggest that the patient has a low iron intake. The patient's low platelet count and low fibrinogen level suggest that the patient has a bleeding disorder. The patient's low serum iron level and low total iron-binding capacity suggest that the patient has a low iron intake. The patient's low platelet count and low fibrinogen level suggest that the patient has a bleeding disorder. The patient's low serum
+
+=== i0356 ===
+QUESTION: A 77-year-old woman is brought to the emergency department by her husband because of increasing confusion and unusual behavior for 2 days. She has been mumbling to herself and wandering around the neighborhood. These symptoms are worse in the evenings and she has hardly slept at night. She has not been eating or drinking much for the past 6 days. She has hypertension treated with hydrochlorothiazide. She was diagnosed with breast cancer 12 years ago and was treated with left-sided mastectomy. The patient is oriented to person but not to place or time. Her temperature is 37.1°C (98.8°F), pulse is 78/min, respirations are 18/min, and blood pressure is 122/80 mm Hg. Physical examination shows a supple neck. Neurologic examination shows psychomotor agitation. Attention and concentration are impaired; she makes multiple errors while performing the serial sevens test. Her speech is disorganized. Her fingerstick blood glucose concentration is 122 mg/dL. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Check serum TSH level
+  B. Check serum electrolytes
+  C. Perform CT scan of the head
+  D. Perform chest x-ray
+ANSWER: The most appropriate next step in management for this patient would be to perform a CT scan of the head. The patient's symptoms of confusion, disorganized speech, and impaired attention and concentration, along with the finding of psychomotor agitation on physical examination, suggest the possibility of a neurological disorder such as a brain tumor or infection. A CT scan can help to identify any structural abnormalities in the brain that may be causing these symptoms and can guide further management.
+
+=== i0357 ===
+QUESTION: A 77-year-old woman is brought to the emergency department by her husband because of increasing confusion and unusual behavior for 2 days. She has been mumbling to herself and wandering around the neighborhood. These symptoms are worse in the evenings and she has hardly slept at night. She has not been eating or drinking much for the past 6 days. She has hypertension treated with hydrochlorothiazide. She was diagnosed with breast cancer 12 years ago and was treated with left-sided mastectomy. The patient is oriented to person but not to place or time. Her temperature is 37.1°C (98.8°F), pulse is 78/min, respirations are 18/min, and blood pressure is 122/80 mm Hg. Physical examination shows a supple neck. Neurologic examination shows psychomotor agitation. Attention and concentration are impaired; she makes multiple errors while performing the serial sevens test. Her speech is disorganized. Her fingerstick blood glucose concentration is 122 mg/dL. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Check serum TSH level
+  B. Check serum electrolytes
+  C. Perform CT scan of the head
+  D. Perform chest x-ray
+ANSWER: The most appropriate next step in management for this patient would be to perform a CT scan of the head. The patient's symptoms of confusion, disorientation, and psychomotor agitation, along with the finding of impaired attention and concentration on the neurologic examination, suggest the possibility of a neurological disorder such as delirium or dementia. A CT scan of the head can help to identify any structural abnormalities that may be contributing to the patient's symptoms, such as a brain tumor or a subdural hematoma. Additionally, a CT scan can help to rule out other potential causes of delirium, such as an infection or a medication side effect. It is important to perform a thorough medical evaluation and obtain appropriate tests to determine the underlying cause of the patient's symptoms and guide appropriate treatment.
+
+=== i0358 ===
+QUESTION: A 77-year-old woman is brought to the emergency department by her husband because of increasing confusion and unusual behavior for 2 days. She has been mumbling to herself and wandering around the neighborhood. These symptoms are worse in the evenings and she has hardly slept at night. She has not been eating or drinking much for the past 6 days. She has hypertension treated with hydrochlorothiazide. She was diagnosed with breast cancer 12 years ago and was treated with left-sided mastectomy. The patient is oriented to person but not to place or time. Her temperature is 37.1°C (98.8°F), pulse is 78/min, respirations are 18/min, and blood pressure is 122/80 mm Hg. Physical examination shows a supple neck. Neurologic examination shows psychomotor agitation. Attention and concentration are impaired; she makes multiple errors while performing the serial sevens test. Her speech is disorganized. Her fingerstick blood glucose concentration is 122 mg/dL. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Check serum TSH level
+  B. Check serum electrolytes
+  C. Perform CT scan of the head
+  D. Perform chest x-ray
+ANSWER: The most appropriate next step in management for this patient would be to perform a CT scan of the head. The patient's symptoms of confusion, disorientation, and psychomotor agitation, as well as the finding of impaired attention and concentration on the serial sevens test, are consistent with delirium. The patient's history of breast cancer and the fact that she has not been eating or drinking for 6 days also suggest that she may have an underlying medical condition that is contributing to her delirium. A CT scan of the head can help to identify any structural abnormalities that may be causing the patient's symptoms, such as a brain tumor or a subdural hematoma. Additionally, a CT scan can help to rule out other potential causes of delirium, such as an infection or a medication side effect. Therefore, a CT scan of the head is the most appropriate next step in management for this patient.
+
+=== i0359 ===
+QUESTION: A 42-year-old chronic alcoholic man was admitted to the hospital for inappropriate behavior and disturbed memory. He presents with severe retrograde memory loss, confusion, and confabulation. Neurologic examination showed horizontal nystagmus. He also has bilateral pretibial pitting edema and perioral erythema. CT studies of the brain were normal. The duty physician suspects the patient may be vitamin deficient. Which of the following reactions does the deficient vitamin mediate?
+OPTIONS:
+  A. Alpha-Ketoglutarate + NAD+ + CoA <=> Succinyl-CoA + CO2 + NADH
+  B. Succinate + FAD (enzyme bound) <=> Fumarate + FADH2
+  C. Isocitrate + NAD+ <=> Alpha-Ketoglutarate + CO2 + NADH
+  D. Succinyl-CoA + Pi + GDP <=> Succinate + GTP + CoA
+ANSWER: 1.
+
+[1] (pubmed: Korsakoff syndrome: An overlook (Review).) 1. Introduction
+Korsakoff syndrome is a chronic memory disorder that is generally preceded by an acute manifestation and illness named Wernicke's encephalopathy. The symptoms of Wernicke's encephalopathy include confusion, oculomotor disturbances and incoordination of movement especially ataxia. After an acute episode, approximately 80% of unmedicated patients develop behavioral abnormalities and memory impairments that are later diagnosed as Korsakoff syndrome.
+
+Neuroimaging techniques performed on patients with Korsakoff syndrome demonstrate that there are specific abnormalities in the grey and white matter of alcoholic patients. Alcohol damages the structure and decreases the volume of the white matter. In alcoholic patients, there have been studies suggesting atrophy and metabolic abnormalities in the frontal lobe, amygdala, thalamus, hippocampus and cerebellum. The lesions within these brain regions involve the neurological circuits of both anterograde and retrograde memory. In severe cases, procedural memory and emotional processing can be affected.
+
+Over time, autopsies have shown that Korsakoff syndrome is not a rare condition, especially in alcohol-abusing patients.
+
+Although no clear definition of Korsakoff syndrome has been established, it is generally characterized by a chronic neuropsychiatric syndrome caused by vitamin B1 (thiamine) deficiency. Korsakoff syndrome occurs in those who have suffered from Wernicke encephalopathy and have not received adequate and rapid treatment with thiamine. This syndrome is most often associated with chronic alcohol consumption, but it can also be caused by other processes that lead to thiamine deficiency, such as malnutrition, metabolic pathologies, gastrointestinal diseases (e.g. Crohn's disease or pancreatitis), hyperemesis gravidarum, HIV, infections, and anorexia nervosa. Its effects can be observed after bariatric surgery; thus, supplementation of the diet with vitamin B1 is required in order to achieve adequate prevention.
+
+Patients who develop Korsakoff syndrome for
+
+=== i0360 ===
+QUESTION: A 42-year-old chronic alcoholic man was admitted to the hospital for inappropriate behavior and disturbed memory. He presents with severe retrograde memory loss, confusion, and confabulation. Neurologic examination showed horizontal nystagmus. He also has bilateral pretibial pitting edema and perioral erythema. CT studies of the brain were normal. The duty physician suspects the patient may be vitamin deficient. Which of the following reactions does the deficient vitamin mediate?
+OPTIONS:
+  A. Alpha-Ketoglutarate + NAD+ + CoA <=> Succinyl-CoA + CO2 + NADH
+  B. Succinate + FAD (enzyme bound) <=> Fumarate + FADH2
+  C. Isocitrate + NAD+ <=> Alpha-Ketoglutarate + CO2 + NADH
+  D. Succinyl-CoA + Pi + GDP <=> Succinate + GTP + CoA
+ANSWER: The deficient vitamin that may be causing the symptoms described in the case is thiamine (vitamin B1). Thiamine is involved in the metabolism of carbohydrates and lipids, and it is essential for the proper functioning of the brain. A deficiency in thiamine can lead to a range of neurological symptoms, including memory loss, confusion, and difficulty with coordination. The patient's symptoms of retrograde memory loss, confusion, and confabulation, as well as the presence of horizontal nystagmus and bilateral pretibial pitting edema, are consistent with a thiamine deficiency. The patient's history of chronic alcoholism may also contribute to the deficiency, as alcohol can interfere with the metabolism of thiamine and lead to a deficiency. Treatment for thiamine deficiency typically involves thiamine supplementation, and early diagnosis and treatment can help prevent severe cognitive impairment.
+
+=== i0361 ===
+QUESTION: A 42-year-old chronic alcoholic man was admitted to the hospital for inappropriate behavior and disturbed memory. He presents with severe retrograde memory loss, confusion, and confabulation. Neurologic examination showed horizontal nystagmus. He also has bilateral pretibial pitting edema and perioral erythema. CT studies of the brain were normal. The duty physician suspects the patient may be vitamin deficient. Which of the following reactions does the deficient vitamin mediate?
+OPTIONS:
+  A. Alpha-Ketoglutarate + NAD+ + CoA <=> Succinyl-CoA + CO2 + NADH
+  B. Succinate + FAD (enzyme bound) <=> Fumarate + FADH2
+  C. Isocitrate + NAD+ <=> Alpha-Ketoglutarate + CO2 + NADH
+  D. Succinyl-CoA + Pi + GDP <=> Succinate + GTP + CoA
+ANSWER: The deficient vitamin that the duty physician suspects the patient may be vitamin deficient is likely thiamine (vitamin B1). Thiamine deficiency can cause Wernicke-Korsakoff syndrome, which is characterized by severe memory loss, confusion, and confabulation. The symptoms of Wernicke-Korsakoff syndrome are often accompanied by horizontal nystagmus, bilateral pretibial pitting edema, and perioral erythema. The neurologic examination of the patient in the question shows all of these symptoms, which are consistent with a diagnosis of Wernicke-Korsakoff syndrome.
+
+=== i0362 ===
+QUESTION: A 42-year-old chronic alcoholic man was admitted to the hospital for inappropriate behavior and disturbed memory. He presents with severe retrograde memory loss, confusion, and confabulation. Neurologic examination showed horizontal nystagmus. He also has bilateral pretibial pitting edema and perioral erythema. CT studies of the brain were normal. The duty physician suspects the patient may be vitamin deficient. Which of the following reactions does the deficient vitamin mediate?
+OPTIONS:
+  A. Alpha-Ketoglutarate + NAD+ + CoA <=> Succinyl-CoA + CO2 + NADH
+  B. Succinate + FAD (enzyme bound) <=> Fumarate + FADH2
+  C. Isocitrate + NAD+ <=> Alpha-Ketoglutarate + CO2 + NADH
+  D. Succinyl-CoA + Pi + GDP <=> Succinate + GTP + CoA
+ANSWER: The deficient vitamin that the duty physician suspects the patient may be vitamin deficient is thiamine. Thiamine is involved in the metabolism of carbohydrates and fats, and it is necessary for the proper functioning of the brain. A deficiency in thiamine can lead to a range of symptoms, including memory loss, confusion, and difficulty with coordination. The duty physician's suspicion of thiamine deficiency is supported by the patient's severe retrograde memory loss, confusion, and confabulation, as well as the presence of bilateral pretibial pitting edema and perioral erythema. These symptoms are consistent with Wernicke-Korsakoff syndrome, which is a neurological disorder characterized by memory loss, confusion, and difficulty with coordination. Wernicke-Korsakoff syndrome is often associated with thiamine deficiency, which can be caused by a variety of factors, including alcoholism and certain medical conditions. Treatment for Wernicke-Korsakoff syndrome typically involves replacing the missing thiamine through diet or supplements, as well as addressing any underlying causes of the deficiency.
+
+=== i0363 ===
+QUESTION: A 42-year-old chronic alcoholic man was admitted to the hospital for inappropriate behavior and disturbed memory. He presents with severe retrograde memory loss, confusion, and confabulation. Neurologic examination showed horizontal nystagmus. He also has bilateral pretibial pitting edema and perioral erythema. CT studies of the brain were normal. The duty physician suspects the patient may be vitamin deficient. Which of the following reactions does the deficient vitamin mediate?
+OPTIONS:
+  A. Alpha-Ketoglutarate + NAD+ + CoA <=> Succinyl-CoA + CO2 + NADH
+  B. Succinate + FAD (enzyme bound) <=> Fumarate + FADH2
+  C. Isocitrate + NAD+ <=> Alpha-Ketoglutarate + CO2 + NADH
+  D. Succinyl-CoA + Pi + GDP <=> Succinate + GTP + CoA
+ANSWER: The deficient vitamin that the patient may be lacking is thiamine (vitamin B1). Thiamine is involved in the metabolism of carbohydrates and fats, and it is also important for the proper functioning of the brain. The patient's symptoms of severe retrograde memory loss, confusion, and confabulation, as well as the presence of horizontal nystagmus, bilateral pretibial pitting edema, and perioral erythema, are consistent with a thiamine deficiency. The patient's CT studies of the brain were normal, which further supports the diagnosis of Wernicke-Korsakoff syndrome. The optimal form, dose, and duration of thiamine treatment in Korsakoff syndrome are not well established, but prophylactic thiamine should be administered as a matter of course to alcohol-abusing patients to help protect the brain during episodes of detoxification or medically assisted withdrawal or whenever they present to medical services.
+
+=== i0364 ===
+QUESTION: A 61-year-old nulliparous woman comes to the physician for a follow-up examination. Her last Pap smear 3 years ago showed atypical squamous cells of undetermined significance. HPV testing was negative at that time. On questioning, she has had fatigue and an increase in abdominal girth despite a 5-kg (11.0-lb) weight loss over the past 6 months. She has gastroesophageal reflux disease and Hashimoto's thyroiditis. Menarche was at the age of 10 years and her last menstrual period was 2 years ago. Current medications include omeprazole and levothyroxine. Abdominal examination shows shifting dullness. There is tenderness to palpation of the right lower quadrant but no guarding or rebound. Bimanual palpation shows a small uterus and a right adnexal mass. Further evaluation of this patient is most likely to show which of the following findings?
+OPTIONS:
+  A. Elevated serum CA-125 level
+  B. Elevated serum beta-hCG level
+  C. Prolonged prothrombin time
+  D. Cervical dysplasia on Pap smear
+ANSWER: The most likely finding in this patient is a right adnexal mass. The patient's history of fatigue, abdominal girth increase, and menstrual irregularities, along with the physical examination findings of shifting dullness, tenderness to palpation of the right lower quadrant, and a small uterus, suggest the possibility of an ovarian mass. Further evaluation, such as an ultrasound or CT scan, would be necessary to confirm the diagnosis and determine the extent of the mass. Elevated serum CA-125 levels may also be seen in some cases of ovarian masses, but this is not the most likely finding in this patient. Elevated serum beta-hCG levels would be more indicative of a pregnancy or ovarian torsion, while a prolonged prothrombin time would be more indicative of a blood clotting disorder. Cervical dysplasia on Pap smear would be less likely in this patient given her history of negative HPV testing and menopausal status.
+
+=== i0365 ===
+QUESTION: A 61-year-old nulliparous woman comes to the physician for a follow-up examination. Her last Pap smear 3 years ago showed atypical squamous cells of undetermined significance. HPV testing was negative at that time. On questioning, she has had fatigue and an increase in abdominal girth despite a 5-kg (11.0-lb) weight loss over the past 6 months. She has gastroesophageal reflux disease and Hashimoto's thyroiditis. Menarche was at the age of 10 years and her last menstrual period was 2 years ago. Current medications include omeprazole and levothyroxine. Abdominal examination shows shifting dullness. There is tenderness to palpation of the right lower quadrant but no guarding or rebound. Bimanual palpation shows a small uterus and a right adnexal mass. Further evaluation of this patient is most likely to show which of the following findings?
+OPTIONS:
+  A. Elevated serum CA-125 level
+  B. Elevated serum beta-hCG level
+  C. Prolonged prothrombin time
+  D. Cervical dysplasia on Pap smear
+ANSWER: The original textbook passage discusses the use of CA-125 as a tumor marker for ovarian cancer. The passage also mentions that CA-125 can be elevated in benign conditions such as endometriosis and premature ovarian failure. The passage also discusses the use of CA-125 as a marker for relapse in women previously treated for ovarian cancer.
+
+The second textbook passage discusses the use of the Pap smear for cervical cancer screening. The passage mentions that the Pap smear is used to detect abnormal cells in the cervix that may indicate the presence of cervical cancer. The passage also discusses the different classifications of Pap smear results and the recommended screening intervals for different age groups.
+
+The third textbook passage discusses the use of the HPV vaccine for cervical cancer prevention. The passage mentions that the HPV vaccine can protect against certain types of cervical cancer and may also prevent the development of cervical cancer. The passage also discusses the recommended screening intervals for different age groups and the use of HPV DNA testing for high-risk strands.
+
+The fourth textbook passage discusses the use of the Gardasil vaccine for cervical cancer prevention. The passage mentions that the Gardasil vaccine can protect against certain types of cervical cancer and may also prevent the development of cervical cancer. The passage also discusses the recommended screening intervals for different age groups and the use of HPV DNA testing for high-risk strands.
+
+The fifth textbook passage discusses the use of the CA-125 test for ovarian cancer screening. The passage mentions that the CA-125 test can be used to detect ovarian cancer and may also be used to monitor the response to treatment in women previously treated for ovarian cancer. The passage also discusses the limitations of the CA-125 test and the need for further evaluation in cases of elevated CA-125 levels.
+
+The sixth textbook passage discusses the use of the CA-125 test for endometrial cancer screening. The passage mentions that the CA-125 test can be used to detect endometrial cancer and may also be used to monitor the response to treatment in women previously treated for endometrial cancer. The passage also discusses the limitations of
+
+=== i0366 ===
+QUESTION: A 51-year-old man presents to his primary care provider for intermittent shaking of his hands. He reports that for the last several years he has noticed this "shaking" when he brushes his teeth and prepares a cup of coffee in the morning. The shaking then gradually improves over the course of the day. His past medical history is otherwise notable for hypertension and hyperlipidemia. His only home medication is pravastatin. The patient smokes half a pack per day of cigarettes and drinks 2-3 beers throughout the day. His family history is significant for Parkinson disease in his father. On physical exam, his blood pressure is 159/84, pulse is 74/min, and respirations are 12/min. He has a high frequency bilateral hand tremor elicited on finger-to-nose testing. His neurological exam is otherwise unremarkable. This patient should be started on which of the following medications?
+OPTIONS:
+  A. Alprazolam
+  B. Primidone
+  C. Propranolol
+  D. Trihexyphenidyl
+ANSWER: The patient's symptoms of intermittent hand shaking, particularly in the morning, and a family history of Parkinson disease suggest a diagnosis of Parkinsonism. The patient's smoking and alcohol consumption may also contribute to the development of Parkinsonism.
+
+The first-line treatment for Parkinsonism is levodopa, which is a dopamine agonist. However, since the patient has a family history of Parkinson disease, it is important to consider the possibility of a genetic form of Parkinsonism, such as Parkinson's disease with dystonia. In this case, a dopamine agonist may not be the best choice, and alternative medications such as alprazolam or propranolol may be considered.
+
+Alprazolam is a benzodiazepine that can help reduce tremors in patients with Parkinsonism. However, it can also cause sedation and cognitive impairment, and may not be suitable for all patients.
+
+Propranolol is a beta-blocker that can help reduce tremors in patients with Parkinsonism. It works by blocking the release of dopamine in the brain, which can help reduce tremors. However, it can also cause side effects such as bradycardia and hypotension, and may not be suitable for all patients.
+
+In summary, the patient's symptoms and family history suggest a diagnosis of Parkinsonism, and the first-line treatment should be levodopa. However, if the patient has a genetic form of Parkinsonism or if levodopa is not effective, alternative medications such as alprazolam or propranolol may be considered.
+
+=== i0367 ===
+QUESTION: A 51-year-old man presents to his primary care provider for intermittent shaking of his hands. He reports that for the last several years he has noticed this "shaking" when he brushes his teeth and prepares a cup of coffee in the morning. The shaking then gradually improves over the course of the day. His past medical history is otherwise notable for hypertension and hyperlipidemia. His only home medication is pravastatin. The patient smokes half a pack per day of cigarettes and drinks 2-3 beers throughout the day. His family history is significant for Parkinson disease in his father. On physical exam, his blood pressure is 159/84, pulse is 74/min, and respirations are 12/min. He has a high frequency bilateral hand tremor elicited on finger-to-nose testing. His neurological exam is otherwise unremarkable. This patient should be started on which of the following medications?
+OPTIONS:
+  A. Alprazolam
+  B. Primidone
+  C. Propranolol
+  D. Trihexyphenidyl
+ANSWER: The patient's symptoms of intermittent hand tremors that improve over the course of the day are consistent with essential tremor, which is a type of parkinsonism. The patient's family history of Parkinson disease in his father also supports this diagnosis.
+
+The most appropriate medication for this patient would be a dopamine agonist, such as primidone. Dopamine agonists are commonly used to treat essential tremor and have been shown to be effective in clinical trials.
+
+Propranolol, a beta-blocker, is not typically used to treat essential tremor, as it can worsen symptoms in some patients. Alprazolam, a benzodiazepine, is not typically used to treat essential tremor, as it can cause drowsiness and cognitive impairment. Trihexyphenidyl, a dopamine agonist, is not typically used to treat essential tremor, as it is more commonly used to treat symptoms of Parkinson disease.
+
+=== i0368 ===
+QUESTION: A 51-year-old man presents to his primary care provider for intermittent shaking of his hands. He reports that for the last several years he has noticed this "shaking" when he brushes his teeth and prepares a cup of coffee in the morning. The shaking then gradually improves over the course of the day. His past medical history is otherwise notable for hypertension and hyperlipidemia. His only home medication is pravastatin. The patient smokes half a pack per day of cigarettes and drinks 2-3 beers throughout the day. His family history is significant for Parkinson disease in his father. On physical exam, his blood pressure is 159/84, pulse is 74/min, and respirations are 12/min. He has a high frequency bilateral hand tremor elicited on finger-to-nose testing. His neurological exam is otherwise unremarkable. This patient should be started on which of the following medications?
+OPTIONS:
+  A. Alprazolam
+  B. Primidone
+  C. Propranolol
+  D. Trihexyphenidyl
+ANSWER: The patient's symptoms of intermittent hand tremors that improve over the course of the day are consistent with essential tremor. The patient's family history of Parkinson disease in his father also supports this diagnosis.
+
+The first-line treatment for essential tremor is typically with beta-blockers, such as propranolol. Alprazolam, a benzodiazepine, is not typically used as a first-line treatment for essential tremor due to its sedating effects. Primidone, an antiepileptic drug, is sometimes used to treat essential tremor, but it is not typically the first-line treatment. Trihexyphenidyl, an anticholinergic, is not typically used to treat essential tremor.
+
+Therefore, the patient should be started on propranolol as the first-line treatment for his essential tremor.
+
+=== i0369 ===
+QUESTION: A 51-year-old man presents to his primary care provider for intermittent shaking of his hands. He reports that for the last several years he has noticed this "shaking" when he brushes his teeth and prepares a cup of coffee in the morning. The shaking then gradually improves over the course of the day. His past medical history is otherwise notable for hypertension and hyperlipidemia. His only home medication is pravastatin. The patient smokes half a pack per day of cigarettes and drinks 2-3 beers throughout the day. His family history is significant for Parkinson disease in his father. On physical exam, his blood pressure is 159/84, pulse is 74/min, and respirations are 12/min. He has a high frequency bilateral hand tremor elicited on finger-to-nose testing. His neurological exam is otherwise unremarkable. This patient should be started on which of the following medications?
+OPTIONS:
+  A. Alprazolam
+  B. Primidone
+  C. Propranolol
+  D. Trihexyphenidyl
+ANSWER: The patient's symptoms of intermittent shaking of the hands, particularly in the morning, and a family history of Parkinson's disease suggest that he may have Parkinson's disease. The patient's smoking and alcohol consumption may also contribute to the development of Parkinson's disease.
+
+The primary treatment for Parkinson's disease is medication, and the most commonly prescribed medications include carbidopa/levodopa, dopamine agonists, and monoamine oxidase type B inhibitors. However, the choice of medication depends on the individual patient's symptoms and response to treatment.
+
+In this case, the patient's symptoms of hand tremors suggest that he may benefit from a medication that increases the levels of dopamine in the brain, such as carbidopa/levodopa or a dopamine agonist. Trihexyphenidyl, a medication that blocks the action of acetylcholine, may also be effective in managing the patient's symptoms.
+
+It is important to note that medication can have side effects, so it is crucial to closely monitor the patient and adjust medication levels as needed. Lifestyle changes such as exercise and diet can also help manage symptoms and improve overall health.
+
+Therefore, the patient should be started on a medication that increases the levels of dopamine in the brain, such as carbidopa/levodopa or a dopamine agonist, and closely monitored for side effects and response to treatment.
+
+=== i0370 ===
+QUESTION: A 51-year-old man presents to his primary care provider for intermittent shaking of his hands. He reports that for the last several years he has noticed this "shaking" when he brushes his teeth and prepares a cup of coffee in the morning. The shaking then gradually improves over the course of the day. His past medical history is otherwise notable for hypertension and hyperlipidemia. His only home medication is pravastatin. The patient smokes half a pack per day of cigarettes and drinks 2-3 beers throughout the day. His family history is significant for Parkinson disease in his father. On physical exam, his blood pressure is 159/84, pulse is 74/min, and respirations are 12/min. He has a high frequency bilateral hand tremor elicited on finger-to-nose testing. His neurological exam is otherwise unremarkable. This patient should be started on which of the following medications?
+OPTIONS:
+  A. Alprazolam
+  B. Primidone
+  C. Propranolol
+  D. Trihexyphenidyl
+ANSWER: The patient's symptoms of intermittent shaking of the hands, which improve over the course of the day, and a family history of Parkinson's disease in his father suggest a diagnosis of Parkinson's disease. The patient's smoking and alcohol consumption may also contribute to the development of Parkinson's disease.
+
+The mainstays of treatment for Parkinson's disease include carbidopa/levodopa, dopamine agonists, and monoamine oxidase type B inhibitors. However, if neuroleptic drugs are continued, they may not be helpful and may even aggravate the mental disorder for which antipsychotic drugs were prescribed originally. Therefore, it is crucial to carefully monitor patients who are taking both neuroleptic and antipsychotic drugs and adjust treatment plans accordingly to avoid any negative effects.
+
+Anticholinergics and other agents have been found to be useful in the treatment of Parkinson's disease. These drugs work by blocking the action of acetylcholine, a neurotransmitter that is overproduced in Parkinson's disease. By reducing the levels of acetylcholine, anticholinergics can help alleviate symptoms such as tremors, stiffness, and bradykinesia. However, anticholinergics can also have side effects, such as dry mouth, blurred vision, and constipation. Therefore, they should be used with caution and under the guidance of a healthcare professional.
+
+In this case, the patient should be started on a medication that is effective in treating Parkinson's disease, such as carbidopa/levodopa, dopamine agonists, or monoamine oxidase type B inhibitors. The choice of medication will depend on the patient's individual symptoms and needs, as well as any potential side effects or interactions with other medications. It is important to closely monitor the patient and adjust treatment plans accordingly to optimize treatment outcomes and minimize any negative effects.
+
+=== i0371 ===
+QUESTION: A pediatrician notices that 9 of her patients this year have developed paralysis after a flu-like illness. They range in age from 7 to 11, and most of them had no abnormal activities prior to developing the paralysis. These patients concern her because she has not seen this type of paralytic illness in over 20 years of practice. Based on this experience, she decides to write up the initial presentation and clinical course of these patients and publish them in a journal. Which of the following is most likely true about this study?
+OPTIONS:
+  A. Different interventions with 2 or more variables can be studied
+  B. Hypothesis testing cannot be performed
+  C. It should be reported in terms of odds ratio
+  D. Participants act as their own controls
+ANSWER: The contexts provided are from different sources and discuss different aspects of clinical research and statistics.
+
+1. Gynecology Novak: This context discusses the importance of developing hypotheses from descriptive studies and the limitations of case series in establishing causal relationships.
+2. Pubmed: This context discusses the limitations of using tests of significance in observational studies and the importance of considering bias and confounding in interpreting results.
+3. Pubmed: This context discusses the different types of studies used in scientific research and the importance of choosing the appropriate statistical procedure based on the characteristics of the study.
+4. Textbooks: First Aid Step2: This context discusses the importance of relative risk and odds ratio in describing the association between variables and the limitations of using survival analysis to describe prognosis.
+5. Textbooks: Surgery Schwartz: This context discusses the limitations of statistical significance testing and the importance of considering type I and type II errors in interpreting results.
+
+=== i0372 ===
+QUESTION: A pediatrician notices that 9 of her patients this year have developed paralysis after a flu-like illness. They range in age from 7 to 11, and most of them had no abnormal activities prior to developing the paralysis. These patients concern her because she has not seen this type of paralytic illness in over 20 years of practice. Based on this experience, she decides to write up the initial presentation and clinical course of these patients and publish them in a journal. Which of the following is most likely true about this study?
+OPTIONS:
+  A. Different interventions with 2 or more variables can be studied
+  B. Hypothesis testing cannot be performed
+  C. It should be reported in terms of odds ratio
+  D. Participants act as their own controls
+ANSWER: The most likely true statement about this study is that it is an observational study. The pediatrician noticed a pattern of paralytic illness in her patients and decided to publish her findings. Observational studies do not involve any intervention or manipulation of variables, but rather the observation and description of existing phenomena. While hypothesis testing can be performed in observational studies, it is not the primary focus. The study design is not specified, so it is not clear whether it is a case series, cohort study, or cross-sectional study. The study does not involve any intervention or manipulation of variables, so it is not clear whether it is a randomized control trial. Therefore, the most appropriate answer option is A.
+
+=== i0373 ===
+QUESTION: A 21-year-old female presents to the office after a health screening in which she was found to have high blood pressure. At the office, the blood pressure is 168/114 mm Hg. You have seen the patient in the past for amenorrhea and infertility issues, but she denies taking any medication at this time. On examination, the patient is short and normal weight but has a webbed neck. Which of the following is the most likely cause of the elevated blood pressure?
+OPTIONS:
+  A. Central fusion of the inferior poles of the kidneys
+  B. Genetic predisposition to essential hypertension
+  C. Neuroendocrine tumor of the adrenal gland
+  D. Oral contraceptive use
+ANSWER: The most likely cause of the elevated blood pressure in this patient is central fusion of the inferior poles of the kidneys (A). This condition, also known as congenital renal artery fusion, is a rare genetic disorder that can cause high blood pressure due to the narrowing of the blood vessels that supply the kidneys. The patient's webbed neck is a characteristic finding of this condition. While genetic predisposition to essential hypertension (B) and neuroendocrine tumor of the adrenal gland (C) can also cause high blood pressure, they are less likely given the patient's normal weight and lack of medication use. Oral contraceptive use (D) is not a likely cause of the patient's high blood pressure.
+
+=== i0374 ===
+QUESTION: A 21-year-old female presents to the office after a health screening in which she was found to have high blood pressure. At the office, the blood pressure is 168/114 mm Hg. You have seen the patient in the past for amenorrhea and infertility issues, but she denies taking any medication at this time. On examination, the patient is short and normal weight but has a webbed neck. Which of the following is the most likely cause of the elevated blood pressure?
+OPTIONS:
+  A. Central fusion of the inferior poles of the kidneys
+  B. Genetic predisposition to essential hypertension
+  C. Neuroendocrine tumor of the adrenal gland
+  D. Oral contraceptive use
+ANSWER: The reproductive system is shaped by evolution and is of fundamental importance for survival of mankind. Many complicated processes interact to control reproductive capacity and fertility. The reproductive system is sensitive and vulnerable with potential consequences of infertility, fetal loss, pregnancy-related diseases, and hormonal imbalance to impaired survival of new-born children. The World Health Organization (WHO) has traditionally focused on reproductive health and preventive measures concerning mother and child as an investment into future adult health. Recently, this issue has expanded to include preconception counseling to improve the health of young women planning for pregnancy, (e.g., folic acid supplementation). In cardiovascular medicine, recent guidelines have emphasized the role of reproductive history in women when evaluating cardiovascular risk, i.e., history of pregnancy-induced complications (gestational hypertension, preeclampsia, gestational diabetes), premature menopause, or exposure to sex hormones such as hormonal contraceptives or hormonal replacement therapy in menopause that may increase blood pressure (BP) levels. Similarly, in men, information on sexual and reproductive history, as exemplified by the role of erectile dysfunction (ED) as an early marker of endothelial dysfunction and atherosclerosis should be collected. Further, information on cardiometabolic comorbidities that have been recently linked to male infertility should also be obtained. A list of reproductive factors associated with hypertension is provided in Table 1.
+
+=== i0375 ===
+QUESTION: A 25-year-old African American man presents to his primary care provider for routine blood work. He is a well-known case of sickle cell disease treated with hydroxyurea and tramadol as needed for pain. He does not smoke or drink alcohol. The patient asks if his disease can adversely affect his kidneys because his friend was recently diagnosed with end-stage renal failure. Which of the following is a renal complication of sickle cell disease?
+OPTIONS:
+  A. Membranous glomerulonephritis
+  B. Proximal renal tubular acidosis
+  C. Impaired urine diluting ability
+  D. Impaired urine concentration ability
+ANSWER: The renal features of sickle cell disease (SCD) include some of the most common reasons for referral to nephrologists, such as hematuria, proteinuria, tubular disturbances, and chronic kidney disease. The main abnormalities found in SCD are urinary concentrating and incomplete distal acidification defect, an increase in the potassium transport, and a decrease in water reabsorption, evidencing the occurrence of distal tubular dysfunction. SCD is associated with important kidney dysfunction, and the main abnormalities found are urinary concentrating and incomplete distal acidification defect, an increase in the potassium transport, and a decrease in water reabsorption, evidencing the occurrence of distal tubular dysfunction.

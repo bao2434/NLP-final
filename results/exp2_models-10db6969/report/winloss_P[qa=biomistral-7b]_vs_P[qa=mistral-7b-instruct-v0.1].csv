@@ -1,0 +1,2 @@
+pairs,P[qa=biomistral-7b]_wins,P[qa=mistral-7b-instruct-v0.1]_wins,both_correct,both_wrong
+300,37,35,121,107

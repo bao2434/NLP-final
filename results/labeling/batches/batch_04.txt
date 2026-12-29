@@ -1,0 +1,851 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0226 to i0300). Example: i0001,B
+
+=== i0226 ===
+QUESTION: A 35-year-old woman presents to her primary care provider concerned that she may be pregnant. She has a history of regular menstruation every 4 weeks that lasts about 4 days with mild to moderate bleeding, but she missed her last period 2 weeks ago. A home pregnancy test was positive. She has a 6-year history of hyperthyroidism that is well-controlled with daily methimazole. She is currently asymptomatic and has no complaints or concerns. A blood specimen is taken and confirms the diagnosis. Additionally, her thyroid-stimulating hormone (TSH) is 2.0 μU/mL. Which of the following is the next best step in the management of this patient?
+OPTIONS:
+  A. Continue methimazole
+  B. Discontinue methimazole, start propylthiouracil
+  C. Add glucocorticoids
+  D. Refer for radioiodine therapy
+ANSWER: The next best step in the management of this patient would be to continue methimazole. Since the patient has a history of hyperthyroidism that is well-controlled with daily methimazole and is currently asymptomatic, it is recommended to continue the medication to maintain control of the condition. Additionally, since the patient is pregnant, it is important to closely monitor her thyroid function and the fetus for any signs of adverse effects. If the patient's thyroid function becomes uncontrolled during pregnancy, alternative treatments such as propylthiouracil or radioiodine therapy may be considered.
+
+=== i0227 ===
+QUESTION: A 35-year-old woman presents to her primary care provider concerned that she may be pregnant. She has a history of regular menstruation every 4 weeks that lasts about 4 days with mild to moderate bleeding, but she missed her last period 2 weeks ago. A home pregnancy test was positive. She has a 6-year history of hyperthyroidism that is well-controlled with daily methimazole. She is currently asymptomatic and has no complaints or concerns. A blood specimen is taken and confirms the diagnosis. Additionally, her thyroid-stimulating hormone (TSH) is 2.0 μU/mL. Which of the following is the next best step in the management of this patient?
+OPTIONS:
+  A. Continue methimazole
+  B. Discontinue methimazole, start propylthiouracil
+  C. Add glucocorticoids
+  D. Refer for radioiodine therapy
+ANSWER: The next best step in the management of this patient would be to discontinue methimazole and start propylthiouracil. This is because the patient is pregnant and methimazole can cause harm to the developing fetus. Propylthiouracil is a safer alternative that can be used during pregnancy to control hyperthyroidism. Additionally, the patient's TSH level of 2.0 μU/mL is within the normal range, so there is no need to add glucocorticoids or refer for radioiodine therapy.
+
+=== i0228 ===
+QUESTION: A previously healthy 35-year-old primigravid woman at 12 weeks' gestation comes to the physician because of a fever, persistent headache, nausea, and abdominal discomfort for 1 week. During this time, she has also noticed that her gums bleed while brushing her teeth. A month ago, she returned from a camping trip to Sri Lanka. Her temperature is 39.3°C (102.8°F), pulse is 104/min, respirations are 24/min, and blood pressure is 135/88 mm Hg. Examination shows pallor and mild scleral icterus. There are a few scattered petechiae over the trunk and back. There is no lymphadenopathy. Physical and neurologic examinations show no other abnormalities. Test of the stool for occult blood is positive. Laboratory studies show:
+Hemoglobin 8.2 g/dL
+Leukocyte count 10,000/mm3
+Platelet count 18,000/mm3
+INR 1.0
+Coomb's test negative
+Fibrin split products negative
+Serum
+Urea 20 mg/dL
+Creatinine 1.1 mg/dL
+Bilirubin
+Total 3.0 mg/dL
+Direct 0.8 mg/dL
+Alanine aminotransferase 20 U/L
+Aspartate aminotransferase 16 U/L
+Lactate dehydrogenase 900 U/L
+Urine
+Protein 1+
+WBCs occasional
+RBCs 50–60/hpf
+Bacteria nil
+A photograph of the peripheral blood smear is shown. Blood and urine cultures are negative. Which of the following is the most likely diagnosis?"
+OPTIONS:
+  A. HELLP syndrome
+  B. Thrombotic thrombocytopenic purpura
+  C. Hemolytic uremic syndrome
+  D. Autoimmune hemolytic anemia
+ANSWER: The most likely diagnosis for the patient's symptoms is Hemolysis, Elevated Liver enzymes, and Low Platelets (HELLP) syndrome. The patient's symptoms include fever, persistent headache, nausea, and abdominal discomfort, which are common in HELLP syndrome. Additionally, the patient's laboratory results show anemia, elevated liver enzymes, and low platelet count, which are also characteristic of HELLP syndrome. The presence of petechiae and mild scleral icterus also support this diagnosis. The patient's history of travel to Sri Lanka may suggest malaria, but the negative results of blood and urine cultures and the absence of other symptoms of malaria make this less likely.
+
+=== i0229 ===
+QUESTION: A 38-year-old man is brought to the emergency room by his father because of altered mental status. According to the father, the patient was unable to get out of bed that morning and has become increasingly confused over the past several hours. The father also noticed it was “pretty cold” in his son's apartment because all of the windows were left open overnight. He has a history of hypothyroidism, schizoaffective disorder, type 2 diabetes mellitus, dyslipidemia, and hypertension for which he takes medication. Ten days ago, he was started on a new drug. He appears lethargic. His rectal temperature is 32°C (89.6°F), pulse is 54/min, respirations are 8/min, and blood pressure is 122/80 mm Hg. Examination shows weakness in the lower extremities with absent deep tendon reflexes. Deep tendon reflexes are 1+ in the upper extremities. The pupils are dilated and poorly reactive to light. Throughout the examination, the patient attempts to remove his clothing. Which of the following drugs is the most likely cause of these findings?
+OPTIONS:
+  A. Lisinopril
+  B. Fluphenazine
+  C. Levothyroxine
+  D. Atorvastatin
+ANSWER: The most likely cause of the patient's findings is ziprasidone, an atypical antipsychotic medication. The patient's symptoms of altered mental status, lethargy, weakness in the lower extremities, dilated pupils, and attempts to remove clothing are consistent with those of hypothermia. The patient's history of hypothyroidism, schizoaffective disorder, type 2 diabetes mellitus, dyslipidemia, and hypertension, as well as his recent start on a new drug, all contribute to an increased risk of hypothermia. The patient's age and the fact that he was taking ziprasidone both contribute to this increased risk. Additionally, the patient's hypothermia may have been exacerbated by exposure to cold temperatures or dehydration. It is important to note that hypothermia can be life-threatening and requires prompt medical attention.
+
+=== i0230 ===
+QUESTION: A 21-year-old man is brought to the emergency department by his mother after being found lying unconscious next to a bottle of pills. The patient’s mother mentions that he has been diagnosed with major depressive disorder 3 years ago for which he was taking a medication that resulted in only a slight improvement in his symptoms. She says he still found it difficult to concentrate on his studies and did not participate in any social events in college. He didn’t have many friends and was often found sitting alone in his room. He has also threatened to take his life on several occasions, but she did not think he was serious. While recording his vital signs, the patient goes into a coma. His ECG shows a QT interval of 450 milliseconds. Which of the following medications did this patient most likely overdose on?
+OPTIONS:
+  A. Bupropion
+  B. Sertraline
+  C. Venlafaxine
+  D. Clomipramine
+ANSWER: The patient most likely overdosed on Bupropion. Bupropion is an antidepressant that can cause seizures and coma when taken in high doses. It is also known to increase the QT interval on ECG, which is a risk factor for sudden cardiac death. The patient's mother mentioned that he had been diagnosed with major depressive disorder and was taking medication for it, which could have been Bupropion. The patient's symptoms of difficulty concentrating, social isolation, and suicidal thoughts are also consistent with major depressive disorder.
+
+=== i0231 ===
+QUESTION: A 21-year-old man is brought to the emergency department by his mother after being found lying unconscious next to a bottle of pills. The patient’s mother mentions that he has been diagnosed with major depressive disorder 3 years ago for which he was taking a medication that resulted in only a slight improvement in his symptoms. She says he still found it difficult to concentrate on his studies and did not participate in any social events in college. He didn’t have many friends and was often found sitting alone in his room. He has also threatened to take his life on several occasions, but she did not think he was serious. While recording his vital signs, the patient goes into a coma. His ECG shows a QT interval of 450 milliseconds. Which of the following medications did this patient most likely overdose on?
+OPTIONS:
+  A. Bupropion
+  B. Sertraline
+  C. Venlafaxine
+  D. Clomipramine
+ANSWER: The patient most likely overdosed on venlafaxine.
+
+=== i0232 ===
+QUESTION: A 39-year-old man presents to the emergency department complaining of a sharp pain that radiates along his right hemithorax, which worsens with deep inspiration. He says this started abruptly about 6 hours ago. He says that he has not noticed that anything that makes his pain better or worse. He also denies any other symptoms. He works as a long-haul truck driver, and he informs you that he recently returned to the east coast from a trip to Utah. His medical history is significant for gout, hypertension, hypercholesterolemia, diabetes mellitus type 2, and acute lymphoblastic leukemia from when he was a child. He currently smokes 2 packs of cigarettes/day, drinks a 6-pack of beer/day, and he denies any illicit drug use. The vital signs include: temperature 36.7°C (98.0°F), blood pressure 126/74 mm Hg, heart rate 98/min, and respiratory rate 23/min. His physical examination shows minimal bibasilar rales, but otherwise clear lungs on auscultation, normal heart sounds, and a benign abdominal physical examination. Which of the following is the most reasonable 1st step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient?
+OPTIONS:
+  A. ECG
+  B. V/Q scan
+  C. D-dimer
+  D. CT pulmonary angiogram with IV contrast
+ANSWER: The most reasonable 1st step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient would be to perform a D-dimer test. This is a blood test that measures the levels of fibrin degradation products (FDPs) in the blood, which are released when a blood clot dissolves. A negative D-dimer result can help rule out pulmonary embolism as a cause of the patient's symptoms.
+
+=== i0233 ===
+QUESTION: A 39-year-old man presents to the emergency department complaining of a sharp pain that radiates along his right hemithorax, which worsens with deep inspiration. He says this started abruptly about 6 hours ago. He says that he has not noticed that anything that makes his pain better or worse. He also denies any other symptoms. He works as a long-haul truck driver, and he informs you that he recently returned to the east coast from a trip to Utah. His medical history is significant for gout, hypertension, hypercholesterolemia, diabetes mellitus type 2, and acute lymphoblastic leukemia from when he was a child. He currently smokes 2 packs of cigarettes/day, drinks a 6-pack of beer/day, and he denies any illicit drug use. The vital signs include: temperature 36.7°C (98.0°F), blood pressure 126/74 mm Hg, heart rate 98/min, and respiratory rate 23/min. His physical examination shows minimal bibasilar rales, but otherwise clear lungs on auscultation, normal heart sounds, and a benign abdominal physical examination. Which of the following is the most reasonable 1st step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient?
+OPTIONS:
+  A. ECG
+  B. V/Q scan
+  C. D-dimer
+  D. CT pulmonary angiogram with IV contrast
+ANSWER: The most reasonable first step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient is to establish the pre-test clinical probability. This can be done by using a clinical decision rule or scoring system, such as the Wells score, which takes into account the patient's symptoms, signs, and medical history. Once the pre-test clinical probability is established, the next step is to use a diagnostic test, such as a D-dimer test, to aid in exclusion of pulmonary embolism. In this case, a negative D-dimer test in a patient with a low or intermediate clinical probability or an "unlikely" probability can rule out PE in approximately one third of outpatients without additional imaging.
+
+=== i0234 ===
+QUESTION: A 39-year-old man presents to the emergency department complaining of a sharp pain that radiates along his right hemithorax, which worsens with deep inspiration. He says this started abruptly about 6 hours ago. He says that he has not noticed that anything that makes his pain better or worse. He also denies any other symptoms. He works as a long-haul truck driver, and he informs you that he recently returned to the east coast from a trip to Utah. His medical history is significant for gout, hypertension, hypercholesterolemia, diabetes mellitus type 2, and acute lymphoblastic leukemia from when he was a child. He currently smokes 2 packs of cigarettes/day, drinks a 6-pack of beer/day, and he denies any illicit drug use. The vital signs include: temperature 36.7°C (98.0°F), blood pressure 126/74 mm Hg, heart rate 98/min, and respiratory rate 23/min. His physical examination shows minimal bibasilar rales, but otherwise clear lungs on auscultation, normal heart sounds, and a benign abdominal physical examination. Which of the following is the most reasonable 1st step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient?
+OPTIONS:
+  A. ECG
+  B. V/Q scan
+  C. D-dimer
+  D. CT pulmonary angiogram with IV contrast
+ANSWER: The most reasonable first step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient would be to perform a D-dimer test. A negative D-dimer test can safely rule out PE in approximately one third of outpatients with a low or intermediate clinical probability or an "unlikely" probability. However, it is important to note that a negative D-dimer test does not completely rule out PE, and further evaluation may be necessary. If the clinical probability is high or the D-dimer test is positive, further tests are necessary to confirm the diagnosis.
+
+=== i0235 ===
+QUESTION: A 39-year-old man presents to the emergency department complaining of a sharp pain that radiates along his right hemithorax, which worsens with deep inspiration. He says this started abruptly about 6 hours ago. He says that he has not noticed that anything that makes his pain better or worse. He also denies any other symptoms. He works as a long-haul truck driver, and he informs you that he recently returned to the east coast from a trip to Utah. His medical history is significant for gout, hypertension, hypercholesterolemia, diabetes mellitus type 2, and acute lymphoblastic leukemia from when he was a child. He currently smokes 2 packs of cigarettes/day, drinks a 6-pack of beer/day, and he denies any illicit drug use. The vital signs include: temperature 36.7°C (98.0°F), blood pressure 126/74 mm Hg, heart rate 98/min, and respiratory rate 23/min. His physical examination shows minimal bibasilar rales, but otherwise clear lungs on auscultation, normal heart sounds, and a benign abdominal physical examination. Which of the following is the most reasonable 1st step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient?
+OPTIONS:
+  A. ECG
+  B. V/Q scan
+  C. D-dimer
+  D. CT pulmonary angiogram with IV contrast
+ANSWER: The most reasonable first step towards ruling out the diagnosis of pulmonary embolism in a low-risk patient would be to perform a D-dimer test. This is because the patient has a low or intermediate clinical probability of having a pulmonary embolism, and a negative D-dimer test can help rule out the diagnosis in approximately one third of outpatients without additional imaging. However, it is important to note that the D-dimer test is not 100% sensitive or specific for pulmonary embolism, and other laboratory assessments and imaging tests may also be necessary to confirm the diagnosis. Additionally, the D-dimer test may not be appropriate for all patients, such as those with certain medical conditions or who are taking certain medications. Therefore, it is important to consider all available information and consult with a healthcare professional before making any decisions based on laboratory test results.
+
+=== i0236 ===
+QUESTION: A 47-year-old woman presents to her primary care physician for evaluation of her right hand. Specifically, she says that she was gardening 8 hours prior to presentation when she sustained a laceration over her distal interphalangeal (DIP) joints. Since then, they have become red and swollen. She has also had pain in her proximal interphalangeal (PIP) joints and metacarpophalangeal (MCP) joints for several years and reports that this pain is worse in the morning but improves over the day. The cells that are present in this patient's DIP joints and PIP joints are analyzed and compared. Which of the following is most likely to be true about this patient's findings?
+OPTIONS:
+  A. DIP has fewer neutrophils and more monocytes than PIP
+  B. DIP has more neutrophils and fewer monocytes than PIP
+  C. DIP has more neutrophils and more monocytes than PIP
+  D. DIP and PIP have similar numbers of neutrophils and monocytes
+ANSWER: The context provided includes information about various joints in the hand, including the carpometacarpal (CMC), distal interphalangeal (DIP), metacarpophalangeal (MCP), proximal interphalangeal (PIP), and rheumatoid arthritis (RA). The DIP, PIP, and MCP are all related to the joints in the hand. Osteoarthritis (OA) and systemic lupus erythematosus (SLE) are both autoimmune disorders that can affect the joints in the hand. In people with RA, the joints in the hand can become inflamed and swollen, leading to pain and stiffness. Dactylitis is a condition characterized by soft tissue swelling of the whole digit, which may have a sausage-like appearance. Common causes of dactylitis include psoriatic arthritis, spondyloarthritis, juvenile spondylitis, mixed connective tissue disease, scleroderma, sarcoidosis, and sickle cell disease. The DIP, PIP, and MCP are also related to the joints in the hand. Osteoarthritis (OA) can affect the DIP, PIP, and MCP, leading to pain, stiffness, and limited mobility. Psoriatic arthritis is a type of arthritis that affects the joints in the hands and feet. It is characterized by inflammation and swelling of the joints, which can lead to pain and stiffness. Inflammation and swelling of the blood vessels and tissues in the fingers and toes can result in the characteristic appearance of dactylitis. Inflammation and swelling of the joints can also lead to the formation of Heberden s and Bouchard s nodes, which are characteristic of OA. The presence of these nodes supports the diagnosis of OA and may also indicate a systemic/inflammatory/immune condition.
+
+=== i0237 ===
+QUESTION: A 24-year-old man, who recently migrated from a developing country, presents to a physician because of a 2-year history of cough, blood in his sputum, fever, and weight loss. His sputum smear and culture confirm the diagnosis of pulmonary tuberculosis due to Mycobacterium tuberculosis. His Mantoux test is 2 mm × 3 mm, and his chest radiograph is normal. High-sensitivity enzyme-linked immunosorbent assay for HIV-1 and Western blot assay for HIV-1 are positive. His CD4+ T cell count is 90/μL and HIV RNA is 30,000 copies/mL. He is started on a 4-drug regimen consisting of isoniazid, rifampin, pyrazinamide, and ethambutol in appropriate doses. He becomes sputum smear-negative after 4 weeks and reports significant improvement in symptoms. After another 4 weeks, the physician removes pyrazinamide from the antitubercular regimen and adds antiretroviral therapy (dolutegravir/tenofovir/emtricitabine). After 3 weeks, the patient presents with complaints of fever and significantly increased cough for 3 days. There is no respiratory distress but generalized lymphadenopathy is present. His chest radiograph shows pulmonary infiltrates and mediastinal lymphadenopathy, sputum smear is negative, Mantoux test is 12 mm × 14 mm, CD4+ T cell count is 370/μL, and HIV RNA is 2,900 copies/mL. What is the most appropriate initial step in treatment?
+OPTIONS:
+  A. Stop antiretroviral therapy and continue antitubercular therapy
+  B. Change antitubercular therapy to isoniazid-rifampin-pyrazinamide-ethambutol-streptomycin
+  C. Change antitubercular therapy to isoniazid-rifampin-ethambutol-streptomycin
+  D. Continue antitubercular therapy and antiretroviral therapy without any change
+ANSWER: The most appropriate initial step in treatment would be to stop antiretroviral therapy and continue antitubercular therapy. This is because the patient's symptoms and laboratory findings suggest a drug-resistant strain of tuberculosis, which may require a different treatment regimen. The patient's Mantoux test is positive, indicating that they have been previously exposed to tuberculosis, and their CD4+ T cell count is low, which may increase the risk of drug resistance. The patient's HIV RNA level is also high, which may indicate that they have advanced HIV disease.
+
+In this case, it is important to closely monitor the patient's response to treatment and adjust the regimen as needed to ensure the best possible outcomes. The use of directly observed therapy is also important in the treatment of tuberculosis to ensure that patients adhere to their medication regimen.
+
+It is important to note that the specific causes of death in the remaining 42 patients are not mentioned in the original claims, so further investigation is needed to determine the overall effectiveness of the treatment.
+
+=== i0238 ===
+QUESTION: A 24-year-old man, who recently migrated from a developing country, presents to a physician because of a 2-year history of cough, blood in his sputum, fever, and weight loss. His sputum smear and culture confirm the diagnosis of pulmonary tuberculosis due to Mycobacterium tuberculosis. His Mantoux test is 2 mm × 3 mm, and his chest radiograph is normal. High-sensitivity enzyme-linked immunosorbent assay for HIV-1 and Western blot assay for HIV-1 are positive. His CD4+ T cell count is 90/μL and HIV RNA is 30,000 copies/mL. He is started on a 4-drug regimen consisting of isoniazid, rifampin, pyrazinamide, and ethambutol in appropriate doses. He becomes sputum smear-negative after 4 weeks and reports significant improvement in symptoms. After another 4 weeks, the physician removes pyrazinamide from the antitubercular regimen and adds antiretroviral therapy (dolutegravir/tenofovir/emtricitabine). After 3 weeks, the patient presents with complaints of fever and significantly increased cough for 3 days. There is no respiratory distress but generalized lymphadenopathy is present. His chest radiograph shows pulmonary infiltrates and mediastinal lymphadenopathy, sputum smear is negative, Mantoux test is 12 mm × 14 mm, CD4+ T cell count is 370/μL, and HIV RNA is 2,900 copies/mL. What is the most appropriate initial step in treatment?
+OPTIONS:
+  A. Stop antiretroviral therapy and continue antitubercular therapy
+  B. Change antitubercular therapy to isoniazid-rifampin-pyrazinamide-ethambutol-streptomycin
+  C. Change antitubercular therapy to isoniazid-rifampin-ethambutol-streptomycin
+  D. Continue antitubercular therapy and antiretroviral therapy without any change
+ANSWER: The most appropriate initial step in treatment would be to stop antiretroviral therapy and continue antitubercular therapy. This is because the patient's symptoms and radiographic findings suggest a drug-resistant strain of tuberculosis, which may require a different antitubercular regimen. The addition of streptomycin to the regimen may be necessary to target this type of drug-resistant strain. It is important to note that this decision should be made in consultation with an infectious disease specialist and a multidisciplinary team of healthcare providers.
+
+=== i0239 ===
+QUESTION: A 24-year-old man, who recently migrated from a developing country, presents to a physician because of a 2-year history of cough, blood in his sputum, fever, and weight loss. His sputum smear and culture confirm the diagnosis of pulmonary tuberculosis due to Mycobacterium tuberculosis. His Mantoux test is 2 mm × 3 mm, and his chest radiograph is normal. High-sensitivity enzyme-linked immunosorbent assay for HIV-1 and Western blot assay for HIV-1 are positive. His CD4+ T cell count is 90/μL and HIV RNA is 30,000 copies/mL. He is started on a 4-drug regimen consisting of isoniazid, rifampin, pyrazinamide, and ethambutol in appropriate doses. He becomes sputum smear-negative after 4 weeks and reports significant improvement in symptoms. After another 4 weeks, the physician removes pyrazinamide from the antitubercular regimen and adds antiretroviral therapy (dolutegravir/tenofovir/emtricitabine). After 3 weeks, the patient presents with complaints of fever and significantly increased cough for 3 days. There is no respiratory distress but generalized lymphadenopathy is present. His chest radiograph shows pulmonary infiltrates and mediastinal lymphadenopathy, sputum smear is negative, Mantoux test is 12 mm × 14 mm, CD4+ T cell count is 370/μL, and HIV RNA is 2,900 copies/mL. What is the most appropriate initial step in treatment?
+OPTIONS:
+  A. Stop antiretroviral therapy and continue antitubercular therapy
+  B. Change antitubercular therapy to isoniazid-rifampin-pyrazinamide-ethambutol-streptomycin
+  C. Change antitubercular therapy to isoniazid-rifampin-ethambutol-streptomycin
+  D. Continue antitubercular therapy and antiretroviral therapy without any change
+ANSWER: The most appropriate initial step in treatment would be to stop antiretroviral therapy and continue antitubercular therapy. This is because the patient's symptoms and radiographic findings suggest a possible drug reaction, and stopping the antiretroviral therapy may help to alleviate the symptoms and prevent further damage to the patient's immune system. The antitubercular therapy should be continued to ensure that the patient is fully cured of the tuberculosis infection.
+
+=== i0240 ===
+QUESTION: A 24-year-old man, who recently migrated from a developing country, presents to a physician because of a 2-year history of cough, blood in his sputum, fever, and weight loss. His sputum smear and culture confirm the diagnosis of pulmonary tuberculosis due to Mycobacterium tuberculosis. His Mantoux test is 2 mm × 3 mm, and his chest radiograph is normal. High-sensitivity enzyme-linked immunosorbent assay for HIV-1 and Western blot assay for HIV-1 are positive. His CD4+ T cell count is 90/μL and HIV RNA is 30,000 copies/mL. He is started on a 4-drug regimen consisting of isoniazid, rifampin, pyrazinamide, and ethambutol in appropriate doses. He becomes sputum smear-negative after 4 weeks and reports significant improvement in symptoms. After another 4 weeks, the physician removes pyrazinamide from the antitubercular regimen and adds antiretroviral therapy (dolutegravir/tenofovir/emtricitabine). After 3 weeks, the patient presents with complaints of fever and significantly increased cough for 3 days. There is no respiratory distress but generalized lymphadenopathy is present. His chest radiograph shows pulmonary infiltrates and mediastinal lymphadenopathy, sputum smear is negative, Mantoux test is 12 mm × 14 mm, CD4+ T cell count is 370/μL, and HIV RNA is 2,900 copies/mL. What is the most appropriate initial step in treatment?
+OPTIONS:
+  A. Stop antiretroviral therapy and continue antitubercular therapy
+  B. Change antitubercular therapy to isoniazid-rifampin-pyrazinamide-ethambutol-streptomycin
+  C. Change antitubercular therapy to isoniazid-rifampin-ethambutol-streptomycin
+  D. Continue antitubercular therapy and antiretroviral therapy without any change
+ANSWER: The most appropriate initial step in treatment would be to stop antiretroviral therapy and continue antitubercular therapy. This is because the patient's symptoms and radiographic findings suggest a possible drug reaction, which could be caused by the combination of antiretroviral therapy and antitubercular therapy. The patient's CD4+ T cell count and HIV RNA levels have also increased, which could indicate a possible immune reconstitution inflammatory syndrome (IRIS). Therefore, it is important to stop antiretroviral therapy and continue antitubercular therapy to manage the patient's symptoms and prevent further complications.
+
+=== i0241 ===
+QUESTION: A 24-year-old man, who recently migrated from a developing country, presents to a physician because of a 2-year history of cough, blood in his sputum, fever, and weight loss. His sputum smear and culture confirm the diagnosis of pulmonary tuberculosis due to Mycobacterium tuberculosis. His Mantoux test is 2 mm × 3 mm, and his chest radiograph is normal. High-sensitivity enzyme-linked immunosorbent assay for HIV-1 and Western blot assay for HIV-1 are positive. His CD4+ T cell count is 90/μL and HIV RNA is 30,000 copies/mL. He is started on a 4-drug regimen consisting of isoniazid, rifampin, pyrazinamide, and ethambutol in appropriate doses. He becomes sputum smear-negative after 4 weeks and reports significant improvement in symptoms. After another 4 weeks, the physician removes pyrazinamide from the antitubercular regimen and adds antiretroviral therapy (dolutegravir/tenofovir/emtricitabine). After 3 weeks, the patient presents with complaints of fever and significantly increased cough for 3 days. There is no respiratory distress but generalized lymphadenopathy is present. His chest radiograph shows pulmonary infiltrates and mediastinal lymphadenopathy, sputum smear is negative, Mantoux test is 12 mm × 14 mm, CD4+ T cell count is 370/μL, and HIV RNA is 2,900 copies/mL. What is the most appropriate initial step in treatment?
+OPTIONS:
+  A. Stop antiretroviral therapy and continue antitubercular therapy
+  B. Change antitubercular therapy to isoniazid-rifampin-pyrazinamide-ethambutol-streptomycin
+  C. Change antitubercular therapy to isoniazid-rifampin-ethambutol-streptomycin
+  D. Continue antitubercular therapy and antiretroviral therapy without any change
+ANSWER: The proper social support including education, psychosocial counseling, and material sustainment is essential in monitoring the response to treatment for TB. In an increasing number of countries, personnel to supervise therapy are usually available through TB control programs of local public health departments and from members of the community who are accepted by the patient to undertake that role and who have been properly educated by health workers. Direct supervision with patient support usually increases the proportion of patients completing treatment in all settings and greatly lessens the chances of failure, relapse, and acquired drug resistance. Fixed-drug-combination products (e.g., isoniazid/rifampin, isoniazid/rifampin/pyrazinamide, and isoniazid/rifampin/pyrazinamide/ethambutol) are available and are strongly recommended as a means of minimizing the likelihood of prescription error and of the development of drug resistance as the result of monotherapy. In some formulations of these combination products, the bioavailability of rifampin has been found to be substandard. Stringent regulatory authorities ensure that combination products are of good quality; however, this type of quality assurance is not always operative in low-income countries. Alternative regimens for patients who exhibit drug intolerance or adverse reactions are listed in Table 202-3. However, severe side effects prompting discontinuation of any of the first-line drugs and use of these alternative regimens are uncommon. The fluoroquinolones moxifloxacin and gatifloxacin have been tested as 4-month treatment-shortening regimens for drug-susceptible TB. Recently published results from these clinical trials failed to show that a 4-month regimen substituting gatifloxacin for ethambutol or moxifloxacin for either ethambutol or isoniazid is noninferior to the standard 6-month regimen. Thus, currently there is no 4-month regimen available for TB treatment.
+
+=== i0242 ===
+QUESTION: A 62-year-old man presents to his primary care doctor with continued hypertension despite adherence to multiple anti-hypertensive medications. The physician suspects that the patient may have elevated aldosterone levels and wants to initiate a trial of an aldosterone receptor antagonist. The patient is very concerned about side effects, particularly impotence and gynecomastia, as he had a friend who took a similar medication and had these side-effects. Which of the following is the best medication to initiate, given his concerns and the physician's diagnosis?
+OPTIONS:
+  A. Spironolactone
+  B. Eplerenone
+  C. Triamterene
+  D. Ethacrynic acid
+ANSWER: The best medication to initiate in this case would be eplerenone, as it is a highly selective aldosterone receptor antagonist with a lower risk of side effects such as gynecomastia and impotence compared to spironolactone. Additionally, eplerenone has been shown to be effective in reducing blood pressure and improving cardiac function in patients with congestive heart failure, making it a valuable option for this patient population. Triamterene and ethacrynic acid are also aldosterone receptor antagonists, but they have a higher risk of side effects such as gynecomastia and hyperkalemia, which may be concerning for this patient. Spironolactone is another option, but it has a higher risk of side effects such as gynecomastia and impotence, which may be particularly concerning for this patient given his friend's experience.
+
+=== i0243 ===
+QUESTION: A 62-year-old man presents to his primary care doctor with continued hypertension despite adherence to multiple anti-hypertensive medications. The physician suspects that the patient may have elevated aldosterone levels and wants to initiate a trial of an aldosterone receptor antagonist. The patient is very concerned about side effects, particularly impotence and gynecomastia, as he had a friend who took a similar medication and had these side-effects. Which of the following is the best medication to initiate, given his concerns and the physician's diagnosis?
+OPTIONS:
+  A. Spironolactone
+  B. Eplerenone
+  C. Triamterene
+  D. Ethacrynic acid
+ANSWER: The best medication to initiate in this case would be eplerenone, as it is a selective aldosterone antagonist with minimal affinity for progesterone and androgen receptors, which reduces the risk of adverse sexual effects such as gynecomastia and impotence. Eplerenone has been shown to have antihypertensive benefit in treating mild-to-moderate hypertension similar to other widely used classes of agents, and it has a low risk of hyperkalemia.
+
+=== i0244 ===
+QUESTION: A 62-year-old man presents to his primary care doctor with continued hypertension despite adherence to multiple anti-hypertensive medications. The physician suspects that the patient may have elevated aldosterone levels and wants to initiate a trial of an aldosterone receptor antagonist. The patient is very concerned about side effects, particularly impotence and gynecomastia, as he had a friend who took a similar medication and had these side-effects. Which of the following is the best medication to initiate, given his concerns and the physician's diagnosis?
+OPTIONS:
+  A. Spironolactone
+  B. Eplerenone
+  C. Triamterene
+  D. Ethacrynic acid
+ANSWER: The best medication to initiate in this case would be eplerenone. Eplerenone is a selective aldosterone receptor antagonist that has been shown to be effective in reducing blood pressure and improving cardiac function in patients with heart failure. Unlike spironolactone, which can cause gynecomastia and impotence, eplerenone has a lower risk of these side effects. Additionally, eplerenone has been shown to have a lower risk of hyperglycemia and diabetes, which is a concern for the patient given his history of hypertension. It is important to closely monitor the patient for any signs of hyperglycemia or worsening of kidney function while on eplerenone.
+
+=== i0245 ===
+QUESTION: A 30-year-old woman presents to the emergency department with a recent episode of chest pain. She says she was previously well and denies any history of similar symptoms. She reports that, at onset, she felt as if she was going to die and says her heart beating has been beating really fast. There was also profuse sweating, and she says she feels short of breath. She could not recall how long the event lasted but can remember that the symptoms did go away on their own by the time she arrived at the emergency department. Her vitals rapidly returned to normal while giving her medical history and she begins to look and act more calm. No significant past medical history or current medications.  Physical examination is unremarkable. Her electrocardiogram and initial cardiac enzymes are normal. Which the following is necessary to confirm the most likely diagnosis in this patient?
+OPTIONS:
+  A. 1 month of associated symptoms
+  B. Disruptive events lasting > 30 minutes on 2 separate occasions
+  C. Family history
+  D. Agoraphobia
+ANSWER: The most likely diagnosis for this patient is panic disorder. The patient's symptoms of chest pain, shortness of breath, sweating, and feeling as if she was going to die are consistent with a panic attack. The fact that the symptoms resolved on their own and the patient's vitals returned to normal while giving her medical history suggest that the symptoms were not related to a cardiac event. The patient's normal electrocardiogram and initial cardiac enzymes also support this diagnosis.
+
+Option A, 1 month of associated symptoms, is not necessary to confirm the diagnosis of panic disorder. Panic disorder is diagnosed based on the presence of recurrent, unexpected panic attacks, which the patient has experienced.
+
+Option B, disruptive events lasting > 30 minutes on 2 separate occasions, is not necessary to confirm the diagnosis of panic disorder. Panic disorder is diagnosed based on the presence of recurrent, unexpected panic attacks, which the patient has experienced.
+
+Option C, family history, is not necessary to confirm the diagnosis of panic disorder. Panic disorder can occur in individuals with or without a family history of mental health disorders.
+
+Option D, agoraphobia, is not necessary to confirm the diagnosis of panic disorder. Agoraphobia is a separate anxiety disorder that is characterized by a fear of open spaces or public places. While agoraphobia is a common symptom of panic disorder, it is not necessary to confirm the diagnosis of panic disorder.
+
+=== i0246 ===
+QUESTION: A 30-year-old woman presents to the emergency department with a recent episode of chest pain. She says she was previously well and denies any history of similar symptoms. She reports that, at onset, she felt as if she was going to die and says her heart beating has been beating really fast. There was also profuse sweating, and she says she feels short of breath. She could not recall how long the event lasted but can remember that the symptoms did go away on their own by the time she arrived at the emergency department. Her vitals rapidly returned to normal while giving her medical history and she begins to look and act more calm. No significant past medical history or current medications.  Physical examination is unremarkable. Her electrocardiogram and initial cardiac enzymes are normal. Which the following is necessary to confirm the most likely diagnosis in this patient?
+OPTIONS:
+  A. 1 month of associated symptoms
+  B. Disruptive events lasting > 30 minutes on 2 separate occasions
+  C. Family history
+  D. Agoraphobia
+ANSWER: The most likely diagnosis in this patient is acute coronary syndrome (ACS). The patient's symptoms of chest pain, shortness of breath, and sweating, along with her history of feeling as if she was going to die, are consistent with ACS. The fact that her vitals returned to normal and her electrocardiogram and initial cardiac enzymes were normal does not rule out ACS, as these tests may not always be positive in patients with ACS.
+
+To confirm the diagnosis of ACS, the patient would need to undergo further testing, such as a stress test or an angiogram. A stress test would involve exercising on a treadmill while being monitored for changes in heart rate and blood pressure. An angiogram would involve inserting a catheter into the arteries to visualize the blood flow to the heart and identify any blockages.
+
+Option A is not necessary to confirm the diagnosis of ACS, as it only requires a 1-month history of associated symptoms. Option B is not relevant to the patient's symptoms and history. Option C is not necessary to confirm the diagnosis of ACS, as it only requires a family history. Option D is not relevant to the patient's symptoms and history.
+
+=== i0247 ===
+QUESTION: A 30-year-old woman presents to the emergency department with a recent episode of chest pain. She says she was previously well and denies any history of similar symptoms. She reports that, at onset, she felt as if she was going to die and says her heart beating has been beating really fast. There was also profuse sweating, and she says she feels short of breath. She could not recall how long the event lasted but can remember that the symptoms did go away on their own by the time she arrived at the emergency department. Her vitals rapidly returned to normal while giving her medical history and she begins to look and act more calm. No significant past medical history or current medications.  Physical examination is unremarkable. Her electrocardiogram and initial cardiac enzymes are normal. Which the following is necessary to confirm the most likely diagnosis in this patient?
+OPTIONS:
+  A. 1 month of associated symptoms
+  B. Disruptive events lasting > 30 minutes on 2 separate occasions
+  C. Family history
+  D. Agoraphobia
+ANSWER: The most likely diagnosis in this patient is panic disorder. The patient's symptoms of sudden, intense fear or anxiety, profuse sweating, and shortness of breath are consistent with a panic attack. The fact that the patient's symptoms resolved on their own and that their vitals returned to normal while giving their medical history suggests that the event was not related to a cardiac cause. The patient's normal electrocardiogram and initial cardiac enzymes also support this diagnosis.
+
+To confirm the diagnosis of panic disorder, a stress test may be necessary to rule out other potential causes of chest pain, such as coronary artery disease. However, in this case, the patient's normal stress test results would support the diagnosis of panic disorder.
+
+Agoraphobia is not relevant to this patient's symptoms and should not be considered as a necessary diagnostic test.
+
+Therefore, the necessary diagnostic test to confirm the most likely diagnosis in this patient is a stress test.
+
+=== i0248 ===
+QUESTION: A 30-year-old woman presents to the emergency department with a recent episode of chest pain. She says she was previously well and denies any history of similar symptoms. She reports that, at onset, she felt as if she was going to die and says her heart beating has been beating really fast. There was also profuse sweating, and she says she feels short of breath. She could not recall how long the event lasted but can remember that the symptoms did go away on their own by the time she arrived at the emergency department. Her vitals rapidly returned to normal while giving her medical history and she begins to look and act more calm. No significant past medical history or current medications.  Physical examination is unremarkable. Her electrocardiogram and initial cardiac enzymes are normal. Which the following is necessary to confirm the most likely diagnosis in this patient?
+OPTIONS:
+  A. 1 month of associated symptoms
+  B. Disruptive events lasting > 30 minutes on 2 separate occasions
+  C. Family history
+  D. Agoraphobia
+ANSWER: The most likely diagnosis in this patient is panic disorder. To confirm this diagnosis, a stress test is necessary. A stress test is a diagnostic procedure that measures the heart's ability to respond to stress by increasing its rate and contractility. If the stress test is positive, it can help to confirm the diagnosis of panic disorder and guide further treatment.
+
+Option A is not necessary as it refers to a period of associated symptoms, which may not be present in all cases of panic disorder. Option B is not necessary as it refers to disruptive events lasting more than 30 minutes on two separate occasions, which may not be present in all cases of panic disorder. Option C is not necessary as it refers to a family history, which may not be present in all cases of panic disorder. Option D is not necessary as it refers to agoraphobia, which may not be present in all cases of panic disorder.
+
+=== i0249 ===
+QUESTION: A 20-year-old woman in the army recruit collapses during an especially hot day at basic training. She was in her normal excellent state of health prior to this event. Two weeks ago, she had an upper respiratory infection (URI) but has since recovered. Her father has chronic kidney disease (CKD), bilateral hearing loss, and vision problems. At the hospital, her temperature is 40.3°C (104.5°F), blood pressure is 85/55 mm Hg, pulse is 105/min, and respiratory rate is 24/min. On physical exam, the patient appears to have altered mental status and her skin is dry, hot, and erythematous. She is complaining of severe bilateral flank pain and generalized myalgia. Catheterization produces 200 mL of tea-colored urine. Urine dipstick is positive for blood, but urinalysis is negative for RBCs or WBCs. Which of the following is most likely responsible for her condition?
+OPTIONS:
+  A. A mutation of the COL4A5 gene
+  B. Neisseria meningitides
+  C. Heat stroke
+  D. IgA nephropathy
+ANSWER: The most likely cause of the patient's condition is heat stroke. The patient's symptoms of altered mental status, dry and hot skin, severe bilateral flank pain, and generalized myalgia, along with her temperature of 40.3°C (104.5°F) and urine dipstick positive for blood but urinalysis negative for RBCs or WBCs, are consistent with heat stroke. Additionally, the patient's history of an upper respiratory infection (URI) and her father's history of chronic kidney disease (CKD), bilateral hearing loss, and vision problems may have predisposed her to heat stroke.
+
+=== i0250 ===
+QUESTION: A 47-year-old woman seeks evaluation at your office because she has had postcoital vaginal bleeding for the past 8 months with occasional intermenstrual watery, blood-tinged vaginal discharge. Her family history is negative for malignancies and inherited disorders. She is the result of a pregnancy complicated by numerous miscarriages in the 1960s, for which her mother received diethylstilbestrol. During a pelvic examination, you notice a polypoid mass on the anterior wall of the vagina. The bimanual examination is negative for adnexal masses. You suspect the presence of carcinoma and, therefore, send tissue samples to pathology, which confirmed the presence of malignant cells. Which of the following is the most likely malignant tumor in this patient?
+OPTIONS:
+  A. Clear cell adenocarcinoma
+  B. Melanoma
+  C. Botryoid sarcoma
+  D. Verrucous carcinoma
+ANSWER: The most likely malignant tumor in this patient is clear cell adenocarcinoma. The patient is a 48-year-old multiparous woman with a history of postcoital vaginal bleeding for 6 months and occasional intermenstrual watery, blood-tinged vaginal discharge. She has no significant past medical history and no history of hormonal contraception usage. She is the result of a pregnancy complicated by numerous miscarriages in the 1960s, for which her mother received diethylstilbestrol. During a pelvic examination, a polypoid mass on the anterior wall of the vagina was noted. The bimanual examination was negative for adnexal masses. The tissue samples sent to pathology confirmed the presence of malignant cells. Clear cell adenocarcinoma is the most common adenocarcinoma of the vagina and accounts for approximately 9% of primary tumors of the vagina. It is rare, constituting 2-9% of primary tumors of the vagina. The most common adenocarcinoma of the vagina is metastatic, originating from the colon, endometrium, ovary, or, rarely, pancreas and stomach. In general, adenocarcinomas affect a younger population of women, regardless of whether they were exposed to diethylstilbestrol (DES) in utero.
+
+=== i0251 ===
+QUESTION: A 47-year-old woman seeks evaluation at your office because she has had postcoital vaginal bleeding for the past 8 months with occasional intermenstrual watery, blood-tinged vaginal discharge. Her family history is negative for malignancies and inherited disorders. She is the result of a pregnancy complicated by numerous miscarriages in the 1960s, for which her mother received diethylstilbestrol. During a pelvic examination, you notice a polypoid mass on the anterior wall of the vagina. The bimanual examination is negative for adnexal masses. You suspect the presence of carcinoma and, therefore, send tissue samples to pathology, which confirmed the presence of malignant cells. Which of the following is the most likely malignant tumor in this patient?
+OPTIONS:
+  A. Clear cell adenocarcinoma
+  B. Melanoma
+  C. Botryoid sarcoma
+  D. Verrucous carcinoma
+ANSWER: The most likely malignant tumor in this patient is clear cell adenocarcinoma. The patient's symptoms of postcoital vaginal bleeding and occasional intermenstrual watery, blood-tinged vaginal discharge, as well as the presence of a polypoid mass on the anterior wall of the vagina, are consistent with clear cell adenocarcinoma. The patient's history of exposure to diethylstilbestrol (DES) during pregnancy is also a risk factor for this type of cancer. Clear cell adenocarcinoma is a rare but aggressive form of cancer that typically occurs in postmenopausal women and is associated with poor prognosis. The diagnosis of clear cell adenocarcinoma is based on a biopsy of the affected tissue, which confirms the presence of malignant cells. The patient's age, medical history, and physical examination findings are consistent with this diagnosis.
+
+=== i0252 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because of pain in his right knee for the past week. The pain is exacerbated by jogging and climbing up stairs. He has no history of trauma to the knee. He is otherwise healthy. He is an active member of his school's gymnastics team. His vital signs are within normal limits. Examination of the right knee shows a tender swelling at the proximal tibia; range of motion is full. Knee extension against resistance causes pain in the anterior proximal tibia. The remainder of the examinations shows no abnormalities. X-ray of the right knee shows anterior tibial soft tissue swelling with fragmentation of the tibial tuberosity. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administration of oral ketorolac
+  B. Perform joint aspiration
+  C. Open reduction of the tuberosity
+  D. Application of a lower leg cast
+ANSWER: The most appropriate next step for a 13-year-old boy with pain in his right knee for the past week, exacerbated by jogging and climbing up stairs, and a tender swelling at the proximal tibia with fragmentation of the tibial tuberosity on X-ray, would be to perform joint aspiration. This involves removing a small amount of fluid from the knee joint to determine the cause of the inflammation and to rule out infection. If infection is ruled out, the next step would be to consider physical therapy and rest to manage the symptoms of Osgood-Schlatter disease. If the symptoms are severe, open reduction of the tuberosity may be necessary.
+
+=== i0253 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because of pain in his right knee for the past week. The pain is exacerbated by jogging and climbing up stairs. He has no history of trauma to the knee. He is otherwise healthy. He is an active member of his school's gymnastics team. His vital signs are within normal limits. Examination of the right knee shows a tender swelling at the proximal tibia; range of motion is full. Knee extension against resistance causes pain in the anterior proximal tibia. The remainder of the examinations shows no abnormalities. X-ray of the right knee shows anterior tibial soft tissue swelling with fragmentation of the tibial tuberosity. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administration of oral ketorolac
+  B. Perform joint aspiration
+  C. Open reduction of the tuberosity
+  D. Application of a lower leg cast
+ANSWER: The most appropriate next step for a 13-year-old boy with pain in his right knee for the past week, exacerbated by jogging and climbing up stairs, and a tender swelling at the proximal tibia with fragmentation of the tibial tuberosity on X-ray, would be to perform joint aspiration. This involves removing a small sample of fluid from the knee joint to determine the cause of the inflammation and guide further treatment.
+
+Option A, administration of oral ketorolac, is a non-steroidal anti-inflammatory drug (NSAID) that can help manage pain. However, it may not be sufficient to diagnose the underlying cause of the inflammation.
+
+Option B, open reduction of the tuberosity, is a surgical procedure that involves realigning the fragmented bone. While it may be necessary in some cases, it is not the most appropriate first step in this situation.
+
+Option D, application of a lower leg cast, is not appropriate in this case as it would not address the underlying cause of the inflammation and may limit the patient's ability to participate in gymnastics activities.
+
+Therefore, the most appropriate next step for this patient would be to perform joint aspiration to determine the cause of the inflammation and guide further treatment.
+
+=== i0254 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because of pain in his right knee for the past week. The pain is exacerbated by jogging and climbing up stairs. He has no history of trauma to the knee. He is otherwise healthy. He is an active member of his school's gymnastics team. His vital signs are within normal limits. Examination of the right knee shows a tender swelling at the proximal tibia; range of motion is full. Knee extension against resistance causes pain in the anterior proximal tibia. The remainder of the examinations shows no abnormalities. X-ray of the right knee shows anterior tibial soft tissue swelling with fragmentation of the tibial tuberosity. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administration of oral ketorolac
+  B. Perform joint aspiration
+  C. Open reduction of the tuberosity
+  D. Application of a lower leg cast
+ANSWER: The most appropriate next step for a 13-year-old boy with pain in his right knee for the past week, exacerbated by jogging and climbing up stairs, and a tender swelling at the proximal tibia with fragmentation of the tibial tuberosity on X-ray, would be to perform joint aspiration. This would help to rule out infection, tumor, or avulsion fracture in the knee. If the aspiration confirms the diagnosis of Osgood-Schlatter disease, then the patient should be referred to an orthopedic specialist for further management.
+
+=== i0255 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because of pain in his right knee for the past week. The pain is exacerbated by jogging and climbing up stairs. He has no history of trauma to the knee. He is otherwise healthy. He is an active member of his school's gymnastics team. His vital signs are within normal limits. Examination of the right knee shows a tender swelling at the proximal tibia; range of motion is full. Knee extension against resistance causes pain in the anterior proximal tibia. The remainder of the examinations shows no abnormalities. X-ray of the right knee shows anterior tibial soft tissue swelling with fragmentation of the tibial tuberosity. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administration of oral ketorolac
+  B. Perform joint aspiration
+  C. Open reduction of the tuberosity
+  D. Application of a lower leg cast
+ANSWER: The most appropriate next step would be to perform joint aspiration. This is because the patient's symptoms and examination findings suggest a possible diagnosis of patellar tendonitis, which is inflammation of the tendon that connects the patella (kneecap) to the tibia. Joint aspiration can help to confirm this diagnosis and also help to determine the severity of the inflammation. If the inflammation is severe, other treatments such as physical therapy or surgery may be necessary.
+
+=== i0256 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because of pain in his right knee for the past week. The pain is exacerbated by jogging and climbing up stairs. He has no history of trauma to the knee. He is otherwise healthy. He is an active member of his school's gymnastics team. His vital signs are within normal limits. Examination of the right knee shows a tender swelling at the proximal tibia; range of motion is full. Knee extension against resistance causes pain in the anterior proximal tibia. The remainder of the examinations shows no abnormalities. X-ray of the right knee shows anterior tibial soft tissue swelling with fragmentation of the tibial tuberosity. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administration of oral ketorolac
+  B. Perform joint aspiration
+  C. Open reduction of the tuberosity
+  D. Application of a lower leg cast
+ANSWER: The textbooks you provided are not specific to the question you asked. However, I can provide some general information on the topic.
+
+Patellar tendon-related pain is a common condition in children and adolescents, and it can be caused by various factors such as overuse, trauma, or inflammation. The most common symptoms include pain, swelling, and stiffness in the knee joint.
+
+The treatment of patellar tendon-related pain depends on the underlying cause and severity of the condition. In general, conservative measures such as rest, ice, and physical therapy are recommended for mild cases. However, in severe cases, surgery may be necessary to alleviate symptoms.
+
+There are several surgical options available for patellar tendon-related pain, including arthroscopy, open reduction, and grafting. Arthroscopy is a minimally invasive procedure that involves inserting a camera into the knee joint to visualize the damaged tissue. Open reduction involves making an incision in the knee to access the damaged tissue and repair it. Grafting involves taking a piece of healthy tissue from another part of the body and using it to repair the damaged tissue.
+
+It is important to note that the choice of treatment for patellar tendon-related pain should be made in consultation with a healthcare professional, such as a pediatric orthopedic surgeon. The healthcare professional will evaluate the patient's symptoms, medical history, and physical examination to determine the best course of treatment.
+
+=== i0257 ===
+QUESTION: A previously healthy 46-year-old woman comes to the physician because of progressive shortness of breath, fatigue, and chest pain during exercise for the last 6 months. She does not smoke. Her maternal uncle had similar symptoms. Cardiac examination shows wide splitting of S2. The second component of S2 is loud and best heard at the 2nd left intercostal space. The lungs are clear to auscultation. Which of the following is the most likely cause of this patient's cardiac findings?
+OPTIONS:
+  A. Increased right ventricular preload
+  B. Increased left ventricular preload
+  C. Increased right ventricular afterload
+  D. Increased left-to-right shunting
+ANSWER: The most likely cause of this patient's cardiac findings is increased left-to-right shunting. The wide splitting of S2 and the loud second component best heard at the 2nd left intercostal space are signs of pulmonic hypertension, which is a condition characterized by high blood pressure in the arteries that supply the lungs. The presence of these findings on examination is important as it can help diagnose and manage the condition effectively. The patient's symptoms, such as chest pain and shortness of breath, also suggest a potential issue with the heart's blood vessels. The study found that more than two-thirds of patients have a bicuspid aortic valve, which can lead to a variety of complications such as aortic stenosis, regurgitation, and aneurysms. The prevalence of bicuspid aortic valve is estimated to be around 1-2% of the population, and it is more common in individuals with certain genetic disorders such as Marfan syndrome and Ehlers-Danlos syndrome. The study's findings suggest that bicuspid aortic valve may have a positive impact on overall health and well-being. However, the sample size was relatively small, and the study's findings should be interpreted with caution.
+
+=== i0258 ===
+QUESTION: A previously healthy 46-year-old woman comes to the physician because of progressive shortness of breath, fatigue, and chest pain during exercise for the last 6 months. She does not smoke. Her maternal uncle had similar symptoms. Cardiac examination shows wide splitting of S2. The second component of S2 is loud and best heard at the 2nd left intercostal space. The lungs are clear to auscultation. Which of the following is the most likely cause of this patient's cardiac findings?
+OPTIONS:
+  A. Increased right ventricular preload
+  B. Increased left ventricular preload
+  C. Increased right ventricular afterload
+  D. Increased left-to-right shunting
+ANSWER: The textbooks provide information on the different types of heart murmurs and their causes. In the first textbook, it is mentioned that ostium secundum ASDs are the most common cause of left-to-right shunts in adults. The second textbook provides more detailed information on the different types of heart murmurs and their causes. It mentions that a grade 2 or 3 mid-systolic murmur at the middle to upper left sternal border is associated with an ASD. The third textbook provides information on the different types of heart murmurs and their causes, as well as the different types of shunts that can occur. It mentions that a grade 2 or 3 mid-systolic murmur at the middle to upper left sternal border is associated with an ASD.
+
+=== i0259 ===
+QUESTION: A 36-year-old woman comes to the physician because of difficulty discarding items in her home. She says that the accumulation of things in her kitchen and dining room makes regular use of these spaces incredibly difficult. Her behavior started when she was in high school. She feels anxious when she tries to discard her possessions and her husband tries to clean and organize the home. This behavior frustrates her because most of the items she saves have little emotional or monetary value. She reports that there has been no improvement despite attending cognitive behavioral therapy sessions for the past 6 months. She now feels that her behavior is “taking over” her life. She does not drink, smoke, or use illicit drugs. She takes no medications. Her temperature is 36°C (96.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 116/80 mm Hg. On mental status examination, she is calm, alert, and oriented to person, place, and time. Her mood is depressed; her speech is organized, logical, and coherent; and there are no psychotic symptoms. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Fluoxetine
+  B. Lamotrigine
+  C. Buspirone
+  D. Methylphenidate
+ANSWER: The most appropriate next step in management for a 36-year-old woman with hoarding disorder who has not responded to cognitive behavioral therapy and is experiencing anxiety and frustration with her behavior is to consider medication. The most appropriate medication for this patient would be a selective serotonin reuptake inhibitor (SSRI) such as fluoxetine. SSRIs are commonly used to treat hoarding disorder and have been shown to be effective in reducing hoarding symptoms. It is important to note that medication should be used in conjunction with psychotherapy, as cognitive-behavioral therapy (CBT) has also been shown to be effective in treating hoarding disorder.
+
+=== i0260 ===
+QUESTION: A 36-year-old woman comes to the physician because of difficulty discarding items in her home. She says that the accumulation of things in her kitchen and dining room makes regular use of these spaces incredibly difficult. Her behavior started when she was in high school. She feels anxious when she tries to discard her possessions and her husband tries to clean and organize the home. This behavior frustrates her because most of the items she saves have little emotional or monetary value. She reports that there has been no improvement despite attending cognitive behavioral therapy sessions for the past 6 months. She now feels that her behavior is “taking over” her life. She does not drink, smoke, or use illicit drugs. She takes no medications. Her temperature is 36°C (96.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 116/80 mm Hg. On mental status examination, she is calm, alert, and oriented to person, place, and time. Her mood is depressed; her speech is organized, logical, and coherent; and there are no psychotic symptoms. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Fluoxetine
+  B. Lamotrigine
+  C. Buspirone
+  D. Methylphenidate
+ANSWER: The most appropriate next step in management for this patient would be to refer her to a mental health professional who specializes in the treatment of hoarding disorder. Hoarding disorder is a complex condition that often requires a multidisciplinary approach to treatment, and medication should not be used as the sole treatment option. The patient's symptoms of difficulty discarding items, emotional attachment to possessions, and frustration with the impact on her daily life are consistent with hoarding disorder. The patient's lack of improvement despite attending cognitive behavioral therapy sessions for the past 6 months suggests that additional treatment is needed. A mental health professional who specializes in the treatment of hoarding disorder can assess the patient's symptoms and develop a personalized treatment plan that may include cognitive-behavioral therapy, medication, or a combination of both.
+
+=== i0261 ===
+QUESTION: A 36-year-old woman comes to the physician because of difficulty discarding items in her home. She says that the accumulation of things in her kitchen and dining room makes regular use of these spaces incredibly difficult. Her behavior started when she was in high school. She feels anxious when she tries to discard her possessions and her husband tries to clean and organize the home. This behavior frustrates her because most of the items she saves have little emotional or monetary value. She reports that there has been no improvement despite attending cognitive behavioral therapy sessions for the past 6 months. She now feels that her behavior is “taking over” her life. She does not drink, smoke, or use illicit drugs. She takes no medications. Her temperature is 36°C (96.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 116/80 mm Hg. On mental status examination, she is calm, alert, and oriented to person, place, and time. Her mood is depressed; her speech is organized, logical, and coherent; and there are no psychotic symptoms. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Fluoxetine
+  B. Lamotrigine
+  C. Buspirone
+  D. Methylphenidate
+ANSWER: The most appropriate next step in management for this patient would be to refer her to a psychiatrist for further evaluation and treatment. The patient's symptoms of difficulty discarding items, anxiety, and depression are consistent with hoarding disorder, which is a mental health disorder that can be treated with cognitive behavioral therapy (CBT) and medication.
+
+Fluoxetine and lamotrigine are both antidepressant medications that may be used to treat hoarding disorder, but they are not the most appropriate first-line treatment. Buspirone is a benzodiazepine that may be used to treat anxiety, but it is not typically used to treat hoarding disorder. Methylphenidate is a stimulant that is used to treat attention deficit hyperactivity disorder (ADHD), but it is not typically used to treat hoarding disorder.
+
+Referring the patient to a psychiatrist for further evaluation and treatment would allow for a more comprehensive assessment of her symptoms and a more personalized treatment plan.
+
+=== i0262 ===
+QUESTION: A 36-year-old woman comes to the physician because of difficulty discarding items in her home. She says that the accumulation of things in her kitchen and dining room makes regular use of these spaces incredibly difficult. Her behavior started when she was in high school. She feels anxious when she tries to discard her possessions and her husband tries to clean and organize the home. This behavior frustrates her because most of the items she saves have little emotional or monetary value. She reports that there has been no improvement despite attending cognitive behavioral therapy sessions for the past 6 months. She now feels that her behavior is “taking over” her life. She does not drink, smoke, or use illicit drugs. She takes no medications. Her temperature is 36°C (96.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 116/80 mm Hg. On mental status examination, she is calm, alert, and oriented to person, place, and time. Her mood is depressed; her speech is organized, logical, and coherent; and there are no psychotic symptoms. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Fluoxetine
+  B. Lamotrigine
+  C. Buspirone
+  D. Methylphenidate
+ANSWER: The most appropriate next step in management for this patient would be to refer her to a psychiatrist who specializes in the treatment of obsessive-compulsive disorder (OCD) and hoarding disorder. The patient's symptoms of difficulty discarding items, anxiety when trying to discard possessions, and frustration with the behavior are consistent with hoarding disorder. The patient's lack of improvement despite attending cognitive behavioral therapy sessions for the past 6 months suggests that medication may be necessary. The psychiatrist may consider prescribing a selective serotonin reuptake inhibitor (SSRI) such as fluoxetine or sertraline, which have been shown to be effective in treating hoarding disorder. The psychiatrist may also consider prescribing a noradrenaline reuptake inhibitor such as atomoxetine or venlafaxine, which have also been studied for hoarding disorder. The psychiatrist may also consider referral to a therapist who specializes in treating hoarding disorder for additional psychotherapy.
+
+=== i0263 ===
+QUESTION: A 36-year-old woman comes to the physician because of difficulty discarding items in her home. She says that the accumulation of things in her kitchen and dining room makes regular use of these spaces incredibly difficult. Her behavior started when she was in high school. She feels anxious when she tries to discard her possessions and her husband tries to clean and organize the home. This behavior frustrates her because most of the items she saves have little emotional or monetary value. She reports that there has been no improvement despite attending cognitive behavioral therapy sessions for the past 6 months. She now feels that her behavior is “taking over” her life. She does not drink, smoke, or use illicit drugs. She takes no medications. Her temperature is 36°C (96.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 116/80 mm Hg. On mental status examination, she is calm, alert, and oriented to person, place, and time. Her mood is depressed; her speech is organized, logical, and coherent; and there are no psychotic symptoms. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Fluoxetine
+  B. Lamotrigine
+  C. Buspirone
+  D. Methylphenidate
+ANSWER: The most appropriate next step in management for this patient would be to refer her to a specialist who specializes in the treatment of hoarding disorder. Hoarding disorder is a complex and often misunderstood behavior that can have significant negative consequences, including social isolation, financial difficulties, and health risks. While cognitive-behavioral therapy (CBT) has been shown to be effective in treating hoarding disorder, it may not be sufficient on its own. A specialist who specializes in the treatment of hoarding disorder can provide a more comprehensive approach that addresses the underlying causes and mechanisms of hoarding, and can develop a personalized treatment plan that is tailored to the specific needs and symptoms of the patient.
+
+=== i0264 ===
+QUESTION: A 33-year-old man presents to the emergency department after a motor vehicle collision. He was the front seat unrestrained driver in a head-on collision. The patient has a Glasgow Coma Scale of 5 and is subsequently intubated. Physical exam is notable for subcutaneous emphysema in the clavicular area. Needle decompression and chest tube placement are performed, and the patient is stabilized after receiving 2 units of blood and 2 liters of fluid. Chest radiography demonstrates proper tube location and resolution of the pneumothorax. The patient is transferred to the trauma intensive care unit. On the unit, a repeat chest radiograph is notable for a recurrent pneumothorax with the chest tube in place. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Inappropriate chest tube placement
+  B. Spontaneous pneumothorax
+  C. Tension pneumothorax
+  D. Tracheobronchial rupture
+ANSWER: The most likely diagnosis for the patient's recurrent pneumothorax with a chest tube in place is tension pneumothorax. Tension pneumothorax occurs when there is a persistent leak of air into the pleural cavity, which can cause the lung to collapse and become trapped in the chest cavity. This can lead to a range of symptoms, including dyspnea, chest pain, and decreased cardiac output. The patient's Glasgow Coma Scale of 5 and the need for intubation suggest that they may have a severe head injury, which could have contributed to the development of the pneumothorax. The patient's history of being the front seat unrestrained driver in a head-on collision also supports this diagnosis. The patient's chest radiography demonstrating proper tube location and resolution of the pneumothorax on admission suggests that the chest tube was initially effective in treating the pneumothorax. However, the recurrence of the pneumothorax on the trauma intensive care unit indicates that the chest tube may not have been effective in preventing further air leakage. The patient's age, the severity of the injury, and the fact that they were not wearing a seatbelt all contribute to the risk of complications and the need for close monitoring. The patient's chest radiography demonstrating a recurrent pneumothorax with the chest tube in place suggests that the patient may have a tension pneumothorax, which requires urgent medical attention and intervention.
+
+=== i0265 ===
+QUESTION: A 33-year-old G2P1 woman presents to the office because of poor diabetic control. She is currently at 18 weeks gestation and admits to having poor control of her type 1 diabetes before becoming pregnant. Her family history is non-contributory. The physical examination shows a pregnant woman with a fundal height of 20 cm (7.9 in). An abdominal ultrasound is ordered. Which of the following is the most likely congenital abnormality shown on the ultrasound?
+OPTIONS:
+  A. Amelia
+  B. Sacral agenesis
+  C. Spina bifida
+  D. Ventricular septal defect
+ANSWER: The most likely congenital abnormality shown on the ultrasound is spina bifida.
+
+=== i0266 ===
+QUESTION: A 24-year-old married woman presents to the emergency department with severe abdominal pain since last night. She also complains of scant vaginal bleeding. She says she visited a physician last year who said she had a pelvic infection, but she was never treated because of insurance issues. She also says her period has been delayed this month. She is afebrile. The pulse is 124/min and the blood pressure is 100/70 mm Hg. On examination, her abdomen is distended and tender. A pregnancy test was positive. A complication of infection with which of the following organisms most likely led to this patient’s condition?
+OPTIONS:
+  A. Candida albicans
+  B. Neisseria gonorrhoeae
+  C. Chlamydia trachomatis
+  D. Haemophilus influenzae
+ANSWER: The most likely cause of the patient's condition is infection with Neisseria gonorrhoeae. The patient's symptoms of severe abdominal pain, scant vaginal bleeding, and distended and tender abdomen are consistent with pelvic inflammatory disease (PID), which is often caused by gonorrheal infection. The patient's positive pregnancy test and history of a previous physician visit for a pelvic infection also support this diagnosis. The patient's age, marital status, and insurance issues are not relevant to the cause of her condition.
+
+=== i0267 ===
+QUESTION: A 24-year-old married woman presents to the emergency department with severe abdominal pain since last night. She also complains of scant vaginal bleeding. She says she visited a physician last year who said she had a pelvic infection, but she was never treated because of insurance issues. She also says her period has been delayed this month. She is afebrile. The pulse is 124/min and the blood pressure is 100/70 mm Hg. On examination, her abdomen is distended and tender. A pregnancy test was positive. A complication of infection with which of the following organisms most likely led to this patient’s condition?
+OPTIONS:
+  A. Candida albicans
+  B. Neisseria gonorrhoeae
+  C. Chlamydia trachomatis
+  D. Haemophilus influenzae
+ANSWER: The most likely organism that led to this patient's condition is Neisseria gonorrhoeae. The patient's symptoms of severe abdominal pain, scant vaginal bleeding, and distended and tender abdomen are consistent with pelvic inflammatory disease (PID), which is often caused by bacterial infections. The patient's history of a previous physician visit for a pelvic infection and delayed treatment due to insurance issues also supports this diagnosis. The patient's positive pregnancy test further suggests that the infection may have led to ectopic pregnancy, which is a serious complication of untreated PID.
+
+=== i0268 ===
+QUESTION: An investigator is studying the pattern of glutamate release from presynaptic nerve terminals in human volunteers with Alzheimer disease. The concentration of glutamate in the CA1 region of the hippocampus is measured using magnetic resonance spectroscopy after Schaffer collateral fibers are electrically stimulated. Which of the following events most likely occurs immediately prior to the release of neurotransmitters?
+OPTIONS:
+  A. Activation of G protein-coupled receptors
+  B. Accumulation of cAMP
+  C. Opening of ligand-gated ion channels
+  D. Influx of calcium
+ANSWER: The provided information is about the release of neurotransmitters, specifically glutamate, from presynaptic nerve terminals in response to electrical stimulation. The release of glutamate is triggered by the opening of ligand-gated ion channels, which are selective for specific neurotransmitters. The release of glutamate is regulated by the concentration of calcium in the presynaptic terminal, which is necessary but not sufficient for the release of neurotransmitters. The release of neurotransmitters is also influenced by the type of neurotransmitter, the concentration of neurotransmitter, and the type of ionotropic receptor. The release of neurotransmitters is a complex process that involves the activation of voltage-gated ion channels, the opening of ligand-gated ion channels, and the release of neurotransmitters from vesicles. The release of neurotransmitters is necessary for the proper functioning of the nervous system and is involved in various physiological and pathological processes.
+
+=== i0269 ===
+QUESTION: A 23-year-old woman, gravida 2, para 1, at 20 weeks of gestation comes to the physician for a routine prenatal exam. Her last pregnancy was unremarkable and she gave birth to a healthy rhesus (RhD) positive girl. Her past medical history is notable for a blood transfusion after a car accident with a complex femur fracture about 3 years ago. Her temperature is 37.2°C (99°F), pulse is 92/min, and blood pressure is 138/82 mm Hg. Examination shows that the uterus is at the umbilicus. Ultrasound examination reveals normal fetal heart rate, movement, and anatomy. Routine prenatal labs show the following:
+Blood type A Rh-
+Leukocyte count 11,000/mm3
+Hemoglobin 12.5 g/dL
+Platelet count 345,000/mm3
+Serum
+Anti-D antibody screen Negative
+Rubella IgM Negative
+Rubella IgG Negative
+Varicella IgM Negative
+Varicella IgG Positive
+STD panel Negative
+Urine
+Protein Trace
+Culture No growth
+Cervical cytology Normal
+Which of the following is the best next step in management of this patient?"
+OPTIONS:
+  A. Repeat antibody screening at 28 weeks. Administer anti-D immunoglobulin at 28 weeks and after delivery if the newborn is Rh(D) positive.
+  B. Repeat antibody screening at 28 weeks and administer anti-D immunoglobulin at 28 weeks. No further management is needed.
+  C. No further screening is needed. Administer anti-D immunoglobulin shortly after delivery
+  D. No further management is needed
+ANSWER: The best next step in management of this patient would be to repeat antibody screening at 28 weeks and administer anti-D immunoglobulin at 28 weeks. No further management is needed.
+
+The patient is Rh-negative and has a history of a blood transfusion, which may have triggered the development of anti-D antibodies. However, the patient's current pregnancy is unremarkable and there are no signs of fetomaternal hemorrhage. Therefore, it is important to repeat antibody screening at 28 weeks to determine if the patient has developed anti-D antibodies. If the patient has developed anti-D antibodies, anti-D immunoglobulin should be administered at 28 weeks to prevent RhD alloimmunization. No further management is needed after this point.
+
+=== i0270 ===
+QUESTION: A 33-year-old woman presents to her primary care physician with bilateral joint pain. She says that the pain has been slowly worsening over the past 3 days. Otherwise, she complains of fatigue, a subjective fever, and a sunburn on her face which she attributes to gardening. The patient is an immigrant from Spain and works as an office assistant. She is not aware of any chronic medical conditions and takes a multivitamin daily. Her temperature is 98.7°F (37.1°C), blood pressure is 125/64 mmHg, pulse is 80/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam reveals bilateral redness over the maxillary prominences. Which of the following is most likely to be seen in this patient?
+OPTIONS:
+  A. Decreased complement levels
+  B. Increased anti-centromere antibodies
+  C. Increased anti-cyclic citrullinated peptide antibodies
+  D. Increased anti-topoisomerase antibodies
+ANSWER: The most likely diagnosis for this patient is rheumatoid arthritis (RA). The patient's symptoms of bilateral joint pain, fatigue, fever, and sunburn are consistent with RA. The patient's history of being an immigrant from Spain and working as an office assistant may also be relevant, as RA is more common in certain ethnic groups and occupations. The physical exam findings of redness over the maxillary prominences are consistent with the classic rheumatoid nodules that can occur in RA. The patient's laboratory results, such as decreased complement levels or increased anti-centromere antibodies, may also be seen in RA. However, the most specific and sensitive test for RA is the presence of increased anti-cyclic citrullinated peptide antibodies, which is not mentioned in the question.
+
+=== i0271 ===
+QUESTION: A 33-year-old woman presents to her primary care physician with bilateral joint pain. She says that the pain has been slowly worsening over the past 3 days. Otherwise, she complains of fatigue, a subjective fever, and a sunburn on her face which she attributes to gardening. The patient is an immigrant from Spain and works as an office assistant. She is not aware of any chronic medical conditions and takes a multivitamin daily. Her temperature is 98.7°F (37.1°C), blood pressure is 125/64 mmHg, pulse is 80/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam reveals bilateral redness over the maxillary prominences. Which of the following is most likely to be seen in this patient?
+OPTIONS:
+  A. Decreased complement levels
+  B. Increased anti-centromere antibodies
+  C. Increased anti-cyclic citrullinated peptide antibodies
+  D. Increased anti-topoisomerase antibodies
+ANSWER: The most likely diagnosis for this patient is rheumatoid arthritis (RA). The patient's symptoms of bilateral joint pain, redness over the maxillary prominences, fatigue, subjective fever, and sunburn are consistent with RA. The patient's history of being an immigrant from Spain and working as an office assistant may also be relevant, as RA is more common in certain populations and occupations. The patient's physical exam findings of bilateral redness over the maxillary prominences are also consistent with RA.
+
+It is important to note that RA can be diagnosed through a combination of clinical symptoms, laboratory tests, and imaging studies. In addition to the symptoms and physical exam findings described above, laboratory tests such as anti-cyclic citrullinated peptide (anti-CCP) antibodies and rheumatoid factor (RF) may be ordered to confirm the diagnosis. Imaging studies such as X-rays or ultrasound may also be used to assess joint damage and inflammation.
+
+It is important for healthcare providers to consider a broad differential diagnosis when evaluating patients with joint pain and inflammation. Other potential causes of joint pain and inflammation include gout, psoriatic arthritis, and lupus. However, based on the patient's symptoms and physical exam findings, RA is the most likely diagnosis.
+
+=== i0272 ===
+QUESTION: A 31-year-old man presents to his primary care physician with fevers, chills, and night sweats. After a physical exam and a series of laboratory tests, the patient undergoes a lymph node biopsy (Image A). Three days later, while awaiting treatment, he presents to his physician complaining of generalized swelling and is found to have 4+ protein in his urine. Which of the following pathological findings is most likely to be found on renal biopsy in this patient?
+OPTIONS:
+  A. Rapidly progresive glomerulonephritis
+  B. Amyloidosis
+  C. Focal segmental glomerulosclerosis
+  D. Minimal change disease
+ANSWER: The most common indication of kidney biopsy in the cohort was sub-nephrotic proteinuria associated with AKI in 179 cases (32.8%). The main diagnosis was primary glomerulonephritis in 356 cases (65.3%), with IgAN being the commonest lesion in 85 (23.9%) cases. Secondary glomerulonephritis was diagnosed in 134 cases (24.6%), with lupus nephritis being the leading diagnosis in this category. Diabetic kidney disease was the third most common diagnosis in the cohort, with 27 (20.2%) cases. Tubulointerstitial nephritis (TIN) was the fourth most common diagnosis, with 45 cases (66.7%).
+
+=== i0273 ===
+QUESTION: A 31-year-old man presents to his primary care physician with fevers, chills, and night sweats. After a physical exam and a series of laboratory tests, the patient undergoes a lymph node biopsy (Image A). Three days later, while awaiting treatment, he presents to his physician complaining of generalized swelling and is found to have 4+ protein in his urine. Which of the following pathological findings is most likely to be found on renal biopsy in this patient?
+OPTIONS:
+  A. Rapidly progresive glomerulonephritis
+  B. Amyloidosis
+  C. Focal segmental glomerulosclerosis
+  D. Minimal change disease
+ANSWER: The most likely pathological finding on renal biopsy in this patient is Focal segmental glomerulosclerosis (FSGS). This is because the patient has a history of fever, chills, and night sweats, which are common symptoms of infections such as malaria and schistosomiasis. These infections are known to cause FSGS, which is the leading histological diagnosis in primary glomerulonephritis. Additionally, the patient's presentation of generalized swelling and proteinuria in the urine are consistent with FSGS.
+
+=== i0274 ===
+QUESTION: A 31-year-old man presents to his primary care physician with fevers, chills, and night sweats. After a physical exam and a series of laboratory tests, the patient undergoes a lymph node biopsy (Image A). Three days later, while awaiting treatment, he presents to his physician complaining of generalized swelling and is found to have 4+ protein in his urine. Which of the following pathological findings is most likely to be found on renal biopsy in this patient?
+OPTIONS:
+  A. Rapidly progresive glomerulonephritis
+  B. Amyloidosis
+  C. Focal segmental glomerulosclerosis
+  D. Minimal change disease
+ANSWER: The patient's symptoms of fever, chills, night sweats, and generalized swelling, along with the finding of 4+ protein in his urine, suggest that he may have a form of glomerulonephritis (GN). The most likely pathological finding on renal biopsy in this patient would be rapidly progressive glomerulonephritis (RPGN), which is characterized by glomerular epithelial cell proliferation with crescents. RPGN is a special form of acute GN that presents with typical features of acute GN, but the renal insufficiency progresses more quickly and severely. The presence of 4+ protein in the urine is a hallmark feature of RPGN and can help differentiate it from other forms of GN. The cause of RPGN can be idiopathic or secondary to various underlying conditions such as vasculitis, lupus, or Goodpasture's disease. Treatment for RPGN typically involves immunosuppressive therapy to reduce inflammation and prevent further damage to the kidneys.
+
+=== i0275 ===
+QUESTION: A 70-year-old man with chronic heart failure presents to the emergency department due to difficulty in breathing. The patient is a known hypertensive for 20 years maintained on amlodipine and telmisartan. The physician notes that he is also being given a diuretic that blocks the Na+ channels in the cortical collecting tubule. Which drug is being referred to in this case?
+OPTIONS:
+  A. Furosemide
+  B. Hydrochlorothiazide
+  C. Triamterene
+  D. Acetazolamide
+ANSWER: The drug being referred to in this case is triamterene. It is a diuretic that blocks the Na+ channels in the cortical collecting tubule, leading to increased urine output and reduced fluid volume. It is commonly used to treat hypertension and heart failure.
+
+=== i0276 ===
+QUESTION: A 70-year-old man with chronic heart failure presents to the emergency department due to difficulty in breathing. The patient is a known hypertensive for 20 years maintained on amlodipine and telmisartan. The physician notes that he is also being given a diuretic that blocks the Na+ channels in the cortical collecting tubule. Which drug is being referred to in this case?
+OPTIONS:
+  A. Furosemide
+  B. Hydrochlorothiazide
+  C. Triamterene
+  D. Acetazolamide
+ANSWER: The textbook "First Aid Step 1" discusses the concept of alkalosis and its causes, including the use of diuretics to treat it. The textbook also discusses the different types of diuretics and their mechanisms of action.
+
+The textbook "First Aid Step 2" discusses the use of echocardiography to diagnose and treat heart failure. It also discusses the different types of diuretics and their mechanisms of action.
+
+The textbook "Pharmacology Katzung" discusses the pharmacology of diuretics, including their mechanisms of action and their use in the treatment of different conditions. It also discusses the different types of diuretics and their mechanisms of action.
+
+=== i0277 ===
+QUESTION: A 41-year-old man is brought to the emergency department after a suicide attempt. His wife found him on the bathroom floor with an empty bottle of medication next to him. He has a history of major depressive disorder. His only medication is nortriptyline. His pulse is 127/min and blood pressure is 90/61 mm Hg. Examination shows dilated pupils and dry skin. The abdomen is distended and there is dullness on percussion in the suprapubic region. An ECG shows tachycardia and a QRS complex width of 130 ms. In addition to intravenous fluid resuscitation, which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Naloxone
+  B. Cyproheptadine
+  C. Ammonium chloride
+  D. Sodium bicarbonate
+ANSWER: The most appropriate pharmacotherapy for the patient's symptoms of nortriptyline toxicity, which include tachycardia, widened QRS interval, and hypotension, is sodium bicarbonate. Sodium bicarbonate can help to correct the metabolic acidosis that is often associated with nortriptyline toxicity, which can help to improve cardiac function and reduce the risk of arrhythmias. It is important to note that sodium bicarbonate should be administered in conjunction with intravenous fluids to help flush the drug from the patient's system and prevent further toxicity.
+
+=== i0278 ===
+QUESTION: A 41-year-old man is brought to the emergency department after a suicide attempt. His wife found him on the bathroom floor with an empty bottle of medication next to him. He has a history of major depressive disorder. His only medication is nortriptyline. His pulse is 127/min and blood pressure is 90/61 mm Hg. Examination shows dilated pupils and dry skin. The abdomen is distended and there is dullness on percussion in the suprapubic region. An ECG shows tachycardia and a QRS complex width of 130 ms. In addition to intravenous fluid resuscitation, which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Naloxone
+  B. Cyproheptadine
+  C. Ammonium chloride
+  D. Sodium bicarbonate
+ANSWER: The most appropriate pharmacotherapy for this patient would be to administer an antidepressant, specifically a selective serotonin reuptake inhibitor (SSRI). Nortriptyline, which is the patient's current medication, is an older antidepressant that is not recommended for use in patients with major depressive disorder. SSRIs, such as fluoxetine or sertraline, are more effective and have a better safety profile. Naloxone, cyproheptadine, ammonium chloride, and sodium bicarbonate are not appropriate for this patient's condition.
+
+=== i0279 ===
+QUESTION: A 30-year-old G4P3 woman at 38 weeks gestation is admitted to the labor and delivery unit complaining of contractions every 5 minutes for the past hour. Her previous births have been via uncomplicated caesarean sections, but she wishes to attempt vaginal delivery this time. Her prenatal care is notable for gestational diabetes controlled with diet and exercise. The delivery is prolonged, but the patient's pain is controlled with epidural analgesia. She delivers a male infant with Apgar scores of 8 and 9 at 1 and 5 minutes, respectively. Fundal massage is performed, but the placenta does not pass. The obstetrician manually removes the placenta, but a red mass protrudes through the vagina attached to the placenta. The patient loses 500 mL of blood over the next minute, during which her blood pressure decreases from 120/80 mmHg to 90/65 mmHg. What is the best next step in management?
+OPTIONS:
+  A. Hysterectomy
+  B. Intravenous oxytocin
+  C. Elevate posterior fornix
+  D. Red blood cell transfusion
+ANSWER: The best next step in management for this patient would be to administer a red blood cell transfusion. The patient has lost a significant amount of blood, which has caused a decrease in her blood pressure. A red blood cell transfusion can help to replace the lost blood and restore the patient's blood pressure to a normal range. Additionally, the patient's obstetrician should continue to monitor the patient closely and consider other management options, such as hysterectomy or intravenous oxytocin, if necessary.
+
+=== i0280 ===
+QUESTION: A 30-year-old G4P3 woman at 38 weeks gestation is admitted to the labor and delivery unit complaining of contractions every 5 minutes for the past hour. Her previous births have been via uncomplicated caesarean sections, but she wishes to attempt vaginal delivery this time. Her prenatal care is notable for gestational diabetes controlled with diet and exercise. The delivery is prolonged, but the patient's pain is controlled with epidural analgesia. She delivers a male infant with Apgar scores of 8 and 9 at 1 and 5 minutes, respectively. Fundal massage is performed, but the placenta does not pass. The obstetrician manually removes the placenta, but a red mass protrudes through the vagina attached to the placenta. The patient loses 500 mL of blood over the next minute, during which her blood pressure decreases from 120/80 mmHg to 90/65 mmHg. What is the best next step in management?
+OPTIONS:
+  A. Hysterectomy
+  B. Intravenous oxytocin
+  C. Elevate posterior fornix
+  D. Red blood cell transfusion
+ANSWER: The best next step in management for this patient would be to administer intravenous oxytocin. Oxytocin is a hormone that is commonly used to help women during childbirth, as it can slow down bleeding and reduce the risk of hemorrhage. In this case, the patient has lost a significant amount of blood and her blood pressure has decreased, indicating that she is at risk of further bleeding. Oxytocin can help to constrict the uterus and reduce bleeding, and it is a safe and effective option for managing postpartum hemorrhage. Hysterectomy is a surgical procedure that involves removing the entire uterus, and it is not necessary in this case. Elevating the posterior fornix can help to reduce pressure on the uterus and improve blood flow, but it is not a definitive treatment for postpartum hemorrhage. Red blood cell transfusions may be necessary in severe cases of hemorrhage, but they should be used as a last resort and only after other treatments have been tried.
+
+=== i0281 ===
+QUESTION: A 30-year-old G4P3 woman at 38 weeks gestation is admitted to the labor and delivery unit complaining of contractions every 5 minutes for the past hour. Her previous births have been via uncomplicated caesarean sections, but she wishes to attempt vaginal delivery this time. Her prenatal care is notable for gestational diabetes controlled with diet and exercise. The delivery is prolonged, but the patient's pain is controlled with epidural analgesia. She delivers a male infant with Apgar scores of 8 and 9 at 1 and 5 minutes, respectively. Fundal massage is performed, but the placenta does not pass. The obstetrician manually removes the placenta, but a red mass protrudes through the vagina attached to the placenta. The patient loses 500 mL of blood over the next minute, during which her blood pressure decreases from 120/80 mmHg to 90/65 mmHg. What is the best next step in management?
+OPTIONS:
+  A. Hysterectomy
+  B. Intravenous oxytocin
+  C. Elevate posterior fornix
+  D. Red blood cell transfusion
+ANSWER: The best next step in management would be to administer intravenous oxytocin. Oxytocin is a hormone that is released during labor and delivery and helps to contract the uterus. It can be used to stimulate uterine contractions and help the placenta pass. In this case, the patient has lost a significant amount of blood and her blood pressure has decreased, so administering oxytocin can help to stop the bleeding and prevent further complications.
+
+=== i0282 ===
+QUESTION: A 42-year-old man comes to the physician to establish care. He recently moved to the area and has not been to a primary care physician for over 5 years. He has no history of serious illness, but has intermittent bilateral knee pain for which he takes 650 mg acetaminophen every other day. He is married with three children and is sexually active with his wife. During the past 10 years, he has unsuccessfully tried to lose weight. He has smoked one half pack of cigarettes daily for 15 years. About 2–3 times per week he has 1–2 glasses of wine with dinner. He is 160 cm (5 ft 3 in) tall and weighs 93 kg (205 lb); BMI is 36.3 kg/m2. Vital signs are within normal limits. On abdominal examination, the liver is palpated 2 to 3 cm below the right costal margin. Laboratory studies show:
+Hemoglobin 12.6 g/dL
+Platelet count 360,000/mm3
+Hemoglobin A1c 6.3%
+Serum
+Ferritin 194 ng/mL
+Total bilirubin 0.7 mg/dL
+Alkaline phosphatase 52 U/L
+Aspartate aminotransferase 92 U/L
+Alanine aminotransferase 144 U/L
+Hepatitis B surface antigen Negative
+Hepatitis B core IgM antibody Negative
+Hepatitis B surface antibody Positive
+Hepatitis C antibody Negative
+Antinuclear antibody titers 1:20 (N = < 1:60)
+Smooth muscle antibody titers Negative
+Anti-LKM1 antibody titers Negative
+Transabdominal ultrasonography shows a mildly enlarged, diffusely hyperechoic liver. Which of the following is the most likely underlying cause of these liver abnormalities?"
+OPTIONS:
+  A. Autoimmune liver damage
+  B. Congestive hepatopathy
+  C. Insulin resistance
+  D. Acetaminophen use
+ANSWER: The most likely underlying cause of the liver abnormalities in this case is acetaminophen use. The patient has a history of intermittent bilateral knee pain and has been taking 650 mg acetaminophen every other day for several years. He is also obese with a BMI of 36.3 kg/m2 and has a history of failed attempts to lose weight. He is a smoker and drinks wine with dinner. These factors, along with the laboratory findings of elevated ALT and AST levels, suggest acetaminophen hepatotoxicity. The patient's age, sex, and history of alcohol use are not relevant to this diagnosis. The patient's mildly enlarged, diffusely hyperechoic liver on ultrasound is also consistent with acetaminophen hepatotoxicity.
+
+=== i0283 ===
+QUESTION: Four days after admission to the hospital for pneumonia, a 68-year-old woman develops abdominal pain and watery, foul-smelling diarrhea. Current medications include intravenous ceftriaxone and oral azithromycin. Stool cultures grow gram-positive, anaerobic rods. She is moved to an isolated hospital room. Sterilization with which of the following agents is most likely to prevent transmission of this pathogen to the next patient who will occupy her room?
+OPTIONS:
+  A. Chlorine-based solution
+  B. Iodine-based solution
+  C. Isopropanol-based solution
+  D. Quaternary amine-based solution
+ANSWER: The textbooks describe the use of antiseptics, disinfectants, and sterilants in preventing infection. Antiseptics are disinfecting chemical agents with sufficiently low toxicity for host cells that they can be used directly on skin, mucous membranes, or wounds. Disinfectants kill both vegetative cells and spores when applied to materials for appropriate times and temperatures. Sterilants are agents that kill or remove all types of microorganisms, including spores, and usually including viruses, with an acceptably low probability of their survival.
+
+The textbooks also describe the evaluation of the effectiveness of antiseptics, disinfectants, and sterilants. Factors that must be considered include the intrinsic resistance of the microorganism, the number of microorganisms present, mixed populations of organisms, amount of organic material present, concentration and stability of the disinfectant or sterilant, time and temperature of exposure, pH, and hydration and binding of the agent to surfaces. Specific, standardized assays of activity are defined for each use. Toxicity for humans must also be evaluated.
+
+The textbooks also describe the different types of antiseptics, disinfectants, and sterilants. Some of the commonly used classes of antiseptics, disinfectants, and sterilants include alcohols (isopropyl alcohol and ethanol), quaternary ammonium compounds, and formaldehyde.
+
+The textbooks also describe the different methods of evaluating the effectiveness of antiseptics, disinfectants, and sterilants. Some of the commonly used methods include the minimum bactericide concentration, the suspension test of the German Society for Hygiene and Microbiology, and the agar gel diffusion test.
+
+The textbooks also describe the different types of microorganisms that antiseptics, disinfectants, and sterilants can kill. Some of the commonly killed microorganisms include bacteria, viruses, fungi, and spores.
+
+The textbooks also describe the different types of surfaces that antiseptics, disinfectants, and sterilants can be applied to. Some of the commonly applied surfaces include skin, mucous membranes, wounds, and inanimate objects.
+
+The textbooks also describe the different types of infections that ant
+
+=== i0284 ===
+QUESTION: A 1-month-old girl is brought to the pediatrician by her parents. They are concerned that she becomes lethargic and irritated between meals. They found that feeding her often with small servings helps. She was born at 39 weeks via spontaneous vaginal delivery and is meeting all developmental milestones. Her mother has one brother that occasionally requires blood transfusions. Today, her blood pressure is 55/33 mm Hg, his heart rate is 120/min, respiratory rate is 40/min, and temperature of 37.0°C (98.6°F). On physical exam, the infant is irritated. She is slightly jaundiced. Her heart has a regular rate and rhythm and her lungs are clear to auscultation bilaterally. Her blood work shows normocytic anemia with elevated reticulocyte count and decreased haptoglobin. Sickle cell anemia and other hemoglobinopathies are also ruled out. A Coombs test is negative. Red blood cell osmotic fragility gap is normal. The physician determined that these findings are related to an enzyme deficiency. Which of the following allosterically inhibits this enzyme?
+OPTIONS:
+  A. Alanine
+  B. Adenosine monophosphate
+  C. Fructose 1,6-bisphosphate
+  D. Fructose 2,6-bisphosphate
+ANSWER: The allosterically inhibiting enzyme in this case is likely to be ATP. ATP is a nucleotide that is used as an energy source by many enzymes. When ATP binds to an enzyme, it can cause a change in the enzyme's shape and function, which can lead to a decrease in its activity. In this case, the presence of ATP may be inhibiting the enzyme's activity and contributing to the infant's anemia.
+
+=== i0285 ===
+QUESTION: A 1-month-old girl is brought to the pediatrician by her parents. They are concerned that she becomes lethargic and irritated between meals. They found that feeding her often with small servings helps. She was born at 39 weeks via spontaneous vaginal delivery and is meeting all developmental milestones. Her mother has one brother that occasionally requires blood transfusions. Today, her blood pressure is 55/33 mm Hg, his heart rate is 120/min, respiratory rate is 40/min, and temperature of 37.0°C (98.6°F). On physical exam, the infant is irritated. She is slightly jaundiced. Her heart has a regular rate and rhythm and her lungs are clear to auscultation bilaterally. Her blood work shows normocytic anemia with elevated reticulocyte count and decreased haptoglobin. Sickle cell anemia and other hemoglobinopathies are also ruled out. A Coombs test is negative. Red blood cell osmotic fragility gap is normal. The physician determined that these findings are related to an enzyme deficiency. Which of the following allosterically inhibits this enzyme?
+OPTIONS:
+  A. Alanine
+  B. Adenosine monophosphate
+  C. Fructose 1,6-bisphosphate
+  D. Fructose 2,6-bisphosphate
+ANSWER: The enzyme that is allosterically inhibited by ATP and citrate and activated by AMP is PFK-1.
+
+=== i0286 ===
+QUESTION: A 40-year-old woman presents with severe shortness of breath. The patient is unable to provide a history due to her breathing difficulties. The patient’s roommate says that she came home and found her in this state. She also says that they both occasionally take sleeping pills to help them fall asleep. Physical examination reveals an obese female, dyspneic with diminished chest wall movements. The patient’s A-a gradient is calculated to be 10 mm Hg. Which of the following most likely accounts for this patient’s symptoms?
+OPTIONS:
+  A. Alveolar hypoventilation
+  B. Impaired gas diffusion
+  C. Left-to-right blood shunt
+  D. Right-to-left blood shunt
+ANSWER: The most likely explanation for the patient's symptoms is alveolar hypoventilation. The patient's dyspnea, diminished chest wall movements, and A-a gradient of 10 mm Hg suggest that she has alveolar hypoventilation, which is a common complication of obesity. The patient's history of taking sleeping pills to help her fall asleep may also be a contributing factor.
+
+=== i0287 ===
+QUESTION: An investigator is studying the effects of different gastrointestinal regulatory substances. A healthy subject is asked to eat a meal at hour 0, and the pH of stomach contents and rate of stomach acid secretions are measured over the next 4 hours. Results of the study are shown. Which of the following mechanisms most likely contributes to the changes seen at point D in the graph?
+OPTIONS:
+  A. Increased vagal stimulation
+  B. Increased activity of D cells
+  C. Increased activity of enterochromaffin-like cells
+  D. Increased activity of I cells
+ANSWER: The changes seen at point D in the graph are most likely due to increased activity of enterochromaffin-like cells. This is because the pH of stomach contents decreases and the rate of stomach acid secretions increases at this point, which is consistent with the release of gastrin and the activation of gastric glands. The release of gastrin is triggered by the stimulation of G cells in the stomach, which are activated by the presence of food. This process is essential for the proper functioning of the digestive system and helps maintain overall health. The activation of enterochromaffin-like cells is a key factor in the activation of gastric glands and the release of gastrin.
+
+=== i0288 ===
+QUESTION: An investigator is studying the effects of different gastrointestinal regulatory substances. A healthy subject is asked to eat a meal at hour 0, and the pH of stomach contents and rate of stomach acid secretions are measured over the next 4 hours. Results of the study are shown. Which of the following mechanisms most likely contributes to the changes seen at point D in the graph?
+OPTIONS:
+  A. Increased vagal stimulation
+  B. Increased activity of D cells
+  C. Increased activity of enterochromaffin-like cells
+  D. Increased activity of I cells
+ANSWER: The claims to contextualize are related to the role of hormones and substances in regulating acid secretion in the stomach. Ghrelin and coffee stimulate acid secretion, while somatostatin, cholecystokinin, glucagon-like peptide-1, and atrial natriuretic peptide inhibit acid secretion. These hormones and substances have different effects on the stomach's acid production, which can impact digestion and overall health. Ghrelin and coffee increase acid secretion, which can lead to heartburn and other digestive issues. On the other hand, somatostatin, cholecystokinin, glucagon-like peptide-1, and atrial natriuretic peptide decrease acid secretion, which can help alleviate symptoms of acid reflux and other digestive problems. Understanding the role of these hormones and substances in acid secretion can help individuals make informed decisions about their diet and overall health.
+
+The claims discuss the role of various hormones and substances in regulating acid secretion in the stomach. Ghrelin and coffee stimulate acid secretion, while somatostatin, cholecystokinin, glucagon-like peptide-1, and atrial natriuretic peptide inhibit acid secretion. The mucosal D cell, which produces somatostatin, plays a crucial role in regulating acid secretion. Gastrin, a hormone produced by the stomach, stimulates gastric acid secretion under normal conditions. The activation of the H+/K+-ATPase molecule by somatostatin and acetylcholine is a well-established mechanism for acid secretion, but recent studies have shown that the somatostatin and acetylcholine effects on parietal cells are more critical for acid secretion. The physiologic acid secretion effect on parietal cells is a more significant contributor to acid secretion than the activation of the H+/K+-ATPase molecule by histamine. The claims provide important information about the role of these hormones and substances in acid secretion and their impact on digestion and overall health.
+
+The claims to contextualize are related to the role of hormones and substances in regulating acid secretion in
+
+=== i0289 ===
+QUESTION: An investigator is studying the effects of different gastrointestinal regulatory substances. A healthy subject is asked to eat a meal at hour 0, and the pH of stomach contents and rate of stomach acid secretions are measured over the next 4 hours. Results of the study are shown. Which of the following mechanisms most likely contributes to the changes seen at point D in the graph?
+OPTIONS:
+  A. Increased vagal stimulation
+  B. Increased activity of D cells
+  C. Increased activity of enterochromaffin-like cells
+  D. Increased activity of I cells
+ANSWER: The mechanism most likely contributing to the changes seen at point D in the graph is increased activity of enterochromaffin-like cells.
+
+=== i0290 ===
+QUESTION: An investigator is studying the effects of different gastrointestinal regulatory substances. A healthy subject is asked to eat a meal at hour 0, and the pH of stomach contents and rate of stomach acid secretions are measured over the next 4 hours. Results of the study are shown. Which of the following mechanisms most likely contributes to the changes seen at point D in the graph?
+OPTIONS:
+  A. Increased vagal stimulation
+  B. Increased activity of D cells
+  C. Increased activity of enterochromaffin-like cells
+  D. Increased activity of I cells
+ANSWER: The textbooks you provided discuss the regulation of gastric acid secretion in the stomach. The regulation of gastric acid secretion is complex and involves multiple signaling pathways. The three main stimulants of gastric acid secretion are gastrin, histamine, and acetylcholine. Gastrin is released by the G cells in the stomach and stimulates the release of histamine from enterochromaffin-like cells (ECL cells). Histamine, in turn, stimulates the release of gastric acid from parietal cells. Acetylcholine is released by the vagus nerve and stimulates the release of gastric acid from parietal cells.
+
+The textbooks also discuss the negative feedback mechanism that regulates gastric acid secretion. This mechanism involves the release of somatostatin from antral and corpus D cells in response to luminal acid. Somatostatin inhibits the release of gastrin and histamine, which in turn inhibit gastric acid secretion.
+
+The textbooks also discuss the role of pH in gastric acid secretion. The pH of the stomach is maintained between 1.5 and 3.5, which is necessary for the activation of the proton pump in parietal cells. The pH of the stomach is regulated by the release of hydrochloric acid from parietal cells and the secretion of bicarbonate ions from the pyloric mucosa.
+
+Overall, the regulation of gastric acid secretion is a complex process that involves multiple signaling pathways and negative feedback mechanisms.
+
+=== i0291 ===
+QUESTION: A 45-year-old woman comes to the physician with a lump on her throat that has steadily increased in size over the past 5 months. She does not have difficulties swallowing, dyspnea, or changes in voice. Examination shows a 3-cm, hard swelling on the left side of her neck that moves with swallowing. There is no cervical or axillary lymphadenopathy. The remainder of the examination shows no abnormalities. Thyroid functions tests are within the reference range. Ultrasound of the neck shows an irregular, hypoechogenic mass in the left lobe of the thyroid. A fine-needle aspiration biopsy is inconclusive. The surgeon and patient agree that the most appropriate next step is a diagnostic lobectomy and isthmectomy. Surgery shows a 3.5-cm gray tan thyroid tumor with invasion of surrounding blood vessels, including the veins. The specimen is sent for histopathological examination. Which of the following is most likely to be seen on microscopic examination of the mass?
+OPTIONS:
+  A. Undifferentiated giant cells
+  B. Capsular invasion
+  C. Infiltration of atypical lymphoid tissue
+  D. Orphan Annie nuclei
+ANSWER: The most likely diagnosis for the mass seen on microscopic examination of the thyroid gland is undifferentiated giant cells. This is a type of thyroid cancer that is characterized by the presence of large, multinucleated giant cells in the tumor tissue. The presence of capsular invasion and infiltration of atypical lymphoid tissue are also possible findings, but they are less likely than undifferentiated giant cells. Orphan Annie nuclei are not a common finding in thyroid cancer.
+
+=== i0292 ===
+QUESTION: A 45-year-old woman comes to the physician with a lump on her throat that has steadily increased in size over the past 5 months. She does not have difficulties swallowing, dyspnea, or changes in voice. Examination shows a 3-cm, hard swelling on the left side of her neck that moves with swallowing. There is no cervical or axillary lymphadenopathy. The remainder of the examination shows no abnormalities. Thyroid functions tests are within the reference range. Ultrasound of the neck shows an irregular, hypoechogenic mass in the left lobe of the thyroid. A fine-needle aspiration biopsy is inconclusive. The surgeon and patient agree that the most appropriate next step is a diagnostic lobectomy and isthmectomy. Surgery shows a 3.5-cm gray tan thyroid tumor with invasion of surrounding blood vessels, including the veins. The specimen is sent for histopathological examination. Which of the following is most likely to be seen on microscopic examination of the mass?
+OPTIONS:
+  A. Undifferentiated giant cells
+  B. Capsular invasion
+  C. Infiltration of atypical lymphoid tissue
+  D. Orphan Annie nuclei
+ANSWER: The most likely diagnosis for the patient's thyroid mass is anaplastic carcinoma. This is a rare and aggressive type of cancer that can invade local structures in the head and neck, leading to dysphagia or respiratory compromise. The patient's symptoms of a hard, irregular, and hypoechogenic mass on the left side of the neck, along with the presence of invasion of surrounding blood vessels, are consistent with this diagnosis. The patient's age and the fact that the mass has steadily increased in size over the past 5 months also support this diagnosis. The patient's thyroid function tests and ultrasound findings are also consistent with this diagnosis. The patient's fine-needle aspiration biopsy was inconclusive, which is also consistent with anaplastic carcinoma. The patient's surgical findings of a 3.5-cm gray tan thyroid tumor with invasion of surrounding blood vessels, including the veins, are also consistent with this diagnosis. The patient's histopathological examination is likely to show features of anaplastic carcinoma, such as undifferentiated giant cells, capsular invasion, and infiltration of atypical lymphoid tissue.
+
+=== i0293 ===
+QUESTION: A 45-year-old woman comes to the physician with a lump on her throat that has steadily increased in size over the past 5 months. She does not have difficulties swallowing, dyspnea, or changes in voice. Examination shows a 3-cm, hard swelling on the left side of her neck that moves with swallowing. There is no cervical or axillary lymphadenopathy. The remainder of the examination shows no abnormalities. Thyroid functions tests are within the reference range. Ultrasound of the neck shows an irregular, hypoechogenic mass in the left lobe of the thyroid. A fine-needle aspiration biopsy is inconclusive. The surgeon and patient agree that the most appropriate next step is a diagnostic lobectomy and isthmectomy. Surgery shows a 3.5-cm gray tan thyroid tumor with invasion of surrounding blood vessels, including the veins. The specimen is sent for histopathological examination. Which of the following is most likely to be seen on microscopic examination of the mass?
+OPTIONS:
+  A. Undifferentiated giant cells
+  B. Capsular invasion
+  C. Infiltration of atypical lymphoid tissue
+  D. Orphan Annie nuclei
+ANSWER: The textbooks you provided discuss various aspects of thyroid gland pathology, including different types of thyroid tumors, their clinical presentations, and their diagnosis and treatment.
+
+The first textbook, "Surgery Schwartz," discusses the different types of thyroid tumors, including papillary carcinoma, follicular carcinoma, and medullary carcinoma. It also discusses the different subtypes of follicular carcinoma, including encapsulated and nonencapsulated follicular carcinoma, and the different variants of papillary carcinoma, including tall cell, insular, columnar, and diffuse sclerosing carcinoma.
+
+The second textbook, "Pathoma Husain," discusses the different types of thyroid tumors, including papillary carcinoma, follicular carcinoma, and medullary carcinoma. It also discusses the different subtypes of follicular carcinoma, including encapsulated and nonencapsulated follicular carcinoma, and the different variants of papillary carcinoma, including tall cell, insular, columnar, and diffuse sclerosing carcinoma.
+
+The third textbook, "Surgery Schwartz," discusses the different types of thyroid tumors, including papillary carcinoma, follicular carcinoma, and medullary carcinoma. It also discusses the different subtypes of follicular carcinoma, including encapsulated and nonencapsulated follicular carcinoma, and the different variants of papillary carcinoma, including tall cell, insular, columnar, and diffuse sclerosing carcinoma.
+
+The fourth textbook, "Pathoma Husain," discusses the different types of thyroid tumors, including papillary carcinoma, follicular carcinoma, and medullary carcinoma. It also discusses the different subtypes of follicular carcinoma, including encapsulated and nonencapsulated follicular carcinoma, and the different variants of papillary carcinoma, including tall cell, insular, columnar, and diffuse sclerosing carcinoma.
+
+The fifth textbook, "PubMed," discusses a case report of a patient with a thy
+
+=== i0294 ===
+QUESTION: A 1-year-old boy is brought to the clinic by his parents for a regular check-up. His weight, height, and head size were found to be in the lower percentile ranges on standard growth curves. His hair is tangled and has a dry, brittle texture. Genetic testing reveals that the patient has a connective tissue disorder caused by impaired copper absorption and transport. The patient’s disorder is caused by a mutation in which of the following genes?
+OPTIONS:
+  A. ATP7A
+  B. COL5A1
+  C. FBN1
+  D. ATP7B
+ANSWER: The patient's disorder is caused by a mutation in the ATP7A gene.
+
+=== i0295 ===
+QUESTION: A 45-year-old woman presents to the physician for a follow-up visit. She has no specific complaints at this visit however, she has noticed that she is more tired than usual these days. At first, she ignored it and attributed it to stress but she feels weaker each week. She is sometimes out of breath while walking for long distances or when she is involved in strenuous physical activity. She was diagnosed with rheumatoid arthritis 3 years ago and has since been on medication to assist with her pain and to slow down disease progression. Her temperature is 37.0°C (98.6°F), the respiratory rate is 15/min, the pulse is 107/min, and the blood pressure is 102/98 mm Hg. On examination, you notice thinning hair and mildly cool extremities with flattened nail beds. A complete blood count and iron studies are ordered. Which of the following is most likely to show up on her iron profile?
+OPTIONS:
+  A. Increased iron-binding capacity
+  B. Low ferritin levels
+  C. Decreased iron-binding capacity
+  D. Normal iron-binding capacity
+ANSWER: The most likely result to show up on her iron profile is low ferritin levels. Ferritin is a protein that binds to iron and stores it in the body. In the case of iron deficiency anemia, the body's iron stores are depleted and the serum ferritin level is reduced. This is often seen in patients with chronic blood loss, malabsorption, or other conditions that increase demand for iron. In the case of the patient described, her history of rheumatoid arthritis and the presence of thinning hair and mildly cool extremities with flattened nail beds suggest that she may be experiencing iron deficiency anemia.
+
+=== i0296 ===
+QUESTION: A 55-year-old man is brought to the emergency room by his wife for severe abdominal pain for the past 1 hour. He is unable to give more information about the nature of his pain. His wife says that he has peptic ulcer disease and is being treated with antacids without a good response. She adds that he vomited repeatedly  in the last couple of hours, his vomitus being brown/red in color. His temperature is 98.6°F (37°C), respiratory rate is 16/min, pulse is 97/min, and blood pressure is 100/68 mm Hg. A physical exam reveals a tense abdomen with a board like rigidity and positive rebound tenderness. An erect abdominal x-ray is ordered. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Duodenal peptic ulcer
+  B. Gastric peptic ulcer
+  C. Pancreatitis
+  D. Perforated gastric peptic ulcer
+ANSWER: The most likely diagnosis is a perforated gastric peptic ulcer. The patient's symptoms of severe abdominal pain, vomiting of undigested food, and positive rebound tenderness, along with the physical exam findings of tense abdomen with board-like rigidity, are consistent with a perforation. The patient's history of peptic ulcer disease and treatment with antacids without a good response also support this diagnosis. The erect abdominal x-ray may reveal a pneumoperitoneum, which is a sign of perforation.
+
+=== i0297 ===
+QUESTION: A 3-year-old girl is brought to the cardiologist because of sweating and respiratory distress while eating. She is at the 30th percentile for height and 15th percentile for weight. Echocardiography shows a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction. Physical examination is most likely to show which of the following findings?
+OPTIONS:
+  A. Systolic murmur that increases with hand clenching
+  B. Systolic murmur that increases with forced exhalation against a closed glottis
+  C. Diastolic murmur preceded by opening snap
+  D. Continuous murmur that is loudest at the second heart sound
+ANSWER: The least common ASD is the sinus venosus defect, which may be associated with anomalous pulmonary venous return. The pathophysiology and amount of shunting depend on the size of the defect and the relative compliance of the both ventricles. Even with large ASDs and significant shunts, infants and children are rarely symptomatic. A prominent right ventricular impulse at the left lower sternal border (LLSB) often can be palpated. A soft (grade I or II) systolic ejection murmur in the region of the right ventricular outflow tract and a fixed split S2 (due to overload of the right ventricle with prolonged ejection into the pulmonary circuit) are often audible. A larger shunt may result in a mid-diastolic murmur at the LLSB as a result of the increased volume passing across the tricuspid valve. ECG and chest x-ray findings reflect the increased blood flow through the right atrium, right ventricle, pulmonary arteries, Figure 143-3 Patent ductus arteriosus. Ao, Aorta; LA, left atrium; LV, left ventricle; PA, pulmonary artery; RA, right atrium; RV, right ventricle. and lungs. The ECG may show right axis deviation and right ventricular enlargement. A chest radiograph may show cardiomegaly, right atrial enlargement, and a prominent pulmonary artery. Medical management is rarely indicated. If a significant shunt is still present at around 3 years of age, closure is usually recommended. Many secundum ASDs can be closed with an ASD closure device in the catheterization laboratory. Primum and sinus venosus defects require surgical closure. The ductus arteriosus allows blood to flow from the pulmonary artery to the aorta during fetal life. Failure of the normal closure of this vessel results in a PDA (Fig. 143-3). With a falling pulmonary vascular resistance after birth, left-to-right shunting of blood and increased pulmonary blood flow occur. Excluding premature infants, PDAs represent approximately 5% to 10% of con
+
+=== i0298 ===
+QUESTION: A 3-year-old girl is brought to the cardiologist because of sweating and respiratory distress while eating. She is at the 30th percentile for height and 15th percentile for weight. Echocardiography shows a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction. Physical examination is most likely to show which of the following findings?
+OPTIONS:
+  A. Systolic murmur that increases with hand clenching
+  B. Systolic murmur that increases with forced exhalation against a closed glottis
+  C. Diastolic murmur preceded by opening snap
+  D. Continuous murmur that is loudest at the second heart sound
+ANSWER: The most likely physical examination finding in a 3-year-old girl with a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction is a systolic murmur that increases with hand clenching. This is because the murmur of a VSD (without significant pulmonary hypertension) is holosystolic and loudest at the mid-left sternal border, where a thrill is usually present.
+
+=== i0299 ===
+QUESTION: A 3-year-old girl is brought to the cardiologist because of sweating and respiratory distress while eating. She is at the 30th percentile for height and 15th percentile for weight. Echocardiography shows a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction. Physical examination is most likely to show which of the following findings?
+OPTIONS:
+  A. Systolic murmur that increases with hand clenching
+  B. Systolic murmur that increases with forced exhalation against a closed glottis
+  C. Diastolic murmur preceded by opening snap
+  D. Continuous murmur that is loudest at the second heart sound
+ANSWER: The original claims state that left-sided murmurs and sounds are usually louder during expiration. However, it is important to note that this is not always the case. In some instances, left-sided murmurs and sounds may be louder during inspiration, particularly if there is a pulmonic respiration right-sided murmur or sound present. Additionally, the PES may not increase in volume with inspiration, as it is not included in the general increase in sounds with inspiration. Therefore, it is important to consider the specific circumstances under which left-sided murmurs and sounds are present and their relationship to inspiration in order to accurately assess their volume.
+Endocardial cushion defects, also referred to as atrioventricular canal defects, may be complete or partial. These defects can lead to abnormal atrioventricular valves, which can result in left-to-right shunting. Left-to-right shunting can be caused by a variety of factors, including atrioventricular valve insufficiency, pulmonary hypertension, or a ventricular septal defect. Therefore, it is important to consider all possible causes and contributing factors when diagnosing left-to-right shunting.
+The study examined the relationship between the intensity of a murmur and maneuvers that increase left ventricular (LV) afterload, such as sustained hand grip. The results showed that the intensity of the murmur increased with these maneuvers, suggesting that increased LV afterload may be a contributing factor to the development of murmurs. However, it is important to note that murmurs can be caused by a variety of factors, and further research is needed to determine the specific causes of murmurs in this context. The study excluded infants with congenital anomalies and conditions, sepsis, IVH, and necrotizing enterocolitis, which may have limited the generalizability of the findings to other populations. The study aimed to evaluate the accuracy of physical signs in diagnosing a haemodynamically significant patent ductus arteriosus (PDA) in ventilated premature infants. To do this, a probability analysis was performed for the accuracy of each clinical sign in detecting a haemodynamically significant PDA as defined by echocardiographic criteria. The results of this analysis can help healthcare providers make more informed decisions about the diagnosis and
+
+=== i0300 ===
+QUESTION: A 40-year-old patient is brought into the emergency department after suffering a motor vehicle crash where he was pinned underneath his motorcycle for about 30 minutes before a passerby called 911. While evaluating him per your institution's trauma guidelines, you discover pain upon palpation of his right lower extremity which is much larger than his left counterpart. The patient admits to decreased sensation over his right lower extremity and cannot move his leg. There are no palpable dorsalis pedis or posterior tibial pulses on this extremity, and it is colder and paler in comparison to his left side. Measured compartment pressure of his distal right leg is 35 mm Hg. What is the next best step in this patient's care?
+OPTIONS:
+  A. Emergent fasciotomy
+  B. Venous doppler
+  C. Arteriogram
+  D. External fixation
+ANSWER: The next best step in this patient's care would be to perform an emergency fasciotomy. The patient's symptoms of pain, decreased sensation, and lack of pulses in the right lower extremity, along with the measured compartment pressure of 35 mm Hg, are consistent with a diagnosis of acute compartment syndrome. Fasciotomy is the definitive treatment for this condition and should be performed as soon as possible to prevent further tissue damage and potential long-term complications.

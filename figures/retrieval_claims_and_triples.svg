@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" width="1700" height="760">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel-dotted { fill: #ffffff; stroke: #111111; stroke-width: 3.4; stroke-dasharray: 2 6; stroke-linecap: round; }
+      .panel-dashed { fill: #ffffff; stroke: #111111; stroke-width: 3.4; stroke-dasharray: 10 7; stroke-linecap: round; }
+      .box-solid { fill: #ffffff; stroke: #111111; stroke-width: 3.2; }
+      .header-pill { fill: #252f63; }
+      .header-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 21.5px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .sub-head { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 19px; font-weight: 600; fill: #111111; }
+      .body-txt { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 17.5px; fill: #111111; }
+      .small-txt { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 15.5px; fill: #111111; }
+      .mono-txt { font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; font-weight: 600; fill: #111111; }
+      .hl-peach { fill: #f5cca0; }
+      .block-arrow { fill: #111111; }
+    </style>
+
+    
+    <marker id="head-small" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 L 4 7 Z" fill="#111111" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1700" height="760" />
+
+  
+  <g id="panel-a">
+    <rect class="panel-dotted" x="14" y="170" width="402" height="548" rx="34" />
+    <rect class="header-pill" x="125" y="150" width="180" height="39" rx="14" />
+    <text class="header-text" x="215" y="177">(a) Input Phase</text>
+
+    
+    <text class="sub-head" x="30" y="220" font-size="18.5">Input Question (q)</text>
+    <text class="small-txt" x="30" y="246">In all-out exercise</text>
+    <text class="small-txt" x="30" y="267">such as sprinting,</text>
+    <text class="small-txt" x="30" y="288">what are the first fibers</text>
+    <text class="small-txt" x="30" y="309">to fatigue?</text>
+
+    <text class="sub-head" x="242" y="220" font-size="18.5">Answer Options</text>
+    <rect class="hl-peach" x="266" y="302" width="114" height="22" rx="3" />
+    <text class="small-txt" x="242" y="246">(A) Type I fibers</text>
+    <text class="small-txt" x="242" y="270">(B) Type Ia fibers</text>
+    <text class="small-txt" x="242" y="294">(C) Type IIa fibers</text>
+    <text class="small-txt" x="242" y="318">(D) Type IIx fibers</text>
+
+    
+    <path class="block-arrow" d="M 210 332 L 220 332 L 220 370 L 232 370 L 215 394 L 198 370 L 210 370 Z" />
+
+    
+    <rect class="box-solid" x="28" y="412" width="374" height="120" rx="16" />
+    <rect x="42" y="398" width="346" height="26" fill="#ffffff" />
+    <text class="sub-head" x="215" y="418" text-anchor="middle" font-size="18.5">Question Rewriter &amp; HyDE Generator</text>
+    <text class="small-txt" x="42" y="448">Which skeletal muscle fiber type</text>
+    <text class="small-txt" x="42" y="472">fatigues fastest during</text>
+    <text class="small-txt" x="42" y="496">maximal-intensity short-duration</text>
+    <text class="small-txt" x="42" y="520">exercise like sprinting?</text>
+
+    
+    <path class="block-arrow" d="M 210 532 L 220 532 L 220 550 L 232 550 L 215 572 L 198 550 L 210 550 Z" />
+    <text class="sub-head" x="238" y="560" font-size="17.5">LLM HyDE prompt</text>
+
+    
+    <rect class="box-solid" x="28" y="586" width="374" height="116" rx="16" />
+    <rect x="72" y="572" width="286" height="26" fill="#ffffff" />
+    <text class="sub-head" x="215" y="593" text-anchor="middle" font-size="18.5">HyDE Explanation (Prompt 3)</text>
+    <rect class="hl-peach" x="38" y="604" width="102" height="20" rx="3" />
+    <text class="small-txt" x="40" y="620" font-size="15">Type IIx fibers (fast-glycolytic) are recruited</text>
+    <text class="small-txt" x="40" y="641" font-size="15">during high-intensity short sprints. They</text>
+    <text class="small-txt" x="40" y="662" font-size="15">fatigue rapidly due to high myosin ATPase</text>
+    <text class="small-txt" x="40" y="683" font-size="15">activity and low oxidative capacity.</text>
+  </g>
+
+  
+  <g id="arrow-a-b">
+    <text class="sub-head" x="480" y="352" text-anchor="middle" font-size="19.5">Search</text>
+    <text class="sub-head" x="480" y="376" text-anchor="middle" font-size="19.5">&amp;</text>
+    <text class="sub-head" x="480" y="400" text-anchor="middle" font-size="19.5">Retrieval</text>
+    <path class="block-arrow" d="M 436 430 L 480 430 L 480 410 L 524 446 L 480 482 L 480 462 L 436 462 Z" />
+  </g>
+
+  
+  <g id="panel-b">
+    <rect class="panel-dashed" x="544" y="170" width="272" height="548" rx="34" />
+    <rect class="header-pill" x="572" y="150" width="216" height="39" rx="14" />
+    <text class="header-text" x="680" y="177">(b) Retrieval Phase</text>
+
+    <text class="sub-head" x="680" y="232" text-anchor="middle" font-size="20.5">Multi-Corpus Search</text>
+
+    
+    <path class="block-arrow" d="M 544 316 L 574 316 L 574 304 L 600 321 L 574 338 L 574 326 L 544 326 Z" />
+
+    
+    <rect x="606" y="246" width="152" height="150" rx="14" fill="#ececec" stroke="#111111" stroke-width="3.2" />
+    <text class="sub-head" x="682" y="279" text-anchor="middle" font-size="21.5">PubMed</text>
+    <text class="sub-head" x="682" y="314" text-anchor="middle" font-size="21.5">StatPearls</text>
+    <text class="sub-head" x="682" y="349" text-anchor="middle" font-size="21.5">Textbooks</text>
+    <text class="sub-head" x="682" y="384" text-anchor="middle" font-size="21.5">Wikipedia</text>
+
+    
+    <path class="block-arrow" d="M 675 396 L 685 396 L 685 422 L 699 422 L 680 448 L 661 422 L 675 422 Z" />
+
+    
+    <rect class="box-solid" x="558" y="462" width="244" height="238" rx="18" />
+    <rect x="600" y="448" width="160" height="28" fill="#ffffff" />
+    <text class="sub-head" x="680" y="470" text-anchor="middle" font-size="20">Text Chunks (D)</text>
+
+    
+    <g transform="translate(572, 480)">
+      <path d="M 16 10 L 170 10 L 214 48 L 214 172 Q 214 184 202 184 L 26 184" fill="#ffffff" stroke="#111111" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 14 18 L 160 18 L 200 56 L 200 190 Q 200 204 186 204 L 14 204 Q 0 204 0 190 L 0 32 Q 0 18 14 18 Z" fill="#ffffff" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" />
+      <rect x="8" y="48" width="184" height="146" rx="8" fill="#f6d5af" />
+      <path d="M 160 18 L 160 56 L 200 56 Z" fill="#ffffff" stroke="#111111" stroke-width="3" stroke-linejoin="round" />
+      <text class="sub-head" x="13" y="72" font-size="16.5">Chunk_101:</text>
+      <text class="small-txt" x="13" y="95" font-size="15">...Type IIx fibers have</text>
+      <text class="small-txt" x="13" y="117" font-size="15">high myosin ATPase</text>
+      <text class="small-txt" x="13" y="139" font-size="15">activity, low oxidative</text>
+      <text class="small-txt" x="13" y="161" font-size="15">capacity, and high</text>
+      <text class="small-txt" x="13" y="183" font-size="15">glycolytic activity...</text>
+    </g>
+  </g>
+
+  
+  <g id="arrow-b-c">
+    <text class="sub-head" x="882" y="402" text-anchor="middle" font-size="19.5">Extraction</text>
+    <path class="block-arrow" d="M 838 430 L 882 430 L 882 410 L 926 446 L 882 482 L 882 462 L 838 462 Z" />
+  </g>
+
+  
+  <g id="panel-c">
+    <rect class="header-pill" x="954" y="150" width="316" height="39" rx="14" />
+    <text class="header-text" x="1112" y="177">(c) Claim &amp; Triple Extraction</text>
+
+    
+    <rect class="box-solid" x="952" y="224" width="320" height="136" rx="16" />
+    <rect x="970" y="204" width="284" height="46" fill="#ffffff" />
+    <text class="sub-head" x="1112" y="227" text-anchor="middle" font-size="17.5">Atomic &amp; Decontextualized</text>
+    <text class="sub-head" x="1112" y="250" text-anchor="middle" font-size="17.5">Claim Extraction (Prompts 1 &amp; 2)</text>
+
+    <rect class="hl-peach" x="963" y="266" width="242" height="23" rx="3" />
+    <rect class="hl-peach" x="963" y="292" width="234" height="23" rx="3" />
+    <text class="body-txt" x="966" y="284">Type IIx muscle fibers exhibit</text>
+    <text class="body-txt" x="966" y="310">high myosin ATPase activity</text>
+    <text class="body-txt" x="966" y="336">and low oxidative capacity.</text>
+
+    
+    <rect class="box-solid" x="952" y="406" width="320" height="224" rx="16" />
+    <rect x="996" y="388" width="232" height="48" fill="#ffffff" />
+    <text class="sub-head" x="1112" y="411" text-anchor="middle" font-size="19.5">RDF Triple Extraction</text>
+    <text class="sub-head" x="1112" y="436" text-anchor="middle" font-size="19.5">(Prompt 6)</text>
+
+    <text class="sub-head" x="966" y="476" font-size="19">Tracing</text>
+    <rect class="hl-peach" x="1044" y="487" width="166" height="24" rx="3" />
+    <text class="body-txt" x="966" y="505">SUBJECT: Type IIx muscle fibers</text>
+
+    <rect class="hl-peach" x="1062" y="531" width="66" height="24" rx="3" />
+    <text class="body-txt" x="966" y="549">PREDICATE: exhibits</text>
+
+    <text class="body-txt" x="966" y="586">OBJECT: high myosin ATPase</text>
+    <text class="body-txt" x="1036" y="610">activity</text>
+
+    
+    <path d="M 1272 500 L 1288 500 L 1288 674 L 1252 674" fill="none" stroke="#111111" stroke-width="3.6" stroke-linejoin="round" marker-end="url(#head-small)" />
+
+    
+    <rect x="974" y="646" width="270" height="56" rx="12" fill="#d99a5b" stroke="#111111" stroke-width="3.4" />
+    <text class="sub-head" x="1109" y="670" text-anchor="middle" font-size="17.5">Validation &amp; Fallback Check</text>
+    <text class="sub-head" x="1109" y="693" text-anchor="middle" font-size="17.5">[SUCCESS_FIRST_PASS]</text>
+  </g>
+
+  
+  <g id="arrow-c-d">
+    <text class="sub-head" x="1342" y="402" text-anchor="middle" font-size="20">Store</text>
+    <path class="block-arrow" d="M 1306 430 L 1344 430 L 1344 410 L 1380 446 L 1344 482 L 1344 462 L 1306 462 Z" />
+  </g>
+
+  
+  <g id="panel-d">
+    <rect class="panel-dotted" x="1394" y="170" width="292" height="548" rx="34" />
+    <rect class="header-pill" x="1450" y="150" width="180" height="64" rx="16" />
+    <text class="header-text" x="1540" y="177" font-size="21">(d) Structured</text>
+    <text class="header-text" x="1540" y="204" font-size="21">Data Store</text>
+
+    
+    <rect class="box-solid" x="1408" y="268" width="264" height="434" rx="18" />
+
+    
+    <g transform="translate(1512, 234)">
+      <path d="M 0 13 L 0 58 A 28 13 0 0 0 56 58 L 56 13 Z" fill="#ffffff" stroke="#111111" stroke-width="3.4" />
+      <ellipse cx="28" cy="13" rx="28" ry="13" fill="#ffffff" stroke="#111111" stroke-width="3.4" />
+      <path d="M 0 28 A 28 13 0 0 0 56 28" fill="none" stroke="#111111" stroke-width="3.2" />
+      <path d="M 0 43 A 28 13 0 0 0 56 43" fill="none" stroke="#111111" stroke-width="3.2" />
+    </g>
+
+    
+    <text class="mono-txt" x="1418" y="324">{</text>
+    <text class="mono-txt" x="1424" y="343">'claim_id': 'CLM_2026_00482',</text>
+    <text class="mono-txt" x="1424" y="362">'original_claim': 'Type IIx</text>
+    <text class="mono-txt" x="1432" y="380">muscle fibers...',</text>
+    <text class="mono-txt" x="1424" y="399">'triple': {</text>
+    <text class="mono-txt" x="1432" y="418">'subject': 'Type IIx muscle fibers',</text>
+    <text class="mono-txt" x="1432" y="437">'predicate': 'exhibit',</text>
+    <text class="mono-txt" x="1432" y="456">'object': 'high myosin ATPase</text>
+    <text class="mono-txt" x="1440" y="474">activity'</text>
+    <text class="mono-txt" x="1424" y="493">},</text>
+    <text class="mono-txt" x="1424" y="512">'source_document_id':</text>
+    <text class="mono-txt" x="1432" y="531">"PUBMED_PMC_7482910",</text>
+    <text class="mono-txt" x="1424" y="550">'retrieved_chunk_id':</text>
+    <text class="mono-txt" x="1432" y="569">"CHK_7482910_002",</text>
+    <text class="mono-txt" x="1424" y="588">"span_offsets": ...,</text>
+    <text class="mono-txt" x="1424" y="607">"validation_flags": {</text>
+    <text class="mono-txt" x="1432" y="626">'is_atomic': true,</text>
+    <text class="mono-txt" x="1432" y="645">'is_decontextualized': true,</text>
+    <text class="mono-txt" x="1432" y="664">"triple": "SUCCESS_FIRST_PASS"</text>
+    <text class="mono-txt" x="1418" y="683">}</text>
+  </g>
+</svg>

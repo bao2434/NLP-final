@@ -1,0 +1,927 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0151 to i0225). Example: i0001,B
+
+=== i0151 ===
+QUESTION: A 22-year-old man from Nepal presents to the emergency department complaining of swelling and pain in his right testicle. The patient states that he just arrived in the United States to live with his wife, with whom he is monogamous. The patient denies painful urination or urethral discharge, but admits that 10 days ago he “felt like he had a fever” and the right side of his face was swollen and painful. Which of the following is characteristic of the most likely diagnosis?
+OPTIONS:
+  A. Preventable by a live attenuated vaccine
+  B. Original presentation in the form of a painless chancre
+  C. Cause buboes in the inguinal lymph nodes
+  D. Is a common cause of septic arthritis in this patient’s age group
+ANSWER: The contexts provided are from a textbook and a medical journal article. The textbook discusses the differential diagnosis of scrotal swelling, including causes such as hydrocele, varicocele, and epididymitis. The journal article reports a case of gonococcal arthritis without urethritis in a young man.
+
+The contexts do not provide any information about the patient's symptoms or medical history, so it is not possible to determine the most likely diagnosis for the patient in the question.
+
+=== i0152 ===
+QUESTION: A 51-year-old woman was recently diagnosed with type II diabetes. Due to the cumulative effects of diabetes, various health screenings and vaccinations are routinely recommended. Which of the following vaccinations or screening measures are recommended in patients with diabetes?
+OPTIONS:
+  A. Urinalysis every 6 months
+  B. Comprehensive foot exam every year
+  C. Weekly foot inspections by patient or family member
+  D. Meningococcal vaccine
+ANSWER: The information provided in the textbooks and research articles suggests that regular foot examinations are recommended as a means to reduce amputation risk in persons with diabetes. However, the research article "Do foot examinations reduce the risk of diabetic amputation?" failed to demonstrate that foot examinations decrease the risk of amputation in Pima Indians with type 2 diabetes. The study found that foot examinations detect high-risk conditions for which specific interventions have been shown to be effective in reducing amputation risk. The research article "Regularity of preventive foot care in persons with diabetes: results from the Nord-Trøndelag Health Study" also found that foot examinations are recommended as a means to reduce amputation risk in persons with diabetes. The study found that almost 85% of persons with diabetes reported receiving regular clinical diabetes examinations, 31.7% reported regular foot inspection by health care personnel, and 66.3% reported foot self-inspection. However, the study also found that males, patients not using insulin, and those with shorter diabetes duration or macrovascular complications were more likely to report less regular preventive care.
+
+=== i0153 ===
+QUESTION: A 45-year-old woman presents to the clinic with her husband to discuss her most recent problem. She and her husband recently bought a new house in the area. While cleaning the house, they discovered a nest of spiders. She reports blacking out and waking up outside the house with a bandage on her arm. Her husband says that she began screaming and ran out of the house, breaking a window, and cutting her arm. The patient says she has tried to enter the house several times over the last several months but can not bring herself to cross the threshold for fear of more spiders. She wants to overcome her extreme and irrational fear. Which of the following is the most effective treatment to overcome this patient’s arachnophobia?
+OPTIONS:
+  A. Desensitization
+  B. Metoprolol
+  C. Alprazolam
+  D. Psychotherapy
+ANSWER: The most effective treatment to overcome this patient's arachnophobia is likely to be a combination of psychotherapy and medication. Specifically, a type of psychotherapy called exposure therapy, which involves gradually exposing the patient to feared stimuli in a controlled environment, has been shown to be effective in treating arachnophobia. Additionally, medication such as alprazolam, which is a type of benzodiazepine, can be used to help the patient manage their anxiety during exposure therapy sessions. It is important to note that medication should not be the sole treatment for arachnophobia, as it can mask the underlying anxiety and prevent the patient from learning to cope with the stimuli in a healthy way.
+
+=== i0154 ===
+QUESTION: A 47-year-old woman comes to the physician for a follow-up examination. She has noticed trembling of her hands for the past 5 months. These movements are only present when she reaches to pick up an object or answer the phone. She has a history of major depressive disorder but has been off medications for the past 3 years. Her father had Parkinson's disease and died 6 months ago. She drinks a glass of wine daily. She appears anxious. Her temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 118/74 mm Hg. A low-frequency tremor is present that worsens as she reaches out for an object. She consistently overshoots her target. There is no tremor present when her arms are held outstretched. There is increased tone in the lower extremities and Babinski's sign is positive bilaterally. Which of the following is the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Cerebellar demyelination
+  B. Degenerated substantia nigra
+  C. Degenerated caudate nucleus
+  D. Subthalamic nucleus stroke
+ANSWER: The diagnosis of Parkinson's disease (PD) requires ruling out other causes of parkinsonism. Among various ''other'' causes of parkinsonism, neurodegenerative causes or ''atypical parkinsonism'' are the most difficult to diagnose. Most common diseases are ''synucleinopathies'': multiple system atrophy and dementia with Lewy bodies and ''tauopathies'': progressive supranuclear palsy and corticobasal degeneration. Unexpected or atypical signs and symptoms for PD, also called ''red flags'' along with absent or poor or short-lived levodopa response may be a clue for the diagnosis. Some tests may also support the diagnosis, among them, structural (MRI) and functional brain imaging, autonomic function tests and urodynamics, oculographic recordings and neuropsychological work-up, are the most useful. Parkinsonian tremor is suppressed to some extent by the anticholinergic drugs benztropine and trihexyphenidyl; it is also suppressed less consistently but sometimes impressively by L-dopa and dopaminergic agonist drugs. Parkinsonian tremor is often associated with an additional tremor of faster frequency; the latter is of essential type and responds better to beta-blocking drugs than to anti-Parkinson medications. Stereotactic lesions or electrical stimulation in the basal ventrolateral nucleus of the thalamus diminishes or abolishes tremor contralaterally; other stimulation sites such as the internal segment of the globus pallidus and the subthalamic nucleus are also effective but possibly to a lesser degree.
+
+=== i0155 ===
+QUESTION: A 29-year-old man is referred by his marriage counselor to the outpatient psychiatry clinic. The patient’s wife is with him and states that her husband is always complaining and critical of others. He was recently fired from his job to which he claims that his boss was jealous of his hard work. He also does not trust his neighbors and thinks they are out to get all the nice things he has. His wife also says that he has begun to doubt her fidelity and believes that even the marriage counselor is on her side. Which of the following psychiatric disorders also belongs to the same cluster of symptoms?
+OPTIONS:
+  A. Schizotypal personality disorder
+  B. Obsessive-compulsive personality disorder
+  C. Antisocial personality disorder
+  D. Personality disorder not otherwise specified
+ANSWER: The textbooks you provided are from the DSM-5, which is the fifth edition of the Diagnostic and Statistical Manual of Mental Disorders. The DSM-5 is a standardized classification system used by mental health professionals to diagnose and treat mental disorders. It includes a list of 30 personality disorders, which are defined as enduring patterns of inner experience and behavior that deviate markedly from the expectations of the individual's culture.
+
+The textbooks you provided do not mention any specific psychiatric disorder that belongs to the same cluster of symptoms as the one described in the question. However, based on the symptoms described, it is possible that the individual may be diagnosed with schizotypal personality disorder, which is a pattern of acute discomfort in close relationships, cognitive or perceptual distortions, and eccentricities of behavior. Schizotypal personality disorder is part of Cluster A, which includes paranoid, schizoid, and schizotypal personality disorders.
+
+It is important to note that a diagnosis of schizotypal personality disorder requires the presence of moderate or greater impairment in personality functioning, manifested by characteristic difficulties in two or more of the following four areas: identity, self-direction, empathy, and intimacy. Additionally, the individual must have four or more of the six pathological personality trait domains or specific trait facets within domains. The symptoms described in the question do not necessarily meet all of these criteria for a diagnosis of schizotypal personality disorder. Therefore, a thorough clinical evaluation by a mental health professional is necessary to make an accurate diagnosis.
+
+=== i0156 ===
+QUESTION: A 47-year-old female undergoes a thyroidectomy for treatment of Graves' disease. Post-operatively, she reports a hoarse voice and difficulty speaking. You suspect that this is likely a complication of her recent surgery. What is the embryologic origin of the damaged nerve that is most likely causing this patient's hoarseness?
+OPTIONS:
+  A. 1st pharyngeal arch
+  B. 2nd pharyngeal arch
+  C. 3rd pharyngeal arch
+  D. 6th pharyngeal arch
+ANSWER: The anatomy of structures adjacent to the thyroid apex and post-operative voice change is an important consideration in the context of thyroid surgery. The thyroid gland is located in the neck, and its apex is situated at the base of the cricoid cartilage. The cricothyroid muscles are innervated by the recurrent laryngeal nerve (RLN), which is a branch of the vagus nerve. The RLN passes between the pulmonary artery and the aorta, and it may be compressed in any patient with a pathological mass in this region. This compression results in left vocal cord paralysis and hoarseness of the voice.
+
+The anatomy of the structures adjacent to the thyroid apex is complex and involves several nerves and vessels. The cricothyroid artery is a branch of the carotid artery that supplies blood to the cricothyroid muscles. The artery has a variable course with regard to the sternothyroid muscle, and it may be accompanied by branches of the ansa cervicalis or the external laryngeal nerve. The external laryngeal nerve is another important nerve that passes adjacent to the thyroid apex and may be damaged during surgery.
+
+In addition to the external laryngeal nerve, other nerves that can be damaged during operations involving the thyroid apex or adjacent structures include branches of the ansa cervicalis, which can be damaged during operations involving the thyroid apex or adjacent structures. A superficially placed artery is accompanied by branches of the ansa cervicalis, while a deeply placed one is related to the external laryngeal nerve.
+
+The patient should undergo a careful clinical and instrumental nose and throat examination (NTE) to detect conditions prior to surgery, and the information provided by the surgeons should be thorough to allow the patient to be aware of all possible sequels and consequences.
+
+=== i0157 ===
+QUESTION: A 47-year-old female undergoes a thyroidectomy for treatment of Graves' disease. Post-operatively, she reports a hoarse voice and difficulty speaking. You suspect that this is likely a complication of her recent surgery. What is the embryologic origin of the damaged nerve that is most likely causing this patient's hoarseness?
+OPTIONS:
+  A. 1st pharyngeal arch
+  B. 2nd pharyngeal arch
+  C. 3rd pharyngeal arch
+  D. 6th pharyngeal arch
+ANSWER: The embryologic origin of the damaged nerve that is most likely causing this patient's hoarseness is the left recurrent laryngeal nerve (LRLN), which is a branch of the left vagus nerve (LVN). The LRLN is responsible for innervating the larynx and is involved in the production of speech sounds. During thyroidectomy surgery, the LRLN may be compressed, resulting in left vocal cord paralysis and hoarseness of the voice. The right vagus nerve, which gives off the right recurrent laryngeal nerve, is also important to understand as it can affect the function of the larynx and the vocal cords.
+
+=== i0158 ===
+QUESTION: A 55-year-old man presents with a 2-month history of an increasing sensation of fullness in the upper left side of his abdomen. He complains of increasing fatigue and dyspnea. He has no history of serious illness and takes no medications. His temperature is 36.7°C (98.1°F), pulse is 90/min, respiratory rate is 18/min, and blood pressure is 125/70 mm Hg. His conjunctivae are pale. The examination of the heart and lungs shows no abnormalities. The splenic margin is palpable 8 cm (3.1 in) below the costal margin. No abnormal lymph nodes are found. Laboratory studies show:
+Hemoglobin 8 g/dL
+Mean corpuscular volume 90 μm3
+Leukocyte count 3,000/mm3
+Platelet count 85,000/mm3
+Peripheral blood smear shows small lymphocytes with cell membrane projections. Bone marrow aspiration is unsuccessful. Cell immunophenotyping is positive for CD25. Which of the following is the most effective pharmacotherapy at this time?
+OPTIONS:
+  A. Cladribine
+  B. Fludarabine
+  C. Prednisone
+  D. Thalidomide
+ANSWER: The most effective pharmacotherapy at this time would be cladribine. Cladribine is a purine nucleoside analog that specifically targets lymphoid cells, including hairy cell leukemia, which is the most likely diagnosis based on the patient's symptoms and laboratory findings. Cladribine works by inhibiting DNA synthesis and repair, leading to cell death. It has a manageable safety profile with the main toxicity consisting of transient myelosuppression. Prednisone and thalidomide are not effective in this case as they do not target the underlying pathophysiology of the disease.
+
+=== i0159 ===
+QUESTION: A 3-month-old girl is brought to the physician because of a productive cough for 5 days. Over the past month, she has had several episodes of watery stools. She is exclusively breastfed every 3–4 hours for 15–20 minutes. She was delivered vaginally at 38 weeks' gestation at home and has not yet been evaluated by a physician. The mother reports that her child is not gaining weight. The mother had no prenatal care. The infant is at the 5th percentile for height and weight. The infant has not received any immunizations. Her temperature is 38.5°C (101.3°F), pulse is 155/min, respirations are 45/min, and blood pressure is 88/50 mm Hg. Oral examination shows white plaques covering the tongue and the palate. Rales are heard bilaterally on cardiopulmonary examination. Cervical and inguinal lymphadenopathy is present. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Karyotyping of infant's chromosomes
+  B. DNA test for CFTR mutation
+  C. Fluorescent treponemal antibody absorption test
+  D. Polymerase chain reaction for viral genes
+ANSWER: The case report describes a 2-month-old male infant who presented with white stool for 1 month. The infant's meconium was dark green and his stool turned yellow after oral administration of pancreatic tablets. The infant was finally diagnosed with cystic fibrosis (CF) after genetic testing revealed a CFTR hemizygous mutation site (c.223C>T) in exon 3 and exon 2 3 heterozygous deletion mutation. The case report also provides a review of literature on the topic, including five children (including the infant in this case study) with CF who presented with white stool. The review highlights the importance of genetic testing in confirming the diagnosis of CF and the potential for white stool to be a symptom of CF.
+
+=== i0160 ===
+QUESTION: A 3-month-old girl is brought to the physician because of a productive cough for 5 days. Over the past month, she has had several episodes of watery stools. She is exclusively breastfed every 3–4 hours for 15–20 minutes. She was delivered vaginally at 38 weeks' gestation at home and has not yet been evaluated by a physician. The mother reports that her child is not gaining weight. The mother had no prenatal care. The infant is at the 5th percentile for height and weight. The infant has not received any immunizations. Her temperature is 38.5°C (101.3°F), pulse is 155/min, respirations are 45/min, and blood pressure is 88/50 mm Hg. Oral examination shows white plaques covering the tongue and the palate. Rales are heard bilaterally on cardiopulmonary examination. Cervical and inguinal lymphadenopathy is present. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Karyotyping of infant's chromosomes
+  B. DNA test for CFTR mutation
+  C. Fluorescent treponemal antibody absorption test
+  D. Polymerase chain reaction for viral genes
+ANSWER: The most likely test to confirm the diagnosis in this case is a sweat chloride test. The symptoms described, including a productive cough, watery stools, and white plaques on the tongue and palate, are consistent with cystic fibrosis (CF). CF is a genetic disorder that affects the respiratory, digestive, and reproductive systems, characterized by thick, sticky mucus that can block airways and lead to chronic lung infections, malnutrition, and electrolyte imbalances. Sweat chloride testing is a standard diagnostic test for CF that measures the concentration of chloride in sweat. A low sweat chloride concentration (less than 60 mmol/L) is consistent with a diagnosis of CF.
+
+=== i0161 ===
+QUESTION: A 3-month-old girl is brought to the physician because of a productive cough for 5 days. Over the past month, she has had several episodes of watery stools. She is exclusively breastfed every 3–4 hours for 15–20 minutes. She was delivered vaginally at 38 weeks' gestation at home and has not yet been evaluated by a physician. The mother reports that her child is not gaining weight. The mother had no prenatal care. The infant is at the 5th percentile for height and weight. The infant has not received any immunizations. Her temperature is 38.5°C (101.3°F), pulse is 155/min, respirations are 45/min, and blood pressure is 88/50 mm Hg. Oral examination shows white plaques covering the tongue and the palate. Rales are heard bilaterally on cardiopulmonary examination. Cervical and inguinal lymphadenopathy is present. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Karyotyping of infant's chromosomes
+  B. DNA test for CFTR mutation
+  C. Fluorescent treponemal antibody absorption test
+  D. Polymerase chain reaction for viral genes
+ANSWER: The most likely test to confirm the diagnosis of cystic fibrosis (CF) in this infant is a DNA test for CFTR mutation. CF is a genetic disorder caused by mutations in the CFTR gene, which encodes a protein that regulates the movement of salt and water in and out of cells. The DNA test can identify specific mutations in the CFTR gene that are associated with CF. Other tests, such as karyotyping of the infant's chromosomes, fluorescent treponemal antibody absorption test, and polymerase chain reaction for viral genes, may also be used to confirm the diagnosis, but they are not as specific as the CFTR DNA test.
+
+=== i0162 ===
+QUESTION: A 30-year-old primigravid woman at 22 weeks' gestation is brought to the emergency department by her husband for lethargy, nausea, and vomiting for 4 days. This morning she became drowsy. She returned from a business trip to Sudan 3 weeks ago. She denies eating any seafood while traveling. Medications include iron supplements and a multivitamin. Her immunizations are up-to-date and she has never received blood products. Her temperature is 38.9°C (102°F), pulse is 92/min, and blood pressure is 122/76 mm Hg. She is oriented to person and place. Examination shows jaundice and mild asterixis. Pelvic examination shows a uterus consistent in size with a 22-week gestation. Laboratory studies show:
+Hemoglobin 11.2 g/dL
+Prothrombin time 18 sec (INR=2.0)
+Serum
+Total bilirubin 4.4 mg/dL
+Alkaline phosphatase 398 U/L
+AST 4,702 U/L
+ALT 3,551 U/L
+Lactate dehydrogenase 3,412 U/L
+Anti-nuclear antibody negative
+Anti-smooth muscle antibody negative
+Anti-CMV antibody negative
+Anti-EBV nuclear antigen antibody negative
+An ELISA for HIV is negative. Which of the following is most likely to confirm the diagnosis?"
+OPTIONS:
+  A. HBsAg
+  B. Anti-HAV IgG
+  C. Anti-HCV IgG
+  D. Anti-HEV IgM
+ANSWER: The most likely diagnosis for the patient is severe acute HAV infection, as indicated by their symptoms of fever, jaundice, and coagulation dysfunction, as well as their laboratory results, such as elevated ALT, aspartate aminotransferase, total bilirubin, and international standard ratio levels. The patient's history of travel to Sudan, where HAV is endemic, also supports this diagnosis.
+
+The patient's symptoms and laboratory findings are consistent with the known clinical presentation of HAV infection, which includes fever, jaundice, and coagulation dysfunction. The patient's laboratory findings, such as elevated ALT, aspartate aminotransferase, total bilirubin, and international standard ratio levels, are also consistent with the known laboratory findings of HAV infection. The patient's symptoms and laboratory findings, along with the known clinical and laboratory presentation of HAV infection, support the diagnosis of severe acute HAV infection.
+
+Therefore, the most likely test to confirm the diagnosis is anti-HAV IgG, which would indicate the presence of antibodies to HAV and confirm the diagnosis of HAV infection.
+
+=== i0163 ===
+QUESTION: A 30-year-old primigravid woman at 22 weeks' gestation is brought to the emergency department by her husband for lethargy, nausea, and vomiting for 4 days. This morning she became drowsy. She returned from a business trip to Sudan 3 weeks ago. She denies eating any seafood while traveling. Medications include iron supplements and a multivitamin. Her immunizations are up-to-date and she has never received blood products. Her temperature is 38.9°C (102°F), pulse is 92/min, and blood pressure is 122/76 mm Hg. She is oriented to person and place. Examination shows jaundice and mild asterixis. Pelvic examination shows a uterus consistent in size with a 22-week gestation. Laboratory studies show:
+Hemoglobin 11.2 g/dL
+Prothrombin time 18 sec (INR=2.0)
+Serum
+Total bilirubin 4.4 mg/dL
+Alkaline phosphatase 398 U/L
+AST 4,702 U/L
+ALT 3,551 U/L
+Lactate dehydrogenase 3,412 U/L
+Anti-nuclear antibody negative
+Anti-smooth muscle antibody negative
+Anti-CMV antibody negative
+Anti-EBV nuclear antigen antibody negative
+An ELISA for HIV is negative. Which of the following is most likely to confirm the diagnosis?"
+OPTIONS:
+  A. HBsAg
+  B. Anti-HAV IgG
+  C. Anti-HCV IgG
+  D. Anti-HEV IgM
+ANSWER: The most likely diagnosis for this patient is hepatitis A (HAV) infection. The patient's symptoms of lethargy, nausea, vomiting, and jaundice, along with the laboratory findings of elevated liver enzymes and mild asterixis, are consistent with HAV infection. The patient's history of travel to Sudan, where HAV is endemic, and the absence of seafood consumption during the trip also support this diagnosis. The patient's negative anti-HAV IgM antibody result on the initial test and the positive result five days later suggest that the patient may have had a false negative result or that the antibodies had not yet developed at the time of the initial test. The patient's negative anti-nuclear antibody, anti-smooth muscle antibody, anti-CMV antibody, and anti-EBV nuclear antigen antibody results also support the diagnosis of HAV infection. The patient's negative HIV ELISA result rules out HIV infection as a possible cause of liver damage. The most likely diagnostic test to confirm the diagnosis of HAV infection is anti-HAV IgM antibody, which is specific for acute HAV infection.
+
+=== i0164 ===
+QUESTION: A 30-year-old primigravid woman at 22 weeks' gestation is brought to the emergency department by her husband for lethargy, nausea, and vomiting for 4 days. This morning she became drowsy. She returned from a business trip to Sudan 3 weeks ago. She denies eating any seafood while traveling. Medications include iron supplements and a multivitamin. Her immunizations are up-to-date and she has never received blood products. Her temperature is 38.9°C (102°F), pulse is 92/min, and blood pressure is 122/76 mm Hg. She is oriented to person and place. Examination shows jaundice and mild asterixis. Pelvic examination shows a uterus consistent in size with a 22-week gestation. Laboratory studies show:
+Hemoglobin 11.2 g/dL
+Prothrombin time 18 sec (INR=2.0)
+Serum
+Total bilirubin 4.4 mg/dL
+Alkaline phosphatase 398 U/L
+AST 4,702 U/L
+ALT 3,551 U/L
+Lactate dehydrogenase 3,412 U/L
+Anti-nuclear antibody negative
+Anti-smooth muscle antibody negative
+Anti-CMV antibody negative
+Anti-EBV nuclear antigen antibody negative
+An ELISA for HIV is negative. Which of the following is most likely to confirm the diagnosis?"
+OPTIONS:
+  A. HBsAg
+  B. Anti-HAV IgG
+  C. Anti-HCV IgG
+  D. Anti-HEV IgM
+ANSWER: The most likely diagnosis is hepatitis A (HAV). The patient's symptoms, jaundice, mild asterixis, and laboratory findings of elevated liver enzymes (ALT, AST, ALP, and LDH) are consistent with viral hepatitis. The patient's travel history to Sudan, where hepatitis A is endemic, also supports this diagnosis. HBsAg and anti-HCV IgG are not relevant in this case as they are associated with hepatitis B and C, respectively. Anti-HEV IgM is not specific to hepatitis A and can be found in other viral hepatitis infections. Therefore, the most appropriate test to confirm the diagnosis is anti-HAV IgG.
+
+=== i0165 ===
+QUESTION: A 30-year-old primigravid woman at 22 weeks' gestation is brought to the emergency department by her husband for lethargy, nausea, and vomiting for 4 days. This morning she became drowsy. She returned from a business trip to Sudan 3 weeks ago. She denies eating any seafood while traveling. Medications include iron supplements and a multivitamin. Her immunizations are up-to-date and she has never received blood products. Her temperature is 38.9°C (102°F), pulse is 92/min, and blood pressure is 122/76 mm Hg. She is oriented to person and place. Examination shows jaundice and mild asterixis. Pelvic examination shows a uterus consistent in size with a 22-week gestation. Laboratory studies show:
+Hemoglobin 11.2 g/dL
+Prothrombin time 18 sec (INR=2.0)
+Serum
+Total bilirubin 4.4 mg/dL
+Alkaline phosphatase 398 U/L
+AST 4,702 U/L
+ALT 3,551 U/L
+Lactate dehydrogenase 3,412 U/L
+Anti-nuclear antibody negative
+Anti-smooth muscle antibody negative
+Anti-CMV antibody negative
+Anti-EBV nuclear antigen antibody negative
+An ELISA for HIV is negative. Which of the following is most likely to confirm the diagnosis?"
+OPTIONS:
+  A. HBsAg
+  B. Anti-HAV IgG
+  C. Anti-HCV IgG
+  D. Anti-HEV IgM
+ANSWER: The most likely diagnosis is hepatitis A. The patient's symptoms, laboratory findings, and travel history are consistent with this diagnosis. The patient's anti-HAV IgG antibody level is low, indicating that she has recently been infected with the virus. The patient's anti-HBc IgG antibody level is high, indicating that she has been previously infected with hepatitis B. The patient's anti-HCV IgG antibody level is negative, indicating that she does not have hepatitis C. The patient's anti-HEV IgM antibody level is not mentioned in the text, so it cannot be used to confirm the diagnosis.
+
+=== i0166 ===
+QUESTION: A 27-year-old gentleman is brought into the ED after being stabbed in the back by a knife. In addition to the pain from the wound, he complains of weakness in his left leg. Upon physical examination you find that he has no other visible injuries; however, he has 2/5 strength in the left lower extremity. Complete neurologic exam also finds a deficit in vibration sense and light touch on the left lower extremity as well as a loss of pain and temperature sensation in the right lower extremity. Which of the following lesions would result in the syndrome described?
+OPTIONS:
+  A. Anterior cord lesion
+  B. Posterior cord lesion
+  C. Right cord hemisection
+  D. Left cord hemisection
+ANSWER: The syndrome described is consistent with a left anterior cord syndrome. This is caused by a lesion in the anterior cord of the spinal cord, which is the part of the cord responsible for motor function and sensation in the left lower extremity. The patient's symptoms of weakness, loss of vibration and light touch sensation, and pain and temperature sensation in the right lower extremity are also consistent with a right posterior cord syndrome, which is caused by a lesion in the posterior cord of the spinal cord. However, the patient's deficit in strength in the left lower extremity is the most important clue to the diagnosis of a left anterior cord syndrome.
+
+=== i0167 ===
+QUESTION: A 27-year-old gentleman is brought into the ED after being stabbed in the back by a knife. In addition to the pain from the wound, he complains of weakness in his left leg. Upon physical examination you find that he has no other visible injuries; however, he has 2/5 strength in the left lower extremity. Complete neurologic exam also finds a deficit in vibration sense and light touch on the left lower extremity as well as a loss of pain and temperature sensation in the right lower extremity. Which of the following lesions would result in the syndrome described?
+OPTIONS:
+  A. Anterior cord lesion
+  B. Posterior cord lesion
+  C. Right cord hemisection
+  D. Left cord hemisection
+ANSWER: The syndrome described is consistent with a left cord hemisection, also known as Brown-Séquard syndrome. This is a type of spinal cord injury that occurs when the spinal cord is cut or damaged, resulting in a loss of sensation and motor function on one side of the body. In this case, the patient has weakness in the left lower extremity, a deficit in vibration and light touch on the left lower extremity, and a loss of pain and temperature sensation in the right lower extremity. These symptoms are consistent with a left cord hemisection, which affects the opposite side of the body for pain and temperature sensation and the same side for proprioceptive sensation.
+
+=== i0168 ===
+QUESTION: A 27-year-old gentleman is brought into the ED after being stabbed in the back by a knife. In addition to the pain from the wound, he complains of weakness in his left leg. Upon physical examination you find that he has no other visible injuries; however, he has 2/5 strength in the left lower extremity. Complete neurologic exam also finds a deficit in vibration sense and light touch on the left lower extremity as well as a loss of pain and temperature sensation in the right lower extremity. Which of the following lesions would result in the syndrome described?
+OPTIONS:
+  A. Anterior cord lesion
+  B. Posterior cord lesion
+  C. Right cord hemisection
+  D. Left cord hemisection
+ANSWER: The syndrome described is consistent with a left cord hemisection, also known as Brown-Séquard syndrome. This occurs when there is a lesion on one side of the spinal cord, resulting in a deficit in pain and temperature sensation on the opposite side of the body, and a deficit in touch and proprioceptive sensation on the same side as the lesion. In this case, the patient has a deficit in vibration and light touch on the left lower extremity, as well as a loss of pain and temperature sensation in the right lower extremity. This is consistent with a left cord hemisection.
+
+=== i0169 ===
+QUESTION: A 58-year-old African American man presents for his yearly wellness visit. He says he has been unsuccessful at losing weight and would like help. His last colonoscopy was 8 years previously, which was normal. Past medical history is significant for obstructive sleep apnea (OSA) and hypertension. Current medications are isosorbide dinitrate/hydralazine and aspirin 81 mg orally daily. He is also on CPAP to manage his OSA. The patient denies any history of smoking or recreational drug use and drinks 1 or 2 beers on weekends. Family history is significant for prostate cancer in his father and hypertension and diabetes mellitus type 2 in his mother. His vital signs include: temperature 36.8°C (98.2°F), pulse 97/min, respiratory rate 16/min, blood pressure 120/75 mm Hg. BMI is 30 kg/m2. Physical examination is unremarkable. Fasting blood glucose is 90 mg/dL. Which of the following preventative screening tests would be most appropriate for this patient at this time?
+OPTIONS:
+  A. PSA
+  B. Digital rectal exam
+  C. Abdominal ultrasound
+  D. Flexible sigmoidoscopy
+ANSWER: The most appropriate preventative screening test for this patient at this time would be a flexible sigmoidoscopy. The patient is an African American man with a family history of colorectal cancer, which increases his risk for the disease. Additionally, his BMI is 30 kg/m2, which is considered obese and a risk factor for colorectal cancer. Flexible sigmoidoscopy is a screening test that can detect polyps and cancer in the colon, and it is recommended for average-risk individuals aged 50 years and older. The patient's age, family history, and BMI make him a good candidate for this screening test.
+
+=== i0170 ===
+QUESTION: A 58-year-old African American man presents for his yearly wellness visit. He says he has been unsuccessful at losing weight and would like help. His last colonoscopy was 8 years previously, which was normal. Past medical history is significant for obstructive sleep apnea (OSA) and hypertension. Current medications are isosorbide dinitrate/hydralazine and aspirin 81 mg orally daily. He is also on CPAP to manage his OSA. The patient denies any history of smoking or recreational drug use and drinks 1 or 2 beers on weekends. Family history is significant for prostate cancer in his father and hypertension and diabetes mellitus type 2 in his mother. His vital signs include: temperature 36.8°C (98.2°F), pulse 97/min, respiratory rate 16/min, blood pressure 120/75 mm Hg. BMI is 30 kg/m2. Physical examination is unremarkable. Fasting blood glucose is 90 mg/dL. Which of the following preventative screening tests would be most appropriate for this patient at this time?
+OPTIONS:
+  A. PSA
+  B. Digital rectal exam
+  C. Abdominal ultrasound
+  D. Flexible sigmoidoscopy
+ANSWER: The most appropriate preventative screening test for this patient at this time would be a flexible sigmoidoscopy. The patient is an African American man with a family history of prostate cancer and hypertension and diabetes mellitus type 2. He is also overweight with a BMI of 30 kg/m2. While his last colonoscopy was normal 8 years ago, it is still important to screen for colorectal cancer (CRC) given his family history and BMI.
+
+Flexible sigmoidoscopy is a highly accurate tool for screening CRC and polyps greater than 1 cm in size. It is also less invasive than colonoscopy and can be performed in a doctor's office. The patient's age, family history, and BMI make him a good candidate for this type of screening.
+
+Abdominal ultrasound is not recommended for CRC screening as it is not sensitive enough to detect small polyps or early-stage cancer. PSA testing is not recommended for this patient as he does not have any symptoms or a family history of prostate cancer. A digital rectal exam is not recommended for CRC screening as it is not sensitive enough to detect small polyps or early-stage cancer.
+
+=== i0171 ===
+QUESTION: A 58-year-old African American man presents for his yearly wellness visit. He says he has been unsuccessful at losing weight and would like help. His last colonoscopy was 8 years previously, which was normal. Past medical history is significant for obstructive sleep apnea (OSA) and hypertension. Current medications are isosorbide dinitrate/hydralazine and aspirin 81 mg orally daily. He is also on CPAP to manage his OSA. The patient denies any history of smoking or recreational drug use and drinks 1 or 2 beers on weekends. Family history is significant for prostate cancer in his father and hypertension and diabetes mellitus type 2 in his mother. His vital signs include: temperature 36.8°C (98.2°F), pulse 97/min, respiratory rate 16/min, blood pressure 120/75 mm Hg. BMI is 30 kg/m2. Physical examination is unremarkable. Fasting blood glucose is 90 mg/dL. Which of the following preventative screening tests would be most appropriate for this patient at this time?
+OPTIONS:
+  A. PSA
+  B. Digital rectal exam
+  C. Abdominal ultrasound
+  D. Flexible sigmoidoscopy
+ANSWER: The most appropriate preventative screening test for this patient at this time would be a flexible sigmoidoscopy. The patient is an African American man with a family history of prostate cancer and hypertension, and he has a BMI of 30 kg/m2. He also has a history of obstructive sleep apnea and hypertension, and he is currently taking medications for both conditions.
+
+Given his family history and BMI, the patient may be at increased risk for colorectal cancer. Flexible sigmoidoscopy is a recommended screening test for colorectal cancer in individuals with a family history of the disease, and it is also recommended for individuals with a BMI of 30 kg/m2 or higher.
+
+While a digital rectal exam (DRE) and abdominal ultrasound may also be considered as part of a comprehensive physical examination, they are not recommended as primary screening tests for colorectal cancer. PSA testing is not recommended for this patient at this time, as he does not have any symptoms or signs of prostate cancer.
+
+Therefore, the most appropriate screening test for this patient at this time would be a flexible sigmoidoscopy.
+
+=== i0172 ===
+QUESTION: A 34-year-old patient is brought to the emergency room after a motor vehicle accident. An EKG shows sinus tachycardia and chest radiograph reveals an enlarged cardiac silhouette. While observing sinus tachycardia on the patient's telemetry, you note that the radial pulse cannot be palpated during inspiration. What should be the next step in management of this patient?
+OPTIONS:
+  A. Pericardiocentesis
+  B. Chest CT scan
+  C. Pericardial window
+  D. Insert chest tube
+ANSWER: The most common causes of pericardial effusion are viral infections, such as coxsackievirus, influenza, and mumps, and autoimmune diseases, such as systemic lupus erythematosus and rheumatoid arthritis. Other causes include cardiac injury, such as from trauma or surgery, and malignancies, such as lymphoma and breast cancer. Pericardial effusion can also be a complication of certain medications, such as nonsteroidal anti-inflammatory drugs (NSAIDs) and corticosteroids.
+
+The diagnosis of pericardial effusion is typically made by echocardiography, which can detect the presence of fluid in the pericardial sac and measure the amount of fluid present. Other imaging techniques, such as computed tomography (CT) and magnetic resonance imaging (MRI), may also be used to detect pericardial effusion and to evaluate the underlying cause of the effusion.
+
+Treatment for pericardial effusion typically involves bed rest, nonsteroidal anti-inflammatory drugs (NSAIDs), and colchicine. In severe cases, pericardiocentesis may be necessary to drain the excess fluid and relieve pressure on the heart. Surgical drainage may also be necessary in cases of recurrent tamponade or in cases where the pericardial effusion is caused by a malignancy that requires removal of the pericardium.
+
+=== i0173 ===
+QUESTION: A 34-year-old patient is brought to the emergency room after a motor vehicle accident. An EKG shows sinus tachycardia and chest radiograph reveals an enlarged cardiac silhouette. While observing sinus tachycardia on the patient's telemetry, you note that the radial pulse cannot be palpated during inspiration. What should be the next step in management of this patient?
+OPTIONS:
+  A. Pericardiocentesis
+  B. Chest CT scan
+  C. Pericardial window
+  D. Insert chest tube
+ANSWER: The next step in management of this patient should be a chest CT scan. The enlarged cardiac silhouette on the chest radiograph and the inability to palpate the radial pulse during inspiration are both signs of pericardial effusion, which can be confirmed by a CT scan. The CT scan can also help determine the extent of the effusion and whether it is causing cardiac tamponade, which requires immediate medical attention. Pericardiocentesis, chest tube insertion, and pericardial window are all surgical procedures that may be necessary to treat pericardial disease, but they should only be performed after a thorough diagnostic evaluation, including a CT scan.
+
+=== i0174 ===
+QUESTION: A 34-year-old patient is brought to the emergency room after a motor vehicle accident. An EKG shows sinus tachycardia and chest radiograph reveals an enlarged cardiac silhouette. While observing sinus tachycardia on the patient's telemetry, you note that the radial pulse cannot be palpated during inspiration. What should be the next step in management of this patient?
+OPTIONS:
+  A. Pericardiocentesis
+  B. Chest CT scan
+  C. Pericardial window
+  D. Insert chest tube
+ANSWER: The next step in management of this patient should be a chest CT scan. The enlarged cardiac silhouette on the chest radiograph and the inability to palpate the radial pulse during inspiration suggest the possibility of a pericardial effusion or tamponade. A chest CT scan can help to confirm the diagnosis and determine the extent of the pericardial involvement. Pericardiocentesis, pericardial window, and chest tube insertion are invasive procedures that should be reserved for patients with severe symptoms or signs of cardiac tamponade.
+
+=== i0175 ===
+QUESTION: A 23-year-old man is admitted to the hospital with fever, chest discomfort, tachypnea, pain, needle-like sensations in the upper extremities, and profuse sweating. He also complains of a gradual decrease in vision over the past 3 months. He is a bodybuilding competitor and has a competition coming up in 1 week. The man reports that his symptoms appeared suddenly, 30 minutes after he took 2 foreign-manufactured fat-burning pills instead of the 1 he usually takes. His blood pressure is 140/90 mm Hg, heart rate is 137/min, respiratory rate is 26/min, and temperature is 39.9°C (103.8°F). Physical examination reveals a reddish maculopapular rash over the patient’s trunk, diminished lung and heart sounds, tenderness to palpation in his abdomen, and rotational bilateral nystagmus with an alternating gaze-dependent fast component. Ophthalmologic examination shows bilateral cataracts. The patient’s total blood count is as follows:
+Erythrocytes 4.4 x 109/mm3
+Hb 12 g/dL
+Total leukocyte count  3750/mm3
+Neutrophils 57%
+Lymphocyte 37%
+Eosinophil 1%
+Monocyte 5%
+Basophil 0%
+Platelet count 209,000/mm3
+Which of the following statements best describes the pathogenesis of this patient’s condition?
+OPTIONS:
+  A. The patient’s symptoms are caused by an increased concentration of epinephrine released by the adrenal glands in response to the consumed substance.
+  B. The drug caused uncoupling of the electron transport chain and oxidative phosphorylation.
+  C. The patient has a pyretic reaction due to bacterial contamination of the pills.
+  D. The drug has stimulated the hypothalamic temperature center to produce hyperthermia.
+ANSWER: The textbook "First Aid for the USMLE Step 2 CK" is a comprehensive review book for medical students preparing for the USMLE Step 2 Clinical Knowledge (CK) exam. It covers a wide range of topics in biochemistry, pharmacology, physiology, and pathology. The book is divided into several sections, each focusing on a specific topic or system.
+
+The section on mitochondria and apoptosis discusses the process of programmed cell death (apoptosis) and how it can be initiated through the intrinsic (mitochondrial-mediated) pathway. The chapter summarizes the key points of mitochondrial biology and the role of mitochondria in cellular respiration and energy production. It also covers the mechanisms of mitochondrial damage and the role of mitochondria in apoptosis.
+
+The textbook "Biochemistry Lippincott" also discusses mitochondria and apoptosis. It provides a detailed overview of the process of apoptosis and the role of mitochondria in this process. The chapter covers the intrinsic and extrinsic pathways of apoptosis, the role of cytochrome c in the process, and the mechanisms of mitochondrial damage. It also discusses the role of mitochondria in energy production and the regulation of cellular respiration.
+
+Overall, both textbooks provide valuable information on mitochondria and apoptosis and are useful resources for medical students preparing for the USMLE Step 2 CK exam.
+
+=== i0176 ===
+QUESTION: A healthy, full-term 1-day-old female is being evaluated after birth and is noted to have a cleft palate and a systolic ejection murmur at the second left intercostal space. A chest radiograph is obtained which reveals a boot-shaped heart and absence of a thymus. An echocardiogram is done which shows pulmonary stenosis with a hypertrophic right ventricular wall, ventricular septal defect, and overriding of the aorta. Which of the following additional features is expected to be seen in this patient?
+OPTIONS:
+  A. Seizures due to hypocalcemia
+  B. Catlike cry
+  C. Hyperthyroidism from transplacental antibodies
+  D. Increased phenylalanine in the blood
+ANSWER: The additional feature that is expected to be seen in this patient is a catlike cry. This is because the patient has a ventricular septal defect, which can cause a catlike cry due to the mixing of oxygen-rich and oxygen-poor blood in the heart.
+
+=== i0177 ===
+QUESTION: A healthy, full-term 1-day-old female is being evaluated after birth and is noted to have a cleft palate and a systolic ejection murmur at the second left intercostal space. A chest radiograph is obtained which reveals a boot-shaped heart and absence of a thymus. An echocardiogram is done which shows pulmonary stenosis with a hypertrophic right ventricular wall, ventricular septal defect, and overriding of the aorta. Which of the following additional features is expected to be seen in this patient?
+OPTIONS:
+  A. Seizures due to hypocalcemia
+  B. Catlike cry
+  C. Hyperthyroidism from transplacental antibodies
+  D. Increased phenylalanine in the blood
+ANSWER: The patient is being evaluated for a congenital heart defect. The presence of a cleft palate and a systolic ejection murmur at the second left intercostal space, as well as a chest radiograph showing a boot-shaped heart and absence of a thymus, suggest the possibility of tetralogy of Fallot. An echocardiogram showing pulmonary stenosis with a hypertrophic right ventricular wall, ventricular septal defect, and overriding of the aorta is consistent with this diagnosis.
+
+Additional features that may be seen in this patient include:
+
+* A single S2 sound on auscultation
+* Right ventricular impulse at the left sternal border
+* A wide pulse pressure
+* A continuous machinery murmur in the left axilla
+* A loud S2 sound
+* Bounding peripheral pulses
+* A color flow Doppler demonstrating blood flow from the aorta into the pulmonary artery
+* Left atrial and left ventricular enlargement on echocardiography
+* LVH on ECG
+* Cyanosis if the patient is in a shocklike state within the first few weeks of life
+* Coagulopathy and thrombosis due to the right-to-left shunt
+* Increased risk of cerebral thromboembolism and cerebral abscesses
+
+It is important to note that the specific features seen in this patient may vary depending on the severity of the pulmonary stenosis and the degree of cyanosis present.
+
+=== i0178 ===
+QUESTION: A healthy, full-term 1-day-old female is being evaluated after birth and is noted to have a cleft palate and a systolic ejection murmur at the second left intercostal space. A chest radiograph is obtained which reveals a boot-shaped heart and absence of a thymus. An echocardiogram is done which shows pulmonary stenosis with a hypertrophic right ventricular wall, ventricular septal defect, and overriding of the aorta. Which of the following additional features is expected to be seen in this patient?
+OPTIONS:
+  A. Seizures due to hypocalcemia
+  B. Catlike cry
+  C. Hyperthyroidism from transplacental antibodies
+  D. Increased phenylalanine in the blood
+ANSWER: The patient is expected to have a systolic ejection murmur at the second left intercostal space, a boot-shaped heart on chest radiograph, and pulmonary stenosis with a hypertrophic right ventricular wall, ventricular septal defect, and overriding of the aorta on echocardiogram. Therefore, the additional feature that is expected to be seen in this patient is a catlike cry.
+
+=== i0179 ===
+QUESTION: A 25-year-old woman presents to her new family physician for a follow-up appointment. She previously presented with itching, as well as frequent and painful urination. A vaginal swab was taken and sent to the laboratory to confirm the diagnosis. Diplococci were seen on Gram stain and were grown on Thayer-Martin agar. When discussing her infection, the patient says that she uses safe sex practices. Her history is significant for meningitis and for infection with Streptococcus pneumoniae. The physician discusses that the reason behind these infections comes from a defect in the innate immune system. Which of the following best describes the component that is likely deficient in this patient?
+OPTIONS:
+  A. Plays a role in angioedema
+  B. Degraded by C1 esterase inhibitor
+  C. Creates pores in the cell membrane
+  D. Induces the alternative complement pathway
+ANSWER: The patient's history of recurrent meningitis and infection with Streptococcus pneumoniae, as well as the finding of diplococci on Gram stain and growth of the organism on Thayer-Martin agar, suggest a deficiency in the complement system. Specifically, the patient's history of meningitis and infection with S. pneumoniae, which is a pyogenic bacterium that requires opsonization by antibody and/or complement for efficient clearance by phagocytes, suggests a deficiency in the classical complement pathway. The patient's history of meningitis caused by an ungroupable streptococcus also supports this diagnosis. The patient's deficiency in the sixth component of complement (C6) was discovered, making this the ninth case of recurrent meningitis associated with C6 deficiency.
+
+=== i0180 ===
+QUESTION: A 78-year-old man is brought to the emergency department because of a 1-day history of painful enlarging bruises and skin ulceration over his thighs and external genitalia. He has type 2 diabetes mellitus, mitral regurgitation, and atrial fibrillation. Three days ago, he was started on treatment with warfarin. His only other medications are metformin and lisinopril. His temperature is 37.8°C (100.0°F), pulse is 108/min and irregularly irregular, and blood pressure is 155/89 mm Hg. Examination of the skin shows large purpura, hemorrhagic bullae, and areas of skin necrosis over his anterior legs, gluteal region, and penis. This patient is most likely to benefit from treatment with which of the following?
+OPTIONS:
+  A. Hyperbaric oxygen
+  B. Protein C concentrate
+  C. Argatroban
+  D. Tranexamic acid
+ANSWER: The patient described in the scenario is most likely to benefit from treatment with hyperbaric oxygen (HBO). The patient has a history of atrial fibrillation and is taking warfarin, which is a blood thinner. However, the patient has developed large purpura, hemorrhagic bullae, and areas of skin necrosis over his anterior legs, gluteal region, and penis. This is likely due to a complication of warfarin therapy known as skin necrosis.
+
+HBO therapy involves breathing 100% oxygen in a pressurized chamber, which can help to increase oxygen delivery to the affected tissues and promote healing. HBO therapy has been shown to be effective in treating skin necrosis in patients with atrial fibrillation who are taking warfarin.
+
+Therefore, the most appropriate treatment option for this patient would be HBO therapy. Other options such as protein C concentrate, argatroban, and tranexamic acid are not indicated in this scenario.
+
+=== i0181 ===
+QUESTION: A 78-year-old man is brought to the emergency department because of a 1-day history of painful enlarging bruises and skin ulceration over his thighs and external genitalia. He has type 2 diabetes mellitus, mitral regurgitation, and atrial fibrillation. Three days ago, he was started on treatment with warfarin. His only other medications are metformin and lisinopril. His temperature is 37.8°C (100.0°F), pulse is 108/min and irregularly irregular, and blood pressure is 155/89 mm Hg. Examination of the skin shows large purpura, hemorrhagic bullae, and areas of skin necrosis over his anterior legs, gluteal region, and penis. This patient is most likely to benefit from treatment with which of the following?
+OPTIONS:
+  A. Hyperbaric oxygen
+  B. Protein C concentrate
+  C. Argatroban
+  D. Tranexamic acid
+ANSWER: The patient's symptoms of purpura, hemorrhagic bullae, and skin necrosis are consistent with skin necrosis, which is a rare complication of warfarin therapy. The patient's history of atrial fibrillation and mitral regurgitation, as well as his age and comorbidities, increase his risk of developing skin necrosis. The patient's current treatment with warfarin should be stopped immediately to prevent further damage to the skin.
+
+The patient should be treated with a combination of anticoagulant intervention and hyperbaric oxygen therapy (HBOT). HBOT can help to reduce inflammation and promote healing in the affected areas, while anticoagulant intervention can help to prevent further damage to the skin by reducing the risk of blood clots.
+
+Protein C concentrate and argatroban are not appropriate for this patient, as they are not effective in treating skin necrosis. Tranexamic acid may be helpful in reducing bleeding, but it is not effective in treating skin necrosis.
+
+Therefore, the patient should be treated with a combination of anticoagulant intervention and HBOT. The specific anticoagulant used will depend on the patient's individual needs and risk factors. The patient should be closely monitored during treatment to ensure that he is not experiencing any adverse effects.
+
+=== i0182 ===
+QUESTION: A 27-year-old woman presents to the emergency department with acute onset bloody diarrhea. The patient has had severe abdominal pain throughout her entire life with occasional episodes of bloody diarrhea. She has recently lost 7 pounds and has felt generally ill for the past 2 days. She has a past medical history of generalized seizures with her most recent one having occurred 5 days ago. One month ago, the patient was treated for impetigo. The patient admits to occasional cocaine use and binge drinking. Her temperature is 98.7°F (37.1°C), blood pressure is 107/58 mmHg, pulse is 127/min, respirations are 16/min, and oxygen saturation is 99% on room air. Physical exam is notable for diffuse abdominal tenderness and guaiac positive stools. Laboratory values are ordered as seen below.
+
+Hemoglobin: 9 g/dL
+Hematocrit: 30%
+Leukocyte count: 9,400/mm^3 with normal differential
+Platelet count: 199,000/mm^3
+
+Serum:
+Na+: 139 mEq/L
+Cl-: 101 mEq/L
+K+: 4.9 mEq/L
+HCO3-: 25 mEq/L
+BUN: 37 mg/dL
+Glucose: 99 mg/dL
+Creatinine: 1.8 mg/dL
+AST: 62 U/L
+ALT: 80 U/L
+Blood alcohol: .15 g/dL
+
+Urine:
+Color: Yellow
+Protein: Positive
+Cocaine: Positive
+Marijuana: Positive
+
+Which of the following is the best explanation for this patient's laboratory findings?
+OPTIONS:
+  A. Alcohol-induced liver injury
+  B. Immune response to streptococcal infection
+  C. Intestinal IgA deficiency
+  D. Protein deposition
+ANSWER: The patient's laboratory findings suggest a possible diagnosis of acute pancreatitis. The elevated serum amylase and lipase levels, along with the presence of abdominal pain and tenderness, are consistent with this diagnosis. The patient's age, history of recent weight loss, and history of occasional cocaine use and binge drinking may also contribute to the development of pancreatitis. The patient's recent history of impetigo and seizures may also be relevant, as these conditions can weaken the immune system and increase the risk of pancreatitis. The patient's positive urine tests for cocaine and marijuana may also be relevant, as these substances can cause pancreatitis.
+
+It is important to note that there are many potential causes of pancreatitis, and a definitive diagnosis can only be made through a combination of clinical symptoms, laboratory tests, and imaging studies. Further testing, such as an ultrasound or CT scan of the abdomen, may be necessary to confirm the diagnosis and determine the severity of the pancreatitis. Treatment for pancreatitis typically involves supportive care, such as fluid and electrolyte replacement, as well as pain management and management of any underlying conditions that may have contributed to the pancreatitis.
+
+=== i0183 ===
+QUESTION: A 16-year-old female patient with a history of mental retardation presents to your clinic with her mother. The mother states that she wants her daughter to have a bilateral tubal ligation after she recently discovered her looking at pornographic materials. She states that her daughter is not capable of understanding the repercussions of sexual intercourse, and that she does not want her to be burdened with a child that she would not be able to raise. Upon discussions with the patient, it is clear that she is not able to understand that sexual intercourse can lead to pregnancy. What should your next step be?
+OPTIONS:
+  A. Schedule the patient for the requested surgery
+  B. Wait until the patient is 18 years old, and then schedule for surgery
+  C. Refuse the procedure because it violates the ethical principle of autonomy
+  D. Refuse the procedure because it is unlikely that the patient will get pregnant
+ANSWER: The contexts provided are related to the ethical issues surrounding tubal sterilization for mentally handicapped women and the autonomy of patients with chronic mental illness. The first context discusses the ethical considerations of performing tubal sterilization for mentally handicapped women, including the patient's rights, body integrity, and the notion of informed consent. The second context discusses the ethical challenges of treating women patients with chronic mental illness who are at risk of unwanted pregnancies, and the importance of respecting the patient's autonomy while also helping her avoid the potential adverse consequences of unwanted pregnancy. The third context discusses the ethical principles related to infants, children, and adolescents, including the principle of shared decision making and the process of obtaining the assent of a child. The fourth context discusses the ethical principles related to informed consent and the process of obtaining the assent of a child. The fifth context discusses the ethical and juridical dimensions of involuntary abortion and sterilization, including the case of a 16-year-old female patient with a history of mental retardation who is not capable of understanding the repercussions of sexual intercourse.
+
+=== i0184 ===
+QUESTION: A 45-year-old African-American male presents to the family medicine physician to assess the status of his diabetes. After reviewing the laboratory tests, the physician decides to write the patient a prescription for miglitol and states that it must be taken with the first bite of the meal. Which of the following bonds will no longer be cleaved when the patient takes miglitol?
+OPTIONS:
+  A. Phosphodiester bonds
+  B. Glycosidic bonds
+  C. Cystine bonds
+  D. Hydrogen bonds
+ANSWER: The glucose oxidase test will detect only glucose, and it cannot detect other sugars. The negative glucose oxidase test coupled with a positive reducing sugar test means that glucose cannot be the reducing sugar in the patient's urine.
+
+α-Glucosidase inhibitors slow the production of glucose from dietary carbohydrates, thereby reducing the postprandial rise in blood glucose and facilitating better blood glucose control in diabetic patients. These drugs have no effect on lactose digestion because the disaccharide lactose contains a βglycosidic bond, not an α-glycosidic bond.
+
+=== i0185 ===
+QUESTION: A 70-year-old man is brought to the physician by his daughter because of increasing forgetfulness over the past 3 years. Initially, he used to forget his children's names or forget to lock the house door. During the past year, he has gotten lost twice while returning from the grocery store and was unable to tell passersby his address. One time, he went to the park with his granddaughter and returned home alone without realizing he had forgotten her. His daughter says that over the past year, he has withdrawn himself from social gatherings and avoids making conversation. He does not sleep well at night. His daughter has hired a helper to cook and clean his home. On mental status examination, he is oriented only to person. He describes his mood as fair. Short- and long-term memory deficits are present. He appears indifferent about his memory lapses and says this is normal for someone his age. The most appropriate initial pharmacotherapy for this patient is a drug that acts on which of the following neurotransmitters?
+OPTIONS:
+  A. γ-aminobutyric acid
+  B. Acetylcholine
+  C. Dopamine
+  D. Glutamate
+ANSWER: The most appropriate initial pharmacotherapy for this patient is a drug that acts on acetylcholine.
+
+=== i0186 ===
+QUESTION: A 70-year-old man is brought to the physician by his daughter because of increasing forgetfulness over the past 3 years. Initially, he used to forget his children's names or forget to lock the house door. During the past year, he has gotten lost twice while returning from the grocery store and was unable to tell passersby his address. One time, he went to the park with his granddaughter and returned home alone without realizing he had forgotten her. His daughter says that over the past year, he has withdrawn himself from social gatherings and avoids making conversation. He does not sleep well at night. His daughter has hired a helper to cook and clean his home. On mental status examination, he is oriented only to person. He describes his mood as fair. Short- and long-term memory deficits are present. He appears indifferent about his memory lapses and says this is normal for someone his age. The most appropriate initial pharmacotherapy for this patient is a drug that acts on which of the following neurotransmitters?
+OPTIONS:
+  A. γ-aminobutyric acid
+  B. Acetylcholine
+  C. Dopamine
+  D. Glutamate
+ANSWER: The most appropriate initial pharmacotherapy for this patient is a drug that acts on acetylcholine. Acetylcholine is a neurotransmitter that plays a crucial role in memory and learning. The patient's short- and long-term memory deficits suggest a deficiency in acetylcholine, which can be treated with drugs such as cholinesterase inhibitors or acetylcholinesterase inhibitors. These drugs can help improve memory and cognitive function in patients with Alzheimer's disease and other forms of dementia.
+
+=== i0187 ===
+QUESTION: A 3-year-old male is brought in to his pediatrician by his mother because she is concerned that he is not growing appropriately. Physical examination is notable for frontal bossing and shortened upper and lower extremities. His axial skeleton appears normal. He is at the 7th percentile for height and 95th percentile for head circumference. He demonstrates normal intelligence and is able to speak in three-word sentences. He first sat up without support at twelve months and started walking at 24 months. Genetic analysis reveals an activating mutation in a growth factor receptor. Which of the following physiologic processes is most likely disrupted in this patient’s condition?
+OPTIONS:
+  A. Intramembranous ossification
+  B. Osteoblast maturation
+  C. Endochondral ossification
+  D. Production of type I collagen
+ANSWER: The textbooks you provided discuss various aspects of bone formation and growth, including the different types of ossification, the role of hormones and cytokines in bone formation and growth, and the genetic basis of hereditary skeletal disorders.
+
+In the context of the question you provided, the most likely physiologic process that is disrupted in the patient's condition is endochondral ossification. The patient's symptoms of frontal bossing and shortened upper and lower extremities, as well as his genetic analysis revealing an activating mutation in a growth factor receptor, suggest that there may be a problem with the formation of long bones through endochondral ossification. Intramembranous ossification, on the other hand, is responsible for the formation of flat bones such as the skull and rib cage. Osteoblast maturation and the production of type I collagen are also important processes in bone formation, but they are not directly related to the patient's symptoms or genetic analysis.
+
+=== i0188 ===
+QUESTION: A 69-year-old male with a longstanding history of hypertension and high cholesterol presents with abdominal pain and ‘bruising on his feet’. The patient states that his symptoms started about a week ago and have steadily worsened. He describes the abdominal pain as mild to moderate, dull, and deeply localized to the umbilical region. Past medical history is significant for 2 transient ischemic attacks 6 months prior, characterized by a sudden right-sided weakness and trouble speaking but recovered fully within 30 minutes. Current medications are sildenafil 100 mg orally as needed. Patient reports a 30-pack-year smoking history and heavy alcohol use on the weekends. Review of systems is significant for decreased appetite and feeling easily full. Vitals are temperature 37°C (98.6°F), blood pressure 155/89 mm Hg, pulse 89/min, respirations 16/min, and oxygen saturation 98% on room air. On physical examination, the patient is alert and cooperative. The cardiac exam is normal. Lungs are clear to auscultation. Carotid bruit present on the right. The abdomen is soft and nontender. Bowel sounds present. A pulsatile abdominal mass is felt in the lower umbilical region. Patient’s feet have the following appearance seen in the picture. Abdominal ultrasound reveals the presence of an abdominal aortic aneurysm (AAA). Contrast CT reveals a small, unruptured AAA (diameter 4.1 cm). High flow supplemental oxygen and fluid resuscitation are initiated. Morphine sulfate and metoprolol are administered. Which of the following is the best course of treatment for this patient?
+OPTIONS:
+  A. Discharge with clinical surveillance and ultrasound every 6 months
+  B. Elective endovascular repair
+  C. Elective open surgical repair
+  D. Emergency open surgical repair
+ANSWER: The best course of treatment for this patient would be elective open surgical repair. The patient's age, history of hypertension and smoking, and the presence of a pulsatile abdominal mass suggest that the aneurysm is at risk of rupture. The patient's symptoms of abdominal pain and bruising on his feet are also concerning for an aneurysm. The patient's history of transient ischemic attacks and heavy alcohol use also increase the risk of aneurysm rupture. The patient's 30-pack-year smoking history and heavy alcohol use on the weekends also increase the risk of aneurysm rupture. The patient's decreased appetite and feeling easily full may be due to anemia or malnutrition, which can be caused by an aneurysm. The patient's vital signs of high blood pressure and tachycardia also suggest that the aneurysm is at risk of rupture. The patient's abdominal ultrasound and contrast CT reveal the presence of an unruptured AAA with a diameter of 4.1 cm, which is at risk of rupture. The patient's carotid bruit on the right suggests that the patient has had a previous transient ischemic attack, which increases the risk of aneurysm rupture. The patient's history of smoking and heavy alcohol use also increase the risk of aneurysm rupture. The patient's decreased appetite and feeling easily full may be due to anemia or malnutrition, which can be caused by an aneurysm. The patient's vital signs of high blood pressure and tachycardia also suggest that the aneurysm is at risk of rupture. The patient's abdominal ultrasound and contrast CT reveal the presence of an unruptured AAA with a diameter of 4.1 cm, which is at risk of rupture. The patient's carotid bruit on the right suggests that the patient has had a previous transient ischemic attack, which increases the risk of aneurysm rupture. The patient's history of smoking and heavy alcohol use also increase the risk of aneurysm rupture. The patient's decreased appetite and feeling easily full may be due to anemia or malnutrition
+
+=== i0189 ===
+QUESTION: A 69-year-old male with a longstanding history of hypertension and high cholesterol presents with abdominal pain and ‘bruising on his feet’. The patient states that his symptoms started about a week ago and have steadily worsened. He describes the abdominal pain as mild to moderate, dull, and deeply localized to the umbilical region. Past medical history is significant for 2 transient ischemic attacks 6 months prior, characterized by a sudden right-sided weakness and trouble speaking but recovered fully within 30 minutes. Current medications are sildenafil 100 mg orally as needed. Patient reports a 30-pack-year smoking history and heavy alcohol use on the weekends. Review of systems is significant for decreased appetite and feeling easily full. Vitals are temperature 37°C (98.6°F), blood pressure 155/89 mm Hg, pulse 89/min, respirations 16/min, and oxygen saturation 98% on room air. On physical examination, the patient is alert and cooperative. The cardiac exam is normal. Lungs are clear to auscultation. Carotid bruit present on the right. The abdomen is soft and nontender. Bowel sounds present. A pulsatile abdominal mass is felt in the lower umbilical region. Patient’s feet have the following appearance seen in the picture. Abdominal ultrasound reveals the presence of an abdominal aortic aneurysm (AAA). Contrast CT reveals a small, unruptured AAA (diameter 4.1 cm). High flow supplemental oxygen and fluid resuscitation are initiated. Morphine sulfate and metoprolol are administered. Which of the following is the best course of treatment for this patient?
+OPTIONS:
+  A. Discharge with clinical surveillance and ultrasound every 6 months
+  B. Elective endovascular repair
+  C. Elective open surgical repair
+  D. Emergency open surgical repair
+ANSWER: The best course of treatment for this patient would be elective open surgical repair. The patient's age, smoking history, and history of hypertension and hyperlipidemia increase his risk for aneurysm rupture. The presence of a pulsatile abdominal mass and the patient's symptoms of abdominal pain and bruising on his feet are also concerning for an aneurysm. The contrast CT reveals a small, unruptured AAA, which is a good indication for elective repair. The patient's cardiac exam is normal, and there are no signs of respiratory distress or other acute medical conditions that would contraindicate surgery. The patient's feet appear to be affected by peripheral arterial disease, which is a common complication of AAA repair. However, this is not a reason to delay surgery, as the risk of rupture outweighs the risk of complications from the procedure.
+
+=== i0190 ===
+QUESTION: A 20-year-old healthy man is running on a treadmill for the last 30 minutes. He is in good shape and exercises 3 times per week. He takes no medications and denies smoking cigarettes, drinking alcohol, and illicit drug use. Prior to starting his run, his heart rate was 70/min, and the blood pressure was 114/74 mm Hg. Immediately after stopping his run, the heart rate is 130/min, and the blood pressure is 145/75 mm Hg. Which of the following is most likely responsible for the change in his heart rate and blood pressure?
+OPTIONS:
+  A. Baroreceptor reflex
+  B. Increased activation of the vagal nuclei
+  C. Sympathetic nervous system activation
+  D. Vasopressin release from the pituitary
+ANSWER: The autonomic nervous system plays a crucial role in regulating cardiovascular function during exercise. The initial increase in heart rate during exercise is primarily due to the withdrawal of parasympathetic activity, which is followed by an increase in sympathetic activity. The baroreceptor reflex is also involved in regulating blood pressure during exercise, with an increase in sympathetic activity leading to vasoconstriction and an increase in blood pressure. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The baroreceptor reflex is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart rate. The sympathetic nervous system is also involved in regulating blood volume, with an increase in blood volume leading to an increase in heart
+
+=== i0191 ===
+QUESTION: A 58-year-old man comes to the physician because he is unable to achieve erections during sexual intercourse. He first noticed the problem 8 months ago, when he became sexually active with a new girlfriend. He states that his relationship with his girlfriend is good, but his inability to engage in sexual intercourse has been frustrating. He has hyperlipidemia and was diagnosed with major depressive disorder 3 years ago. He works as a lawyer and enjoys his job, but he has had a great deal of stress lately. He had not been sexually active for the previous 3 years, since the death of his wife. He does not smoke. He drinks 4–6 beers on weekends. Current medications include simvastatin and citalopram. His temperature is 37.5°C (99.5°F), pulse is 80/min, and blood pressure is 135/82 mm Hg. BMI is 30 kg/m2. Pedal pulses are difficult to palpate. The remainder of the physical examination shows no abnormalities. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Psychotherapy
+  B. Penile prosthesis insertion
+  C. Nocturnal penile tumescence testing
+  D. Switch citalopram to bupropion
+ANSWER: The most appropriate next step in management for a 58-year-old man with erectile dysfunction (ED) would be to switch his current medication from citalopram to bupropion. This is because citalopram, an antidepressant, can cause ED as a side effect, and switching to bupropion, another antidepressant, may help alleviate this issue. It is important to note that this is just one possible next step, and further evaluation and management may be necessary depending on the individual's specific circumstances.
+
+=== i0192 ===
+QUESTION: A 58-year-old man comes to the physician because he is unable to achieve erections during sexual intercourse. He first noticed the problem 8 months ago, when he became sexually active with a new girlfriend. He states that his relationship with his girlfriend is good, but his inability to engage in sexual intercourse has been frustrating. He has hyperlipidemia and was diagnosed with major depressive disorder 3 years ago. He works as a lawyer and enjoys his job, but he has had a great deal of stress lately. He had not been sexually active for the previous 3 years, since the death of his wife. He does not smoke. He drinks 4–6 beers on weekends. Current medications include simvastatin and citalopram. His temperature is 37.5°C (99.5°F), pulse is 80/min, and blood pressure is 135/82 mm Hg. BMI is 30 kg/m2. Pedal pulses are difficult to palpate. The remainder of the physical examination shows no abnormalities. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Psychotherapy
+  B. Penile prosthesis insertion
+  C. Nocturnal penile tumescence testing
+  D. Switch citalopram to bupropion
+ANSWER: The most appropriate next step in management for a 58-year-old man with erectile dysfunction, hyperlipidemia, major depressive disorder, and a history of stress and inactivity would be to perform a thorough evaluation and assessment of his condition. This would include a detailed history, physical examination, laboratory investigations, and possibly imaging studies to identify any underlying causes of his erectile dysfunction. Based on the results of this evaluation, the most appropriate treatment option would be determined.
+
+Psychotherapy may be a viable option for this patient, as major depressive disorder and stress can contribute to erectile dysfunction. However, it is important to note that psychotherapy alone may not be sufficient to treat erectile dysfunction, and other treatments such as medication or prosthetic devices may also be necessary.
+
+Penile prosthesis insertion may be considered if other treatments are not effective or if the patient is not a good candidate for other treatments. Nocturnal penile tumescence testing may be used to assess the patient's response to treatment and to determine the best course of action.
+
+Switching citalopram to bupropion may be considered if the patient is not responding to citalopram or if there are concerns about side effects. However, it is important to note that this should only be done under the guidance of a healthcare professional, as there are potential risks and interactions with other medications.
+
+Overall, the most appropriate next step in management for this patient would be to perform a thorough evaluation and assessment of his condition, and to determine the best course of action based on the results of this evaluation.
+
+=== i0193 ===
+QUESTION: A 58-year-old man comes to the physician because he is unable to achieve erections during sexual intercourse. He first noticed the problem 8 months ago, when he became sexually active with a new girlfriend. He states that his relationship with his girlfriend is good, but his inability to engage in sexual intercourse has been frustrating. He has hyperlipidemia and was diagnosed with major depressive disorder 3 years ago. He works as a lawyer and enjoys his job, but he has had a great deal of stress lately. He had not been sexually active for the previous 3 years, since the death of his wife. He does not smoke. He drinks 4–6 beers on weekends. Current medications include simvastatin and citalopram. His temperature is 37.5°C (99.5°F), pulse is 80/min, and blood pressure is 135/82 mm Hg. BMI is 30 kg/m2. Pedal pulses are difficult to palpate. The remainder of the physical examination shows no abnormalities. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Psychotherapy
+  B. Penile prosthesis insertion
+  C. Nocturnal penile tumescence testing
+  D. Switch citalopram to bupropion
+ANSWER: The most appropriate next step in management would be to refer the patient to a urologist for further evaluation and treatment. The patient's symptoms of erectile dysfunction (ED) are concerning and may be related to a variety of factors, including psychological, neurological, or vascular causes. A thorough evaluation by a urologist can help identify the underlying cause of the patient's ED and determine the most appropriate treatment options.
+
+Psychotherapy may be helpful in some cases of ED, but it is not the most appropriate first-line treatment in this case. Penile prosthesis insertion is a surgical procedure that may be considered in some cases of ED, but it is not appropriate for all patients and may not be the best option for this patient based on his medical history and current medications. Nocturnal penile tumescence testing is a non-invasive test that can help determine the cause of ED, but it is not a definitive diagnosis and may not be necessary in this case.
+
+Switching the patient's antidepressant medication from citalopram to bupropion may be helpful in some cases of ED, but it is not the most appropriate first-line treatment in this case. Bupropion can cause erectile dysfunction in some patients, and it may not be the best option for this patient based on his medical history and current medications.
+
+=== i0194 ===
+QUESTION: A 45-year-old female presents to the emergency department with gross hematuria and acute, colicky flank pain. She denies any previous episodes of hematuria. She reports taking high doses of acetaminophen and aspirin over several weeks due to persistent upper back pain. The patient’s blood pressure and temperature are normal, but she is found to have proteinuria. Physical examination is negative for palpable flank masses. Which of the following is the most likely diagnosis:
+OPTIONS:
+  A. Diffuse cortical necrosis
+  B. Chronic pyelonephritis
+  C. Papillary necrosis
+  D. Acute Nephrolithiasis
+ANSWER: The case of a patient with hematuria and flank pain who was diagnosed with a Page kidney causing secondary hypertension is an example of a diagnosis that may be missed if we anchor on the etiology of nephrolithiasis. The patient presented with typical left-sided flank pain, vomiting, and blood-tinged urine, which are common symptoms of nephrolithiasis. However, the patient was found to have a left renal subcapsular hematoma on non-contrast CT, and a CTA was done with no active hemorrhage found. The patient had no history of recent trauma and was found to be hypertensive on evaluation. Urology was consulted and management for the patient's hypertension was initiated. The patient was diagnosed with Page Kidney and was admitted to medicine for observation and hypertension management with an angiotensin-converting enzyme inhibitor.
+
+The case of a patient with acute renal colic is also an example of a diagnosis that may be missed if we anchor on the etiology of nephrolithiasis. The classic presentation of acute renal colic is the sudden onset of very severe pain in the flank primarily caused by the acute ureteral obstruction. However, many other significant disorders may present with symptoms of flank pain that mimic renal colic. Life-threatening emergency such as abdominal aortic aneurysm must be ruled out. While non-contrast CT has become the standard imaging modality, in some situations, a plain abdominal radiograph associated with a renal ultrasound or a contrast study such as intravenous pyelogram may be preferred. Hematuria is frequently present on urine analysis. The usual therapy represented by analgesic and nonsteroidal anti-inflammatory drugs should be started as soon as possible. Size and location of the stone are the most important predictors of spontaneous passage. Uncontrolled pain by medical therapy, fever, oligo-anuria suggest complicated stone disease. Such conditions require emergency treatment by drainage or stone extraction. Although recurrent stone rate is important, extensive metabolic explorations are not recommended after an uncomplicated first episode. Nevertheless, fluid intake is encouraged and a stone chemical analysis should be performed whenever possible.
+
+=== i0195 ===
+QUESTION: A 45-year-old female presents to the emergency department with gross hematuria and acute, colicky flank pain. She denies any previous episodes of hematuria. She reports taking high doses of acetaminophen and aspirin over several weeks due to persistent upper back pain. The patient’s blood pressure and temperature are normal, but she is found to have proteinuria. Physical examination is negative for palpable flank masses. Which of the following is the most likely diagnosis:
+OPTIONS:
+  A. Diffuse cortical necrosis
+  B. Chronic pyelonephritis
+  C. Papillary necrosis
+  D. Acute Nephrolithiasis
+ANSWER: The most likely diagnosis for a 45-year-old female with gross hematuria and acute, colicky flank pain is acute nephrolithiasis. The patient's history of taking high doses of acetaminophen and aspirin over several weeks due to persistent upper back pain, as well as the presence of proteinuria, are consistent with this diagnosis. The patient's blood pressure and temperature are normal, which further supports this diagnosis. The physical examination is negative for palpable flank masses, which is also consistent with acute nephrolithiasis.
+
+Diffuse cortical necrosis, chronic pyelonephritis, and papillary necrosis are other possible diagnoses, but they are less likely given the patient's normal blood pressure and temperature, and the absence of palpable flank masses.
+
+It is important to note that acute nephrolithiasis can be a serious condition that requires prompt treatment. Treatment options may include analgesic and nonsteroidal anti-inflammatory drugs (NSAIDs), surgical management such as lithotripsy or open surgery, and antibiotics if an infection is present.
+
+=== i0196 ===
+QUESTION: A 45-year-old female presents to the emergency department with gross hematuria and acute, colicky flank pain. She denies any previous episodes of hematuria. She reports taking high doses of acetaminophen and aspirin over several weeks due to persistent upper back pain. The patient’s blood pressure and temperature are normal, but she is found to have proteinuria. Physical examination is negative for palpable flank masses. Which of the following is the most likely diagnosis:
+OPTIONS:
+  A. Diffuse cortical necrosis
+  B. Chronic pyelonephritis
+  C. Papillary necrosis
+  D. Acute Nephrolithiasis
+ANSWER: The most likely diagnosis for a 45-year-old female with gross hematuria and acute, colicky flank pain is acute nephrolithiasis. This is because the patient's symptoms are consistent with the classic presentation of acute renal colic, which is the sudden onset of severe pain in the flank, primarily caused by acute ureteral obstruction. The patient's history of taking high doses of acetaminophen and aspirin over several weeks due to persistent upper back pain may have contributed to the development of a kidney stone. The presence of proteinuria on urine analysis is also consistent with this diagnosis. The patient's blood pressure and temperature are normal, which is also consistent with acute nephrolithiasis. The physical examination is negative for palpable flank masses, which is also consistent with this diagnosis.
+
+=== i0197 ===
+QUESTION: A 40-year-old man presents to the clinic with complaints of increased bilateral pain in his knees. The pain developed over time and now limits his mobility. He states that the pain is worse at the end of the day, though he does have some early-morning stiffness lasting about 20 minutes. He used to have some success with over-the-counter NSAIDs; however, they no longer help. The patient also has been taking metformin for the past 2 years and is severely obese, with a BMI of 41 kg/m2. Additionally, he states that he has felt increasingly tired during the day, often dozes off during work, and no longer feels refreshed when he wakes up in the morning. Upon examination, there is no tenderness on palpation or erythema; however, some crepitus is felt. He has no other complaints but has a family history of rheumatoid arthritis (RA) on his mother’s side. Which of the following factors is the underlying cause of the patient’s pain, as well as the rest of his complaints?
+OPTIONS:
+  A. Medication side effect
+  B. Excess weight
+  C. Infection
+  D. Occult malignancy
+ANSWER: The article discusses the impact of obesity on disease activity and treatment response in rheumatoid arthritis (RA). The authors note that obesity is very common in RA patients and is associated with more severe symptoms and higher inflammatory markers. However, they also note that radiographic damage is less likely among obese patients, and that obesity may influence the assessment of disease activity. The authors discuss the strengths and weaknesses of different clinical assessments of disease activity and the impact of obesity on patient-reported outcomes, physical examination, and inflammatory biomarkers. They also discuss the impact of obesity on imaging assessments of disease activity and the potential for obesity to influence pharmacokinetics and pharmacodynamics of medications used in RA. The authors conclude that more research is needed to fully understand the impact of obesity on RA and to develop more accurate and effective treatment strategies.
+
+=== i0198 ===
+QUESTION: A 40-year-old man presents to the clinic with complaints of increased bilateral pain in his knees. The pain developed over time and now limits his mobility. He states that the pain is worse at the end of the day, though he does have some early-morning stiffness lasting about 20 minutes. He used to have some success with over-the-counter NSAIDs; however, they no longer help. The patient also has been taking metformin for the past 2 years and is severely obese, with a BMI of 41 kg/m2. Additionally, he states that he has felt increasingly tired during the day, often dozes off during work, and no longer feels refreshed when he wakes up in the morning. Upon examination, there is no tenderness on palpation or erythema; however, some crepitus is felt. He has no other complaints but has a family history of rheumatoid arthritis (RA) on his mother’s side. Which of the following factors is the underlying cause of the patient’s pain, as well as the rest of his complaints?
+OPTIONS:
+  A. Medication side effect
+  B. Excess weight
+  C. Infection
+  D. Occult malignancy
+ANSWER: The underlying cause of the patient's pain, as well as his other complaints, is likely to be rheumatoid arthritis (RA). The patient's family history of RA, bilateral knee pain, early-morning stiffness, crepitus, and limited mobility are all consistent with the diagnosis. Additionally, his severe obesity and fatigue are common symptoms of RA. While medication side effects can cause similar symptoms, the patient's family history and other symptoms suggest that RA is the most likely cause. Infection and occult malignancy are less likely given the patient's lack of other symptoms and the absence of any other concerning findings on examination.
+
+=== i0199 ===
+QUESTION: A 40-year-old man presents to the clinic with complaints of increased bilateral pain in his knees. The pain developed over time and now limits his mobility. He states that the pain is worse at the end of the day, though he does have some early-morning stiffness lasting about 20 minutes. He used to have some success with over-the-counter NSAIDs; however, they no longer help. The patient also has been taking metformin for the past 2 years and is severely obese, with a BMI of 41 kg/m2. Additionally, he states that he has felt increasingly tired during the day, often dozes off during work, and no longer feels refreshed when he wakes up in the morning. Upon examination, there is no tenderness on palpation or erythema; however, some crepitus is felt. He has no other complaints but has a family history of rheumatoid arthritis (RA) on his mother’s side. Which of the following factors is the underlying cause of the patient’s pain, as well as the rest of his complaints?
+OPTIONS:
+  A. Medication side effect
+  B. Excess weight
+  C. Infection
+  D. Occult malignancy
+ANSWER: The underlying cause of the patient's pain, as well as his other complaints, is likely to be rheumatoid arthritis (RA). The patient's symptoms of joint pain, stiffness, and fatigue, as well as his family history of RA, are consistent with the diagnosis. Additionally, his obesity may exacerbate his symptoms and increase his risk of complications. It is important for the patient to receive appropriate treatment for his RA, which may include medications, physical therapy, and lifestyle changes such as diet and exercise.
+
+=== i0200 ===
+QUESTION: A 40-year-old man presents to the clinic with complaints of increased bilateral pain in his knees. The pain developed over time and now limits his mobility. He states that the pain is worse at the end of the day, though he does have some early-morning stiffness lasting about 20 minutes. He used to have some success with over-the-counter NSAIDs; however, they no longer help. The patient also has been taking metformin for the past 2 years and is severely obese, with a BMI of 41 kg/m2. Additionally, he states that he has felt increasingly tired during the day, often dozes off during work, and no longer feels refreshed when he wakes up in the morning. Upon examination, there is no tenderness on palpation or erythema; however, some crepitus is felt. He has no other complaints but has a family history of rheumatoid arthritis (RA) on his mother’s side. Which of the following factors is the underlying cause of the patient’s pain, as well as the rest of his complaints?
+OPTIONS:
+  A. Medication side effect
+  B. Excess weight
+  C. Infection
+  D. Occult malignancy
+ANSWER: The underlying cause of the patient's pain, as well as his other complaints, is likely to be rheumatoid arthritis (RA). The patient's symptoms of joint pain, stiffness, and inflammation, as well as his family history of RA, are consistent with the diagnosis. Additionally, his severe obesity with a BMI of 41 kg/m2 is a known risk factor for RA. The patient's complaints of fatigue, difficulty with daily activities, and dozing off during work are also common symptoms of RA. The crepitus felt on examination is also consistent with RA. While medication side effects and infections can cause joint pain and stiffness, they are less likely to be the underlying cause of the patient's symptoms given his family history of RA and his other symptoms. Occult malignancy is a rare cause of joint pain and stiffness and is unlikely given the patient's other symptoms and examination findings.
+
+=== i0201 ===
+QUESTION: A researcher is testing an unknown compound, X, and seeing the effect it has on renal function. When she applies compound X to the cells, she finds that the urinary concentration of sodium and the pH decreases while the urinary potassium increases. Which of the following correctly states:
+1) the cells of the kidney this compound acts on and
+2) the identity of compound X?
+OPTIONS:
+  A. Distal convoluted tubule; atrial natriuretic peptide
+  B. Distal convoluted tubule; hydrochlorothiazide
+  C. Principal cells; aldosterone
+  D. Principal cells; spironolactone
+ANSWER: 1) The cells of the kidney this compound acts on are the distal convoluted tubule.
+2) The identity of compound X is not specified in the given information.
+
+=== i0202 ===
+QUESTION: A researcher is testing an unknown compound, X, and seeing the effect it has on renal function. When she applies compound X to the cells, she finds that the urinary concentration of sodium and the pH decreases while the urinary potassium increases. Which of the following correctly states:
+1) the cells of the kidney this compound acts on and
+2) the identity of compound X?
+OPTIONS:
+  A. Distal convoluted tubule; atrial natriuretic peptide
+  B. Distal convoluted tubule; hydrochlorothiazide
+  C. Principal cells; aldosterone
+  D. Principal cells; spironolactone
+ANSWER: The aldosterone paradox refers to the apparent independent effects of aldosterone on urinary Na+ and K+ excretion. Despite the fact that aldosterone stimulates both NaCl reabsorption and K+ secretion by the collecting duct, the physiological response of the kidneys differs in conditions of ECFV depletion and hyperkalemia. In the setting of ECFV depletion, NaCl excretion by the kidneys is reduced to restore ECFV, without an accompanying change in K+ excretion. By contrast, during hyperkalemia, K+ excretion by the kidneys is increased to normalize plasma [K+], albeit without an accompanying change in NaCl excretion. This paradox can be explained by the observation that ECFV depletion increases aldosterone release via activation of the RAS, whereas hyperkalemia directly stimulates adrenal release of aldosterone without a requirement for RAS activation. The differential regulation of transport processes in the distal tubule and collecting duct by aldosterone and angiotensin II accounts for this paradox.
+
+=== i0203 ===
+QUESTION: A patient is unresponsive in the emergency department following a motor vehicle accident. The patient's written advance directive states that he does not wish to be resuscitated in the event of a cardiac arrest. The patient's wife arrives and demands that "everything" be done to keep him alive because she "can't go on living without him." The patient's adult son is on his way to the hospital. If the patient arrests, which of the following should occur?
+OPTIONS:
+  A. Respect the wife's wishes and resuscitate the patient
+  B. Respect the patient's prior wishes and do not resuscitate
+  C. Consult a judge for the final decision on whether or not to resuscitate
+  D. Consult the hospital ethics committee
+ANSWER: The textbooks discuss the legal aspects of healthcare and the rights of patients to make decisions about their own care. In general, patients have a moral and constitutional right to refuse medical interventions, and this right is upheld by American courts. However, there are exceptions to this rule, such as when the patient is conscious and not terminally ill, or when there is a countervailing interest that outweighs the patient's right to refuse treatment.
+
+The textbooks also discuss the concept of "ordinary care" versus "extraordinary care," which is used to determine whether medical interventions should be continued or stopped for incompetent patients. However, this distinction is too vague and is not always used to make decisions about treatment.
+
+The textbooks also discuss the "substituted-judgment criterion," which holds that proxy decision-makers should try to imagine what the incompetent patient would do if they were competent. However, this criterion is not always accurate, and it is often used as a guessing game rather than a way of fulfilling the patient's wishes.
+
+The textbooks also discuss the "best-interests criterion," which holds that proxies should evaluate treatments by balancing their benefits and risks and selecting those treatments in which the benefits maximally outweigh the burdens of treatment. However, this criterion is also not always accurate, as different individuals can have very different views of what is in the patient's best interests.
+
+The textbooks also discuss the practice of withholding and withdrawing life-sustaining medical interventions from terminally ill patients. This is now standard practice, and more than 90% of American patients die without cardiopulmonary resuscitation (CPR) and just as many forgo other potentially life-sustaining interventions. However, practices vary widely among hospitals and ICUs, suggesting an important element of physician preferences rather than objective data.
+
+The textbooks also discuss the concept of "mechanical ventilation," which may be the most challenging intervention to withdraw.
+
+The textbooks also discuss the case of a patient who is unresponsive in the emergency department following a motor vehicle accident and has a written advance directive that states he does not wish to be resuscitated in the event of a cardiac arrest. The patient's wife arrives and demands that "everything" be done to keep
+
+=== i0204 ===
+QUESTION: A 40-year-old man presents to the emergency department with altered mental status. He has a history of cirrhosis of the liver secondary to alcoholism. He started becoming more confused a few days ago and it has been getting gradually worse. His temperature is 98.8°F (37.1°C), blood pressure is 134/90 mmHg, pulse is 83/min, respirations are 15/min, and oxygen saturation is 98% on room air. Physical exam reveals a distended abdomen that is non-tender. Neurological exam is notable for a confused patient and asterixis. Laboratory values are ordered as seen below.
+
+Serum:
+Na+: 139 mEq/L
+Cl-: 100 mEq/L
+K+: 3.3 mEq/L
+HCO3-: 22 mEq/L
+BUN: 20 mg/dL
+Glucose: 59 mg/dL
+Creatinine: 1.1 mg/dL
+Ca2+: 10.2 mg/dL
+
+Which of the following is the best next treatment for this patient?
+OPTIONS:
+  A. Dextrose
+  B. Lactulose
+  C. Potassium
+  D. Rifaximin
+ANSWER: The best next treatment for this patient would be Dextrose. Dextrose is a type of sugar that can help to improve blood sugar levels and prevent low blood sugar (hypoglycemia), which can contribute to confusion and other symptoms of portosystemic encephalopathy. It is important to note that the patient's liver disease is causing a buildup of toxins in the bloodstream, which can lead to confusion and other symptoms. Dextrose can help to improve blood sugar levels and reduce the amount of toxins in the bloodstream, which can help to improve the patient's mental status. It is important to monitor the patient's blood sugar levels and adjust the dose of dextrose as needed.
+
+=== i0205 ===
+QUESTION: A 38-year-old woman presents with eye dryness and a foreign body sensation in the eyes. On physical examination, the oral cavity shows mucosal ulceration and atrophy. Biopsy of the lower lip shows marked lymphocytic infiltration of the minor salivary glands. Which of the following is most likely seen in this patient?
+OPTIONS:
+  A. Anti-Sjögren's syndrome type B (SS-B) antibody
+  B. Anti-centromere antibody
+  C. Anti-Jo-1 antibody
+  D. Anti-Scl-70 antibodies
+ANSWER: The most likely diagnosis for this patient is Sjögren syndrome. The patient's symptoms of eye dryness and mucosal ulceration in the oral cavity, along with the biopsy findings of marked lymphocytic infiltration in the minor salivary glands, are consistent with the diagnosis of Sjögren syndrome. The patient's age and gender are also consistent with the typical demographics of Sjögren syndrome. The patient's serology results, such as the presence of anti-Sjögren's syndrome type B (SS-B) antibodies, would further support the diagnosis.
+
+=== i0206 ===
+QUESTION: A 38-year-old woman presents with eye dryness and a foreign body sensation in the eyes. On physical examination, the oral cavity shows mucosal ulceration and atrophy. Biopsy of the lower lip shows marked lymphocytic infiltration of the minor salivary glands. Which of the following is most likely seen in this patient?
+OPTIONS:
+  A. Anti-Sjögren's syndrome type B (SS-B) antibody
+  B. Anti-centromere antibody
+  C. Anti-Jo-1 antibody
+  D. Anti-Scl-70 antibodies
+ANSWER: The patient described in the question is likely to have Sjögren's syndrome, which is an autoimmune disease characterized by dry eyes and mouth. The patient's symptoms of eye dryness and mucosal ulceration in the oral cavity, along with the biopsy findings of lymphocytic infiltration of the minor salivary glands, are consistent with this diagnosis. The patient's age and the presence of mucosal ulceration and atrophy in the oral cavity also support this diagnosis.
+
+The answer options provided in the question are not relevant to the diagnosis of Sjögren's syndrome. Anti-Sjögren's syndrome type B (SS-B) antibody is not a diagnostic marker for Sjögren's syndrome, but rather an autoantibody that is often found in patients with the disease. Anti-centromere antibody is associated with primary biliary cirrhosis, not with Sjögren's syndrome. Anti-Jo-1 antibody is associated with systemic lupus erythematosus, not with Sjögren's syndrome. Anti-Scl-70 antibodies are associated with systemic sclerosis, not with Sjögren's syndrome.
+
+=== i0207 ===
+QUESTION: A 62-year-old man with a history of chronic bronchitis comes to the physician because of a 1-month history of worsening shortness of breath and cough productive of thick sputum. He smoked one pack of cigarettes daily for 20 years but quit 5 years ago. Physical examination shows an increased anteroposterior chest diameter and coarse crackles in the lower lung fields bilaterally. Treatment with a drug that directly antagonizes the effects of vagal stimulation on the airways is begun. Which of the following drugs was most likely started?
+OPTIONS:
+  A. Fluticasone
+  B. Montelukast
+  C. Tiotropium
+  D. Cromolyn
+ANSWER: The most likely drug that was started for the patient is montelukast. Montelukast is a leukotriene receptor antagonist that is commonly used to treat asthma. It works by blocking the effects of leukotrienes, which are chemicals that cause bronchoconstriction and other symptoms of asthma. Montelukast is often used in combination with other asthma medications, such as inhaled corticosteroids, to improve asthma control.
+
+=== i0208 ===
+QUESTION: A 62-year-old man with a history of chronic bronchitis comes to the physician because of a 1-month history of worsening shortness of breath and cough productive of thick sputum. He smoked one pack of cigarettes daily for 20 years but quit 5 years ago. Physical examination shows an increased anteroposterior chest diameter and coarse crackles in the lower lung fields bilaterally. Treatment with a drug that directly antagonizes the effects of vagal stimulation on the airways is begun. Which of the following drugs was most likely started?
+OPTIONS:
+  A. Fluticasone
+  B. Montelukast
+  C. Tiotropium
+  D. Cromolyn
+ANSWER: The most likely drug that was started for the patient with chronic bronchitis is montelukast (B). Montelukast is a widely prescribed leukotriene-modifying agent that is known for its convenience and ease of use. It can be taken without regard to meals and only needs to be taken once daily. Additionally, it does not require periodic monitoring of liver function, which makes it a popular choice for patients. The fact that it is widely prescribed and well-tolerated supports its effectiveness in treating asthma and other respiratory conditions.
+
+=== i0209 ===
+QUESTION: A 2050-g (4.5-lb) female newborn and a 2850-g (6.3-lb) female newborn are delivered at 37 weeks' gestation to a 23-year-old, gravida 2, para 1 woman. The mother had no prenatal care. Examination of the smaller newborn shows a flattened nose and left-sided clubfoot. The hematocrit is 42% for the smaller newborn and 71% for the larger newborn. This pregnancy was most likely which of the following?
+OPTIONS:
+  A. Monochorionic-diamniotic monozygotic
+  B. Dichorionic-diamniotic dizygotic
+  C. Monochorionic-monoamniotic monozygotic
+  D. Conjoined twins
+ANSWER: The pregnancy most likely involved monochorionic-diamniotic monozygotic twins. The smaller newborn's flattened nose and left-sided clubfoot are consistent with congenital anomalies that can occur in monochorionic twins due to unequal distribution of nutrients and oxygen. The hematocrit difference between the two newborns is also consistent with the mean hematocrit difference between monochorionic discordant twins, which is 18.3%. The fact that the mother had no prenatal care also supports this diagnosis, as prenatal care can help identify and manage potential complications in multifetal pregnancies.
+
+=== i0210 ===
+QUESTION: A 2050-g (4.5-lb) female newborn and a 2850-g (6.3-lb) female newborn are delivered at 37 weeks' gestation to a 23-year-old, gravida 2, para 1 woman. The mother had no prenatal care. Examination of the smaller newborn shows a flattened nose and left-sided clubfoot. The hematocrit is 42% for the smaller newborn and 71% for the larger newborn. This pregnancy was most likely which of the following?
+OPTIONS:
+  A. Monochorionic-diamniotic monozygotic
+  B. Dichorionic-diamniotic dizygotic
+  C. Monochorionic-monoamniotic monozygotic
+  D. Conjoined twins
+ANSWER: The pregnancy was most likely monochorionic-diamniotic monozygotic (A). The smaller newborn has a flattened nose and left-sided clubfoot, which are signs of intrauterine growth restriction (IUGR). IUGR is more common in monochorionic pregnancies, where the single placenta may not be able to provide adequate nutrients and oxygen to both fetuses. The hematocrit is also lower in the smaller newborn, which is consistent with IUGR. The larger newborn has a higher hematocrit, which may indicate that it received more nutrients and oxygen from the placenta.
+
+=== i0211 ===
+QUESTION: A 2050-g (4.5-lb) female newborn and a 2850-g (6.3-lb) female newborn are delivered at 37 weeks' gestation to a 23-year-old, gravida 2, para 1 woman. The mother had no prenatal care. Examination of the smaller newborn shows a flattened nose and left-sided clubfoot. The hematocrit is 42% for the smaller newborn and 71% for the larger newborn. This pregnancy was most likely which of the following?
+OPTIONS:
+  A. Monochorionic-diamniotic monozygotic
+  B. Dichorionic-diamniotic dizygotic
+  C. Monochorionic-monoamniotic monozygotic
+  D. Conjoined twins
+ANSWER: The pregnancy was most likely monochorionic-diamniotic monozygotic (A). The smaller newborn's flattened nose and left-sided clubfoot are consistent with congenital adrenal hyperplasia (CAH), which is a genetic disorder caused by a deficiency in one of the enzymes involved in the production of cortisol and aldosterone. CAH is more common in monochorionic-diamniotic twins than in singletons, and it is more likely to occur in the smaller twin due to the shared placenta. The hematocrit levels of the two newborns also support this diagnosis, as the smaller newborn has a lower hematocrit than the larger newborn, which is consistent with the smaller newborn having a higher risk of CAH.
+
+=== i0212 ===
+QUESTION: A 25-year-old woman presents to her physician with complaints of cyclic vomiting for 3 days. The vomitus is watery and contains undigested food particles. She also complains of feeling tired and having the “sniffles”. She has not felt like eating or drinking since her symptoms started, and she has not taken any medications. Her concern now is that she immediately gets dizzy when she stands up. Vitals signs include: pulse 120/min, respiratory rate 9/min, and blood pressure 100/70 mm Hg. Her eyes are sunken, and her tongue appears dry. Which set of lab values would best correspond to this patient’s condition?
+OPTIONS:
+  A. pH = 7.5, Pco2 = 50 mm Hg, HCO32- = 38 mEq/L
+  B. pH = 7.2, Pco2 = 25 mm Hg, HCO32- = 30 mEq/L
+  C. pH = 7.5, Pco2 = 34 mm Hg, HCO32- = 38 mEq/L
+  D. pH = 7.5, Pco2 = 30 mm Hg, HCO32- = 24 mEq/L
+ANSWER: The patient's symptoms of cyclic vomiting, fatigue, and dry mouth suggest a metabolic acidosis. The patient's sunken eyes and dry tongue suggest dehydration. The patient's dizziness when standing up suggests a low blood pressure. The patient's normal respiratory rate and pulse suggest that the acidosis is not due to respiratory failure.
+
+The patient's blood pressure of 100/70 mm Hg is low, which suggests that the patient is dehydrated. The patient's serum bicarbonate concentration of 13 mEq/L is low, which is consistent with the patient's symptoms of fatigue, dry mouth, and dizziness. The patient's PCO2 level of 34 mm Hg is also low, which is consistent with the patient's symptoms of fatigue and dry mouth.
+
+Therefore, the correct set of lab values for this patient's condition would be:
+
+A. pH = 7.5, Pco2 = 34 mm Hg, HCO32- = 38 mEq/L
+
+=== i0213 ===
+QUESTION: A 25-year-old woman presents to her physician with complaints of cyclic vomiting for 3 days. The vomitus is watery and contains undigested food particles. She also complains of feeling tired and having the “sniffles”. She has not felt like eating or drinking since her symptoms started, and she has not taken any medications. Her concern now is that she immediately gets dizzy when she stands up. Vitals signs include: pulse 120/min, respiratory rate 9/min, and blood pressure 100/70 mm Hg. Her eyes are sunken, and her tongue appears dry. Which set of lab values would best correspond to this patient’s condition?
+OPTIONS:
+  A. pH = 7.5, Pco2 = 50 mm Hg, HCO32- = 38 mEq/L
+  B. pH = 7.2, Pco2 = 25 mm Hg, HCO32- = 30 mEq/L
+  C. pH = 7.5, Pco2 = 34 mm Hg, HCO32- = 38 mEq/L
+  D. pH = 7.5, Pco2 = 30 mm Hg, HCO32- = 24 mEq/L
+ANSWER: The patient's symptoms of cyclic vomiting, watery vomitus, undigested food particles, fatigue, and the "sniffles" suggest a possible diagnosis of cyclic vomiting syndrome. The patient's dizziness upon standing up and sunken eyes with a dry tongue are also consistent with this diagnosis. The patient's vital signs of a pulse of 120/min, respiratory rate of 9/min, and blood pressure of 100/70 mm Hg are also consistent with this diagnosis.
+
+The patient's laboratory values would best correspond to a metabolic acidosis with a PCO2 level of 34 mm Hg and a HCO32- level of 38 mEq/L. This is consistent with the patient's symptoms and the presence of cyclic vomiting syndrome. The patient's pH level of 7.5 is also consistent with a metabolic acidosis.
+
+=== i0214 ===
+QUESTION: A 30-year-old male presents to his primary care physician complaining of infertility. He and his wife have been trying to get pregnant for the past two years. They have used fertility monitors and other aids without success. A hysterosalpingogram in his wife was normal. The patient has a history of cleft lip and recurrent upper respiratory infections as a child. He was briefly hospitalized for severe pneumonia when he was 9-years-old. His temperature is 98.6°F (37°C), blood pressure is 120/85 mmHg, pulse is 90/min, and respirations are 18/min. On examination, he is a healthy-appearing male in no acute distress with fully developed reproductive organs. Notably, cardiac auscultation is silent in the left 5th intercostal space at the midclavicular line. This patient most likely has a mutation in which of the following classes of proteins?
+OPTIONS:
+  A. Microtubule monomeric protein
+  B. Transmembrane ion channel protein
+  C. Retrograde cytoskeletal motor protein
+  D. Anterograde cytoskeletal motor protein
+ANSWER: CFAP65 is a candidate gene for male infertility in humans, and mutations in this gene can lead to a complete lack of sperm motility. CFAP65 is involved in the production and movement of sperm, and its mutations can disrupt the normal functioning of the centrosome, which is responsible for cell division and the separation of chromosomes. CFAP65 deficiency may also affect the chromatin structure, which is important for the regulation of gene expression and the maintenance of genomic stability. CFAP65 has been linked to the Rosecomb phenotype in Drosophila melanogaster, a mutant phenotype characterized by the absence of the normal pattern of pigmentation in the wings, and defective sperm motility in humans. CFAP65 is just one of several genes that have been identified as potential candidates for male infertility, and further research is needed to fully understand the role of this gene in the condition. The orthologue of CFAP65, a gene found in both humans and chickens, plays a crucial role in sperm motility in chickens, and understanding its function in humans may provide insights into its role in reproductive disorders. CFAP65 mutations are thought to disrupt the function of cilia and flagella, leading to impaired sperm motility. The study found that approximately 99% of males with cystic fibrosis are infertile, and men with cystic fibrosis typically exhibit complete involution of the vas deferens, despite functioning spermatogenesis. CFAP65 is just one of several genes that have been identified as potential candidates for male infertility, and further research is needed to fully understand the role of this gene in the condition.
+
+=== i0215 ===
+QUESTION: A 30-year-old male presents to his primary care physician complaining of infertility. He and his wife have been trying to get pregnant for the past two years. They have used fertility monitors and other aids without success. A hysterosalpingogram in his wife was normal. The patient has a history of cleft lip and recurrent upper respiratory infections as a child. He was briefly hospitalized for severe pneumonia when he was 9-years-old. His temperature is 98.6°F (37°C), blood pressure is 120/85 mmHg, pulse is 90/min, and respirations are 18/min. On examination, he is a healthy-appearing male in no acute distress with fully developed reproductive organs. Notably, cardiac auscultation is silent in the left 5th intercostal space at the midclavicular line. This patient most likely has a mutation in which of the following classes of proteins?
+OPTIONS:
+  A. Microtubule monomeric protein
+  B. Transmembrane ion channel protein
+  C. Retrograde cytoskeletal motor protein
+  D. Anterograde cytoskeletal motor protein
+ANSWER: The patient described in the case study has a mutation in the CFAP65 gene, which is a cilia- and flagellar-associated protein. The mutation is causing severe asthenoteratospermia, which is characterized by acrosome hypoplasia and flagellar malformations. The patient's sperm are completely immotile and have mosaic morphological abnormalities of the flagellar midpiece. The mutation is inherited in an autosomal recessive pattern. The patient's symptoms are consistent with those of PCD, but a definitive diagnosis of PCD was not confirmed. The patient's symptoms are also consistent with those of MMAF, but CFAP65 mutant individuals also exhibit acrosomal abnormalities in the sperm head, which have not been extensively studied in patients with MMAF. The patient's symptoms are also consistent with those of globozoospermia, but CFAP65 mutant individuals also exhibit acrosomal abnormalities in the sperm head, which have not been extensively studied in patients with globozoospermia.
+
+=== i0216 ===
+QUESTION: A 30-year-old male presents to his primary care physician complaining of infertility. He and his wife have been trying to get pregnant for the past two years. They have used fertility monitors and other aids without success. A hysterosalpingogram in his wife was normal. The patient has a history of cleft lip and recurrent upper respiratory infections as a child. He was briefly hospitalized for severe pneumonia when he was 9-years-old. His temperature is 98.6°F (37°C), blood pressure is 120/85 mmHg, pulse is 90/min, and respirations are 18/min. On examination, he is a healthy-appearing male in no acute distress with fully developed reproductive organs. Notably, cardiac auscultation is silent in the left 5th intercostal space at the midclavicular line. This patient most likely has a mutation in which of the following classes of proteins?
+OPTIONS:
+  A. Microtubule monomeric protein
+  B. Transmembrane ion channel protein
+  C. Retrograde cytoskeletal motor protein
+  D. Anterograde cytoskeletal motor protein
+ANSWER: The patient most likely has a mutation in a class of proteins that are involved in retrograde cytoskeletal motors, such as CFAP65.
+
+=== i0217 ===
+QUESTION: While in the ICU, a 62-year-old male undergoes placement of a Swan-Ganz catheter to evaluate his right heart pressures. All pressures are found to be within normal limits, and the cardiology fellow records a pulmonary wedge pressure of 10 mmHg. Which of the following are normal values for the pressures that will be obtained from this patient's right ventricle?
+OPTIONS:
+  A. 25/10 mmHg
+  B. 25/5 mmHg
+  C. 10/0 mmHg
+  D. 100/70 mmHg
+ANSWER: The Swan-Ganz catheter is a widely used tool in the intensive care unit to measure important hemodynamic parameters. Among these, pulmonary artery occlusion pressure (wedge pressure) is often considered to reflect accurately left ventricular preload and pulmonary capillary hydrostatic pressure. However, many interferences may render data interpretation difficult, especially in patients undergoing mechanical ventilation. Some of these pitfalls include artifactual pulmonary wedge pressure measurements, distal migration of the catheter tip into relatively small pulmonary artery branches, and occlusion of the catheter lumen by the balloon when it is reinflated. These measurement artifacts can be avoided by routinely inflating the balloon with the minimum volume of air sufficient to yield a pulmonary wedge pressure tracing.
+
+=== i0218 ===
+QUESTION: While in the ICU, a 62-year-old male undergoes placement of a Swan-Ganz catheter to evaluate his right heart pressures. All pressures are found to be within normal limits, and the cardiology fellow records a pulmonary wedge pressure of 10 mmHg. Which of the following are normal values for the pressures that will be obtained from this patient's right ventricle?
+OPTIONS:
+  A. 25/10 mmHg
+  B. 25/5 mmHg
+  C. 10/0 mmHg
+  D. 100/70 mmHg
+ANSWER: The normal values for the pressures that will be obtained from a patient's right ventricle are 25/10 mmHg.
+
+=== i0219 ===
+QUESTION: A 21-year-old old college student is brought to the emergency department by his roommates because he has been "acting strangely." Over the last 7 months, he has claimed to hear voices telling him that he must prepare for the end of the world. He used to be a straight A student but started failing exams recently due to his erratic behavior. Furthermore, there are periods of time where he does not sleep for several days and redecorates the entire apartment. During those times he spends huge amounts of money on online shopping. These periods usually last for about 2 weeks and happen every other month. On physical exam, he appears unkept and irritated. He seems to respond to invisible stimuli, and he jumps from topic to topic without clear focus. Which of the following is most consistent with this patient's presentation?
+OPTIONS:
+  A. Brief psychotic disorder
+  B. Schizoaffective disorder
+  C. Schizophreniform disorder
+  D. Schizotypal personality disorder
+ANSWER: The patient's presentation is most consistent with Schizophreniform disorder. Schizophreniform disorder is a psychotic disorder that is characterized by a prodrome of symptoms that may last for several months before the onset of the full-blown illness. The symptoms may include hearing voices, paranoia, disorganized speech, and sleep disturbances. The patient's history of failing exams, erratic behavior, and periods of not sleeping for several days are all consistent with the symptoms of schizophreniform disorder. Additionally, the patient's irritability and unkempt appearance are also common symptoms of this disorder.
+
+=== i0220 ===
+QUESTION: An 81-year-old man is brought to the clinic by his son to be evaluated for memory issues. The patient’s son says he has difficulty remembering recent events and names. He says the patient’s symptoms have progressively worsened over the last several years but became acutely worse just recently. Also, yesterday, the patient complained that he could not see out of his right eye, but today he can. When asked about these concerns, the patient seems to have no insight into the problem and reports feeling well. His medical history is significant for diabetes mellitus type 2 and hypertension. He had a left basal ganglia hemorrhage 12 years ago and a right middle cerebral artery infarction 4 years ago. Current medications are amlodipine, aspirin, clopidogrel, metformin, sitagliptin, and valsartan. He lives with his son and can feed himself and change his clothes. There is no history of urinary or fecal incontinence. His vitals include: blood pressure 137/82 mm Hg, pulse 78/min, respiratory rate 16/min, temperature 37.0°C (98.6°F). On physical examination, the patient is alert and oriented. He is unable to perform simple arithmetic calculations and the mini-mental status exam is inconclusive. He can write his name and comprehend written instructions. Muscle strength is 4/5 on the right side. The tone is also slightly reduced on the right side with exaggerated reflexes. His gait is hemiparetic. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Alzheimer's disease
+  B. Lewy body dementia
+  C. Normal-pressure hydrocephalus
+  D. Vascular dementia
+ANSWER: The most likely diagnosis in this patient is vascular dementia. The patient's age, history of hypertension, atrial fibrillation, peripheral vascular disease, and diabetes, as well as his family history of vascular dementia, all point towards a vascular origin for his dementia. The patient's symptoms of difficulty with simple arithmetic calculations, muscle weakness on the right side, and a hemiparetic gait are consistent with a vascular dementia diagnosis. Additionally, the patient's history of left basal ganglia hemorrhage and right middle cerebral artery infarction further supports this diagnosis.
+
+=== i0221 ===
+QUESTION: An 81-year-old man is brought to the clinic by his son to be evaluated for memory issues. The patient’s son says he has difficulty remembering recent events and names. He says the patient’s symptoms have progressively worsened over the last several years but became acutely worse just recently. Also, yesterday, the patient complained that he could not see out of his right eye, but today he can. When asked about these concerns, the patient seems to have no insight into the problem and reports feeling well. His medical history is significant for diabetes mellitus type 2 and hypertension. He had a left basal ganglia hemorrhage 12 years ago and a right middle cerebral artery infarction 4 years ago. Current medications are amlodipine, aspirin, clopidogrel, metformin, sitagliptin, and valsartan. He lives with his son and can feed himself and change his clothes. There is no history of urinary or fecal incontinence. His vitals include: blood pressure 137/82 mm Hg, pulse 78/min, respiratory rate 16/min, temperature 37.0°C (98.6°F). On physical examination, the patient is alert and oriented. He is unable to perform simple arithmetic calculations and the mini-mental status exam is inconclusive. He can write his name and comprehend written instructions. Muscle strength is 4/5 on the right side. The tone is also slightly reduced on the right side with exaggerated reflexes. His gait is hemiparetic. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Alzheimer's disease
+  B. Lewy body dementia
+  C. Normal-pressure hydrocephalus
+  D. Vascular dementia
+ANSWER: The most likely diagnosis in this patient is vascular dementia. The patient's history of hypertension, diabetes mellitus type 2, and a previous history of left basal ganglia hemorrhage and right middle cerebral artery infarction, along with his current medications, suggest a vascular origin for his dementia. The patient's difficulty with simple arithmetic calculations, inconclusive mini-mental status exam, and reduced muscle strength and tone on the right side, along with his hemiparetic gait, are consistent with a vascular dementia. The patient's recent worsening of symptoms and the fact that he can see out of his right eye today, despite complaining of difficulty yesterday, suggest that the patient's dementia is related to a recent vascular event.
+
+=== i0222 ===
+QUESTION: An 81-year-old man is brought to the clinic by his son to be evaluated for memory issues. The patient’s son says he has difficulty remembering recent events and names. He says the patient’s symptoms have progressively worsened over the last several years but became acutely worse just recently. Also, yesterday, the patient complained that he could not see out of his right eye, but today he can. When asked about these concerns, the patient seems to have no insight into the problem and reports feeling well. His medical history is significant for diabetes mellitus type 2 and hypertension. He had a left basal ganglia hemorrhage 12 years ago and a right middle cerebral artery infarction 4 years ago. Current medications are amlodipine, aspirin, clopidogrel, metformin, sitagliptin, and valsartan. He lives with his son and can feed himself and change his clothes. There is no history of urinary or fecal incontinence. His vitals include: blood pressure 137/82 mm Hg, pulse 78/min, respiratory rate 16/min, temperature 37.0°C (98.6°F). On physical examination, the patient is alert and oriented. He is unable to perform simple arithmetic calculations and the mini-mental status exam is inconclusive. He can write his name and comprehend written instructions. Muscle strength is 4/5 on the right side. The tone is also slightly reduced on the right side with exaggerated reflexes. His gait is hemiparetic. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Alzheimer's disease
+  B. Lewy body dementia
+  C. Normal-pressure hydrocephalus
+  D. Vascular dementia
+ANSWER: The most likely diagnosis in this patient is vascular dementia. The patient's history of hypertension, diabetes, and a history of stroke with stepwise progression, along with the presence of a hemiparesis and reduced muscle strength on the right side, are consistent with vascular dementia. The patient's gait is also consistent with a hemiparesis. The patient's age and the presence of a history of stroke with stepwise progression also make it more likely that the dementia is due to vascular disease. The patient's normal temperature and blood pressure also support this diagnosis.
+
+=== i0223 ===
+QUESTION: A 35-year-old woman presents to her primary care provider concerned that she may be pregnant. She has a history of regular menstruation every 4 weeks that lasts about 4 days with mild to moderate bleeding, but she missed her last period 2 weeks ago. A home pregnancy test was positive. She has a 6-year history of hyperthyroidism that is well-controlled with daily methimazole. She is currently asymptomatic and has no complaints or concerns. A blood specimen is taken and confirms the diagnosis. Additionally, her thyroid-stimulating hormone (TSH) is 2.0 μU/mL. Which of the following is the next best step in the management of this patient?
+OPTIONS:
+  A. Continue methimazole
+  B. Discontinue methimazole, start propylthiouracil
+  C. Add glucocorticoids
+  D. Refer for radioiodine therapy
+ANSWER: The best next step in the management of this patient would be to continue methimazole. The patient has a history of well-controlled hyperthyroidism with methimazole and is currently asymptomatic. The TSH level of 2.0 μU/mL is within the normal range, and there is no indication of a need for a change in treatment. Adding propylthiouracil or glucocorticoids would not be necessary in this case. Referring for radioiodine therapy would be a last resort and should only be considered if other treatments have failed or if the patient has severe symptoms.
+
+=== i0224 ===
+QUESTION: A 35-year-old woman presents to her primary care provider concerned that she may be pregnant. She has a history of regular menstruation every 4 weeks that lasts about 4 days with mild to moderate bleeding, but she missed her last period 2 weeks ago. A home pregnancy test was positive. She has a 6-year history of hyperthyroidism that is well-controlled with daily methimazole. She is currently asymptomatic and has no complaints or concerns. A blood specimen is taken and confirms the diagnosis. Additionally, her thyroid-stimulating hormone (TSH) is 2.0 μU/mL. Which of the following is the next best step in the management of this patient?
+OPTIONS:
+  A. Continue methimazole
+  B. Discontinue methimazole, start propylthiouracil
+  C. Add glucocorticoids
+  D. Refer for radioiodine therapy
+ANSWER: The next best step in the management of this patient would be to continue methimazole. Since the patient has a history of hyperthyroidism that is well-controlled with daily methimazole and is currently asymptomatic, it is likely that the patient's hyperthyroidism is not related to the pregnancy. Therefore, it is safe to continue methimazole during the pregnancy, as it has been shown to be effective and safe in pregnant women with hyperthyroidism. It is important to closely monitor the patient's thyroid function and adjust the dosage as needed.
+
+=== i0225 ===
+QUESTION: A 35-year-old woman presents to her primary care provider concerned that she may be pregnant. She has a history of regular menstruation every 4 weeks that lasts about 4 days with mild to moderate bleeding, but she missed her last period 2 weeks ago. A home pregnancy test was positive. She has a 6-year history of hyperthyroidism that is well-controlled with daily methimazole. She is currently asymptomatic and has no complaints or concerns. A blood specimen is taken and confirms the diagnosis. Additionally, her thyroid-stimulating hormone (TSH) is 2.0 μU/mL. Which of the following is the next best step in the management of this patient?
+OPTIONS:
+  A. Continue methimazole
+  B. Discontinue methimazole, start propylthiouracil
+  C. Add glucocorticoids
+  D. Refer for radioiodine therapy
+ANSWER: The next best step in the management of this patient would be to continue methimazole. Since the patient has a history of hyperthyroidism that is well-controlled with daily methimazole and is currently asymptomatic, it is recommended to continue the current treatment regimen. Additionally, since the patient is pregnant, methimazole is considered a viable second choice if the patient is intolerant to PTU, has an allergic reaction to PTU, or fails to become euthyroid while receiving PTU. Therefore, methimazole is a safe and effective option for managing hyperthyroidism during pregnancy.

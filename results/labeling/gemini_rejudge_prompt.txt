@@ -1,0 +1,47 @@
+I need you to relabel a set of items from scratch with an updated, stricter set of rules. Ignore any
+labels you gave before. I will paste the items in batches (batch_01 to batch_25); label each batch
+as soon as I send it.
+
+TASK
+Each item is a multiple-choice medical question, its options, and an ANSWER written by a language
+model. Most answers do not name a single option letter. Decide which option the ANSWER itself
+commits to, judging only from what the answer says.
+
+RULES
+1. Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+   even if it is wrong.
+2. Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+   restating it, or by an unambiguous conclusion that matches it. A paraphrase of an option counts
+   (e.g. "46 chromosomes" = "23 pairs"; "the squamous part of the temporal bone" = "The temporal bone").
+3. NONE if the answer does not take a position: it only summarizes the context or the articles,
+   wanders off topic, repeats itself, supports several options, or contradicts itself.
+4. Article or context summaries: give a letter only if the summary states the fact the question
+   asks for. Otherwise NONE.
+5. Yes/no/maybe questions (A = yes, B = no, C = maybe):
+   - yes (A) if the answer concludes that the thing asked about is true / works / is associated;
+     no (B) if it concludes it is not.
+   - maybe (C) if the answer's conclusion is "cannot be determined from the study" or "not clear,
+     more research needed", or that the evidence is mixed or inconclusive.
+   - A clear yes or no conclusion followed by a routine "more research is needed" stays yes or no.
+   - If the answer only says the article does not cover the question, it is NONE.
+6. "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which makes
+   it C.
+7. Near-matches: a diagnosis or drug that is not actually listed is NONE (e.g. doxycycline is not
+   the option "tetracycline"). If the answer names a listed option together with unlisted ones
+   (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+8. Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+   "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+   the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+OUTPUT (for every batch)
+- Exactly one line per item, in a single code block, nothing else: <item id>,<option letter or NONE>
+  Example:
+  i0001,B
+  i0002,NONE
+- Label EVERY item in the batch, in order, with no gaps. Each batch states its id range
+  (e.g. "75 items, i0001 to i0075"); your list must cover that whole range.
+- Use only option letters that exist for that item, or NONE.
+- Do not explain, summarize, or comment. If a batch arrives cut off, label what you received and
+  write the last id you labeled after the code block.
+
+Reply "Ready" and wait for batch_01.

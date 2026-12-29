@@ -1,0 +1,729 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i1126 to i1200). Example: i0001,B
+
+=== i1126 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination. Four months ago, he underwent repair of a Dupuytren contracture. Physical examination shows decreased range of motion in the affected hand. The patient is upset that his hand has not fully healed, and he files a malpractice suit against the physician. Which of the following is the most likely precipitating factor in this patient's decision to file a malpractice suit?
+OPTIONS:
+  A. The patient's perception that the physician is incompetent
+  B. The patient's perception that the physician is uncaring
+  C. The patient's socioeconomic status
+  D. The physician's amount of experience in the medical field
+ANSWER: The study found that physician perceptions about the risk of a malpractice suit resulting from either an erroneous decision or a bad outcome may drive clinical decisions and create a practice referred to as defensive medicine.
+
+=== i1127 ===
+QUESTION: A 30-year-old woman, gravida 2, para 0, aborta 1, at 28 weeks' gestation comes to the office for a prenatal visit. She has had one previous pregnancy resulting in a spontaneous abortion at 12 weeks' gestation. Today, her vital signs are within normal limits. Physical examination shows a uterus consistent in size with a 28-week gestation. Fetal ultrasonography shows a male fetus with no abnormalities. Her blood group is O, Rh-negative. The father's blood group is B, Rh-positive. The physician recommends administration of Rho
+OPTIONS:
+  A. immune globulin to the patient. This treatment is most likely to prevent which of the following in this mother?
+  B. Development of natural killer cells
+  C. Development of polycythemia
+  D. Formation of antibodies to RhD
+ANSWER: The article discusses the use of Rh(O)(D)-Immune Globulin (RhoGAM) to prevent Rh hemolytic disease of the newborn. RhoGAM is a concentrated (15%) solution of human IgG containing high-titer antibodies against the Rho(D) antigen of the red cell. It is administered to Rh-negative mothers within 72 hours after the birth of an Rh-positive or Du-positive infant to suppress the mother's own antibody response to the foreign Rho-D-positive cells. This prevents the development of erythroblastosis fetalis (hemolytic disease of the newborn) in subsequent pregnancies. The usual dose of RhoGAM is 2 mL intramuscularly, containing approximately 300 μg anti-Rho(D) IgG. Adverse reactions are infrequent and consist of local discomfort at the injection site or, rarely, a slight temperature elevation.
+
+=== i1128 ===
+QUESTION: Over 1 year, a study is conducted to assess the antileukemic activity of a new tyrosine kinase inhibitor in patients with chronic myeloid leukemia in blast crisis. All patients enrolled in the study are informed that they would be treated with the tyrosine kinase inhibitor. They are assigned to successive dose cohorts of 300 to 1000 mg/day of the drug. Six to eight patients are assigned to each dose. Treatment efficacy is determined based on the results of complete blood counts and bone marrow assessments conducted regularly throughout the study. This study is best described as which of the following?
+OPTIONS:
+  A. Case-control study
+  B. Crossover study
+  C. Open-labeled clinical trial
+  D. Randomized clinical trial
+ANSWER: The passage discusses the importance of clinical research in healthcare and the different types of clinical research studies. The passage highlights the strengths and limitations of different types of studies and the importance of understanding the study question, design, and potential biases when evaluating the results. The passage also discusses the importance of randomized clinical trials as the highest level of evidence for treatment effectiveness.
+
+=== i1129 ===
+QUESTION: A 33-year-old male physician reports for a shift in the emergency department. A nurse alerts you that he noticed a faint odor of alcohol near the physician. When approached, the physician appears tired and more disheveled than usual. There is an odor of alcohol on his breath. He is a skilled and talented physician with no known history of substance or alcohol use disorder. He is married with three children, and his wife is pregnant with twins. The physician was recently hired and has had no actions on his license by any state medical board. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Ask the physician if he is sober, and if he says yes, allow him to complete his shift
+  B. Explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration
+  C. Relieve the physician of duty and alert the hospital's patient safety officer
+  D. Tell the physician that you can cover the remainder of the shift alone, so that he can sleep in his office
+ANSWER: The articles you provided discuss various aspects of alcohol misuse and its impact on healthcare. The first article discusses the attitudes of emergency department doctors towards alcohol misuse and the use of the Paddington Alcohol Test (PAT) in detecting it. The second article provides information on the treatment of alcoholism, including motivational interviewing and brief interventions. The third article discusses the legal and professional consequences of working under the influence of alcohol for physicians. The fourth article examines the impact of determining serum alcohol concentrations in emergency department patients on civil liability in malpractice lawsuits. The fifth article provides information on parental consent laws in healthcare and the components of informed decision-making.
+
+Overall, these articles highlight the importance of addressing alcohol misuse in healthcare and the need for healthcare providers to be aware of the potential consequences of working under the influence of alcohol. They also emphasize the importance of informed decision-making and the need for healthcare providers to be aware of the legal and professional consequences of their actions.
+
+=== i1130 ===
+QUESTION: A 33-year-old male physician reports for a shift in the emergency department. A nurse alerts you that he noticed a faint odor of alcohol near the physician. When approached, the physician appears tired and more disheveled than usual. There is an odor of alcohol on his breath. He is a skilled and talented physician with no known history of substance or alcohol use disorder. He is married with three children, and his wife is pregnant with twins. The physician was recently hired and has had no actions on his license by any state medical board. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Ask the physician if he is sober, and if he says yes, allow him to complete his shift
+  B. Explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration
+  C. Relieve the physician of duty and alert the hospital's patient safety officer
+  D. Tell the physician that you can cover the remainder of the shift alone, so that he can sleep in his office
+ANSWER: The most appropriate next step is to ask the physician if he is sober, and if he says yes, allow him to complete his shift. The physician should be asked to submit to a blood sample to check his blood alcohol concentration if he denies alcohol use. The physician should be relieved of duty and the hospital's patient safety officer should be alerted if the physician is intoxicated. The physician should be allowed to sleep in his office.
+
+=== i1131 ===
+QUESTION: A 33-year-old male physician reports for a shift in the emergency department. A nurse alerts you that he noticed a faint odor of alcohol near the physician. When approached, the physician appears tired and more disheveled than usual. There is an odor of alcohol on his breath. He is a skilled and talented physician with no known history of substance or alcohol use disorder. He is married with three children, and his wife is pregnant with twins. The physician was recently hired and has had no actions on his license by any state medical board. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Ask the physician if he is sober, and if he says yes, allow him to complete his shift
+  B. Explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration
+  C. Relieve the physician of duty and alert the hospital's patient safety officer
+  D. Tell the physician that you can cover the remainder of the shift alone, so that he can sleep in his office
+ANSWER: The most appropriate next step would be to explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration. This is the standard procedure for assessing a suspected intoxicated physician and ensuring patient safety. It is important to take this step seriously and not dismiss the concerns of the nurse or the physician's appearance. It is also important to follow hospital policies and procedures for handling suspected intoxicated physicians and to report the incident to the hospital's patient safety officer.
+
+=== i1132 ===
+QUESTION: A 33-year-old male physician reports for a shift in the emergency department. A nurse alerts you that he noticed a faint odor of alcohol near the physician. When approached, the physician appears tired and more disheveled than usual. There is an odor of alcohol on his breath. He is a skilled and talented physician with no known history of substance or alcohol use disorder. He is married with three children, and his wife is pregnant with twins. The physician was recently hired and has had no actions on his license by any state medical board. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Ask the physician if he is sober, and if he says yes, allow him to complete his shift
+  B. Explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration
+  C. Relieve the physician of duty and alert the hospital's patient safety officer
+  D. Tell the physician that you can cover the remainder of the shift alone, so that he can sleep in his office
+ANSWER: The most appropriate next step would be to explain to the physician that you suspect he is intoxicated and ask him to submit to a blood sample to check his blood alcohol concentration. This is the standard procedure for detecting alcohol impairment in the emergency department and is necessary to ensure the safety of the patient and others in the healthcare setting. It is important to take this step seriously and not dismiss it as a false alarm or a personal attack on the physician. If the physician is found to be intoxicated, appropriate action should be taken, such as relieving him of duty and alerting the hospital's patient safety officer. It is also important to provide the physician with resources and support to address any underlying issues that may be contributing to his alcohol use.
+
+=== i1133 ===
+QUESTION: A 2-year-old boy is brought to the physician for a well-child examination. He was delivered at term after an uncomplicated pregnancy. His birth weight was 3500 g (7 lb 11 oz), and Apgar scores were 8 and 10 at 1 and 5 minutes, respectively. At the age of 15 months, physical examination showed no abnormalities, but he was not yet talking. Both of his parents had learning difficulties in school, and his mother stopped attending after the 10th grade. He has a maternal uncle with cognitive disabilities. He is at the 25th percentile for height, 15th percentile for weight, and 90th percentile for head circumference. He appears irritable, he resists making eye contact, and he is flapping his hands. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Frameshift mutation
+  B. Missense mutation
+  C. Nonsense mutation
+  D. Trinucleotide repeat expansion
+ANSWER: The most likely cause of this patient's condition is Rett syndrome. Rett syndrome is characterized by handwringing and similar stereotypes, which are different in subtle ways from the hand-flapping of autistic children. It is also characterized by a period of normal development followed by rapid appearance and progression of signs, and then relative stability for decades. The patient's symptoms of irritability, resistance to making eye contact, and hand flapping are consistent with Rett syndrome. Additionally, the patient's family history of learning difficulties and cognitive disabilities in a maternal relative is consistent with Rett syndrome.
+
+=== i1134 ===
+QUESTION: A 2-year-old boy is brought to the physician for a well-child examination. He was delivered at term after an uncomplicated pregnancy. His birth weight was 3500 g (7 lb 11 oz), and Apgar scores were 8 and 10 at 1 and 5 minutes, respectively. At the age of 15 months, physical examination showed no abnormalities, but he was not yet talking. Both of his parents had learning difficulties in school, and his mother stopped attending after the 10th grade. He has a maternal uncle with cognitive disabilities. He is at the 25th percentile for height, 15th percentile for weight, and 90th percentile for head circumference. He appears irritable, he resists making eye contact, and he is flapping his hands. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Frameshift mutation
+  B. Missense mutation
+  C. Nonsense mutation
+  D. Trinucleotide repeat expansion
+ANSWER: The most likely cause of this patient's condition is a trinucleotide repeat expansion. The patient's symptoms of irritability, avoiding eye contact, and flapping his hands are consistent with autism spectrum disorder (ASD). ASD is a neurodevelopmental disorder that affects communication, social interaction, and behavior. The patient's family history of learning difficulties and cognitive disabilities in his mother and maternal uncle, as well as his appearance, also support the diagnosis of ASD.
+
+Trinucleotide repeat expansions are genetic mutations that involve the addition or deletion of three nucleotides (A, C, or G) in a repetitive sequence of DNA. These mutations can cause a range of neurological and developmental disorders, including ASD. The exact genetic cause of ASD is not yet fully understood, but it is believed to involve a combination of genetic and environmental factors.
+
+It is important to note that this is only a hypothetical scenario and the actual cause of the patient's condition would need to be confirmed through genetic testing and other diagnostic evaluations.
+
+=== i1135 ===
+QUESTION: A 2-year-old boy is brought to the physician for a well-child examination. He was delivered at term after an uncomplicated pregnancy. His birth weight was 3500 g (7 lb 11 oz), and Apgar scores were 8 and 10 at 1 and 5 minutes, respectively. At the age of 15 months, physical examination showed no abnormalities, but he was not yet talking. Both of his parents had learning difficulties in school, and his mother stopped attending after the 10th grade. He has a maternal uncle with cognitive disabilities. He is at the 25th percentile for height, 15th percentile for weight, and 90th percentile for head circumference. He appears irritable, he resists making eye contact, and he is flapping his hands. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Frameshift mutation
+  B. Missense mutation
+  C. Nonsense mutation
+  D. Trinucleotide repeat expansion
+ANSWER: The most likely cause of this patient's condition is a trinucleotide repeat expansion. The patient's symptoms of irritability, avoiding eye contact, and flapping his hands are consistent with autism spectrum disorder (ASD). Additionally, his family history of learning difficulties and cognitive disabilities in a maternal relative, as well as his appearance, suggest a genetic cause. Trinucleotide repeat expansions are known to cause a range of neurological and developmental disorders, including ASD. Frameshift mutations, missense mutations, and nonsense mutations are other types of genetic mutations that can cause ASD, but they are less likely based on the patient's symptoms and family history.
+
+=== i1136 ===
+QUESTION: A 2-year-old boy is brought to the physician for a well-child examination. He was delivered at term after an uncomplicated pregnancy. His birth weight was 3500 g (7 lb 11 oz), and Apgar scores were 8 and 10 at 1 and 5 minutes, respectively. At the age of 15 months, physical examination showed no abnormalities, but he was not yet talking. Both of his parents had learning difficulties in school, and his mother stopped attending after the 10th grade. He has a maternal uncle with cognitive disabilities. He is at the 25th percentile for height, 15th percentile for weight, and 90th percentile for head circumference. He appears irritable, he resists making eye contact, and he is flapping his hands. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Frameshift mutation
+  B. Missense mutation
+  C. Nonsense mutation
+  D. Trinucleotide repeat expansion
+ANSWER: The most likely cause of this patient's condition is a trinucleotide repeat expansion. The symptoms described, including irritability, resistance to eye contact, and hand flapping, are consistent with autism spectrum disorder (ASD). Rett syndrome, which is caused by a mutation in the MECP2 gene, can also present with autism-like symptoms. However, the patient's age, normal birth weight and Apgar scores, and the presence of a maternal uncle with cognitive disabilities suggest a different genetic disorder. Fragile X syndrome, which is the most common known cause of autism or "autistic like" behavior, is characterized by intellectual disability, normal stature and weight, and the presence of a trinucleotide repeat expansion in the FMR1 gene. Therefore, the most likely cause of this patient's condition is a trinucleotide repeat expansion in the FMR1 gene.
+
+=== i1137 ===
+QUESTION: A 20-year-old man has had frequent upper respiratory tract infections over the past 4 years. He has daily purulent sputum and has noted decreased exercise tolerance over the past 2 years. He and his wife have been unable to conceive because of his low sperm count. Scattered expiratory wheezing and rhonchi are heard throughout both lung fields. An x-ray of the chest shows hyperinflation. Spirometry shows a decreased FEV1:FVC ratio. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Arterial blood gas analysis
+  B. Examination of sputum for eosinophils
+  C. Sweat chloride test
+  D. Sputum cytology
+ANSWER: The diagnosis of cystic fibrosis (CF) is typically made by a combination of clinical symptoms, laboratory tests, and genetic testing. The sweat chloride test is considered the gold standard for diagnosing CF, as it measures the concentration of sodium and chloride in sweat, which is abnormally high in people with CF. Other laboratory tests that may be used to diagnose CF include blood electrolyte and acid-base balance tests, airway microbiology, and tests to identify pancreatic insufficiency and semen analysis for obstructive azoospermia in postpubertal boys. Genetic testing can also be used to diagnose CF, as many mutations in the cystic fibrosis transmembrane conductance regulator (CFTR) gene have been identified that cause the disease. However, not all mutations in CFTR are considered disease-causing, and some may have uncertain prognostic consequences. In some cases, a combination of clinical symptoms, laboratory tests, and genetic testing may be necessary to make a definitive diagnosis of CF.
+
+=== i1138 ===
+QUESTION: A 20-year-old man has had frequent upper respiratory tract infections over the past 4 years. He has daily purulent sputum and has noted decreased exercise tolerance over the past 2 years. He and his wife have been unable to conceive because of his low sperm count. Scattered expiratory wheezing and rhonchi are heard throughout both lung fields. An x-ray of the chest shows hyperinflation. Spirometry shows a decreased FEV1:FVC ratio. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Arterial blood gas analysis
+  B. Examination of sputum for eosinophils
+  C. Sweat chloride test
+  D. Sputum cytology
+ANSWER: The most likely diagnosis for this patient is cystic fibrosis (CF). The patient's symptoms of frequent upper respiratory tract infections, daily purulent sputum, decreased exercise tolerance, and difficulty conceiving due to low sperm count are consistent with CF. The scattered expiratory wheezing and rhonchi heard throughout both lung fields, as well as the hyperinflation seen on chest X-ray and decreased FEV1:FVC ratio on spirometry, are also consistent with CF.
+
+While arterial blood gas analysis, examination of sputum for eosinophils, sweat chloride test, and sputum cytology may be useful in confirming the diagnosis, they are not the most likely to confirm the diagnosis in this case. The sweat chloride test is the gold standard for diagnosing CF, but it may not be immediately available or accessible in all cases. The other tests may be useful in identifying other potential causes of the patient's symptoms, but they are not specific to CF.
+
+=== i1139 ===
+QUESTION: A 20-year-old man has had frequent upper respiratory tract infections over the past 4 years. He has daily purulent sputum and has noted decreased exercise tolerance over the past 2 years. He and his wife have been unable to conceive because of his low sperm count. Scattered expiratory wheezing and rhonchi are heard throughout both lung fields. An x-ray of the chest shows hyperinflation. Spirometry shows a decreased FEV1:FVC ratio. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Arterial blood gas analysis
+  B. Examination of sputum for eosinophils
+  C. Sweat chloride test
+  D. Sputum cytology
+ANSWER: The most likely diagnosis for this patient is cystic fibrosis (CF). The patient's symptoms of frequent upper respiratory tract infections, daily purulent sputum, decreased exercise tolerance, and difficulty conceiving due to low sperm count are consistent with CF. The scattered expiratory wheezing and rhonchi heard throughout both lung fields, as well as the hyperinflation seen on x-ray and decreased FEV1:FVC ratio on spirometry, are also consistent with CF. The patient's family history of CF is also important to consider. The sweat chloride test is the gold standard for diagnosing CF and would be the most appropriate test to confirm the diagnosis in this case.
+
+=== i1140 ===
+QUESTION: A 20-year-old man has had frequent upper respiratory tract infections over the past 4 years. He has daily purulent sputum and has noted decreased exercise tolerance over the past 2 years. He and his wife have been unable to conceive because of his low sperm count. Scattered expiratory wheezing and rhonchi are heard throughout both lung fields. An x-ray of the chest shows hyperinflation. Spirometry shows a decreased FEV1:FVC ratio. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Arterial blood gas analysis
+  B. Examination of sputum for eosinophils
+  C. Sweat chloride test
+  D. Sputum cytology
+ANSWER: The most likely test to confirm the diagnosis of cystic fibrosis in this case is the sweat chloride test. This test measures the concentration of chloride in sweat, which is abnormally high in people with cystic fibrosis. The sweat chloride test is a reliable and accurate way to diagnose cystic fibrosis, and it is often used in combination with other diagnostic tests such as genetic testing and imaging studies. The indications for performing a sweat test are listed in Table 137-2.
+
+=== i1141 ===
+QUESTION: A 55-year-old male presents to the emergency department with a 2-day history of severe epigastric pain and vomiting. Past medical history is negative for any similar episodes. He does not take any medications. He smokes cigarettes, has a 40 pack-year history, and consumes more than 8 cans of beer per day. Abdominal examination reveals epigastric tenderness. Laboratory studies reveal a serum amylase level of 467 U/L (reference range: 28-100 U/L) and a γ-glutamyltransferase level of 212 U/L (reference range: < 55 U/L). Referred pain in this patient is transmitted to the spinal cord by which of the following nerves?
+OPTIONS:
+  A. anterior rami of T1-T5
+  B. anterior rami of T6-T10
+  C. anterior rami of T11-T12
+  D. posterior rami of T1-T5
+ANSWER: The location of the pain can assist in narrowing the differential diagnosis, but the chronological sequence of events in the patient's history is often more important than the pain's location.
+
+The spinal cord is a vital component of the nervous system that carries nerve impulses from the brain to the rest of the body. It is surrounded by a protective covering called the dura mater, which helps to protect it from damage. The spinal cord is not a continuous structure, but rather a series of segments that are connected by nerves. These nerves allow the spinal cord to communicate with the rest of the body and transmit sensory information from the periphery to the central nervous system. The spinal nerves also play a role in regulating various physiological processes, such as blood pressure, heart rate, and respiration.
+The spinal nerves are a complex network of nerves that originate from the spinal cord and pass through the vertebral canal between the pedicles of adjacent vertebrae. There are 31 pairs of spinal nerves, each of which emerges from the vertebral canal at increasingly oblique angles from vertebrae CI to Co. The nerve roots pass in the vertebral canal for increasingly longer distances, which can affect their function and contribute to various spinal cord injuries. The spinal nerves play a crucial role in transmitting sensory information from the periphery to the central nervous system and motor commands from the central nervous system to the periphery. The spinal nerves also play a role in regulating various physiological processes, such as blood pressure, heart rate, and respiration. The spinal nerves are subject to various diseases and injuries, such as herniated discs, spinal stenosis, and spinal cord injuries. Understanding the anatomy and function of the spinal nerves is essential for diagnosing and treating these conditions.
+Each spinal nerve is attached to the spinal cord by a posterior root and an anterior root. The posterior root innervates the back, while the anterior root innervates most other regions of the body except the head. This branching pattern is a result of the spinal nerves' function to transmit sensory and motor information between the central nervous system and the rest of the body. The posterior ramus is responsible for transmitting information related to proprioception, which is the sense of the body's position and movement, while the anterior ramus is
+
+=== i1142 ===
+QUESTION: A 55-year-old male presents to the emergency department with a 2-day history of severe epigastric pain and vomiting. Past medical history is negative for any similar episodes. He does not take any medications. He smokes cigarettes, has a 40 pack-year history, and consumes more than 8 cans of beer per day. Abdominal examination reveals epigastric tenderness. Laboratory studies reveal a serum amylase level of 467 U/L (reference range: 28-100 U/L) and a γ-glutamyltransferase level of 212 U/L (reference range: < 55 U/L). Referred pain in this patient is transmitted to the spinal cord by which of the following nerves?
+OPTIONS:
+  A. anterior rami of T1-T5
+  B. anterior rami of T6-T10
+  C. anterior rami of T11-T12
+  D. posterior rami of T1-T5
+ANSWER: The referred pain in this patient is transmitted to the spinal cord by the anterior rami of T1-T5. This is because the epigastric area is innervated by the anterior rami of T1-T5, which transmit pain signals to the spinal cord.
+
+=== i1143 ===
+QUESTION: A 55-year-old male presents to the emergency department with a 2-day history of severe epigastric pain and vomiting. Past medical history is negative for any similar episodes. He does not take any medications. He smokes cigarettes, has a 40 pack-year history, and consumes more than 8 cans of beer per day. Abdominal examination reveals epigastric tenderness. Laboratory studies reveal a serum amylase level of 467 U/L (reference range: 28-100 U/L) and a γ-glutamyltransferase level of 212 U/L (reference range: < 55 U/L). Referred pain in this patient is transmitted to the spinal cord by which of the following nerves?
+OPTIONS:
+  A. anterior rami of T1-T5
+  B. anterior rami of T6-T10
+  C. anterior rami of T11-T12
+  D. posterior rami of T1-T5
+ANSWER: The research findings suggest that the descending facilitation from the rostral ventromedial medulla (RVM) plays a critical role in the maintenance of pancreatic pain, but not in its expression. Additionally, RVM dermorphin-saporin injection prevented the increase of spinal dynorphin content in animals with pancreatitis. These findings suggest that RVM dermorphin-saporin injection may be an effective treatment for pancreatitis abdominal hypersensitivity, as it prevents the maintenance of the condition without affecting its expression. However, it is important to note that the research only suggests a correlation between RVM dermorphin-saporin injection and pancreatitis abdominal hypersensitivity, and further research is needed to establish a causal relationship.
+
+In the case of the patient, the referred pain in this patient is transmitted to the spinal cord by the anterior rami of T1-T5.
+
+=== i1144 ===
+QUESTION: A 55-year-old male presents to the emergency department with a 2-day history of severe epigastric pain and vomiting. Past medical history is negative for any similar episodes. He does not take any medications. He smokes cigarettes, has a 40 pack-year history, and consumes more than 8 cans of beer per day. Abdominal examination reveals epigastric tenderness. Laboratory studies reveal a serum amylase level of 467 U/L (reference range: 28-100 U/L) and a γ-glutamyltransferase level of 212 U/L (reference range: < 55 U/L). Referred pain in this patient is transmitted to the spinal cord by which of the following nerves?
+OPTIONS:
+  A. anterior rami of T1-T5
+  B. anterior rami of T6-T10
+  C. anterior rami of T11-T12
+  D. posterior rami of T1-T5
+ANSWER: The spinal cord is a complex structure that plays a crucial role in the nervous system. Fibers from spinal cord levels T1 to T5 pass predominantly superiorly, while fibers from T5 to L2 pass inferiorly. White rami communicantes and gray rami communicantes are two types of nerve fibers that play important roles in the spinal cord, with white rami communicantes transmitting sensory information from the spinal cord to the brain and gray rami communicantes transmitting motor information from the brain to the spinal cord. The preganglionic fibers in these nerves are derived from spinal cord levels T5 to L2.
+
+In the case of the patient described, the referred pain is transmitted to the spinal cord by the anterior rami of spinal nerves T1-T5. These nerves carry signals from the brain to the muscles and organs in the limbs, allowing for movement and sensation. The upper and lower limbs are innervated by anterior rami of spinal nerves that emerge from cervical and lumbosacral levels, respectively, of the vertebral column. The vertebral column plays a crucial role in the skeletal framework of the thorax, abdomen, and pelvis, with the cervical nerves innervating the neck and upper limbs, and the lumbosacral nerves innervating the lower limbs. The lower limbs are connected to the vertebral column through the articulation of the pelvic bones with the sacrum, which provides stability and support for the lower limbs.
+
+=== i1145 ===
+QUESTION: A 55-year-old male presents to the emergency department with a 2-day history of severe epigastric pain and vomiting. Past medical history is negative for any similar episodes. He does not take any medications. He smokes cigarettes, has a 40 pack-year history, and consumes more than 8 cans of beer per day. Abdominal examination reveals epigastric tenderness. Laboratory studies reveal a serum amylase level of 467 U/L (reference range: 28-100 U/L) and a γ-glutamyltransferase level of 212 U/L (reference range: < 55 U/L). Referred pain in this patient is transmitted to the spinal cord by which of the following nerves?
+OPTIONS:
+  A. anterior rami of T1-T5
+  B. anterior rami of T6-T10
+  C. anterior rami of T11-T12
+  D. posterior rami of T1-T5
+ANSWER: The spinal cord is surrounded by a series of three connective tissue membranes (the meninges) within the vertebral canal. The pia mater is the innermost membrane and is intimately associated with the surface of the spinal cord. The second membrane, the arachnoid mater, is separated from the pia by the subarachnoid space, which contains cerebrospinal fluid. The thickest and most external of the membranes, the dura mater, lies directly against, but is not attached to, the arachnoid mater. In the vertebral canal, the dura mater is separated from surrounding bone by an extradural (epidural) space containing loose connective tissue, fat, and a venous plexus. The 31 pairs of spinal nerves are segmental in distribution and emerge from the vertebral canal between the pedicles of adjacent vertebrae. Each nerve is attached to the spinal cord by a posterior root and an anterior root (Fig. 2.9).
+
+=== i1146 ===
+QUESTION: A previously healthy 37-year-old woman comes to the physician because of a 3-month history of episodes of severe anxiety, shortness of breath, palpitations, and numbness in her hands and feet. Her vital signs are within normal limits. Physical examination shows no abnormalities. Thyroid function studies and an ECG show no abnormalities. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Lithium carbonate
+  B. Methylphenidate
+  C. Olanzapine
+  D. Paroxetine
+ANSWER: The most appropriate pharmacotherapy for a patient with panic disorder is a selective serotonin reuptake inhibitor (SSRI). Fluoxetine, paroxetine, sertraline, and venlafaxine are all effective and have been approved by the US Food and Drug Administration (FDA) for this indication. These drugs should be started at a low dose and gradually increased until the patient experiences relief of symptoms. Benzodiazepines are also effective early in the course of treatment and can be used sporadically thereafter, but they have the potential for dependence and should be used with caution. Cognitive behavioral therapy (CBT) is also effective and can be used in combination with pharmacotherapy.
+
+=== i1147 ===
+QUESTION: A previously healthy 37-year-old woman comes to the physician because of a 3-month history of episodes of severe anxiety, shortness of breath, palpitations, and numbness in her hands and feet. Her vital signs are within normal limits. Physical examination shows no abnormalities. Thyroid function studies and an ECG show no abnormalities. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Lithium carbonate
+  B. Methylphenidate
+  C. Olanzapine
+  D. Paroxetine
+ANSWER: The most appropriate pharmacotherapy for the symptoms described in the question would be a selective serotonin reuptake inhibitor (SSRI). SSRIs are a type of medication that has been found to be effective in treating panic disorder, which is characterized by recurrent, unexpected panic attacks, followed by at least 1 month of persistent concern about having another panic attack, worry about the possible implications or consequences of the panic attacks, or a significant behavioral change related to the attacks. The symptoms described in the question, including severe anxiety, shortness of breath, palpitations, and numbness in the hands and feet, are consistent with panic disorder. SSRIs, such as paroxetine, have been found to be effective in treating panic disorder and are generally well-tolerated. It is important to note that the specific SSRIs that have been found to be effective may vary depending on the individual patient and the severity of their symptoms.
+
+=== i1148 ===
+QUESTION: A previously healthy 37-year-old woman comes to the physician because of a 3-month history of episodes of severe anxiety, shortness of breath, palpitations, and numbness in her hands and feet. Her vital signs are within normal limits. Physical examination shows no abnormalities. Thyroid function studies and an ECG show no abnormalities. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Lithium carbonate
+  B. Methylphenidate
+  C. Olanzapine
+  D. Paroxetine
+ANSWER: The most appropriate pharmacotherapy for the symptoms described in the question would likely be a selective serotonin reuptake inhibitor (SSRI) such as paroxetine. SSRIs are commonly used to treat anxiety disorders, including generalized anxiety disorder (GAD), and have been found to be effective in reducing symptoms of anxiety, shortness of breath, palpitations, and tachycardia. It is important to note that the specific medication chosen should be based on a comprehensive assessment of the patient's needs and circumstances, and should be prescribed and monitored by a healthcare professional.
+
+=== i1149 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a grade 2/6 systolic ejection murmur heard along the upper left sternal border in a healthy 4-year-old girl with a widely split S2 and a soft mid-diastolic murmur along the lower left sternal border is mitral valve prolapse (MVP). MVP is a common cause of systolic ejection murmurs and can be heard in the upper left sternal border. The widely split S2 and soft mid-diastolic murmur are also consistent with MVP. It is important to note that MVP can be a benign finding in children and may not require further evaluation. However, if there are other signs or symptoms of cardiac disease, further evaluation with echocardiography or other diagnostic tests may be necessary.
+
+=== i1150 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a healthy 4-year-old girl with a grade 2/6 systolic ejection murmur along the upper left sternal border and a soft mid-diastolic murmur along the lower left sternal border is mitral valve prolapse (MVP). The wide splitting of S2 and the lack of variation with respiration are also consistent with MVP. MVP is a common condition in which the mitral valve bulges into the left atrium, causing a mid-systolic nonejection sound (C) followed by a late systolic murmur that crescendos to the second heart sound (S2). It is important to note that MVP can be associated with severe mitral regurgitation (MR) when there is an S3 or a short, rumbling mid-diastolic murmur due to enhanced flow.
+
+=== i1151 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a healthy 4-year-old girl with a grade 2/6 systolic ejection murmur along the upper left sternal border and a soft mid-diastolic murmur along the lower left sternal border is mitral valve prolapse. The wide splitting of S2 and the lack of variation with respiration are also consistent with mitral valve prolapse. Mitral valve prolapse is a common congenital heart defect that can cause a systolic ejection murmur and a mid-diastolic murmur. It is important to note that aortic stenosis, atrial septal defect, and coarctation of the aorta can also cause systolic ejection murmurs, but they are less likely in a healthy child without other symptoms or signs. Therefore, further evaluation and monitoring are necessary to confirm the diagnosis and determine the appropriate treatment plan.
+
+=== i1152 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a healthy 4-year-old girl with a grade 2/6 systolic ejection murmur along the upper left sternal border and a soft mid-diastolic murmur along the lower left sternal border is mitral valve prolapse. The wide splitting of S2 and the lack of variation with respiration are consistent with mitral valve prolapse. Other possible causes of systolic murmurs, such as aortic stenosis, atrial septal defect, and coarctation of the aorta, are less likely in a healthy child without other abnormalities.
+
+=== i1153 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a healthy 4-year-old girl with a grade 2/6 systolic ejection murmur heard along the upper left sternal border, a widely split S2 that does not vary with respiration, and a soft mid-diastolic murmur heard along the lower left sternal border is atrial septal defect (ASD). ASD is a congenital heart defect that occurs when the atrial septum, the wall that separates the two upper chambers of the heart, does not close properly. This can lead to a shunt of oxygen-poor blood from the right atrium to the left atrium, resulting in a systolic ejection murmur at the upper left sternal border and a diastolic murmur at the lower left sternal border. The widely split S2 and lack of variation with respiration are also consistent with ASD. It is important to note that further testing, such as an echocardiogram, is needed to confirm the diagnosis and determine the appropriate treatment.
+
+=== i1154 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for a healthy 4-year-old girl with a grade 2/6 systolic ejection murmur heard along the upper left sternal border, a widely split S2 that does not vary with respiration, and a soft mid-diastolic murmur heard along the lower left sternal border is mitral valve prolapse. Mitral valve prolapse is a common condition in which the mitral valve bulges into the left atrium during systole, causing a murmur to be heard. It is important to note that further evaluation by a healthcare professional is necessary to confirm the diagnosis and determine the appropriate treatment.
+
+=== i1155 ===
+QUESTION: A healthy 4-year-old girl is brought for a well-child examination. A grade 2/6 systolic ejection murmur is heard along the upper left sternal border. S2 is widely split and does not vary with respiration. A soft mid-diastolic murmur is heard along the lower left sternal border. Examination shows no other abnormalities. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Aortic stenosis
+  B. Atrial septal defect
+  C. Coarctation of the aorta
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis is a mitral valve prolapse.
+
+=== i1156 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The contexts provided are related to the diagnosis and treatment of gallbladder disorders. The first context discusses the use of endoscopic ultrasonography (EUS) in the diagnosis of biliary colic with negative transabdominal ultrasonography (TAU). The second context provides an overview of the clinical manifestations, laboratory evaluation, and differential diagnosis of acute cholecystitis. The third context discusses the use of ultrasonography in the diagnosis of acute cholecystitis, and the fourth context provides an overview of the pathology of gallbladder disorders, including cholelithiasis, acute and chronic cholecystitis, and gallbladder cancer. The fifth context presents a case of a patient with right hypochondralgia and back pain who was initially diagnosed with acute cholecystitis but was later found to have an aortic dissection. The sixth context presents a case of a patient with epigastric pain radiating to the back who was initially diagnosed with acute cholecystitis but was later found to have pancreatitis.
+
+=== i1157 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The most likely diagnosis for the patient's symptoms is acute cholecystitis. Acute cholecystitis is a medical condition characterized by severe, usually steady, upper abdominal pain that radiates to the right shoulder, fever, nausea, leukocytosis, prostration, and conjugated hyperbilirubinemia. The patient's symptoms are consistent with those of acute cholecystitis, and the ultrasonographic examination revealed a cystic duct stone with no definitive wall thickening. This suggests that the patient's symptoms were not severe enough to warrant a diagnosis of cholecystitis, or that the symptoms were not specific enough to be easily diagnosed. The ultrasonographic examination may have been necessary to confirm the diagnosis and determine the extent of the damage to the gallbladder.
+
+=== i1158 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The most likely diagnosis for the patient's symptoms is acute cholecystitis. Despite the normal ultrasonography findings and normal serum amylase concentration, the patient's symptoms of band-like, burning pain in the right upper abdomen extending from the epigastrium around to the midline of the back are consistent with acute cholecystitis. It is important to note that acute cholecystitis can present with subtle symptoms that may be difficult to diagnose, especially in elderly patients and those with other health conditions. Therefore, healthcare providers should be aware of this potential delay in diagnosis and consider acute cholecystitis in these patients when they present with symptoms.
+
+=== i1159 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The most likely diagnosis for the patient's symptoms is acute cholecystitis. The patient's symptoms of band-like, burning pain in the right upper abdomen extending from the epigastrium around to the midline of the back, along with the absence of abdominal tenderness on physical examination, are consistent with this diagnosis. The normal ultrasonography of the gallbladder and within-range serum amylase concentration also support this diagnosis. While acute cholecystitis can have a subtle presentation, especially in elderly patients and those with diabetes mellitus, it is still the most likely diagnosis given the patient's symptoms.
+
+=== i1160 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The most likely diagnosis for the patient's symptoms is acute cholecystitis. The patient's symptoms of band-like, burning pain in the right upper abdomen extending from the epigastrium around to the midline of the back, along with the normal physical examination findings and normal ultrasonography of the gallbladder, are consistent with this diagnosis. The patient's age and the presence of a history of gallstones may increase the risk of complications such as acute pancreatitis, which was also diagnosed in the patient.
+
+=== i1161 ===
+QUESTION: A 75-year-old woman comes to the office because she has band-like, burning pain in her right upper abdomen extending from the epigastrium around to the midline of the back. Physical examination discloses no abdominal tenderness to palpation. Findings on ultrasonography of the gallbladder are normal. Serum amylase concentration is within the reference range. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acalculous cholecystitis
+  B. Chronic relapsing pancreatitis
+  C. Diverticulitis of the cecum
+  D. Herpes zoster
+ANSWER: The most likely diagnosis for the patient's symptoms is acute cholecystitis. The patient's symptoms of band-like, burning pain in the right upper abdomen extending from the epigastrium around to the midline of the back, along with the presence of focal tenderness over the gallbladder when compressed by the sonographic probe (sonographic Murphy's sign), are consistent with this diagnosis. The normal ultrasonography of the gallbladder and normal serum amylase concentration do not rule out acute cholecystitis, but they do suggest that the patient does not have any other underlying conditions that may be causing their symptoms. The patient's age and the presence of a history of diabetes mellitus may have contributed to a subtle presentation of acute cholecystitis, which can result in a delay in diagnosis. Close cooperation with a highly developed medical facility is essential when diagnosing these patients, as it can help healthcare professionals make more accurate diagnoses and develop more effective treatment plans, which can ultimately improve the health and well-being of these patients.
+
+=== i1162 ===
+QUESTION: A 15-year-old girl comes to the physician because of a 3-month history of acne. Breast and pubic hair development began at the age of 12 years. Menarche occurred at the age of 14 years. Physical examination shows scattered open and closed comedones over the cheeks and forehead. Breast and pubic hair development are Tanner stage 5. Which of the following is the most likely underlying cause of this patient's acne?
+OPTIONS:
+  A. Increased estrogen stimulation of the sebaceous glands
+  B. Increased responsiveness of the sebaceous glands to follicle-stimulating hormone
+  C. Increased sympathetic stimulation to the sebaceous glands
+  D. Stimulation of the sebaceous glands by androgens
+ANSWER: Acne is a common skin disorder that primarily affects adolescents. It is caused by the activation of sebaceous glands by androgens, leading to the development of comedones and inflammatory lesions. The diagnosis of acne is usually straightforward, and laboratory studies and imaging studies are typically not necessary. The mainstays of treatment for acne are topical keratolytic agents and topical antibiotics. Isotretinoin is the only medication that can permanently alter the course of acne and induce a durable remission. Acne has significant and frequently devastating effects on an adolescent's body image and self-esteem, and there may be little correlation between severity and psychosocial impact.
+
+=== i1163 ===
+QUESTION: A randomized controlled trial is conducted to assess the effectiveness of a new combination-drug antihypertensive therapy (Drug X) compared with a standard antihypertensive single-drug therapy. Study participants include 140 women (70%) and 60 men (30%) ages 30 to 60 years, with baseline blood pressure measurements of 150/95 mm Hg or higher. The investigators defined antihypertensive therapy as effective if the treatment resulted in a blood pressure measurement below 140/90 mm Hg. When designing the study, the investigators set the probability of wrongly finding that Drug X is more effective than the standard therapy as 1%; they set the probability of wrongly finding that the effectiveness of the two drugs is the same as 10%. Which of the following is the most accurate estimate of the statistical power in this study?
+OPTIONS:
+  A. 1%
+  B. 10%
+  C. 40%
+  D. 90%
+ANSWER: The most accurate estimate of the statistical power in this study is 90% (D).
+
+=== i1164 ===
+QUESTION: A randomized controlled trial is conducted to assess the effectiveness of a new combination-drug antihypertensive therapy (Drug X) compared with a standard antihypertensive single-drug therapy. Study participants include 140 women (70%) and 60 men (30%) ages 30 to 60 years, with baseline blood pressure measurements of 150/95 mm Hg or higher. The investigators defined antihypertensive therapy as effective if the treatment resulted in a blood pressure measurement below 140/90 mm Hg. When designing the study, the investigators set the probability of wrongly finding that Drug X is more effective than the standard therapy as 1%; they set the probability of wrongly finding that the effectiveness of the two drugs is the same as 10%. Which of the following is the most accurate estimate of the statistical power in this study?
+OPTIONS:
+  A. 1%
+  B. 10%
+  C. 40%
+  D. 90%
+ANSWER: The original claim is that if only one sample was available, there was less than a 50% chance that the actual power equaled or exceeded the planned power of 80% for detecting a median effect size (Cohen's d = 0.5) when using the sample SD to calculate the sample size.
+
+=== i1165 ===
+QUESTION: A 47-year-old woman comes to the physician because of persistent nonproductive cough for 6 weeks. She has not had fever or weight loss. She has hypertension treated with enalapril for the past 3 months. She does not smoke. There is no history of lung disease. She weighs 54 kg (120 lb) and is 163 cm (64 in) tall. Her temperature is 37°C (98.6°F), blood pressure is 130/80 mm Hg, pulse is 70/min, and respirations are 12/min. Examination and an x-ray of the chest show no abnormalities. Which of the following is the most likely mechanism of this patient's cough?
+OPTIONS:
+  A. Decreased plasma renin activity
+  B. Decreased serum angiotensin II concentrations
+  C. Increased serum angiotensin I concentrations
+  D. Increased serum bradykinin concentrations
+ANSWER: The most likely mechanism of the cough in this patient is increased serum bradykinin concentrations. This is because enalapril, an angiotensin-converting enzyme (ACE) inhibitor, increases bradykinin levels by blocking the conversion of angiotensin I to angiotensin II. Bradykinin is a potent vasodilator that works at least in part by stimulating release of nitric oxide and prostacyclin, and it can cause cough and angioedema.
+
+=== i1166 ===
+QUESTION: A 6-year-old boy is brought to the emergency department 2 hours after injuring his arm when he fell out of a tree. His mother says that he is extremely active and likes to climb. During the past year, he fractured his right tibia after falling off a trampoline and sustained a concussion after falling off his bicycle. She says that his teachers reprimand him frequently for running wildly in the classroom, talking excessively, and getting out of his seat; he often forgets to turn in his homework. His parents are currently divorcing. His father has a history of illicit drug use. The patient is at the 50th percentile for height and weight. His pulse is 80/min, and blood pressure is 100/80 mm Hg. Physical examination shows a dislocated left shoulder, healing abrasions over the elbows, and ecchymoses in various stages of healing over the knees. Mental status examination shows a neutral affect. He says that he likes to run and climb trees. Which of the following is the most likely explanation for these findings?
+OPTIONS:
+  A. Attention-deficit/hyperactivity disorder
+  B. Conduct disorder
+  C. Learning disorder
+  D. Seizure disorder
+ANSWER: The most likely explanation for these findings is Attention-deficit/hyperactivity disorder (ADHD). The patient's history of frequent falls, running wildly in the classroom, talking excessively, forgetting to turn in homework, and dislocated left shoulder are all consistent with ADHD symptoms. Additionally, the patient's mother's description of his behavior in the classroom and his history of concussions and fractures suggest that he may have difficulty controlling his impulses and may be at risk for injury. The patient's ecchymoses in various stages of healing over the knees may also be related to ADHD, as impulsivity and lack of attention to detail can lead to accidents and injuries.
+
+=== i1167 ===
+QUESTION: A 6-year-old boy is brought to the emergency department 2 hours after injuring his arm when he fell out of a tree. His mother says that he is extremely active and likes to climb. During the past year, he fractured his right tibia after falling off a trampoline and sustained a concussion after falling off his bicycle. She says that his teachers reprimand him frequently for running wildly in the classroom, talking excessively, and getting out of his seat; he often forgets to turn in his homework. His parents are currently divorcing. His father has a history of illicit drug use. The patient is at the 50th percentile for height and weight. His pulse is 80/min, and blood pressure is 100/80 mm Hg. Physical examination shows a dislocated left shoulder, healing abrasions over the elbows, and ecchymoses in various stages of healing over the knees. Mental status examination shows a neutral affect. He says that he likes to run and climb trees. Which of the following is the most likely explanation for these findings?
+OPTIONS:
+  A. Attention-deficit/hyperactivity disorder
+  B. Conduct disorder
+  C. Learning disorder
+  D. Seizure disorder
+ANSWER: The physical examination is an important part of the evaluation of a child with musculoskeletal injuries. It is recommended to examine the skin for signs of child abuse, the neurologic examination to identify underlying brain disorders, and a developmental evaluation for children with excessive tantrums. Attention deficit/hyperactivity disorder (ADHD) is a neurobehavioral disorder defined by symptoms of inattention, hyperactivity, and impulsivity. Diagnosis of ADHD requires the presence of at least 6 symptoms of inattention or 6 symptoms of hyperactivity-impulsivity for at least 6 months in two or more environments. Children with ADHD may be at increased risk for prolonged temper tantrums, brain injury, and other medical conditions.
+
+=== i1168 ===
+QUESTION: A sexually active 20-year-old woman has had fever, chills, malaise, and pain of the vulva for 2 days. Examination shows a vulvar pustule that has ulcerated and formed multiple satellite lesions. Nodes are palpated in the inguinal and femoral areas. A smear of fluid from the lesions establishes the diagnosis. Which of the following is the most likely causal organism?
+OPTIONS:
+  A. Chlamydia trachomatis
+  B. Haemophilus ducreyi
+  C. Neisseria gonorrhoeae
+  D. Streptococcus pyogenes (group A)
+ANSWER: The most likely causal organism of the symptoms described is Haemophilus ducreyi. The patient's symptoms of fever, chills, malaise, and pain of the vulva, along with the presence of a vulvar pustule that has ulcerated and formed multiple satellite lesions, and palpable inguinal and femoral lymph nodes, are consistent with chancroid. The diagnosis is confirmed by a smear of fluid from the lesions, which establishes the presence of H. ducreyi.
+
+=== i1169 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis based on the given symptoms and findings is mitral valve prolapse. The patient's history of hypertension and smoking, as well as the presence of a grade 3/6, diastolic blowing murmur over the left sternal border that radiates to the right sternal border, are consistent with mitral valve prolapse. The decreased femoral pulses and left ventricular hypertrophy on ECG also support this diagnosis. Mitral valve prolapse is a common cause of mitral regurgitation and can lead to symptoms such as shortness of breath, chest pain, and sweating. It is important to note that mitral valve prolapse can be a serious condition if left untreated, and further evaluation and management are necessary.
+
+=== i1170 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis based on the symptoms and physical examination findings is mitral valve prolapse. The patient's history of hypertension and smoking, as well as the presence of a grade 3/6, diastolic blowing murmur over the left sternal border that radiates to the right sternal border, are consistent with mitral valve prolapse. The decreased femoral pulses and left ventricular hypertrophy on ECG also support this diagnosis. Mitral valve prolapse can cause chest pain, shortness of breath, and sweating, and can lead to pulmonary congestion with edema and alveolar hemorrhage. Treatment for mitral valve prolapse may involve medication or surgery, depending on the severity of the condition.
+
+=== i1171 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for the patient's symptoms is aortic dissection. The patient's age, hypertension, smoking history, and the presence of a grade 3/6, diastolic blowing murmur over the left sternal border that radiates to the right sternal border, as well as decreased femoral pulses, are all consistent with aortic dissection. The patient's ECG showing left ventricular hypertrophy may also be a sign of aortic dissection. Aortic dissection is a life-threatening condition that requires urgent medical attention.
+
+=== i1172 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for the patient's symptoms is aortic dissection. The patient's sudden onset of shortness of breath, severe chest pain, and sweating, along with the presence of a grade 3/6 diastolic blowing murmur over the left sternal border and decreased femoral pulses, are consistent with aortic dissection. The patient's history of hypertension and smoking, as well as the ECG showing left ventricular hypertrophy, also support this diagnosis. Aortic dissection is a life-threatening condition that requires prompt diagnosis and treatment.
+
+=== i1173 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis for the patient's symptoms is aortic dissection. The patient's sudden onset of shortness of breath, severe chest pain, and sweating, along with the presence of a grade 3/6, diastolic blowing murmur over the left sternal border and radiating to the right sternal border, suggest a cardiac emergency. The patient's history of hypertension and smoking, as well as the presence of left ventricular hypertrophy on ECG, further support this diagnosis. Aortic dissection is a serious condition that can be life-threatening if left untreated. It is important to diagnose and treat this condition promptly to minimize the risk of complications and improve the patient's prognosis.
+
+=== i1174 ===
+QUESTION: A 47-year-old man is brought to the emergency department 2 hours after the sudden onset of shortness of breath, severe chest pain, and sweating. He has no history of similar symptoms. He has hypertension treated with hydrochlorothiazide. He has smoked one pack of cigarettes daily for 30 years. His pulse is 110/min, respirations are 24/min, and blood pressure is 110/50 mm Hg. A grade 3/6, diastolic blowing murmur is heard over the left sternal border and radiates to the right sternal border. Femoral pulses are decreased bilaterally. An ECG shows left ventricular hypertrophy. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute myocardial infarction
+  B. Aortic dissection
+  C. Esophageal rupture
+  D. Mitral valve prolapse
+ANSWER: The most likely diagnosis is aortic dissection. The patient's symptoms of sudden onset of chest pain, shortness of breath, and sweating, along with the physical examination findings of a grade 3/6 diastolic blowing murmur that radiates to the right sternal border, decreased femoral pulses, and left ventricular hypertrophy on ECG, are consistent with aortic dissection. The patient's history of hypertension and smoking also increases the risk of aortic dissection.
+
+=== i1175 ===
+QUESTION: A 43-year-old female presents to the office with a 2-month history of heat intolerance, weight loss, tachycardia, and diffuse goiter. Examination reveals exophthalmos, inflammation of the periorbital tissue and conjunctivae, a heart rate of 140/min, and warm, velvety skin. An MRI of the head and orbits will most likely reveal
+OPTIONS:
+  A. calcification of the orbit
+  B. diffuse enlargement of the rectus muscles
+  C. dilated ventricles
+  D. lymphoma
+ANSWER: The textbooks you provided discuss the clinical presentation, diagnosis, and treatment of Graves disease, which is a type of hyperthyroidism caused by the production of excess thyroid hormones. Graves disease is characterized by a diffuse goiter, tachycardia, tremors, weight loss, and heat intolerance. The diagnosis is made by a suppressed TSH with or without an elevated free T4 or T3 level. If eye signs are present, other tests are generally not needed. However, in the absence of eye findings, an 123I uptake and scan should be performed. Treatment options for Graves disease include antithyroid drugs, radioactive iodine ablation, and thyroidectomy. Graves disease may also cause ophthalmopathy, which is characterized by exophthalmos, lid lag, and double vision. The treatment of Graves ophthalmopathy may involve corticosteroids, tarsorrhaphy, or decompression surgery.
+
+=== i1176 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the "drop attacks" described by the patient is cardiac arrhythmia. The patient's symptoms of weakness, loss of feeling in the legs, and incontinence during these episodes are consistent with a cardiac arrhythmia, such as a stroke or transient ischemic attack (TIA). The patient's history of arthritis and the presence of swollen and painful joints may be a coincidence, but it is important to rule out any underlying medical conditions that could be contributing to the patient's symptoms. The patient's use of aspirin and ibuprofen may also be contributing to her cardiac arrhythmia, as these medications can increase the risk of bleeding and gastrointestinal ulcers. Further evaluation, including an electrocardiogram (ECG) and imaging studies, is necessary to confirm the diagnosis and determine the best course of treatment.
+
+=== i1177 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the "drop attacks" described in the case is cardiac arrhythmia. The patient's symptoms of weakness, loss of feeling in the legs, and incontinence during these episodes, along with the fact that they occur in the context of arthritis, suggest a possible association with rheumatoid arthritis. However, the patient's history of taking aspirin and ibuprofen, as well as the presence of facial plethora and swollen joints, suggest a possible association with cardiac arrhythmia. The patient's age and the fact that she has had arthritis for 10 years also increase her risk of developing cardiovascular disease, which can be a cause of cardiac arrhythmia. It is important to note that the patient's symptoms may be related to other conditions, and a thorough medical evaluation is necessary to determine the underlying cause.
+
+=== i1178 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the "drop attacks" experienced by the 44-year-old woman with arthritis is cardiac arrhythmia. Drop attacks are sudden, unexplained falls that occur without warning or loss of consciousness, and they are often associated with brainstem ischemia, which is a condition where blood flow to the brainstem is restricted. While the exact cause of drop attacks is often unclear, they are not seizures and do not require the same type of treatment as seizures. The patient's history of arthritis, fatigue, weight loss, and the presence of drop attacks with incontinence during one episode suggest a possible cardiac arrhythmia. It is important for the patient to undergo a thorough cardiac evaluation to determine the underlying cause of her drop attacks and develop an appropriate treatment plan.
+
+=== i1179 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the "drop attacks" experienced by the 44-year-old woman with arthritis is cardiac arrhythmia. The sudden, unexplained falls without warning or loss of consciousness or postictal symptoms, along with the fact that the patient has no identifiable mechanism for the attacks, suggest that they are not seizures. The patient's history of arthritis and the presence of joint pain and stiffness, as well as the recent onset of fatigue and weight loss, are also consistent with a cardiac arrhythmia. The patient's use of aspirin and ibuprofen may also contribute to the development of cardiac arrhythmias. However, it is important to note that a thorough evaluation of the patient's medical history and appropriate tests should be conducted to determine the underlying cause of the drop attacks.
+
+=== i1180 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the "drop attacks" in this case is adrenal insufficiency. The patient's symptoms of weakness, loss of feeling in her legs, and incontinence during an episode are consistent with adrenal insufficiency. Additionally, the patient's history of arthritis and the presence of swollen and painful joints on examination are consistent with rheumatoid arthritis, which can cause adrenal insufficiency. The patient's weight loss and fatigue are also consistent with adrenal insufficiency. The patient's use of aspirin and ibuprofen may have contributed to her adrenal insufficiency by suppressing the production of cortisol, the hormone produced by the adrenal glands. The patient's history of taking copper bracelets from Mexico may have also contributed to her adrenal insufficiency by interfering with the absorption of zinc, which is necessary for the production of cortisol.
+
+=== i1181 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the patient's "drop attacks" is adrenal insufficiency. The patient's history of arthritis, facial plethora, and swollen and painful joints are consistent with rheumatoid arthritis. Her weight loss, fatigue, and weakness are consistent with adrenal insufficiency. The patient's history of taking aspirin and ibuprofen may have exacerbated her adrenal insufficiency.
+
+=== i1182 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the patient's "drop attacks" is cardiac arrhythmia. Drop attacks are sudden, unexplained falls that occur without warning or loss of consciousness. While the exact cause of drop attacks is often unclear, they are often associated with brainstem ischemia, which is a condition where blood flow to the brainstem is restricted. However, only about one-quarter of drop attacks can be linked to cardiovascular or cerebrovascular disease. The patient's history of multiple drop attacks, along with the fact that they occurred without warning and without postictal symptoms, suggests that they are not seizures. Therefore, it is important to consider cardiac arrhythmia as a potential cause of the patient's drop attacks.
+
+=== i1183 ===
+QUESTION: A 44-year-old woman with a 10-year history of arthritis comes to the office because she has had increasing pain and stiffness in her hands, wrists, and knees during the past several months. She also has had increasing fatigue for the past month, along with a weight loss of 1.8 to 2.2 kg (4 to 5 lb). She has seen numerous physicians for her arthritis in the past and has tried various medications and devices, including copper bracelets from Mexico given to her by friends. Review of her medical records confirms that the initial diagnosis of rheumatoid arthritis is correct. She says, "I had several drop attacks during the past 3 months." She characterizes these attacks as episodes of weakness and loss of feeling in her legs for several minutes. During one of these episodes, she became incontinent. She currently takes aspirin approximately four times daily and ibuprofen occasionally. Physical examination shows facial plethora and swollen and painful metacarpophalangeal and knee joints, bilaterally. There is moderate ulnar deviation of the fingers. The remainder of the examination discloses no abnormalities. Which of the following is the most likely cause of her "drop attacks?"
+OPTIONS:
+  A. Adrenal insufficiency
+  B. Anxiety
+  C. Atlanto-axial instability
+  D. Cardiac arrhythmia
+ANSWER: The most likely cause of the patient's "drop attacks" is cardiac arrhythmia. The patient's symptoms of weakness, loss of feeling in her legs, and incontinence during the attacks, along with the fact that they occur without warning or loss of consciousness, are consistent with a cardiac arrhythmia. The patient's history of arthritis and the presence of swollen and painful joints may also be contributing factors. The patient's current medication regimen, which includes aspirin and ibuprofen, may not be sufficient to manage the underlying cardiac arrhythmia. It is important for the patient to undergo further evaluation and treatment for her cardiac arrhythmia to prevent future drop attacks and other complications.
+
+=== i1184 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The contexts provided are related to the right to refuse life-saving treatment and the decision-making capacity of patients. The first context discusses a case of a patient with type 1 diabetes who refuses treatment and is detained under the Mental Health Act for assessment and enforced treatment. The second context presents a case of a patient with type 1 diabetes and significant social and mental problems who is discharged with a physician order for life-sustaining treatment (POLST) form signed by a family member documenting a do-not-resuscitate code status with comfort-focused treatments. The third context discusses the case of a patient with type 1 diabetes and social problems and mental disorders who is neglected by the therapeutic team due to lack of legal regulations and resources. The fourth context presents a case of a patient with type 1 diabetes who requires psychiatric diagnosis and hospitalization due to repeated discontinuation of T1D treatment. The fifth context discusses the concept of decision-making capacity and the rights of patients to refuse or discontinue treatment.
+
+=== i1185 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The most appropriate next step in management for this patient would be to admit her to the psychiatric unit. The patient's refusal of insulin injections and her statement that she no longer wishes to go on living suggest that she may be experiencing a medical emergency and requires immediate attention. The patient's mental status examination also indicates that she is alert and cooperative, and has a clear understanding of her medical history and the consequences of refusing insulin. It is important to note that the patient's refusal of insulin may be related to her decompensated psychiatric disorder, and that her mental health issues may be contributing to her non-adherence to medical treatment. Therefore, it is crucial to consider all relevant factors when making decisions about the patient's care. The patient's repeated discontinuation of T1D treatment may suggest that she is experiencing psychological distress or difficulty adhering to her treatment regimen. It is important to note that this is only speculation and further evaluation is needed to determine the underlying cause of the patient's behavior. The patient's increased receptiveness to eating during her sister's visits can be attributed to the fact that her sister is a registered dietitian who provides personalized nutrition advice and encouragement. Additionally, the patient's sister has a positive influence on the patient's overall well-being, which may have contributed to the patient's increased receptiveness to eating. It is important to note that the patient's sister's presence alone may not have been enough to cause the patient to become more receptive to eating, as the patient's dietary habits may have been influenced by other factors.
+
+=== i1186 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The most appropriate next step in management would be to admit the patient to the psychiatric unit. The patient's refusal of insulin injections and her statement that she knows she will die and this is what she wants suggest that she may be experiencing a psychiatric crisis or depression. The patient's mental status examination also supports this possibility, as she is alert and cooperative but has expressed a desire to die.
+
+Admitting the patient to the psychiatric unit would allow for a thorough evaluation and treatment of her mental health condition. The psychiatric team would be able to assess the patient's mental status, conduct a psychiatric diagnosis, and develop a treatment plan that addresses her underlying mental health issues. The psychiatric team may also involve the patient's family and friends in the treatment process, as well as consult with other healthcare providers as needed.
+
+Offering insulin but allowing the patient to refuse it may not be the best approach, as it may not address the underlying mental health issues that are causing the patient to refuse treatment. Discharging the patient after she has signed an "against medical advice" form may not be appropriate, as it may not address the patient's mental health issues and may put her at risk for further harm. Seeking a court order to appoint a legal guardian may not be appropriate, as it may not address the patient's mental health issues and may put her at risk for further harm.
+
+=== i1187 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The most appropriate next step in management would be to admit the patient to the psychiatric unit. The patient's refusal of insulin injections and her statement that she no longer wishes to go on living, despite being nearly blind and facing the possibility of bilateral leg amputations, suggest that she may be experiencing a severe depression or other psychiatric disorder. The patient's mental status examination, which shows that she is alert and cooperative, supports this diagnosis. It is important to provide the patient with appropriate psychiatric care to address her underlying mental health issues and to help her understand the consequences of refusing insulin. Offering insulin but allowing the patient to refuse it may not be sufficient, as the patient may not fully understand the risks of refusing insulin and the potential consequences of her actions. Discharging the patient after she has signed an "against medical advice" form may not be appropriate, as it may not address the underlying mental health issues that led to her refusal of insulin. Seeking a court order to appoint a legal guardian may not be necessary in this case, as the patient is competent and able to make her own decisions.
+
+=== i1188 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The most appropriate next step in management would be to offer insulin but allow the patient to refuse it. The patient has the right to make her own medical decisions, and it is important to respect her autonomy. However, it is also important to ensure that the patient is fully informed about the potential risks and benefits of refusing insulin, and to provide her with the necessary support and resources to make an informed decision. In this case, the physician should provide the patient with information about the potential consequences of refusing insulin, including the likelihood of death and the need for bilateral leg amputations. The physician should also offer counseling and support to help the patient cope with her decision and to explore alternative treatment options. If the patient continues to refuse insulin, the physician should document her decision and provide her with the necessary resources to manage her condition, such as dietary and lifestyle modifications. It is important to note that the decision to refuse insulin is a complex and emotionally charged one, and the physician should approach the situation with sensitivity and compassion.
+
+=== i1189 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The most appropriate next step in management would be to offer insulin but allow the patient to refuse it. The physician should explain the potential consequences of refusing insulin and provide her with information about the risks and benefits of treatment. The physician should also provide her with emotional support and resources to help her make an informed decision about her care. If the patient continues to refuse insulin despite the physician's explanation, the physician should document her decision and provide her with information about her rights and options. It is important to respect the patient's autonomy and decision-making capacity, but also to ensure that she is fully informed about the potential consequences of her decision.
+
+=== i1190 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The patient's case highlights the importance of individualized management from the social care system for patients with significant social and/or mental problems. This is because these patients often have unique needs and circumstances that require tailored interventions and support. The social care system must recognize and address these individual differences to provide effective care. The patient's ability to understand and retain information can be impacted by factors such as their education level, language proficiency, and prior knowledge of the topic. Healthcare providers must ensure that patients are provided with information in a way that is accessible and understandable to them. The patient's ability to understand and retain information can be impacted by factors such as their education level, language proficiency, and prior knowledge of the topic. Healthcare providers must ensure that patients are provided with information in a way that is accessible and understandable to them. The patient's sister agreed to honor the patient's wishes but would let the team make any decisions outside of what she knew about the patient's preferences. The living will, also known as an advance directive, is a legal document that outlines a patient's wishes regarding life-sustaining treatment in the event of a terminal disease or persistent vegetative state. The document typically includes instructions for healthcare providers on whether to continue or withdraw life support, as well as any other medical treatments the patient may wish to receive. It is important to ensure that the living will is updated regularly to reflect any changes in the patient's wishes or circumstances. The patient's sister was willing to be at the patient's bedside as much as she could to encourage her eating. This shows the strong support system that the patient had, and how much her sister cared for her. The sister's presence at the patient's bedside could have a positive effect on the patient's recovery, as studies have shown that patients who receive emotional support from family members tend to have better outcomes. Additionally, the sister's willingness to be there for the patient could be a reflection of the patient's own desire to recover and get better. Overall, the sister's presence and support could play a crucial role in the patient's recovery process. A meeting was planned with the patient's sister to explain the patient's inability to make her own decisions. The patient's sister was informed that the patient would not want to be resuscitated if medical treatments would not improve her current quality of life. The patient had been diagnosed with a
+
+=== i1191 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The patient's case highlights the importance of individualized management from the social care system for patients with significant social and/or mental problems. This is because these patients often have unique needs and circumstances that require tailored interventions and support. The success of a treatment plan is highly dependent on the patient's ability to understand and retain the information provided to them, as well as their ability to respond appropriately to situations. Healthcare providers must ensure that patients are fully informed and understand the information provided to them, and take into account factors that may impact their ability to comprehend and retain information. The patient's ability to understand and retain information can be impacted by factors such as their education level, language proficiency, and prior knowledge of the topic. Healthcare providers must ensure that patients are provided with information in a way that is accessible and understandable to all patients. The patient's ability to respond appropriately is a result of her mental health issues and lack of knowledge about the importance of insulin administration. Healthcare providers must take into account the patient's mental health issues and provide appropriate support and education to help her understand the importance of insulin administration and manage her condition.
+
+=== i1192 ===
+QUESTION: Three days after hospitalization for diabetic ketoacidosis, an 87-year-old woman refuses insulin injections. She says that her medical condition has declined so much that she no longer wishes to go on living; she is nearly blind and will likely require bilateral leg amputations. She reports that she has always been an active person and does not see how her life will be of value anymore. She has no family and most of her friends are sick or deceased. On mental status examination, she is alert and cooperative. She accurately describes her medical history and understands the consequences of refusing insulin. There is no evidence of depression. She dismisses any attempts by the physician to change her mind, saying that the physician is too young to understand her situation. She says, "I know I will die, and this is what I want." Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Discharge the patient after she has signed an "against medical advice" form
+  B. Seek a court order to appoint a legal guardian
+  C. Offer insulin but allow the patient to refuse it
+  D. Admit to the psychiatric unit
+ANSWER: The patient's repeated discontinuation of T1D treatment led to a need for psychiatric diagnosis, which may suggest that the patient was experiencing psychological distress or difficulty adhering to their treatment regimen. It is possible that the patient's mental health issues were contributing to their discontinuation of treatment, or that their discontinuation of treatment was exacerbating their mental health issues. However, without additional information, it is difficult to determine the exact cause of the patient's behavior. The court ordered an obligatory observation in the psychiatric ward due to the patient's conscious multiple discontinuation of insulin therapy, resulting in severe DKA as an equivalent of suicide attempts. The court noted that there must be clear and convincing evidence of the patient's wishes (consistent with the principle of autonomy) and that the burdens of the medical intervention should outweigh its benefits (consistent with the principles of beneficence and nonmaleficence). In allowing the feeding tube to be removed, the court accepted the principle that a competent person (even through a surrogate decision maker) has the right to decline treatment under the Fourteenth Amendment of the U.S. Constitution. The patient's case underscores the importance of clear communication and collaboration between healthcare providers when making decisions about patient care. The patient's repeated discontinuation of T1D treatment led to a need for psychiatric diagnosis, which may suggest that the patient was experiencing psychological distress or difficulty adhering to their treatment regimen. It is possible that the patient's mental health issues were contributing to their discontinuation of treatment, or that their discontinuation of treatment was exacerbating their mental health issues. However, it is important to note that this is only speculation and further evaluation is needed to determine the underlying cause of the patient's behavior. The patient's case highlights the importance of individualized management from the social care system for patients with significant social and/or mental problems. This is because these patients often have unique needs and circumstances that require tailored interventions and support. The social care system must recognize and address these individual differences to provide effective care. The success of a treatment plan is highly dependent on the patient's ability to understand and retain the information provided to them, as well as their ability to respond appropriately to situations. Healthcare providers must ensure that patients are fully informed and understand the information provided to them, and take
+
+=== i1193 ===
+QUESTION: An 8-year-old boy is brought to the office by his mother because of a 3-day history of fever, sore throat, and itchy eyes. He just returned from a weeklong summer camp that included hiking trips and swimming lessons in the camp-owned swimming pool. He has no history of major medical illness and receives no medications. He appears tired. His temperature is 39.4°C (102.9°F); other vital signs are within normal limits. Physical examination shows conjunctival injection and discharge and oropharyngeal erythema. The public health department reports an outbreak of similar symptoms among the other campers and camp volunteers. Which of the following is the most likely cause of this patient’s symptoms?
+OPTIONS:
+  A. Adenovirus
+  B. Cytomegalovirus
+  C. Epstein-Barr virus
+  D. Influenza virus
+ANSWER: The most likely cause of the patient's symptoms is adenovirus. Adenoviruses are a common cause of acute conjunctivitis and can also cause sore throat and fever. The patient's symptoms of fever, sore throat, and itchy eyes, as well as the history of swimming in a pool, are consistent with an adenovirus infection. The outbreak of similar symptoms among other campers and camp volunteers also supports this diagnosis.
+
+=== i1194 ===
+QUESTION: A 45-year-old woman has a 2-week history of increased anxiety, abdominal discomfort, irritability, and difficulty concentrating; she was robbed at knifepoint in a parking lot 3 weeks ago. She takes levothyroxine for hypothyroidism and uses an over-the-counter inhaler as needed for exercise-induced asthma. Her blood pressure is 140/80 mm Hg, and pulse is 100/min. Examination shows dry skin and hair. She is cooperative but appears anxious, glancing around quickly when a loud noise is heard outside the office. Leukocyte count is 12,000/mm3 , and serum thyroid-stimulating hormone concentration is 5.0 μU/mL. An ECG shows sinus tachycardia. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute stress disorder
+  B. Agoraphobia
+  C. Generalized anxiety disorder
+  D. Hypothyroidism
+ANSWER: The most likely diagnosis for the 45-year-old woman is acute stress disorder (ASD). ASD is a mental health condition that develops in response to a traumatic event, such as a robbery. The symptoms of ASD, including increased anxiety, abdominal discomfort, irritability, and difficulty concentrating, are consistent with the woman's history of being robbed. Additionally, the woman's blood pressure and pulse are elevated, which is a common symptom of ASD. The woman's examination also shows dry skin and hair, which can be a symptom of ASD. The woman's leukocyte count is normal, and her serum thyroid-stimulating hormone concentration is within the normal range, which rules out hypothyroidism as a cause of her symptoms. The woman's ECG shows sinus tachycardia, which is a common symptom of ASD. Therefore, the most likely diagnosis for the woman is acute stress disorder.
+
+=== i1195 ===
+QUESTION: A 45-year-old woman has a 2-week history of increased anxiety, abdominal discomfort, irritability, and difficulty concentrating; she was robbed at knifepoint in a parking lot 3 weeks ago. She takes levothyroxine for hypothyroidism and uses an over-the-counter inhaler as needed for exercise-induced asthma. Her blood pressure is 140/80 mm Hg, and pulse is 100/min. Examination shows dry skin and hair. She is cooperative but appears anxious, glancing around quickly when a loud noise is heard outside the office. Leukocyte count is 12,000/mm3 , and serum thyroid-stimulating hormone concentration is 5.0 μU/mL. An ECG shows sinus tachycardia. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Acute stress disorder
+  B. Agoraphobia
+  C. Generalized anxiety disorder
+  D. Hypothyroidism
+ANSWER: The most likely diagnosis for the patient's symptoms is Acute Stress Disorder (ASD). ASD is a mental health condition that develops in response to a traumatic event, such as a robbery. The patient's symptoms of increased anxiety, abdominal discomfort, irritability, and difficulty concentrating are consistent with ASD. Additionally, the patient's history of hypothyroidism and exercise-induced asthma may be contributing factors to her symptoms. The patient's blood pressure and pulse are also elevated, which is consistent with ASD. The patient's examination shows dry skin and hair, which may be a result of her stress. The patient's leukocyte count is also elevated, which may be a result of her stress. The patient's ECG shows sinus tachycardia, which is consistent with ASD. Therefore, the most likely diagnosis for the patient's symptoms is Acute Stress Disorder.
+
+=== i1196 ===
+QUESTION: A 29-year-old Hispanic woman, gravida 3, para 3, comes to the office because of recurrent low back pain during the past year. Rest and analgesics usually eradicate the pain within 2 weeks. However, the pain seems to recur every 2 to 3 months. Medical history is remarkable for gestational diabetes mellitus during her pregnancies. She takes no medications except for an oral contraceptive. She walks 3 miles daily for exercise and works as a sales representative for a computer software company. She is 165 cm (5 ft 5 in) tall and weighs 100 kg (220 lb); BMI is 37 kg/m2 . Vital signs are normal, and physical examination discloses no abnormalities. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administer an epidural injection of methylprednisolone
+  B. Order MRI of the lumbosacral spine
+  C. Order x-rays of the lumbosacral spine
+  D. Recommend beginning a weight loss program
+ANSWER: The most appropriate next step for a 29-year-old Hispanic woman with recurrent low back pain during pregnancy and a BMI of 37 kg/m2 is to recommend beginning a weight loss program. This is because obesity is a known risk factor for low back pain and can exacerbate symptoms. Weight loss can help alleviate the pressure on the spine and reduce the risk of further injury. It is important to note that weight loss should be done under the guidance of a healthcare professional and should not be attempted without medical supervision.
+
+=== i1197 ===
+QUESTION: A 29-year-old Hispanic woman, gravida 3, para 3, comes to the office because of recurrent low back pain during the past year. Rest and analgesics usually eradicate the pain within 2 weeks. However, the pain seems to recur every 2 to 3 months. Medical history is remarkable for gestational diabetes mellitus during her pregnancies. She takes no medications except for an oral contraceptive. She walks 3 miles daily for exercise and works as a sales representative for a computer software company. She is 165 cm (5 ft 5 in) tall and weighs 100 kg (220 lb); BMI is 37 kg/m2 . Vital signs are normal, and physical examination discloses no abnormalities. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administer an epidural injection of methylprednisolone
+  B. Order MRI of the lumbosacral spine
+  C. Order x-rays of the lumbosacral spine
+  D. Recommend beginning a weight loss program
+ANSWER: The most appropriate next step for a 29-year-old Hispanic woman with recurrent low back pain, gestational diabetes mellitus, and a BMI of 37 kg/m2 would be to recommend a weight loss program. This is because obesity is a risk factor for low back pain and can exacerbate symptoms. Weight loss can help alleviate the pressure on the spine and reduce inflammation. Additionally, weight loss can improve overall health and reduce the risk of complications associated with gestational diabetes mellitus. It is important to note that weight loss should be approached in a safe and healthy manner, and a healthcare professional should be consulted before starting any weight loss program.
+
+=== i1198 ===
+QUESTION: A 29-year-old Hispanic woman, gravida 3, para 3, comes to the office because of recurrent low back pain during the past year. Rest and analgesics usually eradicate the pain within 2 weeks. However, the pain seems to recur every 2 to 3 months. Medical history is remarkable for gestational diabetes mellitus during her pregnancies. She takes no medications except for an oral contraceptive. She walks 3 miles daily for exercise and works as a sales representative for a computer software company. She is 165 cm (5 ft 5 in) tall and weighs 100 kg (220 lb); BMI is 37 kg/m2 . Vital signs are normal, and physical examination discloses no abnormalities. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administer an epidural injection of methylprednisolone
+  B. Order MRI of the lumbosacral spine
+  C. Order x-rays of the lumbosacral spine
+  D. Recommend beginning a weight loss program
+ANSWER: The most appropriate next step for managing the recurrent low back pain in this patient would be to recommend a weight loss program. The patient's BMI is 37 kg/m2, which is considered obese, and weight loss can help alleviate the strain on the spine and reduce the risk of further injury. Additionally, weight loss can also help improve overall health and reduce the risk of complications associated with gestational diabetes mellitus. The patient can be referred to a registered dietitian or a healthcare professional who can provide personalized guidance on weight loss and nutrition.
+
+=== i1199 ===
+QUESTION: A 29-year-old Hispanic woman, gravida 3, para 3, comes to the office because of recurrent low back pain during the past year. Rest and analgesics usually eradicate the pain within 2 weeks. However, the pain seems to recur every 2 to 3 months. Medical history is remarkable for gestational diabetes mellitus during her pregnancies. She takes no medications except for an oral contraceptive. She walks 3 miles daily for exercise and works as a sales representative for a computer software company. She is 165 cm (5 ft 5 in) tall and weighs 100 kg (220 lb); BMI is 37 kg/m2 . Vital signs are normal, and physical examination discloses no abnormalities. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administer an epidural injection of methylprednisolone
+  B. Order MRI of the lumbosacral spine
+  C. Order x-rays of the lumbosacral spine
+  D. Recommend beginning a weight loss program
+ANSWER: The most appropriate next step for this patient would be to order an MRI of the lumbosacral spine. The patient's recurrent low back pain that occurs every 2 to 3 months, despite rest and analgesics, and her medical history of gestational diabetes mellitus during her pregnancies, suggest the possibility of spinal stenosis. An MRI can help to confirm the diagnosis and determine the best course of treatment. Epidural steroid injections may be considered as a treatment option, but it should be done after a thorough evaluation and imaging studies. Weight loss program may also be recommended as a part of the overall management plan, but it should be done in a safe and supervised manner.
+
+=== i1200 ===
+QUESTION: A 29-year-old Hispanic woman, gravida 3, para 3, comes to the office because of recurrent low back pain during the past year. Rest and analgesics usually eradicate the pain within 2 weeks. However, the pain seems to recur every 2 to 3 months. Medical history is remarkable for gestational diabetes mellitus during her pregnancies. She takes no medications except for an oral contraceptive. She walks 3 miles daily for exercise and works as a sales representative for a computer software company. She is 165 cm (5 ft 5 in) tall and weighs 100 kg (220 lb); BMI is 37 kg/m2 . Vital signs are normal, and physical examination discloses no abnormalities. Which of the following is the most appropriate next step?
+OPTIONS:
+  A. Administer an epidural injection of methylprednisolone
+  B. Order MRI of the lumbosacral spine
+  C. Order x-rays of the lumbosacral spine
+  D. Recommend beginning a weight loss program
+ANSWER: The original claims suggest that the best way to manage chronic low back pain is to focus on simple ways to add physical activity into the normal daily routine through leisure activities, travel, and domestic work. This claim is supported by research that has found that physical activity can help reduce chronic low back pain.

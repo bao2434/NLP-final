@@ -1,0 +1,831 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0826 to i0900). Example: i0001,B
+
+=== i0826 ===
+QUESTION: What size of catheter bag may be used at night?
+OPTIONS:
+  A. 350ml.
+  B. 500ml.
+  C. 1L.
+  D. 2L.
+ANSWER: The size of the catheter bag that may be used at night depends on the individual's needs and the amount of urine that is obtained during a voiding trial. If less than 200 mL of urine is obtained, the catheter can be removed and the bladder subsequently monitored clinically. If more than 200 mL of urine is obtained, the catheter should be left for another 24 hours. If the bladder is not functioning appropriately, more than 200 mL of urine should be obtained during a voiding trial, and the catheter should be left for another 24 hours. The size of the catheter bag should be selected based on the individual's needs and the amount of urine that is obtained during a voiding trial.
+
+=== i0827 ===
+QUESTION: What size of catheter bag may be used at night?
+OPTIONS:
+  A. 350ml.
+  B. 500ml.
+  C. 1L.
+  D. 2L.
+ANSWER: The study found that if more than 200 mL of urine is obtained during a voiding trial, the bladder is not functioning appropriately. This suggests that the catheter should be left for another 24 hours to allow the bladder to heal or adjust. This information is important for healthcare providers to monitor and manage patients with urinary catheters, as prolonged use can lead to complications such as urinary tract infections and bladder stones. It is also important for patients to understand the potential risks and benefits of using a urinary catheter, and to follow their healthcare provider's instructions for proper care and maintenance.
+
+Therefore, the size of the catheter bag that may be used at night is not specified in the study. It is important for patients to follow their healthcare provider's instructions for proper care and maintenance of their urinary catheter, including the size of the catheter bag.
+
+=== i0828 ===
+QUESTION: What size of catheter bag may be used at night?
+OPTIONS:
+  A. 350ml.
+  B. 500ml.
+  C. 1L.
+  D. 2L.
+ANSWER: The survey conducted by the International Continence Society included 28 respondents from various countries who specialized in managing incontinence. The respondents completed an online anonymous survey and advised indwelling catheter users to reuse their catheter bags. The study found that if retention persists after a second voiding trial, an indwelling catheter and leg bag can be elected, and the patient returned in 1 week for an outpatient voiding trial. The purpose of the study was to investigate the advice that community-dwelling long-term indwelling catheter users receive from advice nurses on the use of sterile or clean urinary drainage bags. The study found that the advice given by nurses on the use of sterile or clean urinary drainage bags was inconsistent, which highlights the need for a larger-scale study that draws on a broader sample of nurses to better understand the advice given and its impact on patient outcomes. The study also found that leaving an indwelling catheter in place for at least 24 hours can help prevent recurrence and allow recovery of normal bladder tone and sensation. Leg bags are a common option for closed drainage systems during treatment for CAUTI, but patients may find them problematic during daily activity. To reduce the risk of difficulties for the patient during daily use, it is important to carefully assess patients' needs when selecting a leg bag, including considering the size and shape of the bag, the type of materials used, the number and type of compartments, and the overall design and functionality of the bag.
+
+=== i0829 ===
+QUESTION: Anaerobic metabolism refers to the generation of ATP:
+OPTIONS:
+  A. without the involvement of ADP.
+  B. without the use of glycogen.
+  C. without the use of oxygen.
+  D. in the absence of available oxygen.
+ANSWER: 1. Question: What is the role of glycolysis in the energy production of muscle tissue?
+Answer Options:
+A. It produces ATP directly from glucose.
+B. It produces NADH and FADH2, which are used in the electron transport chain to produce ATP.
+C. It produces lactic acid, which is used as a source of energy by other cells.
+D. It produces ATP indirectly by breaking down glucose into simpler molecules, which are then used to produce ATP.
+
+=== i0830 ===
+QUESTION: Approximately how many kJ of energy are expended if an athlete's steady-rate oxygen uptake averages 3.0 l/min for 5 minutes of exercise?
+OPTIONS:
+  A. 60 kJ
+  B. 150 kJ
+  C. 300 kJ
+  D. 500 kJ
+ANSWER: The amount of energy expended during exercise can be calculated using the formula:
+
+Energy expended = (Oxygen uptake x Time) / 2
+
+In this case, the athlete's steady-rate oxygen uptake is 3.0 l/min, and the duration of exercise is 5 minutes. Plugging these values into the formula, we get:
+
+Energy expended = (3.0 l/min x 5 min) / 2
+Energy expended = 15 l/min x 5 min / 2
+Energy expended = 75 l/min
+
+To convert this to kilojoules (kJ), we can use the conversion factor:
+
+1 l/min = 3.78 kJ/min
+
+Multiplying the energy expended in liters per minute by the conversion factor, we get:
+
+Energy expended = 75 l/min x 3.78 kJ/l/min
+Energy expended = 281.25 kJ
+
+Therefore, the athlete expends approximately 281.25 kJ of energy during the 5-minute exercise session.
+
+Answer: D. 500 J
+
+=== i0831 ===
+QUESTION: Approximately how many kJ of energy are expended if an athlete's steady-rate oxygen uptake averages 3.0 l/min for 5 minutes of exercise?
+OPTIONS:
+  A. 60 kJ
+  B. 150 kJ
+  C. 300 kJ
+  D. 500 kJ
+ANSWER: The amount of energy expended during recovery following steady state exercise depends on several factors, including the intensity and mode of exercise, as well as the individual's aerobic fitness. The study found that the intensity and mode of exercise had a significant effect on the energy expended during recovery. The purpose of the study was to quantify the error when the conventional (3.5 mL kg 1 min 1) compared to an individualized 1-MET-value is used for calculating METmax and estimating activity energy expenditure (AEE) in endurance-trained athletes (END) and active healthy controls (CON). The study found that the conventional 1-MET value significantly underestimated the energy expenditure of several physical activities and total daily energy expenditure in women and men CON, and men END. The study also found that using the conventional 1-MET value for estimating daily energy expenditures in women and men CON, and men END significantly underestimated the energy expenditure of several physical activities and total daily energy expenditure. The study strongly encourages researchers and anyone who wants to determine the aerobic metabolic capacity of active subjects to measure resting metabolic rate (RMR) before a maximum exercise test is conducted. The study assessed the RMR and aerobic metabolic capacity in 52 END and 53 CON participants. The results showed that the conventional 1-MET value overestimated METmax in 79% of women, 88% of men, and 83% of endurance-trained men, resulting in a significant overestimation of mean aerobic metabolic capacity.
+
+=== i0832 ===
+QUESTION: Approximately how many kJ of energy are expended if an athlete's steady-rate oxygen uptake averages 3.0 l/min for 5 minutes of exercise?
+OPTIONS:
+  A. 60 kJ
+  B. 150 kJ
+  C. 300 kJ
+  D. 500 kJ
+ANSWER: The study [1] examines the effects of intensity, mode of exercise, and aerobic fitness on the energy expended during recovery (recovery oxygen consumption, or rec VO2) following steady state exercise. The study found that the net rec VO2 for 3.2, 6.4, 8.1, and 11.3 km X h-1 exercise was (X +/- SE) 12.52 +/- 3.00, 29.53 +/- 5.41, 28.64 +/- 2.91, and 44.27 +/- 5.32 ml X kg-1, respectively, for the recovery period (18-48 min). The study also found that the ability of muscle to meet energy needs is a major determinant of the duration of exercise. However, the study did not provide information on the energy expenditure during recovery.
+
+The study [2] provides an overview of the physiological processes involved in muscle contraction and energy metabolism. The study explains that during brief periods of tetany, the oxygen supply to the muscle is adequate as long as the circulation is intact. However, the force/stress generated during these brief periods decays rapidly to a level that can be maintained for long periods. The study also explains that the decline in force/stress is paralleled by depletion of glycogen and creatine phosphate stores and the accumulation of lactic acid. The study also explains that the decline in force/stress occurs when the ATP pool is not greatly reduced, so that the muscle fibers do not go into rigor.
+
+The study [3] examines the relationship between energy expenditure and work rate on a bicycle ergometer in five sprinters and five distance runners who differ in maximal oxygen uptake (VO2max) and type of training. The study found that the relationship between energy expenditure and work rate was most accurately described by a quadratic curve for both groups: for sprinters, energy expenditure (kJ) = 11.57 + 0.1812 (W) + 0.00046 (W)2 ; for distance runners, energy expenditure (kJ) = 11.74 + 0.
+
+=== i0833 ===
+QUESTION: Which of the following is true of the assessment of power in the arms?
+OPTIONS:
+  A. Grade 3/5 (MRC scale) represents movement of the arm only when gravity is eliminated
+  B. Flexion at the elbow is produced by the triceps muscle
+  C. The root value of shoulder abduction is C5
+  D. Grade 1/5 power represents no movement or muscle contraction
+ANSWER: The 0-to-5 scale for manually assessing strength is a widely used tool in fitness and sports, but it has limitations that make it less reliable and standardized than other methods. The scale is prone to errors and inconsistencies, and it does not take into account individual differences in strength, such as muscle mass or body composition. Therefore, it is important to use more accurate and standardized methods for measuring strength, such as dynamometry or force plates. While the scale can still be useful as a rough estimate of strength, it should not be used as the sole basis for making decisions about an individual's strength or fitness level. The scale was developed post-World War II by the British Medical Research Council in response to the need for a standardized method of evaluating muscle strength in patients. The scale was designed to be easy to use and interpret, and it has since become a widely accepted tool in the field of medicine. However, the scale was developed in the UK and may not be universally applicable in other countries. Additionally, while the scale is useful for assessing muscle strength, it should not be used as the sole basis for diagnosing or treating medical conditions. The scale is not based on objective criteria and can vary depending on the individual assessing the strength. Additionally, the scale does not take into account other factors that may affect strength, such as range of motion or joint stability. This highlights the need for more objective and standardized methods of measuring strength in clinical settings. The scale is not appropriate for use in different research studies, genders, occupational groups, sports, educational levels, age groups, surgical procedures, or medical conditions. Furthermore, the scale is not standardized, may not accurately reflect the strength of the subject being assessed, and is not designed to account for individual differences in strength. It is important to use standardized and validated measures of strength in research studies to ensure accurate and reliable results. The scale is not appropriate for use in different cultural contexts, populations, socioeconomic groups, clinical settings, ethnic groups, or healthcare systems. This is because the scale was developed based on a specific population and context, and may not accurately reflect the concept of strength in all contexts. Additionally, the scale may not be suitable for use in certain populations, such as those with disabilities or those who do not
+
+=== i0834 ===
+QUESTION: Which of the following is true of the assessment of power in the arms?
+OPTIONS:
+  A. Grade 3/5 (MRC scale) represents movement of the arm only when gravity is eliminated
+  B. Flexion at the elbow is produced by the triceps muscle
+  C. The root value of shoulder abduction is C5
+  D. Grade 1/5 power represents no movement or muscle contraction
+ANSWER: The assessment of elbow flexion strength is an important component of upper limb neurological examination and is necessary for patient screening, planning of surgical interventions and rehabilitation. The Medical Research Council (MRC) Scale is the most widely used method for grading muscle strength, but it is observer dependent and imprecise. A quantitative measure of elbow flexion strength is an objective measure that eliminates such bias. Several instruments have been developed for quantifying the elbow flexion power, but availability, quality and measuring standards vary widely between these instruments, most being cumbersome and expensive. The design of an instrument that is simple and cost effective for quantifying elbow flexion strength objectively has been reported. The validity of elbow flexion strength obtained from normal participants using this in-house instrument supports its clinical use in patients with brachial plexus injury.
+
+=== i0835 ===
+QUESTION: Oedema is the presence of:
+OPTIONS:
+  A. excessive intravascular fluid.
+  B. excessive extravascular fluid.
+  C. excessive intracranial fluid.
+  D. excessive necrotic cells.
+ANSWER: Oedema is the presence of excessive extravascular fluid.
+
+=== i0836 ===
+QUESTION: Why should the short-acting bronchodilator be taken first?
+OPTIONS:
+  A. It works to dilate the airways quickly, allowing better deposition of other medications.
+  B. They are colour-coded.
+  C. It is warmer than the others.
+  D. It is less moist than the others.
+ANSWER: The textbooks provide information on the treatment of asthma and chronic obstructive pulmonary disease (COPD). The treatment of asthma involves bronchodilators, such as inhaled β-agonists and anticholinergics, and inhaled corticosteroids (ICS). The treatment of COPD involves bronchodilators, such as inhaled β-agonists and anticholinergics, and inhaled corticosteroids (ICS) or long-acting anticholinergics (LAMA). The treatment of COPD is often combined with nonpharmacologic interventions, such as pulmonary rehabilitation, oxygen therapy, and surgery. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerbations. The treatment of COPD is often based on the severity of the disease and the frequency of exacerb
+
+=== i0837 ===
+QUESTION: Oxygen is used:
+OPTIONS:
+  A. in glycolysis.
+  B. in the conversion of fatty acids to acetyl CoA.
+  C. in the tricarboxylic acid cycle (Krebs' cycle).
+  D. in glycogenolysis.
+ANSWER: The citric acid cycle, also known as the Krebs cycle, is a series of chemical reactions that occur in the mitochondria of eukaryotic cells. It is responsible for the complete oxidation of acetyl groups from acetyl CoA, producing CO2 and high-energy electrons in the form of NADH. The cycle accounts for about two-thirds of the total oxidation of carbon compounds in most cells, and its major end products are CO2 and NADH. The CO2 is released as a waste product, while the high-energy electrons from NADH are passed to a membrane-bound electron-transport chain, eventually combining with O2 to produce H2O. The citric acid cycle is central to the energy metabolism of aerobic organisms.
+
+=== i0838 ===
+QUESTION: Measuring the blood pressure in an arm that is above the level of the heart will:
+OPTIONS:
+  A. accurately estimate the blood pressure.
+  B. overestimate the blood pressure.
+  C. cause an auscultatory gap.
+  D. underestimate the blood pressure.
+ANSWER: The blood pressure measured in an office or hospital setting may not accurately reflect the pressure in other venues. White coat hypertension is defined by at least three separate clinic-based measurements >140/90 mmHg and at least two non-clinic-based measurements <140/90 mmHg in the absence of any evidence of target organ damage. Individuals with white coat hypertension may not benefit from drug therapy, although they may be more likely to develop sustained hypertension over time. Masked hypertension should be suspected when normal or even low blood pressures are recorded in patients with advanced atherosclerotic disease, especially when evidence of target organ damage is present or bruits are audible.
+
+=== i0839 ===
+QUESTION: Why might a patient need a tracheostomy?
+OPTIONS:
+  A. To repair vocal cords after paralysis.
+  B. To aid swallowing.
+  C. As an aid to weaning patients from a ventilator.
+  D. Prior to neck surgery.
+ANSWER: The contexts provided are related to the use of tracheostomy in patients with severe ischemic and hemorrhagic stroke who require intensive care unit treatment and mechanical ventilation. Tracheostomy is used to provide direct, unobstructed lower respiratory tract access to maximize ventilation, expedite oxygen entry, and facilitate secretion management. The timing of tracheostomy is unclear, and potential benefits of early tracheostomy concerning ventilation duration and length of stay, respirator weaning, airway safety, rate of pneumonia, and other complications, outcome, and mortality have been suggested in studies on non-neurologic subgroups of critical care patients. However, these benefits have not been well established in stroke patients, and most tracheostomies are not permanent and can be reversed simply by removing the tube and applying a pressure dressing. Speech with tracheotomy and decannulation is possible with the use of a large cuffed tracheostomy tube, and intermittent finger occlusion or placement of Passy-Muir valve can allow the patient to voice while still bypassing the upper airway obstruction in inspiration. Tracheostomy modifications are often employed as management strategies to assist with weaning, and the true reason behind any improvements in swallowing physiology following these modifications is debated.
+
+=== i0840 ===
+QUESTION: A frameshift mutation is created when
+OPTIONS:
+  A. telomeric sequences are removed from DNA
+  B. a codon's nucleotide sequence changes so that it calls for production of a different amino acid than the original one
+  C. a base pair is either inserted or deleted in a gene
+  D. a codon's nucleotide sequence is changed so that instead of coding for a given amino acid it acts to terminate translation
+ANSWER: The genetic code is the set of rules that governs the translation of genetic information from DNA to proteins in living organisms. The standard genetic code (SGC) is the most common genetic code found in all known organisms. It consists of 64 codons, which are sequences of three nucleotides that specify a particular amino acid or a stop signal. The SGC is robust to errors such as point mutations, mistranslations, and frameshift mutations. Frameshift mutations occur when a single nucleotide is inserted or deleted in a gene, resulting in a shift in the reading frame of the genetic code. Frameshift mutations can lead to the production of truncated proteins or nonfunctional proteins. The SGC is robust to frameshift mutations because frameshift errors usually create premature stop codons that cause nonsense-mediated decay or production of nonfunctional truncated proteins.
+
+=== i0841 ===
+QUESTION: The concept of punctuated equilibrium refers to
+OPTIONS:
+  A. oscillating ecological successional stages
+  B. ecological succession arrested by sudden environmental changes, e.g., fire
+  C. persistent predator-prey relationships in relatively stable environments
+  D. bursts of speciation followed by relatively unchanging lineages
+ANSWER: The hypothesis of punctuated equilibrium proposes that most phenotypic evolution occurs in rapid bursts associated with speciation events. Several methods have been developed that can infer punctuated equilibrium from molecular phylogenies in the absence of paleontological data. These methods essentially test whether the variance in phenotypes among extant species is better explained by evolutionary time since common ancestry or by the number of estimated speciation events separating taxa. However, apparent ''punctuational'' trait change can be recovered on molecular phylogenies if the rate of phenotypic evolution is correlated with the rate of speciation. Strong support for punctuational models can arise even if the underlying mode of trait evolution is strictly gradual, so long as rates of speciation and trait evolution covary across the branches of phylogenetic trees, and provided that lineages vary in their rate of speciation.
+
+=== i0842 ===
+QUESTION: Targeting of a newly synthesized protein is most likely to require two different signal peptides for which of the following destinations?
+OPTIONS:
+  A. Plasma membrane
+  B. Lysosome
+  C. Cytosol
+  D. Chloroplast
+ANSWER: The textbook discusses the process of protein synthesis in eukaryotic cells, specifically in the context of the endoplasmic reticulum (ER). The ER is a membrane-bound organelle that plays a central role in protein synthesis and post-translational processing. The textbook describes the structure and function of the ER, as well as the process of protein synthesis and transport within the ER. It also discusses the role of signal peptides in directing protein transport to their correct destinations within the cell. The textbook also discusses the role of the nuclear envelope in regulating protein transport between the nucleus and the cytosol.
+
+=== i0843 ===
+QUESTION: In one taxonomic classification, Archaea, Eukarya, and Bacteria represent the three major domains of life. Eukarya utilize the general transcription factors TBP (TATA-binding protein) and TFIIB in transcription, whereas Bacteria do not. At least one member of Archaea has a protein similar to TBP and a protein similar to TFIIB. Based on this observation, which of the following scenarios is most likely?
+OPTIONS:
+  A. Archaea and Eukarya diverged after their common ancestor diverged from Bacteria.
+  B. Archaea and Bacteria diverged after their common ancestor diverged from Eukarya.
+  C. Bacteria and Eukarya diverged after their common ancestor diverged from Archaea.
+  D. Archaea, Eukarya, and Bacteria diverged simultaneously from a common ancestor.
+ANSWER: Based on the given information, the most likely scenario is that Archaea and Eukarya diverged after their common ancestor diverged from Bacteria. This is because at least one member of Archaea has a protein similar to TBP and a protein similar to TFIIB, which are general transcription factors used in Eukarya, but not in Bacteria. This suggests that Archaea and Eukarya share some similarities in their machinery for handling genetic information, such as replication, transcription, and translation, which is more similar to eukaryotes than to bacteria. On the other hand, they are more similar to bacteria in their apparatus for metabolism and energy conversion. Therefore, it is likely that Archaea and Eukarya diverged after their common ancestor diverged from Bacteria, and they share some similarities in their genetic machinery.
+
+=== i0844 ===
+QUESTION: In one taxonomic classification, Archaea, Eukarya, and Bacteria represent the three major domains of life. Eukarya utilize the general transcription factors TBP (TATA-binding protein) and TFIIB in transcription, whereas Bacteria do not. At least one member of Archaea has a protein similar to TBP and a protein similar to TFIIB. Based on this observation, which of the following scenarios is most likely?
+OPTIONS:
+  A. Archaea and Eukarya diverged after their common ancestor diverged from Bacteria.
+  B. Archaea and Bacteria diverged after their common ancestor diverged from Eukarya.
+  C. Bacteria and Eukarya diverged after their common ancestor diverged from Archaea.
+  D. Archaea, Eukarya, and Bacteria diverged simultaneously from a common ancestor.
+ANSWER: Based on the observation that at least one member of Archaea has a protein similar to TBP and a protein similar to TFIIB, the most likely scenario is that Archaea and Eukarya diverged after their common ancestor diverged from Bacteria. This is because the presence of TBP and TFIIB in Eukarya suggests that they evolved these proteins independently of Bacteria, and the presence of similar proteins in Archaea suggests that they also evolved them independently of Bacteria. Therefore, it is likely that Archaea and Eukarya diverged after their common ancestor diverged from Bacteria and evolved these proteins independently.
+
+=== i0845 ===
+QUESTION: In one taxonomic classification, Archaea, Eukarya, and Bacteria represent the three major domains of life. Eukarya utilize the general transcription factors TBP (TATA-binding protein) and TFIIB in transcription, whereas Bacteria do not. At least one member of Archaea has a protein similar to TBP and a protein similar to TFIIB. Based on this observation, which of the following scenarios is most likely?
+OPTIONS:
+  A. Archaea and Eukarya diverged after their common ancestor diverged from Bacteria.
+  B. Archaea and Bacteria diverged after their common ancestor diverged from Eukarya.
+  C. Bacteria and Eukarya diverged after their common ancestor diverged from Archaea.
+  D. Archaea, Eukarya, and Bacteria diverged simultaneously from a common ancestor.
+ANSWER: The article discusses the possibility that the common ancestor of archaea and eukarya was not an archaeon. The author presents several arguments against the idea that eukaryotes evolved from archaea, including the fact that eukaryotic viruses and transposons are not derived from archaeal or bacterial viruses and transposons, and the fact that the evolutionary rates of proteins in eukaryotes are not significantly accelerated compared to those in bacteria and archaea. The author also suggests that the common ancestor of archaea and eukarya was more complex than modern archaea but simpler than modern eukaryotes, and that the emergence of eukaryotes was a result of a fusion between two lineages that diverged early in the history of life on Earth.
+
+=== i0846 ===
+QUESTION: Which of the following is a benefit that mycorrhizal fungi confer to many plants?
+OPTIONS:
+  A. They protect plant roots from desiccation in extremely dry habitats.
+  B. They fix nitrogen, which is particularly important for plants in nitrogen-limited habitats.
+  C. They provide access to phosphorus, an essential element that is limited in many kinds of soils.
+  D. They provide carbon to plants in exchange for fixed nitrogen.
+ANSWER: The article discusses the effects of arbuscular mycorrhizal (AM) symbiosis on plant growth and nutrient uptake. The authors found that in nutrient-poor substrates, the AM fungi can improve plant growth and nutrient uptake, particularly in phosphorus (P)-limited environments. However, in conditions of limited nitrogen (N) supply, the AM fungi may compete with the plant for N, resulting in no or negative mycorrhizal growth and N uptake responses. The authors also found that the AM fungi can transfer nitrogen to the plant, but the ecological relevance of this transfer is debated. The authors suggest that the trade-off between mineral nutrients and carbon (C) availability may determine the outcome of the AM symbiosis, and that the greatest mycorrhizal benefits to the plant are observed under P limitation.
+
+=== i0847 ===
+QUESTION: Brood parasites such as the cuckoo successfully trick other species of birds into rearing their young by exploiting the host birds' instinctive response to the loud begging cues of a fledgling in their nest. The genes that allow the host bird species to be duped into rearing the cuckoo fledglings to the detriment of their own offspring most likely remain in the gene pool of the population because
+OPTIONS:
+  A. on average, the host birds' response allows them to rear their own young efficiently by feeding only those who indicate they are hungry
+  B. the maximum fitness of the duped bird is not compromised when the bird rears an interloper of another species
+  C. on average, little energy is spent on rearing a fledgling bird, whether it is an interloper or one's own
+  D. the maximum fitness of the cuckoo would then be reduced
+ANSWER: The study found that some magpies feed foreign cuckoo fledglings, and that alloparental feedings to brood parasitic fledglings are frequently observed. The study also found that magpies, in natural non-parasitized populations, ignore begging by unrelated fledglings and at the end of the nestling period become more reluctant to feed their own fledglings in spite of their intensive begging behaviour. The study suggests that possibly undernourished great spotted cuckoo fledglings that abandon their foster parents and join a group of other fledglings are fed by adult magpies that only have reared cuckoos. The study also found that magpies, in some cases, are the foster parents that reared the cuckoo chicks in their nests, and continue feeding them after leaving the nest because they learnt the begging calls of those chicks at the end of the nestling period and parents are also able to distinguish later the begging calls of their fledglings. The study also found that magpies, in some cases, are the foster parents that reared the cuckoo chicks in their nests, and continue feeding them after leaving the nest because they learnt the begging calls of those chicks at the end of the nestling period and parents are also able to distinguish later the begging calls of their fledglings.
+
+=== i0848 ===
+QUESTION: Cell motility, as viewed in a cultured fibroblast, encompasses all of the following EXCEPT
+OPTIONS:
+  A. adhesion plaques
+  B. vinculin
+  C. clathrin
+  D. lamellipodia
+ANSWER: The textbook "Cell Biology" by Alberts et al. discusses the process of cell migration, which involves the coordinated movement of cells from one location to another. The process of cell migration is complex and involves several different mechanisms, including the actin cytoskeleton, myosin contraction, and cell adhesion.
+
+The actin cytoskeleton is a network of actin filaments that provide the structural support for the cell. In migrating cells, the actin cytoskeleton is involved in several different processes, including protrusion, adhesion, and contraction. Protrusion involves the extension of the cell edge, while adhesion involves the formation of connections between the cell and its surroundings. Contraction involves the shortening of the cell, which helps to move the cell forward.
+
+Myosin contraction is another important mechanism involved in cell migration. Myosin is a protein that is involved in the shortening of the cell, which helps to move the cell forward. Myosin is found in the cytoplasm of the cell and is involved in the formation of a network of filaments that contract and shorten the cell.
+
+Cell adhesion is also an important mechanism involved in cell migration. Adhesion involves the formation of connections between the cell and its surroundings, which helps to anchor the cell in place and provide stability. Adhesion is mediated by a variety of different proteins, including vinculin, which is involved in the formation of focal adhesions.
+
+Overall, the process of cell migration is complex and involves several different mechanisms. The actin cytoskeleton, myosin contraction, and cell adhesion are all important components of the process of cell migration, and each plays a unique role in the movement of cells.
+
+=== i0849 ===
+QUESTION: Cell motility, as viewed in a cultured fibroblast, encompasses all of the following EXCEPT
+OPTIONS:
+  A. adhesion plaques
+  B. vinculin
+  C. clathrin
+  D. lamellipodia
+ANSWER: Vinculin is a protein that plays a crucial role in cellular processes such as lamellipodia formation, cell adhesion, migration, and polarity. It is involved in various diseases, including cancer and neurodegenerative disorders. Vinculin is a filamentous (F)-actin-binding protein that regulates cell adhesion, migration, and proliferation. It is enriched in adhesions, which are essential for cell-cell and cell-ECM interactions. Vinculin's ability to bind to F-actin and integrins allows it to regulate cell adhesion, migration, and proliferation. The protein's role in these processes is supported by its presence in various tissues and its involvement in various diseases. Vinculin is also involved in organizing the leading edge of cells, generating traction, and promoting focal adhesion formation and turnover. It promotes 3D collagen fiber alignment and macroscopic gel contraction, which is essential for tissue repair and regeneration. Vinculin is a key component of cellular processes that are essential for tissue repair, regeneration, growth, and development.
+
+=== i0850 ===
+QUESTION: According to Hamilton’s rule, an altruistic trait can evolve if c < br, where c is the fitness cost of the altruistic behavior to the donor, b is the fitness benefit to the recipient, and r is the
+OPTIONS:
+  A. coefficient of relatedness
+  B. frequency of the altruistic allele
+  C. inbreeding coefficient
+  D. rate of reciprocity
+ANSWER: According to Hamilton's rule, an altruistic trait can evolve if c < br, where c is the fitness cost of the altruistic behavior to the donor, b is the fitness benefit to the recipient, and r is the coefficient of relatedness.
+
+=== i0851 ===
+QUESTION: According to Hamilton’s rule, an altruistic trait can evolve if c < br, where c is the fitness cost of the altruistic behavior to the donor, b is the fitness benefit to the recipient, and r is the
+OPTIONS:
+  A. coefficient of relatedness
+  B. frequency of the altruistic allele
+  C. inbreeding coefficient
+  D. rate of reciprocity
+ANSWER: The study "A quantitative test of Hamilton's rule for the evolution of altruism" presents a simulation study that investigates the evolution of altruism in a population of foraging robots. The study manipulates the costs and benefits of altruistic behavior and determines the conditions under which altruism evolves. The results of the study show that Hamilton's rule always accurately predicts the minimum relatedness necessary for altruism to evolve, even in the presence of pleiotropic and epistatic effects as well as mutations with strong effects on behavior and fitness. The study also demonstrates the wide applicability of kin selection theory to synthetic organisms with heritable properties.
+
+=== i0852 ===
+QUESTION: Which of the following statements concerning a sarcomere of a striated muscle (such as skeletal muscle) is correct?
+OPTIONS:
+  A. During contraction H zones become elongated.
+  B. In the relaxed position tropomyosin impedes myosin's access to the binding site of actin.
+  C. Each myosin helical tail contains an actinbinding site and an ATP-hydrolyzing site.
+  D. The proteins troponin and tropomyosin constitute the thick and thin filaments, respectively.
+ANSWER: The force of contraction of a muscle fiber is transmitted both longitudinally to the tendon and laterally to adjacent extracellular connective tissue. The force of contraction is transmitted from the end of the muscle fiber (M) to the tendon by connections with numerous collagen fibers (A, tip of arrow). Folds in the sarcolemma at the end of the muscle fiber (B) result in an interdigitation of the muscle fiber with the tendon, and represents the myotendinous junction. Costameres are located on the sides of the muscle fibers, and represent the bridges between the Z lines in the subsarcolemmal myofibrils and the extracellular connective tissue (C). Costameres facilitate the lateral transmission of force of contraction, which helps stabilize the sarcolemma.
+
+=== i0853 ===
+QUESTION: Aggressive ants live in the swollen thorns of a small tropical tree and feed on oil-rich bodies that the tree produces at the tips of its leaflets. Which of the following experiments best tests the hypothesis that ants defend the plant by either killing or chasing away leaf-feeding insects?
+OPTIONS:
+  A. Remove ants and measure subsequent leaf damage.
+  B. Remove oil-rich bodies and measure subsequent ant density.
+  C. Remove the thorns and measure subsequent density of ants.
+  D. Remove leaf-feeding insects and measure subsequent ant density.
+ANSWER: The hypothesis that ants defend the plant by either killing or chasing away leaf-feeding insects can be tested by removing ants and measuring subsequent leaf damage. This experiment would directly test the hypothesis by removing the ants and observing the effect on the plant's defense mechanisms.
+
+=== i0854 ===
+QUESTION: The sight organs of crustaceans and insects contain ommatidia, which make up the individual visual units of the
+OPTIONS:
+  A. eyespot
+  B. simple eye
+  C. compound eye
+  D. binocular eye
+ANSWER: The compound eye is a remarkable organ that allows insects to see in a way that humans cannot. It consists of an array of visual units called ommatidia, which are precisely tiled in 3D to shape the retinal tissue as a dome-like structure. This unique structure allows insects to have a wide field of vision and to see in multiple directions simultaneously. The ommatidia are also equipped with specialized cells called photoreceptors, which are sensitive to different wavelengths of light. This allows insects to see in the ultraviolet and infrared spectra, which are not visible to humans. The compound eye of insects is a remarkable example of evolutionary adaptation, as it has allowed these creatures to thrive in environments where other animals struggle to survive.
+
+=== i0855 ===
+QUESTION: The sight organs of crustaceans and insects contain ommatidia, which make up the individual visual units of the
+OPTIONS:
+  A. eyespot
+  B. simple eye
+  C. compound eye
+  D. binocular eye
+ANSWER: The compound eye is a type of eye that is found in many insects and crustaceans. It is characterized by its ability to detect motion and has a high sensitivity to light. The compound eye is made up of a large number of small units called ommatidia, which are arranged in a dome-like structure. The size and shape of the eye are adapted to the specific environment in which the animal lives. The compound eye is an excellent model system for studying the relationship between genes and tissue form. It offers wide fields of view, high sensitivity in motion detection, and infinite depth of field. The compound eye is made up of an array of visual units called ommatidia, which are precisely tiled in 3D to shape the retinal tissue as a dome-like structure. The eye starts off as a 2D epithelium and acquires its 3D organization as ommatidia get into shape. Each ommatidium is made of a complement of retinal cells, including light-detecting photoreceptors and lens-secreting cells. The lens cells generate the typical hexagonal facet lens that lies atop the photoreceptors so that the eye surface consists of a quasi-crystalline array of these hexagonal facet-lenses. The curvature of the facet-lenses sets the resolution and visual field of the eye and is determined by the number and size of the facet lens and the precise control of the inter facet-lens angle.
+
+=== i0856 ===
+QUESTION: Natural enemies have been implicated as a strong selective force for all of the following EXCEPT
+OPTIONS:
+  A. aposematic coloration
+  B. chemical defenses
+  C. masting (synchronous fruiting)
+  D. lekking behavior
+ANSWER: The provided texts are about various scientific studies and concepts related to the evolution of aposematic coloration in animals and the role of predators in this process. Here are the key points from each text:
+
+1. "Multiple benefits of gregariousness cover detectability costs in aposematic aggregations."
+This study explores the early evolution of aposematic coloration in animals, specifically in great tits (Parus major) as predators and their prey. The authors found that grouping would have been highly beneficial for the first aposematic prey individuals surrounded by naive predators, as detectability risk increased only asymptotically with group size, additional detectability costs due to conspicuous signals were marginal in groups, even naive predators deserted the group after detecting unpalatability (dilution effect), and avoidance learning of signal was faster in groups. These mechanisms do not require kin selection.
+2. "Strong antiapostatic selection against novel rare aposematic prey."
+This study investigates the risk of being conspicuous in low frequencies and its effect on the evolution of aposematic coloration in animals. The authors found that frequency-dependent predation was most severe at low frequencies, and aggregated aposematic prey survived better than solitary prey. Surprisingly, learning was not determined by a fixed number of unpalatable prey eaten, but at low frequencies, fewer aposematic individuals eaten generated predators' avoidance learning. However, per-capita risk for the prey remained highest at low frequencies.
+3. "Aposematism: balancing salience and camouflage."
+This study tests whether reduced levels of aposematic conspicuousness can have survival benefits when predated by wild birds in natural conditions. The authors found that, when controlling for the number and intensity of internal contrast boundaries (stripes), a reduced-conspicuousness aposematic pattern can have a survival advantage over more conspicuous signals, as well as cryptic colors. Furthermore, they found that the addition of internal contrast for both high and low levels of conspicuousness also has a survival benefit.
+4. "InternalMed Harrison"
+This textbook chapter provides an overview of various ectoparasites that can cause itching dermatosis in humans, including the human itch mite (Sarcoptes scabiei var
+
+=== i0857 ===
+QUESTION: Which of the following facts was established prior to 1859, the year in which Charles Darwin published On the Origin of Species?
+OPTIONS:
+  A. DNA provides the macromolecular basis of heredity.
+  B. Mendelian principles explain why some traits are dominant and others are recessive.
+  C. Prokaryotes include two major domains, the Bacteria and the Archaea.
+  D. There exist fossilized remains of species that have become extinct.
+ANSWER: The book On the Origin of Species, published in November 1859, is an abstract of Charles Darwin's longer manuscript entitled "Natural Selection." The book presents five theories that can be extracted from Darwin's monograph. The first theory is that all living organisms are related by common ancestry. The second theory is that species change over time through the process of natural selection. The third theory is that the struggle for life is a competition and cooperation between organisms for resources. The fourth theory is that natural selection is the driving force behind the evolution of populations of animals and plants. The fifth theory is that the evolution of species is a gradual process that occurs over long periods of time.
+
+The true meaning of the phrase "struggle for life" is competition and cooperation between organisms for resources. Darwin's original concept of natural selection in populations of animals and plants was that it is a process by which organisms that are better adapted to their environment are more likely to survive and reproduce, passing on their advantageous traits to their offspring. This process leads to the gradual evolution of populations over time.
+
+The Weismann-Schmalhausen principle is a concept that was developed by August Weismann and Ivan Schmalhausen in the late 19th and early 20th centuries. It states that directional (dynamic) selection is a process by which organisms that are better adapted to their environment are more likely to survive and reproduce, passing on their advantageous traits to their offspring. This process leads to the evolution of new phenotypes over time.
+
+The modern (synthetic) theory of biological evolution is based on the work of Theodosius Dobzhansky and others. It is an expansion of the original Darwinian theory, incorporating new discoveries and insights into the nature of evolution. The theory emphasizes the importance of genetic variation and mutation in the evolution of populations, as well as the role of natural selection in shaping the diversity of life on Earth.
+
+Symbiogenesis is a process by which primary endosymbiosis gave rise to the first eukaryotic cells. Ongoing directional natural selection and the dynamic Earth (plate tectonics, etc.) are the key processes responsible for the documented macroevolutionary patterns in all five kingdoms of life. The biosphere of our dynamic planet has been dominated by prokaryotic microbes for
+
+=== i0858 ===
+QUESTION: In chloroplasts, a certain protein is found in the lumen of the thylakoid (thylakoid space). It is transcribed in the nucleus and synthesized on cytoplasmic ribosomes. How many membrane bilayers must this protein cross to reach its final location?
+OPTIONS:
+  A. One
+  B. Two
+  C. Three
+  D. Four
+ANSWER: The 23 kDa and 16 kDa proteins of the oxygen-evolving complex (OEC) and the CFo2 protein (an integral membrane protein) can be transported across the thylakoid membrane with only the presence of the thylakoidal delta pH.
+
+=== i0859 ===
+QUESTION: In chloroplasts, a certain protein is found in the lumen of the thylakoid (thylakoid space). It is transcribed in the nucleus and synthesized on cytoplasmic ribosomes. How many membrane bilayers must this protein cross to reach its final location?
+OPTIONS:
+  A. One
+  B. Two
+  C. Three
+  D. Four
+ANSWER: The context suggests that the oxygen-evolving complex (OEC) is a complex of proteins and pigments located in the thylakoid membranes of chloroplasts. The OEC is responsible for converting light energy into chemical energy through the process of photosynthesis. The OEC consists of several proteins, including the 23 kDa and 16 kDa proteins and the CFo2 protein. These proteins work together to transport electrons and protons across the thylakoid membrane, which ultimately leads to the production of oxygen. The 23 kDa and 16 kDa proteins of the OEC are transported across the thylakoid membrane with only the presence of the thylakoidal delta pH. The CFo2 protein, on the other hand, is an integral membrane protein that is not transported across the thylakoid membrane. Instead, it is embedded in the membrane and plays a role in the electron transport chain.
+
+The context also suggests that the transport of nuclear-coded precursor proteins into chloroplasts is a vital process that requires energy. Receptor proteins and other ATP-dependent factors are involved in this process, which is essential for photosynthesis. The transport of chloroplast proteins is a complex process that involves the coordination of various cellular processes, including protein synthesis, protein folding, and protein trafficking. The transport of chloroplast proteins is essential for the proper functioning of the chloroplasts, which are responsible for the production of energy through photosynthesis.
+
+In summary, the OEC is a complex of proteins and pigments located in the thylakoid membranes of chloroplasts. The OEC is responsible for converting light energy into chemical energy through the process of photosynthesis. The 23 kDa and 16 kDa proteins of the OEC and the CFo2 protein can be transported across the thylakoid membrane with only the presence of the thylakoidal delta pH. The transport of chloroplast proteins is a complex process that involves the coordination of various cellular processes, including protein synthesis, protein folding, and protein trafficking. The transport of chloroplast proteins is essential for the proper functioning of the chlor
+
+=== i0860 ===
+QUESTION: In chloroplasts, a certain protein is found in the lumen of the thylakoid (thylakoid space). It is transcribed in the nucleus and synthesized on cytoplasmic ribosomes. How many membrane bilayers must this protein cross to reach its final location?
+OPTIONS:
+  A. One
+  B. Two
+  C. Three
+  D. Four
+ANSWER: The textbook "Cell Biology" by Walter and Johnson discusses the mechanisms of protein translocation across cell membranes, including the chloroplast membrane. The textbook explains that there are two main mechanisms for protein translocation across membranes: co-translational translocation and post-translational translocation.
+
+Co-translational translocation involves the ribosome being brought to the membrane by the srp and srp receptor, and then engaging with the sec61 protein translocator. The growing polypeptide chain is threaded across the membrane as it is made, and no additional energy is needed. This mechanism is used for the translocation of proteins across the thylakoid membrane in chloroplasts.
+
+Post-translational translocation involves the completed polypeptide chain being fed from the cytosolic side into the bacterial homolog of the sec61 complex (called the secY complex) in the plasma membrane. The secY complex uses a similar mechanism to the sec61 complex, with aTp hydrolysis-driven conformational changes driving a piston-like motion in the translocator, each cycle pushing about 20 amino acids of the protein chain through the pore. The sec pathway used for protein translocation across the thylakoid membrane in chloroplasts also uses a similar mechanism.
+
+The textbook also discusses the role of signal sequences in protein translocation across membranes. Signal sequences are N-terminal extensions of nuclear-coded precursor proteins that are recognized by receptor proteins and other factors. They are involved in the energy requirements and the targeting of proteins across membranes.
+
+In the case of chloroplasts, the textbook does not provide a specific answer to the question of how many membrane bilayers a certain protein must cross to reach its final location. However, it does mention that the thylakoid membrane is one of the most life-relevant biological machineries and is located in the chloroplasts.
+
+=== i0861 ===
+QUESTION: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the
+OPTIONS:
+  A. root cap
+  B. Casparian strip
+  C. pericycle
+  D. endoderm
+ANSWER: The Casparian strip is a specialized layer found in the roots of some plants that helps regulate water uptake and prevent the loss of water through transpiration. It is not a critical component of plant life, but it plays a crucial role in the plant's defense system and helps regulate the transport of solutes across the plant cell membrane. The Casparian strip is formed during the elongation phase of plant cell growth and its loss can lead to a range of problems, including water loss and nutrient deficiencies. The Casparian strip is a vital component of the inner vascular system in a growing plant root, and its formation is influenced by various factors such as light, gravity, and hormones. The Casparian strip plays a crucial role in regulating the transport of solutes across the plant cell membrane, acting as a selective barrier that allows the transport of certain solutes while preventing the transport of others. The Casparian strip is also essential for maintaining the integrity of the plant cell and preventing the loss of water and nutrients.
+
+=== i0862 ===
+QUESTION: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the
+OPTIONS:
+  A. root cap
+  B. Casparian strip
+  C. pericycle
+  D. endoderm
+ANSWER: The Casparian strip is a specialized layer of cells found in the roots of certain plants that regulates the movement of water and nutrients from the root cells to the rest of the plant. It is an impermeable mass that fills the spaces between cells in the endodermal layer, preventing water and nutrients from moving directly from the root to the rest of the plant. The Casparian strip is essential for maintaining the plant's overall health and growth, as it helps regulate the flow of water and nutrients to the rest of the plant. The Casparian strip also plays a crucial role in protecting the plant from pathogens and other harmful substances that may enter the root system.
+
+=== i0863 ===
+QUESTION: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the
+OPTIONS:
+  A. root cap
+  B. Casparian strip
+  C. pericycle
+  D. endoderm
+ANSWER: The Casparian strip is a specialized layer of cells found in the roots of certain plants that regulates the movement of water and nutrients from the root cells to the rest of the plant. While it is not essential for plant life, it plays a crucial role in maintaining the overall health and growth of the plant. The Casparian strip is composed of a waxy substance that forms a barrier around the root cells, preventing the movement of water and nutrients from the root cells to the rest of the plant. This barrier is essential for maintaining the integrity of the root system and preventing the loss of water and nutrients. However, it is not necessary for the plant to survive, as other mechanisms can be used to transport water and nutrients. The Casparian strip is just one of many specialized structures found in plants that help them adapt to their environment and maintain their health and growth.
+
+=== i0864 ===
+QUESTION: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the
+OPTIONS:
+  A. root cap
+  B. Casparian strip
+  C. pericycle
+  D. endoderm
+ANSWER: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the pericycle.
+
+=== i0865 ===
+QUESTION: The first point of entry of water at the roots of a monocot plant is through the cytoplasm of cells of the
+OPTIONS:
+  A. root cap
+  B. Casparian strip
+  C. pericycle
+  D. endoderm
+ANSWER: The root of a plant is responsible for controlling the uptake of water and nutrients and for coping with environmental challenges. The root epidermis provides the first selective interface for nutrient absorption, while the endodermis produces the main apoplastic diffusion barrier in the form of a structure called the Casparian strip. The positioning of root hairs on epidermal cells and of the Casparian strip around endodermal cells requires asymmetries along cellular axes (cell polarity). Cell polarity is termed planar polarity when coordinated within the plane of a given tissue layer. The Casparian strip is a plant structure first described in 1865 and is thought to play important roles in restricting the free diffusion of solutes and water. Loss of integrity of the Casparian strip-based apoplastic barrier is sensed by the leakage of a small peptide from the stele into the cortex. Such sensing of barrier integrity leads to the rebalancing of water and mineral nutrient uptake, compensating for breakage of Casparian strips. This rebalancing involves both a reduction in root hydraulic conductivity driven by deactivation of aquaporins, and downstream limitation of ion leakage through deposition of suberin. These responses in the root are also coupled to a reduction in water demand in the shoot mediated by ABA-dependent stomatal closure.
+
+=== i0866 ===
+QUESTION: Which of the following characteristics distinguishes angiosperms from gymnosperms?
+OPTIONS:
+  A. Perennial growth
+  B. True roots
+  C. Apical growth
+  D. Seeds enclosed in ovaries
+ANSWER: The contexts provided are related to the study of the morphology and molecular phylogeny of angiosperms and gymnosperms. The first context discusses the contrasting approaches used to infer the likely characteristics of the first flowers in angiosperms, which are based on morphological and molecular phylogenetic data. The second context examines the growth patterns and traits associated with carbon balance in angiosperm and gymnosperm species co-occurrence. The third context discusses the estimation of the relationship of the gymnosperms and angiosperms on the basis of biochemical data. The fourth context provides an overview of cell biology, including the storage polymers of glucose and starch in plants and animals, and the role of chloroplasts and mitochondria in plant cell metabolism. The fifth context discusses the size regulation in animals and plants, including the effects of ploidy on cell size and organ size.
+
+=== i0867 ===
+QUESTION: Which of the following characteristics distinguishes angiosperms from gymnosperms?
+OPTIONS:
+  A. Perennial growth
+  B. True roots
+  C. Apical growth
+  D. Seeds enclosed in ovaries
+ANSWER: The study found that the growth advantage of angiosperms may be due to their ability to adapt to different environmental conditions. The growth patterns of individual species may also produce variations in the BAI50 values. The study suggests that the growth advantage of angiosperms may be due to their ability to photosynthesize more efficiently or to their ability to store more nutrients in their tissues. The study also makes implicit connections explicit by suggesting that the growth advantage of angiosperms may be due to their ability to photosynthesize more efficiently or to their ability to store more nutrients in their tissues.
+
+=== i0868 ===
+QUESTION: A species of goose nests on both cliffs and beaches near the ocean. Soon after hatching, all chicks must make their way to the ocean. Chicks from cliff nests must tumble down the cliff to get to the ocean, and many are killed by the fall. Which of the following is most consistent with the hypothesis that cliff nesting is adaptive in this goose species?
+OPTIONS:
+  A. Many more geese nest on the beaches than on the cliffs.
+  B. Cliff-side nesting confers a higher fitness than does beach nesting.
+  C. Chicks from cliff nests instinctively step off the cliffs at the appropriate time.
+  D. More chicks survive the fall from the cliffs than are killed.
+ANSWER: The original claims suggest that birds with prior experience at a colony site have higher survival rates than naïve immigrants. This claim is supported by research that found that birds with past experience had monthly survival rates that were 8.6% greater than those of naïve immigrants. However, it is important to note that this relationship may be influenced by other factors, such as genetic predisposition or environmental conditions. Additionally, the benefits of prior experience may be more pronounced in certain species or populations of birds.
+The context provided by the related claims helps to further understand the mechanisms underlying this relationship. For example, the claim that familiarity with a local colony site can influence components of fitness, such as reproductive success and coloniality, provides valuable context for understanding the complex relationships between these factors and their impact on fitness in local colonies.
+Furthermore, the claim that cliff swallows that have previously been familiar with a breeding colony site may have an advantage in finding foraging sites during cold weather spells is supported by research that has shown that familiarity with a breeding colony site can improve foraging efficiency and increase survival rates in cold weather conditions. Additionally, studies have shown that cliff swallows are more likely to use previously known foraging sites during cold weather spells, which could be due to their familiarity with the breeding colony site.
+Overall, the claims suggest that past familiarity with a breeding colony site may play a significant role in the survival of birds during cold weather spells. The context provided by the related claims helps to further understand the mechanisms underlying this relationship and the potential benefits of prior experience in a new environment.
+
+=== i0869 ===
+QUESTION: A species of goose nests on both cliffs and beaches near the ocean. Soon after hatching, all chicks must make their way to the ocean. Chicks from cliff nests must tumble down the cliff to get to the ocean, and many are killed by the fall. Which of the following is most consistent with the hypothesis that cliff nesting is adaptive in this goose species?
+OPTIONS:
+  A. Many more geese nest on the beaches than on the cliffs.
+  B. Cliff-side nesting confers a higher fitness than does beach nesting.
+  C. Chicks from cliff nests instinctively step off the cliffs at the appropriate time.
+  D. More chicks survive the fall from the cliffs than are killed.
+ANSWER: The study "Familiarity with breeding habitat improves daily survival in colonial cliff swallows" found that cliff swallows that had previously nested at a site had a higher daily survival probability than those that were new to the site. The study also found that the difference in survival probability between experienced residents and naïve immigrants was influenced by colony size, with experienced residents having a higher survival probability in larger colonies. The study suggests that familiarity with a breeding colony site may be advantageous in terms of survival, as it may allow birds to find food more efficiently and avoid predators more effectively. The study also found that the difference in survival probability between experienced residents and naïve immigrants was not due to differences in age or condition, but rather to differences in familiarity with the breeding colony site.
+
+=== i0870 ===
+QUESTION: Which of the following statements is true of air as compared to water?
+OPTIONS:
+  A. Air provides more physical support.
+  B. Air has a higher O2 concentration.
+  C. Air offers more resistance to motion.
+  D. Air has more thermal inertia.
+ANSWER: The partial pressure of oxygen in ambient air varies with altitude, meaning that the concentration of oxygen decreases as altitude increases. This is due to the decreasing atmospheric pressure at higher altitudes, which causes the molecules in the air to spread out over a larger volume. The variation in oxygen partial pressure can have significant implications for human health and physiology, as well as for the behavior of other organisms and systems. For example, at high altitudes, the reduced oxygen availability can lead to altitude sickness, which can be severe and even life-threatening in some cases. Additionally, the variation in oxygen partial pressure can affect the behavior of plants and animals, as well as the chemistry and physics of the Earth's atmosphere as a whole. The partial pressures of O2, CO2, and N2 from ambient air to the alveolus at sea level are shown in Table 23.1. This table provides important information about the composition of the air we breathe and how it affects our lungs. The partial pressures of these gases are crucial for understanding how they are transported in the bloodstream and how they contribute to respiration. The table also helps to contextualize the importance of maintaining a healthy balance of these gases in the atmosphere, as imbalances can have negative effects on human health and the environment. The value of 159 mm Hg is the standard atmospheric pressure at sea level, which means that the air pressure at the mouth during inspiration is slightly lower than this value. This difference in pressure is what allows for the inhalation of air and the exchange of gases between the lungs and the bloodstream. The value of 159 mm Hg is also the sum of the pressures of the gases present in the system, indicating that the system is in equilibrium. The fractions of O2 and N2 in the system are also unchanged, indicating that the system is in balance.
+
+=== i0871 ===
+QUESTION: Which of the following statements is true of air as compared to water?
+OPTIONS:
+  A. Air provides more physical support.
+  B. Air has a higher O2 concentration.
+  C. Air offers more resistance to motion.
+  D. Air has more thermal inertia.
+ANSWER: The provided information is not directly related to the question you asked. However, I can provide an answer to the question you asked.
+
+The relationship between maximum breath hold time in air and the ventilatory responses to immersion in cold water has been studied in eight subjects. The study found a significant inverse relationship between the maximum breath hold time (tbh,max) of subjects in air and their frequency of breathing and inspiratory volumes on immersion. No such relationship was identified between tbh,max in air and tidal volumes on immersion. The study concluded that the tbh,max of individuals in air may provide an indication of the magnitude of some of their respiratory responses to immersion. This information may be of use when personnel are being selected for activities with a high risk of immersion in cold water.
+
+=== i0872 ===
+QUESTION: The amino acid ornithine is regenerated during each turn of the urea cycle in a similar manner to which of the following participants in the citric acid cycle?
+OPTIONS:
+  A. Succinate
+  B. Fumarate
+  C. Oxaloacetate
+  D. Citrate
+ANSWER: The amino acid ornithine is regenerated during each turn of the urea cycle in a similar manner to which of the following participants in the citric acid cycle?
+
+=== i0873 ===
+QUESTION: The amino acid ornithine is regenerated during each turn of the urea cycle in a similar manner to which of the following participants in the citric acid cycle?
+OPTIONS:
+  A. Succinate
+  B. Fumarate
+  C. Oxaloacetate
+  D. Citrate
+ANSWER: The amino acid ornithine is regenerated during each turn of the urea cycle in a similar manner to which of the following participants in the citric acid cycle?
+
+Answer Options: A. Succinate
+B. Fumarate
+C. Oxaloacetate
+D. Citrate
+
+Answer: B. Fumarate
+
+=== i0874 ===
+QUESTION: The amino acid ornithine is regenerated during each turn of the urea cycle in a similar manner to which of the following participants in the citric acid cycle?
+OPTIONS:
+  A. Succinate
+  B. Fumarate
+  C. Oxaloacetate
+  D. Citrate
+ANSWER: The urea cycle is a crucial metabolic pathway that plays a significant role in the disposal of amino groups derived from amino acids. It is essential for maintaining homeostasis and preventing the accumulation of toxic substances in the body. The urea cycle involves several enzymes and intermediate compounds, including ornithine, citrulline, and urea. Dysfunction of this pathway can lead to various metabolic disorders, such as urea cycle disorders and hyperammonemia. Understanding the mechanisms and regulation of the urea cycle is crucial for developing effective treatments and interventions for these conditions.
+
+=== i0875 ===
+QUESTION: Which is a characteristic unique to angiosperms?
+OPTIONS:
+  A. Wind-borne pollen
+  B. A dominant sporophyte life cycle
+  C. Alteration of generations
+  D. Double fertilization
+ANSWER: The original claims state that the deletion of a segment of a chromosome can lead to various genetic disorders and diseases. This process, known as chromosomal deletion, occurs when a specific region of a chromosome is removed. The resulting loss of genetic material can lead to the development of various genetic disorders, including Down syndrome, Turner syndrome, and Klinefelter syndrome. These disorders can affect an individual's physical appearance, development, and overall health. It is important to note that the severity and impact of these disorders can vary depending on the size and location of the deleted segment. Additionally, chromosomal deletion can also occur naturally during meiosis, leading to the development of certain types of cancer. Therefore, it is crucial to understand the implications of chromosomal deletion and its potential effects on an individual's health.
+
+=== i0876 ===
+QUESTION: Which is a characteristic unique to angiosperms?
+OPTIONS:
+  A. Wind-borne pollen
+  B. A dominant sporophyte life cycle
+  C. Alteration of generations
+  D. Double fertilization
+ANSWER: The original claims suggest that double fertilization is evolutionarily homologous, meaning that it shares similarities in its underlying mechanisms and functions. This suggests that double fertilization may have played a similar role in the evolution of both Ephedra and angiosperms, and that the process may have been driven by similar selective pressures. The discovery of this homology has important implications for our understanding of the evolution of plant reproduction and the mechanisms that underlie it.
+
+=== i0877 ===
+QUESTION: Which is a characteristic unique to angiosperms?
+OPTIONS:
+  A. Wind-borne pollen
+  B. A dominant sporophyte life cycle
+  C. Alteration of generations
+  D. Double fertilization
+ANSWER: The presence of four different bases provides surprising genetic diversity.
+
+=== i0878 ===
+QUESTION: Phalloidin is a toxin made by the death cap mushroom. The toxin binds to actin subunits and disrupts actin function. Which of the following structures would be most directly affected by phalloidin?
+OPTIONS:
+  A. Intermediate filaments
+  B. Collagen fibers
+  C. Microfilaments
+  D. Microtubules
+ANSWER: The structures that would be most directly affected by phalloidin are A. Intermediate filaments and C. Microfilaments. Phalloidin binds to actin subunits and disrupts actin function, which would affect the structure and function of intermediate filaments and microfilaments, but not collagen fibers or microtubules.
+
+=== i0879 ===
+QUESTION: Hardy-Weinberg equilibrium generally assumes all of the following EXCEPT
+OPTIONS:
+  A. a large population
+  B. genetic drift
+  C. random mating
+  D. absence of selection
+ANSWER: The article "Neutral and stable equilibria of genetic systems and the Hardy-Weinberg principle: limitations of the chi-square test and advantages of auto-correlation functions of allele frequencies" discusses the limitations of the chi-square test for detecting Hardy-Weinberg equilibrium in genetic systems. The authors show that the chi-square test is not decisive and may lead to false negatives in random mating populations and false positives in non-random mating populations. They also show that under the Hardy-Weinberg conditions, populations of any size evolve in time according to what can be identified as neutral dynamics, to which the very notion of equilibrium is unattainable for any practical purpose. The authors suggest that the identification of equilibrium properties needs a different approach and the use of more appropriate concepts. They also discuss the idea of genetic equilibrium in the framework of non-equilibrium statistical physics and its observability should be focused on dynamical quantities like the typical decay properties of the allelic auto-correlation function in time.
+
+=== i0880 ===
+QUESTION: Which of the following statements about fungi is NOT true?
+OPTIONS:
+  A. They all are eukaryotic.
+  B. They all have rigid cell walls.
+  C. Most are filamentous.
+  D. Some are photosynthetic.
+ANSWER: The fungal kingdom comprises a diverse clade of heterotrophic eukaryotes characterized by the presence of a chitinous cell wall, the loss of phagotrophic capabilities and cell organizations that range from completely unicellular monopolar organisms to highly complex syncitial filaments that may form macroscopic structures. Fungi emerged as a Third Kingdom, embracing organisms that were outside the classical dichotomy of animals versus vegetals. The taxonomy of this group has a turbulent history that is only now starting to be settled with the advent of genomics and phylogenomics. We here review the current status of the phylogeny and taxonomy of fungi, providing an overview of the main defined groups. Based on current knowledge, nine phylum level clades can be defined: Opisthosporidia, Chytridiomycota, Neocallimastigomycota, Blastocladiomycota, Zoopagomycota, Mucoromycota, Glomeromycota, Ascomycota and Basidiomycota. For each group, we discuss their main traits and their diversity, focusing on the evolutionary relationships among the main fungal clades. We also explore the diversity and phylogeny of several groups of uncertain affinities and the main phylogenetic and taxonomical controversies and hypotheses in the field.
+
+=== i0881 ===
+QUESTION: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is
+OPTIONS:
+  A. the H1 histone
+  B. histones H2A, H2B, H3, and H4
+  C. the nucleosome core
+  D. linker DNA
+ANSWER: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is linker DNA.
+
+=== i0882 ===
+QUESTION: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is
+OPTIONS:
+  A. the H1 histone
+  B. histones H2A, H2B, H3, and H4
+  C. the nucleosome core
+  D. linker DNA
+ANSWER: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is linker DNA. The nucleosome is a fundamental unit of chromatin organization, composed of a core histone octamer surrounded by 147 bp of DNA in 1.7 superhelical turns. Some DNA sequences bind more tightly to the nucleosome core than others, which can affect the overall structure and function of chromatin. The linker histone (H1) plays a crucial role in this process by binding externally to the nucleosome core and interacting with the linker DNA between nucleosomes. This interaction helps direct the folding of the chromatin fibre and seals the DNA turns at the nucleosomal DNA entry/exit points, forming a stem-loop structure. The formation of chromatosomes is a key step in the process of DNA replication and repair.
+
+=== i0883 ===
+QUESTION: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is
+OPTIONS:
+  A. the H1 histone
+  B. histones H2A, H2B, H3, and H4
+  C. the nucleosome core
+  D. linker DNA
+ANSWER: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is the nucleosome core.
+
+=== i0884 ===
+QUESTION: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is
+OPTIONS:
+  A. the H1 histone
+  B. histones H2A, H2B, H3, and H4
+  C. the nucleosome core
+  D. linker DNA
+ANSWER: The target of digestion of a nucleosome dimer to nucleosome monomers by DNase is the nucleosome core. The nucleosome core is composed of the histone proteins H2A, H2B, H3, and H4, which form a compact structure around which the DNA is wrapped. The linker DNA is the DNA sequence that connects adjacent nucleosomes in the chromatin fiber. The H1 histone is a linker histone that binds to the nucleosome core and interacts with the linker DNA, helping to compact and organize the chromatin fiber.
+
+=== i0885 ===
+QUESTION: Which of the following statements about embryonic cleavage is NOT true?
+OPTIONS:
+  A. The presence of yolk inhibits cleavage.
+  B. Telolecithal eggs undergo meroblastic cleavage.
+  C. The vegetal pole undergoes cleavage more readily than does the animal pole
+  D. The rapid mitotic divisions of cleavage directly give rise to blastomeres.
+ANSWER: The presence of yolk inhibits cleavage.
+
+=== i0886 ===
+QUESTION: The ability of the brain to detect differences in stimulus intensity is best explained by the fact that which of the following varies with the stimulus intensity?
+OPTIONS:
+  A. The amplitude of the action potential
+  B. The threshold potential
+  C. The number of action potentials per second
+  D. The number of synapses crossed
+ANSWER: The ability of the brain to detect differences in stimulus intensity is best explained by the fact that which of the following varies with the stimulus intensity?
+
+=== i0887 ===
+QUESTION: The ability of the brain to detect differences in stimulus intensity is best explained by the fact that which of the following varies with the stimulus intensity?
+OPTIONS:
+  A. The amplitude of the action potential
+  B. The threshold potential
+  C. The number of action potentials per second
+  D. The number of synapses crossed
+ANSWER: The ability of the brain to detect differences in stimulus intensity is best explained by the fact that which of the following varies with the stimulus intensity?
+
+Answer Options: A. The amplitude of the action potential
+B. The threshold potential
+C. The number of action potentials per second
+D. The number of synapses crossed
+
+Answer: A. The amplitude of the action potential
+
+=== i0888 ===
+QUESTION: Gene flow between populations results in
+OPTIONS:
+  A. an increase in genetic homogeneity in the metapopulation
+  B. an increase in the rate of deleterious mutations in the metapopulation
+  C. an increased likelihood of speciation
+  D. disruption of Hardy-Weinberg equilibrium in the metapopulation
+ANSWER: Contexts:
+
+1. PubMed: Gene flow and the geographic structure of natural populations.
+2. PubMed: Genomic and Fitness Consequences of Genetic Rescue in Wild Populations.
+3. PubMed: Can gene flow have negative demographic consequences? Mixed evidence from stream threespine stickleback.
+4. Textbook: Cell Biology Alberts.
+5. Textbook: Cell Biology Alberts.
+
+Summary:
+
+Gene flow is a phenomenon in which individuals or genetic material move between populations, leading to genetic variation and potentially influencing evolution. The extent of gene flow varies widely among species, with some experiencing little current gene flow but high levels of gene flow in the recent past. Gene flow can have both positive and negative effects on population size, but little empirical support exists for the negative effects. In a study of threespine stickleback populations, gene flow was found to have mixed effects on population size and range limits. While gene flow did constrain morphological maladaptation in the outlet stream population, the evidence for its contribution to population size and range limits is mixed. The study highlights the importance of understanding the complex effects of gene flow on population dynamics and evolution.
+
+=== i0889 ===
+QUESTION: Gene flow between populations results in
+OPTIONS:
+  A. an increase in genetic homogeneity in the metapopulation
+  B. an increase in the rate of deleterious mutations in the metapopulation
+  C. an increased likelihood of speciation
+  D. disruption of Hardy-Weinberg equilibrium in the metapopulation
+ANSWER: Gene flow refers to the movement of genetic material between different populations of the same species. It can have both positive and negative effects on evolution, depending on the specific circumstances. On the one hand, gene flow can promote evolution by spreading new genes and combinations of genes throughout a species' range. On the other hand, it can constrain evolution by preventing adaptation to local conditions. Therefore, gene flow can either facilitate or hinder evolution depending on the specific context and the nature of the genetic diversity being introduced.
+
+Gene flow can limit adaptation by diluting beneficial traits, but it can also rescue small populations from inbreeding depression by introducing new genetic diversity. The impact of gene flow on adaptation depends on the specific context and the nature of the genetic diversity being introduced. Gene flow can also limit population size in some conditions, but it can also have a positive effect in others. The study found that gene flow has no effect on population size in the stream population of threespine stickleback (Gasterosteus aculeatus L.) in some conditions and a positive effect in others. The study also highlights the importance of understanding the effects of gene flow on populations, as it can have significant implications for conservation efforts and the long-term survival of species. The study found that gene flow has a negative effect on population size in the stream population of threespine stickleback (Gasterosteus aculeatus L.) in some conditions and a positive effect in others. This is because gene flow can introduce new genetic variation into a population, which can increase genetic diversity and potentially lead to increased fitness. However, the specific effects of gene flow on population growth can vary depending on the species and genetic traits being introduced. Gene flow can also lead to significant population growth, specifically a 10-fold increase in size. This increase is likely due to the introduction of new genetic diversity, which can increase the fitness of individuals and lead to increased reproductive success. However, the specific effects of gene flow on population growth can vary depending on the species and genetic traits being introduced. Gene flow can also have both positive and negative effects on populations, depending on the specific circumstances. In some cases, gene flow can lead to increased genetic diversity and improved adaptation to changing environments, while in others it can lead to reduced genetic diversity and increased susceptibility to disease. Gene flow is not a new phenomenon, and has been observed in many different species throughout history. However, the increasing human impact on the environment has led to an
+
+=== i0890 ===
+QUESTION: Gene flow between populations results in
+OPTIONS:
+  A. an increase in genetic homogeneity in the metapopulation
+  B. an increase in the rate of deleterious mutations in the metapopulation
+  C. an increased likelihood of speciation
+  D. disruption of Hardy-Weinberg equilibrium in the metapopulation
+ANSWER: The answer to this question depends on the specific context and the genetic variants involved. In general, gene flow between populations can result in an increase in genetic diversity in the metapopulation, as new genetic variants are introduced from other populations. However, gene flow can also result in an increase in the rate of deleterious mutations in the metapopulation if the introduced genetic variants are harmful or have negative effects on the fitness of the organism. Additionally, gene flow can disrupt the Hardy-Weinberg equilibrium in the metapopulation if the introduced genetic variants are not in balance with the existing genetic variants in the population. Therefore, the outcome of gene flow between populations is highly dependent on the specific genetic variants involved and the selective pressures acting on the population.
+
+=== i0891 ===
+QUESTION: A behavioral response called a fixed action pattern shown by animals
+OPTIONS:
+  A. occurs the second time an animal is exposed to the correct stimulus at the appropriate time in its life
+  B. occurs in the absence of sensory feedback
+  C. is a motor response which once released may be terminated spontaneously
+  D. is triggered by a number of sensory signals in the animal's environment
+ANSWER: Contexts: Sensory-motor learning is a complex process that involves the mapping of sensory information into motor commands. This process is a loop where sensory stimuli cause actions and vice versa. The loop is essential for the development of motor skills and the coordination of movements. The mapping process involves the integration of sensory information from various modalities, such as vision, touch, and proprioception, to generate motor commands that produce appropriate responses. The loop is also influenced by feedback from the environment, which helps to refine the mapping process and improve motor performance over time. Overall, sensory-motor learning is a critical component of human development and plays a crucial role in the acquisition of motor skills and the coordination of movements.
+
+Sensory stimuli cause actions and vice versa.
+
+The FRA interneurons are a critical part of the CPG, as evidenced by the permanent, approximately 180-degree phase shift in locomotor rhythm observed in response to stimulation. However, if the stimulus is suddenly increased, the system responds strongly again, but the response rapidly decays. This suggests that the FRA interneurons play a crucial role in regulating the locomotor rhythm and that changes in the stimulus can have a significant impact on the system's response.
+
+The FRA interneurons are a critical part of the CPG, as evidenced by the fact that a sudden increase in stimulus causes a strong response that rapidly decays. This suggests that the FRA interneurons play a crucial role in regulating locomotor rhythm. The 180-degree phase shift observed in response to the stimulus further supports this conclusion, as it indicates a significant change in the timing and coordination of muscle activity. Overall, the evidence suggests that the FRA interneurons are a key component of the CPG and play a critical role in regulating locomotor rhythm.
+
+The brain can predict the forthcoming sensory outcome of actions.
+
+Absolute reinforced pattern durations were varied.
+
+Sensory-motor learning is a complex process that involves a loop between sensory stimuli and motor commands. This loop is essential for the development of motor skills and the ability to perform tasks in a coordinated and efficient manner. The process of sensory-motor learning involves mapping sensory information into motor commands, which allows individuals to respond appropriately to their
+
+=== i0892 ===
+QUESTION: A behavioral response called a fixed action pattern shown by animals
+OPTIONS:
+  A. occurs the second time an animal is exposed to the correct stimulus at the appropriate time in its life
+  B. occurs in the absence of sensory feedback
+  C. is a motor response which once released may be terminated spontaneously
+  D. is triggered by a number of sensory signals in the animal's environment
+ANSWER: The autonomic nervous system (ANS) is a part of the nervous system that controls involuntary bodily functions such as heart rate, breathing, digestion, and body temperature. The ANS has two main divisions: the parasympathetic nervous system (PNS) and the sympathetic nervous system (SNS). The PNS is responsible for promoting relaxation and reducing arousal, while the SNS is responsible for promoting arousal and preparing the body for action. The ANS also plays a role in regulating the body's internal environment, such as blood pressure, heart rate, and body temperature, through a variety of reflexes and feedback loops.
+
+=== i0893 ===
+QUESTION: A behavioral response called a fixed action pattern shown by animals
+OPTIONS:
+  A. occurs the second time an animal is exposed to the correct stimulus at the appropriate time in its life
+  B. occurs in the absence of sensory feedback
+  C. is a motor response which once released may be terminated spontaneously
+  D. is triggered by a number of sensory signals in the animal's environment
+ANSWER: The contexts provided discuss the relationship between sensory-motor learning and the brain's ability to predict sensory outcomes based on past experiences. The FRA interneurons are a critical part of the CPG and play a crucial role in regulating the locomotor rhythm. Sensory-motor learning is a complex process that involves a loop between sensory stimuli and actions, and actions can influence how individuals perceive sensory input. The stimulus-dependent and action-dependent learning components allow the brain to construct a complete internal representation of the sensory-motor loop. The experiments examined the relationship between preference for starting a pattern and the likelihood of finishing it, and the findings suggest that preference for starting a pattern may not always be a reliable predictor of subsequent completion.
+
+=== i0894 ===
+QUESTION: Double fertilization is a unique feature of flowering plants. In this process, one sperm unites with the egg to yield a zygote. The second sperm unites with the polar nuclei to initiate the formation of the
+OPTIONS:
+  A. megagametophyte
+  B. endodermis
+  C. embryo
+  D. endosperm
+ANSWER: The provided contexts discuss the cellular dynamics and molecular mechanisms of double fertilization in flowering plants. Double fertilization is a process in which two sperm cells fuse with two female reproductive cells (egg and central cell) to develop a seed. This process is unique to flowering plants and involves the coordinated developmental progression and mutual dependency of the two fertilization products (embryo and endosperm). The success and timing of the two fusion events substantially affect seed set. Four proteins are known to act on the surfaces of Arabidopsis gametes to accomplish double fertilization. The molecular and evolutionary characteristics of these players prove that flowering plants integrate plant-specific and widely conserved mechanisms to accomplish the timely fusion of each sperm cell with one female reproductive cell.
+
+=== i0895 ===
+QUESTION: Root pressure created by a plant's roots causes water to enter the roots by
+OPTIONS:
+  A. translocation
+  B. adhesion
+  C. osmosis
+  D. capillary action
+ANSWER: The movement of molecules against their electrochemical gradient is considered secondary active transport. This process involves the transport of molecules from an area of low concentration to an area of high concentration, which requires the expenditure of energy in the form of ATP. The movement of molecules against the gradient is facilitated by specialized proteins called transporters, which act as channels that allow the molecules to pass through the membrane. The transport of molecules against the gradient is essential for the survival of cells, as it allows them to obtain nutrients and remove waste products. The process of transport against the gradient is also involved in various diseases, such as cancer and neurodegenerative disorders, where the transport of molecules is disrupted. The movement of molecules against the gradient is considered secondary active transport because it requires the expenditure of energy, while the movement of molecules with their electrochemical gradient is considered passive transport.
+
+=== i0896 ===
+QUESTION: Which of the following statements about excretory organs is true?
+OPTIONS:
+  A. The kidneys of saltwater fishes produce urine hyperosmotic to their tissues.
+  B. The kidneys of desert mammals produce urine that is hypoosmotic to the urine of freshwater fishes.
+  C. Malpighian tubules allow insects to excrete waste through the exoskeleton.
+  D. Juxtamedullary nephrons in the mammalian kidney allow the organism to produce hyperosmotic urine.
+ANSWER: The kidneys are excretory organs that remove waste products from the body. They are responsible for producing urine, which contains waste materials such as nitrogenous substances and inorganic salts. The kidneys are able to produce hyperosmotic urine, which allows mammals to excrete their soluble mineral and organic waste products in the urine with a limited amount of water. The ability to produce hyperosmotic urine is due to a special "loop-shaped" architecture of the nephrons and vessels, as well as the influence of antidiuretic hormone on the permeability to water of the collecting ducts. The kidneys also have the ability to regulate water excretion separately from excretion of total solute, which is necessary for survival because it allows water balance to be achieved without upsetting the other homeostatic functions of the kidneys.
+
+=== i0897 ===
+QUESTION: Which of the following statements about excretory organs is true?
+OPTIONS:
+  A. The kidneys of saltwater fishes produce urine hyperosmotic to their tissues.
+  B. The kidneys of desert mammals produce urine that is hypoosmotic to the urine of freshwater fishes.
+  C. Malpighian tubules allow insects to excrete waste through the exoskeleton.
+  D. Juxtamedullary nephrons in the mammalian kidney allow the organism to produce hyperosmotic urine.
+ANSWER: The kidneys of saltwater fishes produce urine hyperosmotic to their tissues.
+
+=== i0898 ===
+QUESTION: Charles Darwin's proposed conditions for natural selection encompass all of the following with regard to a given population EXCEPT
+OPTIONS:
+  A. inheritance of both "fit" and "unfit" genes
+  B. differential survival and reproductive success
+  C. competition for limited resources
+  D. overproduction of offspring
+ANSWER: The genetic changes in a population can have a significant impact on reproductive success and fitness. The reproductive value and fitness of an individual are complex concepts that refer to their potential to produce offspring and their ability to survive and reproduce in a given environment, respectively. The relationship between reproductive value and fitness is not always straightforward, as other factors such as environmental conditions and behavioral traits can also impact an individual's ability to reproduce and pass on their genes. The Williams reproductive value is a measure of an individual's genetic contribution to the next generation, taking into account the fact that an individual's genetic contribution extends to its descendants' genetic contributions. The study conducted by researchers aimed to provide a comprehensive understanding of natural selection and its impact on populations. The results obtained from the study were simple and straightforward, and they generalized the Price Equation and the fundamental theorem of natural selection. The study showed that natural selection acts only through the arithmetic expectation of fitness over all uncertainties. The genetic changes in a population can have a significant impact on the basic parameters that determine reproductive value. In a phenotypically uniform population, the average of the reproductive values for individuals in each class equals the corresponding shares in the reproductive values. The reproductive value of an individual in class x in a given year is not solely determined by their own reproductive potential, but also by the reproductive potential of their offspring in the following year. The study used various population models to investigate the relationship between urbanization and air pollution. The authors used Batty's model to examine the relationship between urbanization and air pollution.
+
+=== i0899 ===
+QUESTION: Charles Darwin's proposed conditions for natural selection encompass all of the following with regard to a given population EXCEPT
+OPTIONS:
+  A. inheritance of both "fit" and "unfit" genes
+  B. differential survival and reproductive success
+  C. competition for limited resources
+  D. overproduction of offspring
+ANSWER: The genetic changes in a population can have a significant impact on the basic parameters that determine reproductive value. This means that certain genetic variations may increase or decrease the likelihood of an individual being able to successfully reproduce, depending on the specific traits and characteristics that are being passed on. For example, if a population has a genetic variation that increases the likelihood of producing offspring with desirable traits, such as high intelligence or physical attractiveness, then that variation may become more prevalent in the population over time. On the other hand, if a genetic variation is associated with negative traits or health issues, such as a higher risk of certain diseases or genetic disorders, then that variation may become less common in the population. Overall, the genetic changes in a population can have far-reaching effects on the reproductive success of individuals and the survival of the species as a whole.
+
+=== i0900 ===
+QUESTION: Charles Darwin's proposed conditions for natural selection encompass all of the following with regard to a given population EXCEPT
+OPTIONS:
+  A. inheritance of both "fit" and "unfit" genes
+  B. differential survival and reproductive success
+  C. competition for limited resources
+  D. overproduction of offspring
+ANSWER: The paper "Defining fitness in an uncertain world" by Grafen, Rousset, and Ronce presents a new approach to the study of natural selection in structured populations. The authors argue that the traditional approach of studying natural selection in terms of changes in mean fitness over time is inadequate when the population is structured and undergoing fluctuations in class distribution. Instead, they propose a new approach that uses reproductive value as a measure of the fitness of a population.
+
+The authors define reproductive value as the expected number of descendants that an individual will have, weighted by their fitness. They then show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation.
+
+The authors also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation. They also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation.
+
+The authors also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation. They also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation.
+
+The authors also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation. They also show that the expected change in the reproductive-value-weighted mean of an arbitrary p-score p, over the Taylor year, conditioning on the state of the population at , and before mutation, is given by the Price equation.
+
+The authors also show that the

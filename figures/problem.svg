@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title-blue { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 35px; font-weight: 600; fill: #2a398d; text-anchor: middle; }
+      .section-blue { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 35px; font-weight: 600; fill: #2a398d; }
+      .pill-blue { fill: #2a398d; }
+      .pill-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 23px; font-weight: 500; fill: #ffffff; text-anchor: middle; }
+      .doc-outline { fill: #ffffff; stroke: #111111; stroke-width: 2.4; stroke-linejoin: round; }
+      .doc-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 18.5px; fill: #111111; }
+      .analysis-head { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 600; fill: #111111; }
+      .analysis-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 21px; fill: #111111; }
+      .integ-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 19.5px; fill: #111111; }
+      .hl-peach { fill: #fce5cd; }
+      .hl-blue { fill: #d4eaff; }
+      .txt-orange { fill: #df7b24; font-weight: 500; }
+      .txt-brown { fill: #a44922; font-weight: 500; }
+      .txt-blue { fill: #2a398d; font-weight: 500; }
+      .arrow-blue { fill: #2a398d; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="760" />
+
+  
+  <text class="title-blue" x="480" y="44">In an all-out exercise such as sprinting,</text>
+  <text class="title-blue" x="480" y="88">what are the first fiber types to fatigue?</text>
+
+  
+  <g transform="translate(36, 114)">
+    <path class="doc-outline" d="M 14 0 L 226 0 L 272 46 L 272 260 Q 272 274 258 274 L 14 274 Q 0 274 0 260 L 0 14 Q 0 0 14 0 Z" />
+    <path d="M 226 0 L 226 46 L 272 46" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" />
+
+    <rect class="pill-blue" x="54" y="27" width="148" height="34" rx="12" />
+    <text class="pill-text" x="128" y="51">Document 1</text>
+
+    
+    <rect class="hl-peach" x="182" y="90" width="42" height="23" />
+    <rect class="hl-peach" x="10" y="115" width="191" height="23" />
+    <rect class="hl-peach" x="10" y="140" width="190" height="23" />
+    <rect class="hl-peach" x="10" y="165" width="221" height="23" />
+
+    <text class="doc-text" x="12" y="108"><tspan class="txt-orange">Type IIx fibers</tspan>...have high</text>
+    <text class="doc-text" x="12" y="133">myosin ATPase activity,</text>
+    <text class="doc-text" x="12" y="158">low oxidative capacity,</text>
+    <text class="doc-text" x="12" y="183">and high glycolytic activity</text>
+  </g>
+
+  
+  <g transform="translate(344, 114)">
+    <path class="doc-outline" d="M 14 0 L 226 0 L 272 46 L 272 260 Q 272 274 258 274 L 14 274 Q 0 274 0 260 L 0 14 Q 0 0 14 0 Z" />
+    <path d="M 226 0 L 226 46 L 272 46" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" />
+
+    <rect class="pill-blue" x="54" y="27" width="148" height="34" rx="12" />
+    <text class="pill-text" x="128" y="51">Document 2</text>
+
+    
+    <rect class="hl-peach" x="10" y="90" width="188" height="23" />
+    <rect class="hl-peach" x="151" y="140" width="40" height="23" />
+    <rect class="hl-peach" x="10" y="165" width="187" height="23" />
+    <rect class="hl-peach" x="10" y="190" width="112" height="23" />
+    <rect class="hl-peach" x="10" y="215" width="207" height="23" />
+
+    <text class="doc-text" x="12" y="108">Low oxidative capacity of</text>
+    <text class="doc-text" x="12" y="133"><tspan class="txt-brown">fast type IIb muscle fibers</tspan>,</text>
+    <text class="doc-text" x="12" y="158">coupled with the high</text>
+    <text class="doc-text" x="12" y="183">myosin ATPase activity,</text>
+    <text class="doc-text" x="12" y="208">increases the</text>
+    <text class="doc-text" x="12" y="233">susceptibility... to fatigue</text>
+  </g>
+
+  
+  <g transform="translate(652, 114)">
+    <path class="doc-outline" d="M 14 0 L 226 0 L 272 46 L 272 260 Q 272 274 258 274 L 14 274 Q 0 274 0 260 L 0 14 Q 0 0 14 0 Z" />
+    <path d="M 226 0 L 226 46 L 272 46" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" />
+
+    <rect class="pill-blue" x="54" y="27" width="148" height="34" rx="12" />
+    <text class="pill-text" x="128" y="51">Document 3</text>
+
+    
+    <rect class="hl-blue" x="145" y="90" width="42" height="23" />
+    <rect class="hl-blue" x="10" y="115" width="128" height="23" />
+    <rect class="hl-blue" x="10" y="140" width="164" height="23" />
+    <rect class="hl-blue" x="10" y="165" width="202" height="23" />
+
+    <text class="doc-text" x="12" y="108"><tspan class="txt-blue">Type I fibers</tspan> are slow</text>
+    <text class="doc-text" x="12" y="133">-twitch, fatigue</text>
+    <text class="doc-text" x="12" y="158">-resistant... found in</text>
+    <text class="doc-text" x="12" y="183">high-endurance athletes</text>
+    <text class="doc-text" x="12" y="208">such as marathon runners</text>
+  </g>
+
+  
+  <rect class="pill-blue" x="255" y="398" width="450" height="35" rx="12" />
+  <text class="pill-text" x="480" y="423">Multi-Document Integration Needed</text>
+
+  
+  <path class="arrow-blue" d="M 471 444 L 489 444 L 489 462 L 497 462 L 480 480 L 463 462 L 471 462 Z" />
+
+  
+  <g transform="translate(46, 482)">
+    <text class="section-blue" x="44" y="0">Analysis</text>
+
+    <text class="analysis-head" x="0" y="40">Document 1:</text>
+    <text class="analysis-text" x="38" y="68"><tspan class="txt-orange">Type IIx</tspan> -&gt;</text>
+    <rect class="hl-peach" x="56" y="78" width="346" height="24" />
+    <text class="analysis-text" x="58" y="96">High ATPase + low oxidative capacity</text>
+
+    <text class="analysis-head" x="0" y="125">Document 2:</text>
+    <rect class="hl-peach" x="36" y="135" width="265" height="24" />
+    <text class="analysis-text" x="38" y="153">High ATPase + low oxidative -&gt;</text>
+    <rect class="hl-peach" x="56" y="163" width="254" height="24" />
+    <text class="analysis-text" x="58" y="181">Rapid fatigue susceptibility</text>
+
+    <text class="analysis-head" x="0" y="210">Document 3:</text>
+    <text class="analysis-text" x="38" y="238"><tspan class="txt-blue">Type I</tspan> -&gt;</text>
+    <rect class="hl-blue" x="56" y="248" width="256" height="24" />
+    <text class="analysis-text" x="58" y="266">Endurance/fatigue-resistant</text>
+  </g>
+
+  
+  <g transform="translate(524, 482)">
+    <text class="section-blue" x="88" y="0">Integration</text>
+
+    <text class="integ-text" x="0" y="41"><tspan class="txt-orange">Type IIx</tspan> has properties that cause fatigue</text>
+    <text class="integ-text" x="0" y="67">+ <tspan class="txt-blue">Type I</tspan> is for endurance (not sprinting) -&gt;</text>
+    <text class="integ-text" x="0" y="93"><tspan class="txt-orange">Type IIx</tspan> fatigues first</text>
+
+    
+    <path class="arrow-blue" d="M 157 116 L 175 116 L 175 134 L 183 134 L 166 152 L 149 134 L 157 134 Z" />
+
+    <text class="section-blue" x="116" y="190">Answer</text>
+
+    <rect x="20" y="208" width="298" height="54" fill="#ffffff" stroke="#111111" stroke-width="2.4" />
+    <text x="169" y="244" font-family="&#39;Segoe UI&#39;, Arial, Helvetica, sans-serif" font-size="25" font-weight="500" text-anchor="middle" fill="#111111">Answer: <tspan class="txt-orange">Type IIx fibers</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,829 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0676 to i0750). Example: i0001,B
+
+=== i0676 ===
+QUESTION: Which of the following foramina pierce the sphenoid bone?
+OPTIONS:
+  A. The foramen ovale
+  B. The foramen ovale and rotundum
+  C. The foramen ovale, rotundum and spinosum
+  D. The foramen ovale, rotundum and spinosum and foramen lacerum
+ANSWER: The sphenoid sinus, foramen rotundum and vidian canal are important structures in ventral skull base surgeries that are surrounded by several vital anatomical structures including the internal carotid arteries, optic nerve and cranial nerves inside the cavernous sinus.
+
+=== i0677 ===
+QUESTION: During an inferior alveolar nerve block the needle ideally passes
+OPTIONS:
+  A. posterior and medial to medial pterygoid.
+  B. anterior and lateral to medial pterygoid.
+  C. through medial pterygoid.
+  D. inferior to medial pterygoid.
+ANSWER: The inferior alveolar nerve block (IANB) is a technique used to block the sensation of pain in the lower teeth and gums. The conventional technique involves injecting a local anesthetic solution into the pterygomandibular space anterior to the mandibular foramen. The anterior technique, on the other hand, involves injecting the local anesthetic solution into the pterygomandibular space anterior to the mandibular foramen, but at a different angle.
+
+The predicted insertion angle for the anterior technique is 60.1° from the median, with the syringe end lying on the contralateral mandibular first molar, and the insertion depth is approximately 10 mm. The success rate of the anterior technique is similar to that of the conventional technique, but without the accompanying risks for inferior alveolar neural and vascular complications.
+
+The lingual nerve is a major sensory branch of the posterior trunk of the mandibular nerve, and it innervates the anterior two-thirds of the tongue, the mucosa and skin of the lower lip and chin, and the muscles of the soft palate. The inferior alveolar nerve is also a major sensory branch of the posterior trunk of the mandibular nerve, and it innervates all lower teeth and much of the associated gingivae, the mucosa and skin of the lower lip and chin, and the muscles that move the mandible.
+
+The chorda tympani is a branch of the facial nerve that carries taste from the anterior two-thirds of the tongue and parasympathetic innervation to all salivary glands below the level of the oral fissure. The lesser petrosal nerve is a branch of the tympanic plexus in the middle ear that originates from a branch of the glossopharyngeal nerve.
+
+The buccal nerve is a branch of the anterior trunk of the mandibular nerve that is predominantly sensory, but may also carry the motor innervation to the lateral pterygoid muscle and to part of the temporalis muscle. The buccal nerve passes laterally between the upper and lower heads of the lateral pterygoid and then descends around the anterior margin of the insertion of the temporalis muscle to the anterior margin of the ramus of the mandible.
+
+The lateral wall
+
+=== i0678 ===
+QUESTION: During an inferior alveolar nerve block the needle ideally passes
+OPTIONS:
+  A. posterior and medial to medial pterygoid.
+  B. anterior and lateral to medial pterygoid.
+  C. through medial pterygoid.
+  D. inferior to medial pterygoid.
+ANSWER: The inferior alveolar nerve is a major sensory branch of the posterior trunk of the mandibular nerve [V3], which carries taste from the anterior two-thirds of the tongue and parasympathetic innervation to all salivary glands below the level of the oral fissure. The nerve originates deep to the lateral pterygoid muscle from the posterior trunk of the mandibular nerve [V3] in association with the lingual nerve. It passes between the tensor veli palatini muscle and the lateral pterygoid muscle, where it is joined by the chorda tympani nerve. It then passes between the sphenomandibular ligament and the ramus of the mandible and enters the mandibular canal through the mandibular foramen. The nerve innervates all lower teeth and much of the associated gingivae, as well as the mucosa and skin of the lower lip and skin of the chin. It also supplies branches to the three molar teeth and the second premolar tooth and associated labial gingivae, and then divides into its two terminal branches: the incisive nerve and the mental nerve. The incisive nerve provides sensation to the incisor teeth and the mental nerve provides sensation to the tongue. The inferior alveolar nerve is an important nerve that plays a crucial role in the function of the mouth and jaw. It is responsible for taste sensation in the anterior two-thirds of the tongue, while its parasympathetic innervation to the salivary glands below the level of the oral fissure helps regulate saliva production. The nerve's innervation of the lower teeth and associated gingivae, as well as the mucosa and skin of the lower lip and skin of the chin, helps regulate blood flow and oxygenation to these areas.
+
+=== i0679 ===
+QUESTION: Patients with which of the following diseases are treated with injections of vitamin B-12?
+OPTIONS:
+  A. Bell's palsy
+  B. Crohn's disease
+  C. Pernicious anemia
+  D. Graves' disease
+ANSWER: The article "Systematic Review and Pragmatic Clinical Approach to Oral and Nasal Vitamin B12 (Cobalamin) Treatment in Patients with Vitamin B12 Deficiency Related to Gastrointestinal Disorders" provides a review of the effectiveness of oral and nasal vitamin B12 (cobalamin) treatment in patients with vitamin B12 deficiency related to gastrointestinal disorders. The review includes studies on the use of oral vitamin B12 treatment in patients with food-cobalamin malabsorption, Biermer's disease, veganism or vegetarianism, total gastrectomy after Roux-en-Y gastric bypass, and Crohn's disease. The review also includes studies on the use of nasal vitamin B12 treatment in patients with vitamin B12 deficiency related to gastrointestinal disorders. The review concludes that oral vitamin B12 replacement is an effective alternative to intramuscular vitamin B12 (except in patients presenting with severe neurological manifestations) and that it may improve adherence for patients who prefer oral medication to injections or present contraindication (e.g., coagulopathy). The review also suggests that surveys on patients preferences for oral or intramuscular B12 replacement may be informative to guide clinical decision-making.
+
+=== i0680 ===
+QUESTION: Patients with which of the following diseases are treated with injections of vitamin B-12?
+OPTIONS:
+  A. Bell's palsy
+  B. Crohn's disease
+  C. Pernicious anemia
+  D. Graves' disease
+ANSWER: The original claims suggest that eight patients may have been experiencing anemia, with a mean increase in hemoglobin levels of 2.45 g/dL; p < 0.01. The study found that all 10 patients had a significant decrease in their mean erythrocyte cell volume, with a mean decrease of 10.4 fL. These findings suggest that the treatment was effective in correcting the deficiency in vitamin B12, which is essential for the production of red blood cells.
+
+=== i0681 ===
+QUESTION: Which of the following bones has a process that joins with the zygomatic bone to form the zygomatic arch?
+OPTIONS:
+  A. The maxillary bone
+  B. The temporal bone
+  C. The sphenoid bone
+  D. The frontal bone
+ANSWER: The zygomatic bone is a quadrilateral-shaped bone that forms the palpable bony prominence of the cheek. It has a maxillary process that extends anteromedially to articulate with the zygomatic process of the maxilla, a frontal process that extends superiorly to articulate with the zygomatic process of the frontal bone, and a temporal process that extends posteriorly to articulate with the zygomatic process of the temporal bone to form the zygomatic arch. A small zygomaticofacial foramen is on the lateral surface of the zygomatic bone, and a zygomaticotemporal foramen is on the medial deep surface of the bone. The zygomatic bone also has a lateral plate that projects posterolaterally from the pterygoid process and provides attachment for the lateral pterygoid muscle, and a posterior surface that contributes to the anterior wall of the infratemporal fossa.
+
+=== i0682 ===
+QUESTION: Which of the following bones has a process that joins with the zygomatic bone to form the zygomatic arch?
+OPTIONS:
+  A. The maxillary bone
+  B. The temporal bone
+  C. The sphenoid bone
+  D. The frontal bone
+ANSWER: The zygomatic process is a bony projection that extends from the lower surface of the squamous part of the temporal bone and forms the anterior part of the zygomatic arch. This structure is connected to the temporal process of the zygomatic bone and plays a crucial role in facial movements and expressions. The squamous part of the temporal bone is a flat, bony plate located on the side of the skull that is involved in the formation of the skull base and the cranial cavity. The zygomatic process and the squamous part of the temporal bone are essential for the proper functioning of the head and neck. The temporal bone is a complex bone located in the skull that plays a crucial role in hearing and facial movements. The styloid process is a bony projection that extends from the lower border of the temporal bone and serves as an attachment point for several muscles. The mastoid process is a bony projection located on the inferior border of the mastoid part of the temporal bone that serves as a point of attachment for several muscles. The temporal bone is a critical component of the lateral wall of the cranium, which is visible in a lateral view of the skull. The temporal bone plays a significant role in the overall structure and function of the skull, which is essential for maintaining proper brain function. The zygomatic process, the squamous part of the temporal bone, the styloid process, the mastoid process, and the temporal bone are all important structures that play crucial roles in the movement and stability of the head and neck. These structures are also involved in the production of certain hormones and neurotransmitters that regulate mood and behavior. The temporal bone is a vital part of the human anatomy, and its importance cannot be overstated.
+
+=== i0683 ===
+QUESTION: Which of the following bones has a process that joins with the zygomatic bone to form the zygomatic arch?
+OPTIONS:
+  A. The maxillary bone
+  B. The temporal bone
+  C. The sphenoid bone
+  D. The frontal bone
+ANSWER: The zygomatic process is an anterior bony projection from the lower surface of the squamous part of the temporal bone that articulates with the temporal process of the zygomatic bone to form the zygomatic arch.
+
+=== i0684 ===
+QUESTION: A patient with damage to their cervical sympathetic chain will show the following signs and symptoms.
+OPTIONS:
+  A. Pupillary constriction
+  B. Pupillary constriction and vasodilation of facial vessels
+  C. Pupillary constriction, vasodilation of facial vessels and increased facial sweating
+  D. Pupillary constriction, vasodilation of facial vessels, increased facial sweating and decreased lacrimation
+ANSWER: The textbooks you provided discuss various aspects of the autonomic nervous system, including the sympathetic and parasympathetic systems, their functions, and their interactions with each other.
+
+The sympathetic nervous system is responsible for the "fight or flight" response, which prepares the body for a perceived threat. It is activated by the hypothalamus and travels down the spinal cord to the sympathetic ganglia, where it stimulates the release of norepinephrine. Norepinephrine acts on alpha receptors to cause vasoconstriction, increased heart rate and blood pressure, and other physiological responses.
+
+The parasympathetic nervous system, on the other hand, is responsible for the "rest and digest" response, which helps the body to digest food and absorb nutrients. It is activated by the hypothalamus and travels down the spinal cord to the parasympathetic ganglia, where it stimulates the release of acetylcholine. Acetylcholine acts on muscarinic receptors to cause vasodilation, increased heart rate and blood pressure, and other physiological responses.
+
+The textbooks also discuss the various functions of the autonomic nervous system, including the regulation of heart rate and blood pressure, digestion, and respiration. They also discuss the various disorders that can affect the autonomic nervous system, such as Parkinson's disease, multiple sclerosis, and diabetes.
+
+Overall, the textbooks provide a comprehensive overview of the autonomic nervous system and its functions, as well as the various disorders that can affect it.
+
+=== i0685 ===
+QUESTION: During swallowing the
+OPTIONS:
+  A. auditory tube opens.
+  B. cricopharyngeus muscle contracts.
+  C. rima glottis opens.
+  D. gag reflex is suspended.
+ANSWER: During swallowing, the cricopharyngeus muscle contracts.
+
+=== i0686 ===
+QUESTION: During swallowing the
+OPTIONS:
+  A. auditory tube opens.
+  B. cricopharyngeus muscle contracts.
+  C. rima glottis opens.
+  D. gag reflex is suspended.
+ANSWER: During swallowing, the hyoid bone moves upward and anteriorly, elevating the larynx and opening the retrolaryngeal space. This movement is crucial for the proper functioning of the swallowing mechanism and helps prevent aspiration of food into the airways.
+
+=== i0687 ===
+QUESTION: During swallowing the
+OPTIONS:
+  A. auditory tube opens.
+  B. cricopharyngeus muscle contracts.
+  C. rima glottis opens.
+  D. gag reflex is suspended.
+ANSWER: During swallowing, the hyoid bone moves upward and anteriorly, elevating the larynx and opening the retrolaryngeal space. This movement is crucial for the proper functioning of the swallowing mechanism and helps prevent aspiration of food into the lungs. The hyoid bone is a small bone located at the base of the tongue and is connected to the larynx by muscles. When food is swallowed, the muscles contract, causing the hyoid bone to move upward and anteriorly. This movement helps to create a seal around the larynx, preventing food from entering the lungs. Additionally, the opening of the retrolaryngeal space allows for the passage of food through the larynx and into the esophagus.
+
+=== i0688 ===
+QUESTION: During swallowing the
+OPTIONS:
+  A. auditory tube opens.
+  B. cricopharyngeus muscle contracts.
+  C. rima glottis opens.
+  D. gag reflex is suspended.
+ANSWER: The valve of the esophageal pump, also known as the lower esophageal sphincter (LES), is a critical component of the swallowing process. Failure of the LES or the muscles that control it can lead to abnormalities in swallowing, such as difficulty initiating swallowing or regurgitation of gastric contents into the esophagus or pharynx. The LES is controlled by a complex interplay of muscles, including the tongue, pharyngeal muscles, and the cricopharyngeus muscle. During swallowing, the tongue and pharyngeal muscles work together to propel the bolus of food from the mouth to the stomach, while the cricopharyngeus muscle contracts to close the LES and prevent regurgitation. The entire process of swallowing occurs within 1.5 seconds and involves a coordinated series of movements.
+
+=== i0689 ===
+QUESTION: Loss of somatic sensation over the anterior two-thirds of the tongue indicates damage to the
+OPTIONS:
+  A. lingual branch of the mandibular trigeminal nerve.
+  B. chorda tympani branch of the facial nerve.
+  C. lingual branch of the glossopharyngeal nerve.
+  D. hypoglossal nerve.
+ANSWER: The chorda tympani branch of the facial nerve (VII) and the lesser petrosal nerve, a branch of the tympanic plexus in the middle ear, are two branches of cranial nerve (CN) VII that join branches of the mandibular nerve (V3) in the infratemporal fossa. The chorda tympani nerve carries taste from the anterior two-thirds of the tongue and parasympathetic innervation to all salivary glands below the level of the oral fissure. The lesser petrosal nerve carries mainly parasympathetic fibers destined for the parotid gland.
+
+=== i0690 ===
+QUESTION: Loss of somatic sensation over the anterior two-thirds of the tongue indicates damage to the
+OPTIONS:
+  A. lingual branch of the mandibular trigeminal nerve.
+  B. chorda tympani branch of the facial nerve.
+  C. lingual branch of the glossopharyngeal nerve.
+  D. hypoglossal nerve.
+ANSWER: The lingual nerve is a major sensory branch of the glossopharyngeal nerve [IX] that originates deep to the lateral pterygoid muscle from the posterior trunk of the mandibular nerve [V3] and descends on the lateral surface of the medial pterygoid muscle. It supplies the tongue and associated muscles, as well as the soft palate and uvula, and is responsible for providing sensation to the tongue and soft palate. The nerve's location and division into branches are crucial for its proper functioning and the transmission of accurate sensory information. The lingual nerve is connected to the parasympathetic nervous system, which controls many bodily functions, including heart rate and digestion.
+
+=== i0691 ===
+QUESTION: Loss of somatic sensation over the anterior two-thirds of the tongue indicates damage to the
+OPTIONS:
+  A. lingual branch of the mandibular trigeminal nerve.
+  B. chorda tympani branch of the facial nerve.
+  C. lingual branch of the glossopharyngeal nerve.
+  D. hypoglossal nerve.
+ANSWER: The lingual nerve is a major sensory branch of the mandibular nerve that carries taste signals from the anterior two-thirds of the tongue and parasympathetic innervation to all salivary glands below the level of the oral fissure. The nerve originates deep to the lateral pterygoid muscle from the posterior trunk of the mandibular nerve in association with the lingual nerve. The lingual nerve descends on the lateral surface of the medial pterygoid muscle and passes between the sphenomandibular ligament and the ramus of the mandible. The nerve enters the mandibular canal through the mandibular foramen and gives origin to the nerve to the mylohyoid, which lies in the mylohyoid groove inferior to the foramen. The inferior alveolar nerve supplies branches to the three molar teeth and the second premolar tooth and associated labial gingivae, and then divides into its two terminal branches: the incisive nerve and the mental nerve. The lingual nerve is a branch of the facial nerve that enters the chorda tympani nerve, which is a branch of the facial nerve that joins the lingual nerve in the infratemporal fossa. The lingual nerve is a major nerve that enters the middle part of the anterior two-thirds of the tongue from its lateral side. It is a branch of the facial nerve, which originates in the brainstem and travels down the face, neck, and into the upper chest. The lingual nerve is responsible for transmitting sensory information from the tongue and oral cavity to the brain, allowing us to taste and feel the texture of food. The nerve's location and division into branches are crucial for its proper functioning and the transmission of accurate sensory information. The lingual nerve is just one of the many branches of the facial nerve that work together to allow us to taste and enjoy food. It carries taste (SA) from the oral part of the tongue into the central nervous system, transmitting taste signals from the tongue to the brain. The chorda tympani nerve, another branch of the facial nerve, joins the lingual nerve in the infratemporal fossa, a bony cavity located in the base of the skull that contains the facial nerve and other cranial nerves. The lingual nerve and the chorda tympani nerve work together to
+
+=== i0692 ===
+QUESTION: Loss of somatic sensation over the anterior two-thirds of the tongue indicates damage to the
+OPTIONS:
+  A. lingual branch of the mandibular trigeminal nerve.
+  B. chorda tympani branch of the facial nerve.
+  C. lingual branch of the glossopharyngeal nerve.
+  D. hypoglossal nerve.
+ANSWER: The lingual nerve is a major sensory branch of the posterior trunk of the mandibular nerve [V3] that carries taste from the anterior two-thirds of the tongue and parasympathetic innervation to all salivary glands below the level of the oral fissure. It is a branch of the facial nerve [VII] that leaves the tongue and oral cavity as part of the lingual nerve. The nerve's location and division into branches are crucial for its proper functioning and the transmission of accurate sensory information. The lingual nerve is responsible for transmitting taste signals from the tongue to the brain, allowing us to taste sweet, sour, salty, bitter, and umami flavors. It is also responsible for transmitting parasympathetic signals to all salivary glands below the level of the oral fissure, which helps regulate the production of saliva. The lingual nerve is just one of the many branches of the facial nerve [VII] that work together to allow us to taste and enjoy food. The nerve passes between the sphenomandibular ligament and the ramus of the mandible, and enters the mandibular canal through the mandibular foramen. The lingual nerve is an important structure in the head and neck region, as it plays a crucial role in speech, taste, and swallowing.
+
+=== i0693 ===
+QUESTION: Which of the following structures should be visible on a dental panoramic radiograph?
+OPTIONS:
+  A. The mandibular canal
+  B. The mandibular canal and maxillary sinus
+  C. The mandibular canal, maxillary sinus and hard palate
+  D. The mandibular canal, maxillary sinus, hard palate and zygomatic arch
+ANSWER: The mandibular canal is a vital structure in the human jaw that can be evaluated using panoramic radiographs and CBCT cross-sectional images. The visibility of the canal was assessed by visually determining whether it was clearly visible, probably visible, or invisible on these imaging techniques. The results of this evaluation can provide valuable information about the health and function of the jawbone and can help diagnose and treat various dental conditions. However, the visibility of the canal may vary depending on the individual's anatomy and the imaging technique used. Additionally, the presence of the canal does not necessarily indicate the presence of a specific condition. Further research is needed to determine the clinical significance of this finding.
+
+=== i0694 ===
+QUESTION: Which of the following structures should be visible on a dental panoramic radiograph?
+OPTIONS:
+  A. The mandibular canal
+  B. The mandibular canal and maxillary sinus
+  C. The mandibular canal, maxillary sinus and hard palate
+  D. The mandibular canal, maxillary sinus, hard palate and zygomatic arch
+ANSWER: The mandibular canal should be visible on a dental panoramic radiograph.
+
+=== i0695 ===
+QUESTION: Which of the following structures should be visible on a dental panoramic radiograph?
+OPTIONS:
+  A. The mandibular canal
+  B. The mandibular canal and maxillary sinus
+  C. The mandibular canal, maxillary sinus and hard palate
+  D. The mandibular canal, maxillary sinus, hard palate and zygomatic arch
+ANSWER: The mandibular canal, a vital structure in the human jaw, is a bony passageway that runs through the jawbone and transmits nerves and blood vessels to the teeth and jaw muscles. The canal is not always visible on panoramic radiographs, and its absence or underdevelopment can lead to various dental and facial abnormalities. The exact cause of mandibular canal hypoplasia, a condition characterized by the underdevelopment or absence of the canal, is not fully understood, but it is believed to be influenced by genetic and environmental factors. Dental professionals should be aware of this condition and its potential impact on patient care.
+
+=== i0696 ===
+QUESTION: Which of the following structures should be visible on a dental panoramic radiograph?
+OPTIONS:
+  A. The mandibular canal
+  B. The mandibular canal and maxillary sinus
+  C. The mandibular canal, maxillary sinus and hard palate
+  D. The mandibular canal, maxillary sinus, hard palate and zygomatic arch
+ANSWER: The mandibular canal, a vital structure in the human jaw, was not visible in 36.1% of panoramic radiographs. This suggests that the canal may be underdeveloped or not fully formed in some individuals. This condition, known as mandibular canal hypoplasia, can lead to a range of dental and facial abnormalities. While the exact cause of this condition is not fully understood, it is believed to be influenced by genetic and environmental factors. It is important for dental professionals to be aware of this condition and its potential impact on patient care.
+
+=== i0697 ===
+QUESTION: The key attribute in successful marathon running is:
+OPTIONS:
+  A. strength.
+  B. power.
+  C. stride length.
+  D. stamina.
+ANSWER: The key attribute in successful marathon running is stamina.
+
+=== i0698 ===
+QUESTION: Which of the following is NOT a symptom of anaphylaxis?
+OPTIONS:
+  A. Stridor.
+  B. Bradycardia.
+  C. Severe wheeze.
+  D. Rash.
+ANSWER: Anaphylaxis is a severe, rapid-onset, allergic reaction that can cause death. It is characterized by a range of symptoms that can affect the skin, respiratory system, cardiovascular system, gastrointestinal system, and nervous system. The symptoms of anaphylaxis can vary widely from person to person, but they often include difficulty breathing, rapid heartbeat, hives, swelling of the face and throat, nausea, vomiting, and loss of consciousness. Anaphylaxis can be triggered by a wide range of allergens, including food, insect stings, medications, and latex. It is important to seek medical attention immediately if you or someone you know is experiencing an anaphylactic reaction, as prompt treatment can help prevent serious complications and save lives. Anaphylaxis can be prevented through the use of antihistamines, corticosteroids, and intravenous fluids, which work by reducing the severity of the allergic reaction and preventing it from progressing to a more serious condition. Epinephrine autoinjectors can be administered by the patient or a bystander in cases of severe allergic reactions, making them accessible and effective in emergency situations. Immunotherapy or desensitization therapy can also be effective in preventing anaphylaxis by gradually exposing the patient to the allergen over time, helping the body build up immunity to the allergen and reducing the risk of future anaphylactic reactions.
+
+=== i0699 ===
+QUESTION: Which of the following is true in diplopia?
+OPTIONS:
+  A. Diplopia can never occur if one eye is covered
+  B. The outer image is always the false image
+  C. A fourth nerve palsy occurs when the patient looks upwards
+  D. A sixth nerve palsy causes a divergent squint
+ANSWER: Diplopia is a medical condition where a person sees two images of the same object. It can be caused by a variety of factors, including ocular misalignment, ocular nerve palsies, and other neurological disorders. The examination of a patient with binocular diplopia involves careful and systematic clinical testing to localize the lesion along the oculomotor pathways. The lesion may involve the brainstem, the ocular motor nerves III, IV or VI, the neuromuscular junction, the extraocular ocular muscles, or the orbit. Causes of binocular diplopia are numerous and often include disorders typically managed by internal medicine such as inflammatory, infectious, neoplastic, endocrine, and metabolic disorders. In addition to treating the underlying disease, it is important not to leave diplopia uncorrected. Temporary occlusion of one eye by applying tape on one lens or patching one eye relieves the diplopia until more specific treatments are offered should the diplopia not fully resolve.
+
+=== i0700 ===
+QUESTION: Which of the answers below best indicates the compatible blood types that can be given to a person with a blood group B (rhesus negative)?
+OPTIONS:
+  A. Blood type AB (rhesus negative), blood type B, and blood type O (rhesus negative).
+  B. Blood type B (rhesus positive) and blood type O (rhesus positive).
+  C. Blood type B (rhesus negative) and blood type O (rhesus negative).
+  D. Blood type B (rhesus negative) only.
+ANSWER: The compatible blood types that can be given to a person with a blood group B (rhesus negative) are blood type B (rhesus negative) and blood type O (rhesus negative).
+
+=== i0701 ===
+QUESTION: Which of the following is true of hepatomegaly?
+OPTIONS:
+  A. Emphysema is a cause
+  B. The liver enlarges downwards from the left hypochondrium
+  C. The presence of jaundice, spider naevi and purpura suggest alcohol as a cause
+  D. The liver is usually resonant to percussion
+ANSWER: The study found that hepatomegaly, or an enlarged liver, can be caused by various mechanisms such as congestion, portal hypertension, and hepatocyte hypertrophy. These mechanisms are not mutually exclusive and can occur simultaneously. Understanding the underlying causes of hepatomegaly can help in the diagnosis and treatment of related conditions. Hepatomegaly can be caused by inflammatory processes, malignancy, cirrhosis, viral hepatitis, alcohol abuse, and certain medications. Therefore, a proper diagnosis of hepatomegaly requires a thorough evaluation of the patient's medical history, physical examination, and laboratory tests.
+
+=== i0702 ===
+QUESTION: Which of the following is true of hepatomegaly?
+OPTIONS:
+  A. Emphysema is a cause
+  B. The liver enlarges downwards from the left hypochondrium
+  C. The presence of jaundice, spider naevi and purpura suggest alcohol as a cause
+  D. The liver is usually resonant to percussion
+ANSWER: The textbook Harrison Internal Medicine discusses the signs and symptoms of advanced liver disease, which include muscle wasting, ascites, edema, dilated abdominal veins, hepatic fetor, asterixis, mental confusion, stupor, and coma. In male patients with cirrhosis, particularly that related to alcohol use, signs of hyperestrogenemia such as gynecomastia, testicular atrophy, and loss of male-pattern hair distribution may be found. Hepatomegaly is not a highly reliable sign of liver disease because of variability in the liver s size and shape and the physical impediments to assessment of liver size by percussion and palpation. Hepatic tenderness is a more reliable physical finding in the liver examination. Splenomegaly, which occurs in many medical conditions, can be a subtle but significant physical finding in liver disease. The availability of ultrasound methods for assessment of the spleen allows confirmation of the physical finding. Signs of advanced liver disease include muscle wasting and weight loss as well as hepatomegaly, bruising, ascites, and edema. Ascites is best appreciated by attempts to detect shifting dullness by careful percussion. Ultrasound examination will confirm the finding of ascites in equivocal cases. Peripheral edema can occur with or without ascites. In patients with advanced liver disease, other factors frequently contribute to edema formation, including hypoalbuminemia, venous insufficiency, heart failure, and medications. Hepatic encephalopathy is defined as the occurrence of signs or symptoms of hepatic encephalopathy in a person with severe acute or chronic liver disease. The first signs of hepatic encephalopathy can be subtle and nonspecific change in sleep patterns, change in personality, irritability, and mental dullness. Thereafter, confusion, disorientation, stupor, and eventually coma supervene. In acute liver failure, excitability and mania may be present. Physical findings include asterixis and flapping tremors of the body and tongue. Fetor hepaticus refers to the slightly sweet, ammoniacal odor that can develop in patients with liver failure, particularly if there is portal-venous shunting of blood around the liver. Other causes of coma and disorientation should
+
+=== i0703 ===
+QUESTION: Which of the following is true regarding reflexes?
+OPTIONS:
+  A. A positive babinski reflex is the same as a normal flexor response in the assessment of the plantar reflex
+  B. An extensor plantar response indicates a lower motor neurone lesion
+  C. The root value of the ankle reflex is S1
+  D. The root value of the knee reflex is L1, L2
+ANSWER: The Babinski sign is a protective (nocifensive, or defensive) response.
+
+=== i0704 ===
+QUESTION: Which of the following is true regarding reflexes?
+OPTIONS:
+  A. A positive babinski reflex is the same as a normal flexor response in the assessment of the plantar reflex
+  B. An extensor plantar response indicates a lower motor neurone lesion
+  C. The root value of the ankle reflex is S1
+  D. The root value of the knee reflex is L1, L2
+ANSWER: The Babinski sign is a reflexive response of the leg that involves toe extension when viewed from a physiologic perspective. It is considered protective or defensive, as it is a nocifensive reflex that helps prevent further damage to the affected area. The Babinski sign is just one aspect of a larger synergistic flexion or shortening reflex of the leg, which is a coordinated response that helps maintain the integrity of the leg and prevent further injury. The Babinski sign is a clinical test used to assess the integrity of the pyramidal tract in the brain. It involves observing the patient's response to a stimulus, such as a light touch on the sole of the foot. A positive Babinski sign indicates dysfunction in the pyramidal tract, which can be caused by a variety of conditions, including stroke, multiple sclerosis, and brain tumors. The Babinski sign is considered a faithful and precise indicator of dysfunction in the pyramidal tract, as it is highly sensitive and specific for this condition. However, it is important to note that the test is not always reliable, and a negative result does not necessarily rule out dysfunction in the pyramidal tract.
+
+=== i0705 ===
+QUESTION: Which of the following is true regarding reflexes?
+OPTIONS:
+  A. A positive babinski reflex is the same as a normal flexor response in the assessment of the plantar reflex
+  B. An extensor plantar response indicates a lower motor neurone lesion
+  C. The root value of the ankle reflex is S1
+  D. The root value of the knee reflex is L1, L2
+ANSWER: The Babinski sign is a reflexive response of the leg that involves toe extension when viewed from a physiologic perspective. It is considered protective or defensive, as it is a nocifensive reflex that helps prevent further damage to the affected area. The Babinski sign is just one aspect of a larger synergistic flexion or shortening reflex of the leg, which is a coordinated response that helps maintain the integrity of the leg and prevent further injury. This reflex is essential for maintaining proper function of the leg and preventing further damage to the affected area. The Babinski sign is a reliable indicator of an upper motor neuron lesion and is a useful diagnostic tool for identifying neurological conditions. It is characterized by an abnormal response to a stimulus applied to the great toe, which can include an inability to lift the toe or a rapid, involuntary toe extension. The Babinski sign is a classic example of a reflex, which is an involuntary response to a stimulus. In this case, the stimulus is the touch of a reflex hammer to the sole of the foot, which triggers the reflexive extension of the toe. The Babinski sign is a valuable tool for neurologists and other healthcare professionals to assess the function of the nervous system and identify potential neurological disorders.
+
+=== i0706 ===
+QUESTION: Which of the following is true regarding reflexes?
+OPTIONS:
+  A. A positive babinski reflex is the same as a normal flexor response in the assessment of the plantar reflex
+  B. An extensor plantar response indicates a lower motor neurone lesion
+  C. The root value of the ankle reflex is S1
+  D. The root value of the knee reflex is L1, L2
+ANSWER: The textbooks Harrison and Adams provide information on the plantar reflex and its significance in the assessment of neurological disorders. The plantar reflex is elicited by stimulating the plantar surface of the foot and is a normal response in healthy individuals. However, in individuals with upper motor neuron lesions, the plantar reflex may be abnormal. The Babinski sign, which is an extension of the big toe and fanning of the other toes, is a common abnormal plantar reflex. The textbooks also mention that the root value of the ankle reflex is S1 and the root value of the knee reflex is L1, L2.
+
+=== i0707 ===
+QUESTION: Which of the following is true of facial nerve palsy?
+OPTIONS:
+  A. Bells palsy is another term for an upper motor neurone lesion
+  B. Ramsay Hunt Syndrome is an upper motor neurone lesion secondary to a Herpes Zoster infection
+  C. An inability to close the eyelid on the paralysed side indicates a lower motor neurone lesion
+  D. In Bell's Palsy the sense of taste is never affected
+ANSWER: The Ramsay Hunt syndrome is a rare disease caused by an infection of the geniculate ganglion by the varicella-zoster virus. The main clinical features of the syndrome are as follows: Bell palsy unilateral or bilateral, vesicular eruptions on the ears, ear pain, dizziness, preauricular swelling, tingling, tearing, loss of taste sensation, and nystagmus.
+
+=== i0708 ===
+QUESTION: What is a colles fracture?
+OPTIONS:
+  A. Hand fracture.
+  B. Elbow fracture.
+  C. Finger fracture.
+  D. Fracture of the radius and ulna at the wrist.
+ANSWER: The anatomy of the forearm includes the radius and ulna bones, which are attached to the humerus and carpal bones by a complex series of ligaments. Fractures of the radius and ulna are common injuries that can occur from falls or direct blows to the forearm. The most common fractures are Monteggia, Galeazzi, and Colles fractures. These fractures can be treated with immobilization or surgery, depending on the severity of the injury.
+
+=== i0709 ===
+QUESTION: Once a prescribed unit of blood product has been obtained from the blood bank and is out of refrigeration, the transfusion should commence within what period of time before it starts to deteriorate (as of 2020 medical knowledge)?
+OPTIONS:
+  A. 30 minutes.
+  B. 90 minutes.
+  C. 4 hours.
+  D. 12 hours.
+ANSWER: The 30-minute rule for reissue of blood is a standard set by the American Association of Blood Banks. It requires that blood for reissue must be maintained continuously between 1 and 10 degrees C. The primary reason for this time limit is to reduce the risk that small numbers of contaminating bacteria could grow to lethal numbers before the blood is administered. However, an extensive review of the pertinent literature revealed that the organisms that may survive refrigeration (i.e., psychrophilic bacteria) are unable to begin logarithmic phase growth for several hours after returning to room temperature. This is due to alterations in bacterial enzyme systems and membrane lipids that occur during growth at refrigerator temperatures and that must be repaired before rapid growth may occur. On the basis of this information, it appears that the 30-minute limit could be extended to 2 hours without any increased risk to the recipient. Such a policy change could save 18,000 units of blood per year in the United States.
+
+=== i0710 ===
+QUESTION: Which of the following statements is true about informal carers (as of 2020)?
+OPTIONS:
+  A. 50% of over 65s are providing informal care.
+  B. One in six over 65s is providing some form of informal care.
+  C. Informal carers should not be included in discharge planning.
+  D. The majority of informal carers are fit and active.
+ANSWER: The articles and textbooks you provided discuss various aspects of informal care and its impact on older adults and caregivers. Here are some key points:
+
+1. Informal care is a crucial aspect of long-term care in many countries, with a significant number of older adults and caregivers providing unpaid care.
+2. The prevalence of disability in older adults has been declining in some countries, which may be due to factors such as improved treatment of chronic diseases, greater availability of assistive devices, and less physically demanding occupations.
+3. Informal caregiving is mainly done by women, and the lack of a spousal caregiver can be a problem for older women.
+4. Coping and help seeking are important aspects of mental health and well-being, and there are various sources of help available, including medical care, support groups, work-based counseling, traditional or alternative healing, and religious or spiritual support.
+5. Social barriers to help seeking, such as stigma or discrimination, can prevent individuals from accessing care and engaging in treatment.
+6. The role of social networks, including family, friends, and community, can impact help seeking and the perceived needs and expectations of care.
+7. The clinic-patient relationship can also impact help seeking and care delivery, with concerns about language barriers, cultural differences, or perceived mistrust between doctors and patients.
+8. The CFI Inforniant Version is a tool used to collect collateral information from an informant who is knowledgeable about the clinical problems and life circumstances of the identified individual, and can be used to supplement information obtained from the core CFI or in place of it when the individual is unable to provide information.
+
+Overall, these sources highlight the importance of informal care and its impact on older adults and caregivers, as well as the various sources of help and support available for mental health and well-being.
+
+=== i0711 ===
+QUESTION: Which of the following statements is true about informal carers (as of 2020)?
+OPTIONS:
+  A. 50% of over 65s are providing informal care.
+  B. One in six over 65s is providing some form of informal care.
+  C. Informal carers should not be included in discharge planning.
+  D. The majority of informal carers are fit and active.
+ANSWER: The original claims suggest that the balance between formal and informal health and social care is important in addressing the challenges posed by population aging. Informal care, such as care provided by family members and friends, can be a valuable complement to formal care, helping to reduce the burden on formal care providers and ensure that individuals receive the care they need. However, it will also be important to ensure that informal care providers have the support and resources they need to provide high-quality care.
+The claims to contextualize suggest that levels of informal care provided by community-dwelling older adults were notably higher than reported in single-item national census questions. This suggests that informal care is an important aspect of the social and emotional well-being of older adults in these regions, and that it is not being adequately captured by traditional census questions.
+To understand the context of these claims, it is important to consider the demographic shifts and changes in family structure that can affect both the supply and demand for long-term care. As populations age, there may be a shortage of formal care providers, such as nurses and doctors, as they retire. On the demand side, an aging population may require more long-term care services, such as home health aides and assisted living facilities.
+Informal care, such as care provided by family members and friends, can be a valuable complement to formal care, helping to reduce the burden on formal care providers and ensure that individuals receive the care they need. However, it will also be important to ensure that informal care providers have the support and resources they need to provide high-quality care.
+Overall, the balance between formal and informal health and social care will be a key factor in addressing the challenges posed by population aging. By leveraging the strengths of both formal and informal care providers, we can ensure that individuals receive the care they need to live healthy, fulfilling lives as they age.
+
+=== i0712 ===
+QUESTION: Which of these features suggest that a crackling sound is more likely due to a pleural friction rub than crackles?
+OPTIONS:
+  A. More prominent in expiration
+  B. Alters with coughing
+  C. No pain over the area
+  D. Clubbing
+ANSWER: The textbooks you provided discuss various aspects of respiratory disease, including the physical examination, diagnosis, and treatment of different types of respiratory diseases.
+
+The first textbook, "First Aid for the Pediatrician," discusses the physical examination of the respiratory system, including inspection, percussion, palpation, and auscultation. It also discusses the different types of breath sounds, including wheezes, rhonchi, and crackles, and their potential causes.
+
+The second textbook, "Pediatrics Nelson," discusses the physical examination of the respiratory system in more detail, including the different types of breath sounds and their potential causes. It also discusses the different types of pleural effusions and their potential causes, as well as the different types of pneumothoraces and their potential causes.
+
+The third textbook, "Internal Medicine Harrison," discusses the physical examination of the respiratory system, including the different types of breath sounds and their potential causes. It also discusses the different types of pleural effusions and their potential causes, as well as the different types of pneumothoraces and their potential causes.
+
+Overall, these textbooks provide a comprehensive overview of the physical examination and diagnosis of respiratory diseases, including the different types of breath sounds and their potential causes, as well as the different types of pleural effusions and pneumothoraces and their potential causes.
+
+=== i0713 ===
+QUESTION: Which of the following is true of Graves Disease of the thyroid?
+OPTIONS:
+  A. It is a cause of ophthalmoplegia
+  B. It causes a large multi-nodular goitre
+  C. It is commoner in males than females
+  D. In the past, Grave's disease sometimes caused 'Derbyshire Neck'
+ANSWER: Graves disease is an autoimmune disorder characterized by the triad of thyrotoxicosis, ophthalmopathy, and dermopathy. The thyroid in Graves disease is characterized by diffuse hypertrophy and hyperplasia of follicles and lymphoid infiltrates; glycosaminoglycan deposition and lymphoid infiltrates are responsible for the ophthalmopathy and dermopathy. The most serious manifestation of Graves disease is compression of the optic nerve at the apex of the orbit, leading to papilledema; peripheral field defects; and, if left untreated, permanent loss of vision. In Graves disease, the TSH level is suppressed, and total and unbound thyroid hormone levels are increased. Sympathetic overactivity in Graves disease produces a characteristic wide, staring gaze and lid lag. Radioactive iodine uptake is increased diffusely in Graves disease due to ongoing stimulation of the thyroid follicles by TSIs. The laboratory findings in Graves disease include elevated serum free T4 and T3 and decreased serum TSH. Nodular involvement can occur in Graves disease, and the condition can rarely extend over the whole lower leg and foot, mimicking elephantiasis. In 10% of patients with Graves disease, muscle swelling is so severe that diplopia results, typically when the patient looks up and laterally. The typical lesion in Graves disease is a noninflamed, indu-2295 rated plaque with a deep pink or purple color and an orange skin appearance. Graves disease can cause an audible bruit due to increased blood flow through the hyperactive gland. The goiter in Graves disease results mainly from the TSH-R mediated effects of TSI.
+
+=== i0714 ===
+QUESTION: Which of the following is true of Graves Disease of the thyroid?
+OPTIONS:
+  A. It is a cause of ophthalmoplegia
+  B. It causes a large multi-nodular goitre
+  C. It is commoner in males than females
+  D. In the past, Grave's disease sometimes caused 'Derbyshire Neck'
+ANSWER: Graves' disease is a condition in which the immune system produces antibodies that stimulate the thyroid gland, leading to hyperthyroidism. It is characterized by symptoms such as weight loss, rapid heartbeat, and tremors. The disease can also cause eye problems such as double vision and protrusion of the eyes. Graves' disease is more common in women than men, and it is often associated with other autoimmune disorders. Treatment for Graves' disease typically involves medication to block the effects of the thyroid hormones, or in some cases, radioactive iodine therapy or surgery to remove part or all of the thyroid gland.
+
+=== i0715 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The frequency of flushing a cannula depends on the type of cannula and the procedure being performed. In general, it is recommended to flush a cannula every 8 to 12 hours to prevent clotting and maintain the integrity of the cannula. However, the frequency of flushing may vary depending on the specific procedure and the amount of fluid being removed. It is important to follow the guidelines provided by the healthcare provider and to monitor the cannula closely for any signs of clotting or malfunction.
+
+=== i0716 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The frequency of flushing a cannula depends on the type of fluid being used and the volume of fluid being removed. In general, it is recommended to flush the cannula every 4 to 6 hours to prevent clotting and maintain the integrity of the fluid. However, the frequency of flushing may vary depending on the individual patient's needs and the specific procedure being performed. It is important to consult with a qualified healthcare professional to determine the appropriate frequency of flushing for a particular cannula.
+
+=== i0717 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The provided texts discuss various aspects of arterial blood gases, serum electrolytes, and organ procurement in deceased donors. The texts mention that flushing of peripheral intravenous catheters (PIVCs) is important to maintain cannula patency and reduce the risk of infection. The texts also mention that different flushing frequencies and volumes may impact PIVC failure in pediatric inpatients. However, the texts do not specifically discuss the optimal frequency and volume for flushing PIVCs in pediatric inpatients.
+
+=== i0718 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The study found that intermittent cannula flushing is associated with improved cannula patency for peripherally inserted venous catheters in newborns. The study compared two groups: continuous peripheral infusion with 0.9% saline at an infusion rate of 2 mL/h and an intravenous cannula flushed with 1 mL of 0.9% saline at least once every 24 h. The study found that the patient's underlying disease and the cannula insertion site were not related with the duration of the cannula patency. The study used two different flushing techniques: syringe pump flush system and bag flush system. The study concluded that opening a flush system to ambient pressure affects the continuity of fluid delivery, particularly when using syringe pump flush systems. The study included all newborns admitted to the 16-bed intermediate care unit who required intravenous treatment. The study was conducted as a prospective observational study during a 12-month period. The study found that arterial blood gases, serum electrolytes, blood urea nitrogen, serum creatinine, liver enzyme, hemoglobin, and coagulation tests need to be monitored regularly in brain-dead donors. The goals for brain-dead donor care are to maintain a core temperature between 36.0°C and 37.5°C, a mean arterial pressure >70 mmHg or a systolic pressure >100 mmHg, and a hemoglobin level between 7 and 10 g/dL; hormonal therapy and aggressive treatment of arrhythmias and metabolic derangements are also called for. The study found that the latest developments center on multisystem protocols to increase the number of organs transplanted per donor (OTPD).
+
+The study compared the duration for which cannula patency can be maintained in newborns under continuous infusion, or an intermittent flushing regimen, with normal saline. The flushing procedures comprised two different orders: first flushing the stopcock towards the cannula and then towards the stopcock sampling outlet or the reverse order. At a hydrostatic pressure of 74 mm Hg, the observed zero flow time at the cannula tip
+
+=== i0719 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The study found that intermittent flushing of peripherally inserted venous catheters in newborns is associated with improved cannula patency. Specifically, the intermittent flushing group had significantly longer cannula patency (mean 62.1 vs. 92.8 h, P=0.01) compared to the continuous flushing group. Therefore, the recommended frequency of cannula flushing in newborns is intermittent, every 12 hours.
+
+=== i0720 ===
+QUESTION: How often should a cannula be flushed?
+OPTIONS:
+  A. Every 4 hours.
+  B. Every 8 hours.
+  C. Every 12 hours.
+  D. Every 16 hours.
+ANSWER: The study found that intermittent flushing of the cannula resulted in improved cannula patency for peripherally inserted venous catheters in newborns. The study compared two groups: continuous peripheral infusion with 0.9% saline at an infusion rate of 2 mL/h and an intravenous cannula flushed with 1 mL of 0.9% saline at least once every 24 h. The intermittent flushing group had significantly longer cannula patency (mean 62.1 vs. 92.8 h, P=0.01). The study concluded that intermittent cannula flushing is associated with improved cannula patency for peripherally inserted venous catheters in newborns.
+
+The frequency of cannula flushing may depend on the specific context and the type of cannula being used. In the study, the intermittent flushing regimen involved flushing the cannula at least once every 24 hours. However, the optimal frequency of cannula flushing may vary depending on factors such as the type of cannula being used, the volume of fluid being infused, and the patient's underlying disease.
+
+It is important to note that the study only compared two groups and had a small sample size, so firm conclusions cannot be made based on this study alone. Further research is needed to determine the optimal frequency of cannula flushing for different contexts and patient populations.
+
+Therefore, the answer to the question "How often should a cannula be flushed?" cannot be definitively answered based on the information provided in the context.
+
+=== i0721 ===
+QUESTION: The activity of creatine kinase is:
+OPTIONS:
+  A. increased when intracellular ADP rises.
+  B. increased when muscle pH falls below 6.9.
+  C. always lower in Type II fibres than Type I fibres.
+  D. increased after a period of endurance training.
+ANSWER: The activity of creatine kinase is increased when intracellular ADP rises.
+
+=== i0722 ===
+QUESTION: The smallest increments on a mercury and aneroid sphygmomanometer measure are:
+OPTIONS:
+  A. 10 mmHg.
+  B. 4 mmHg.
+  C. 2 mmHg.
+  D. 1 mmHg.
+ANSWER: The study evaluated the accuracy of an aneroid sphygmomanometer in a clinical trial setting. The study found that the aneroid sphygmomanometer provided readings that were within 3 mm Hg of the mercury sphygmomanometer readings for both systolic and diastolic blood pressure. The study also found that the aneroid sphygmomanometer provided a regression line that was slightly but statistically significantly different from the line of equality. The study concluded that the aneroid sphygmomanometer can be used to replace the mercury sphygmomanometer in clinical trials.
+
+=== i0723 ===
+QUESTION: A person weighs 62 kg. Their drug dose is 15 mg/kg. How many grams is their dose? Choose one answer from the following:
+OPTIONS:
+  A. 930
+  B. 93
+  C. 9.3
+  D. 0.93
+ANSWER: The original claim is that if the drug is given once a day, the dose would be 700 mg. However, this claim is not supported by the recommended dosing schedule for the drug, which is intermittent dosing every 8 hours with an ideal dose of 233 mg. The dosage may vary depending on individual factors such as weight, age, and medical history. Therefore, it is recommended to consult with a healthcare professional before taking the drug to determine the appropriate dosage for your individual needs.
+
+=== i0724 ===
+QUESTION: A person weighs 62 kg. Their drug dose is 15 mg/kg. How many grams is their dose? Choose one answer from the following:
+OPTIONS:
+  A. 930
+  B. 93
+  C. 9.3
+  D. 0.93
+ANSWER: The original claims state that the study found that 87.1% of the students answered the question on dosage calculation based on child's age correctly, while 9.5% answered it incorrectly and 3.4% left it blank. The context provided by the claims showed that the most common method in paediatrics for dosage calculation based on child's age was answered correctly by 87.1% of the students. The study found that a student's mistake in calculating a dosage can lead to other errors in medication. The claim states that 69.6% of the students were successful in finding the safe dose range. The study evaluated the knowledge of nursing students about paediatric dosage calculations and found that 87.1% of the students answered the question on dosage calculation based on child's age correctly. The claim states that 79.1% of the students were successful in finding the right ratio/proportion.
+
+=== i0725 ===
+QUESTION: A person weighs 62 kg. Their drug dose is 15 mg/kg. How many grams is their dose? Choose one answer from the following:
+OPTIONS:
+  A. 930
+  B. 93
+  C. 9.3
+  D. 0.93
+ANSWER: The original claims stated that students demonstrated a deficiency in their knowledge of mathematics, particularly in relation to four specific operations and the calculation of safe dose ranges. The students struggled with calculating ml/dzy (decimal) correctly, with only 65.5% of their answers being correct. The study found that students struggled with calculating ml/dzy (decimal) in dosage calculations, with only 65.5% of the answers being correct. The original claims stated that 87.1% of the students answered the question on dosage calculation based on child's age correctly, while 9.5% answered it incorrectly and 3.4% left it blank. The context provided by the claims showed that the most common method in paediatrics for dosage calculation based on child's age was answered correctly by 87.1% of the students. The claim states that 69.6% of the students were successful in finding the safe dose range. The study evaluated the knowledge of nursing students about paediatric dosage calculations and found that 87.1% of the students answered the most common method in paediatrics for dosage calculation based on child's age correctly. The claim states that 79.1% of the students were successful in finding the right ratio/proportion.
+
+=== i0726 ===
+QUESTION: Which of the following is true about possible rectal findings?
+OPTIONS:
+  A. The finding of a palpable median groove in the prostate is an adverse finding
+  B. Impacted faeces can sometimes be mistaken for a rectal tumour
+  C. A thrombosed haemorrhoid is painless
+  D. Peri-anal warts can only be demonstrated on proctoscopy
+ANSWER: The contexts discuss various conditions that can cause symptoms such as rectal bleeding, changes in bowel habits, and a protruding mass. These conditions include hemorrhoids, malignant melanoma, hyperplastic polyp, ulcerative proctitis, focal active proctitis, and granulomas. The review found that rectal pathology is a common finding in patients with these conditions and can be associated with an increased risk of colorectal cancer. Transrectal ultrasound-guided prostatic core biopsies can sometimes reveal clinically significant rectal pathology in 14.6% of cases. Incidental rectal mucosa obtained via transrectal ultrasound-guided prostatic core biopsies can harbor clinically significant rectal pathology in 14.6% of cases. A rectal examination is a crucial component of a comprehensive proctological examination and can provide valuable information about the patient's overall health and any potential issues with the rectal area. Hemorrhoids are a common medical condition that can occur in both men and women and can be classified as external or internal. Treatment options for hemorrhoids include medication, surgery, and lifestyle changes such as increasing fiber intake and exercising regularly. Hemorrhoidal disease is a common health condition that affects people of all ages and can be diagnosed on physical examination. Anorectal condylomatosis is a common skin condition that can be caused by human papillomavirus (HPV) and can be painful and unsightly. Sitz baths, fiber, and stool softeners are commonly prescribed to alleviate constipation and promote regular bowel movements. Firm packed stool in the rectum is highly predictive of fecal impaction and can lead to complications such as bowel obstruction and perforation. An abdominal x-ray can be helpful in showing the degree of colonic distention and fecal impaction, but it is not required. The presence of firm packed stool in the rectum is a strong indicator of fecal impaction, which can be addressed promptly to prevent complications.
+
+=== i0727 ===
+QUESTION: Which of the following is true about possible rectal findings?
+OPTIONS:
+  A. The finding of a palpable median groove in the prostate is an adverse finding
+  B. Impacted faeces can sometimes be mistaken for a rectal tumour
+  C. A thrombosed haemorrhoid is painless
+  D. Peri-anal warts can only be demonstrated on proctoscopy
+ANSWER: The textbooks you provided discuss various aspects of colorectal diseases, including abdominal pain, pelvic pain, anorectal pain, lower gastrointestinal bleeding, and hemorrhoidal disease.
+
+Abdominal pain related to the colon and rectum can result from obstruction, inflammation, perforation, or ischemia. Plain X-rays and judicious use of contrast studies and/or a CT scan can often confirm the diagnosis. Gentle retrograde contrast studies (Gastrografin enema) may be useful in delineating the degree of colonic obstruction. Sigmoidoscopy and/or colonoscopy performed by an experienced endoscopist can assist in the diagnosis of ischemic colitis, infectious colitis, and inflammatory bowel disease. However, if perforation or near complete obstruction is suspected, colonoscopy and/or sigmoidoscopy are generally contraindicated.
+
+Pelvic pain can originate from the distal colon and rectum or from adjacent urogenital structures. Tenesmus may result from proctitis or from a rectal or retrorectal mass, or fecal impaction in a constipated patient. Cyclical pain associated with menses, especially when accompanied by rectal bleeding, suggests a diagnosis of endometriosis. Pelvic inflammatory dis-ease also can produce significant abdominal and pelvic pain. The extension of a peridiverticular abscess or periappendiceal abscess into the pelvis may also cause pain. CT scan and/or MRI may be useful in differentiating these diseases. Proctalgia fugax results from levator spasm and may present without any other anorectal findings. Physical exam is critical in evaluating patients with anorectal pain. If a patient is too tender to examine in the office, an examination under anesthesia is necessary. MRI or other imaging studies may be helpful in select cases where the etiology of pain is elusive.
+
+Lower Gastrointestinal Bleeding: The first goal in evaluating and treating a patient with gastrointestinal hemorrhage is adequate resuscitation. The second goal is to identify the source of hemorrhage. Because the most common source of gastro
+
+=== i0728 ===
+QUESTION: A palpable left parasternal impulse suggests which abnormality?
+OPTIONS:
+  A. Right ventricular hypertrophy
+  B. Aortic stenosis
+  C. Aortic regurgitation
+  D. Left ventricular hypertrophy
+ANSWER: The context provided is from a medical textbook discussing the approach to the patient with a heart murmur. The textbook discusses the different types of heart murmurs and their causes, as well as the various methods used to diagnose and treat them. The textbook also provides information on the anatomy and physiology of the heart, as well as the various tests and procedures used to evaluate heart function. The textbook is intended for medical professionals, such as physicians and nurses, who are interested in learning more about the diagnosis and treatment of heart murmurs and other cardiac conditions.
+
+=== i0729 ===
+QUESTION: A palpable left parasternal impulse suggests which abnormality?
+OPTIONS:
+  A. Right ventricular hypertrophy
+  B. Aortic stenosis
+  C. Aortic regurgitation
+  D. Left ventricular hypertrophy
+ANSWER: The palpable left parasternal impulse suggests left ventricular hypertrophy (D).
+
+=== i0730 ===
+QUESTION: Which of the following best describes the effects of morphine?
+OPTIONS:
+  A. Reduces pain intensity and increases alertness.
+  B. Reduces pain intensity but also causes sedation.
+  C. Reduces pain intensity but also causes diarrhoea.
+  D. Reduces pain intensity but also causes insomnia.
+ANSWER: The textbooks describe the pharmacology of opioids, including their effects on pain, respiration, and other physiological functions. They also discuss the different types of opioids, such as morphine, heroin, and methadone, and their clinical uses. The textbooks also discuss the potential risks and side effects of opioids, such as addiction, sedation, and respiratory depression. Additionally, the textbooks provide information on the dosages and administration of opioids, as well as their interactions with other medications.
+
+=== i0731 ===
+QUESTION: Which of the following is true of headache?
+OPTIONS:
+  A. When associated with neck stiffness is always due to meningitis
+  B. Severe pain usually indicates a life threatening cause
+  C. Temporal arteritis is strongly associated with rheumatoid arthritis
+  D. Tension headaches is a common cause of headache
+ANSWER: The textbooks you provided discuss various aspects of headache, including its causes, symptoms, and treatment. Here are some key points from each textbook:
+
+1. "Neurology" by Adams:
+* Headache can be caused by a variety of factors, including biologic events, precipitating or aggravating factors, and relieving factors.
+* Certain medications, such as vasodilators, can cause headaches.
+* The understanding of headache has been augmented by observations made during operations on the brain by Ray and Wolff.
+* Pain that arises from distention of the middle meningeal artery is projected to the back of the eye and temporal area.
+* Pain from the intracranial segment of the internal carotid artery and proximal parts of the middle and anterior cerebral arteries is felt in the eye and orbitotemporal regions.
+2. "Internal Medicine" by Harrison:
+* Medicines with antidepressant actions are effective in the prophylactic treatment of both tension-type headache and migraine.
+* Underlying recurrent headache disorders may be activated by pain that follows otologic or endodontic surgical procedures.
+* Serious underlying conditions that are associated with headache include brain tumor, subarachnoid hemorrhage, and meningitis.
+* Headache arising de novo in a patient with known malignancy suggests either cerebral metastases or carcinomatous meningitis.
+3. "Neurology" by Adams:
+* Tension headaches are more common than migraine.
+* Most patients with tension headaches treat themselves and do not seek medical advice.
+* Tension headaches are more likely to arise in middle age and to coincide with anxiety, fatigue, and depression.
+* In a substantial group of patients with chronic daily headache, the pain, when severe, develops a pulsating quality, to which the term tension-migraine or tension-vascular headache has been applied.
+4. "PubMed" on Tension-type headaches:
+* Tension-type headache is the term designated by the International Headache Society to describe what was previously called tension headache.
+* Most clinic-based studies of tension-type headache suffer from selection bias.
+* Chronic tension-type head
+
+=== i0732 ===
+QUESTION: Removal of adhesive strips:
+OPTIONS:
+  A. can be carried out by the patient.
+  B. should be undertaken under aseptic conditions.
+  C. is a specialist skill.
+  D. should not be undertaken until at least seven days after application.
+ANSWER: 1. (textbooks: InternalMed Harrison) Long-acting pyridostigmine may occasionally be useful to get the patient through the night but should not be used for daytime medication because of variable absorption. The maximum useful dose of pyridostigmine rarely exceeds 120 mg every 4 6 h during daytime. Overdosage with anticholinesterase medication may cause increased weakness and other side effects. In some patients, muscarinic side effects of the anticholinesterase medication (diarrhea, abdominal cramps, salivation, nausea) may limit the dose tolerated. Atropine/diphenoxylate or loperamide is useful for the treatment of GI symptoms.
+2. (textbooks: Pediatrics Nelson) Available @ StudentConsult.com
+The treatment of catheter-related infection depends on the site of the infection and the pathogen involved. Catheters that are no longer necessary should be removed if infection is suspected. Catheter-associated bacteremia can be treated with simple catheter removal, removal plus antibiotics, or, in a stable patient, an attempt of antibiotic therapy alone (Fig. 1211). Infection with organisms of low virulence may be manifested by fever alone, and removal of the catheter frequently is followed by prompt defervescence and complete resolution of infection. Empirical initial therapy for suspected infection should include antibiotics active against gram-negative organisms such as a broad-spectrum cephalosporin, and against S. aureus and coagulase-negative staphylococci such as oxacillin, nafcillin, or vancomycin. Antibiotic regimens should be tailored to the specific organism identified. Eradication of infection can be accomplished without removal of the central line in 89% of uncomplicated bacteremic infections, 94% of exit site infections, and 25% of tunnel infections. If the patient is not critically ill and the pathogen is likely to be susceptible to antibiotic therapy, a trial of antibiotics is given through the infected catheter. The total duration of therapy depends on the pathogen and the duration of positive cultures and is usually 10 to
+
+=== i0733 ===
+QUESTION: Which of the following physiological characteristics is not important for success in endurance events such as the marathon race?
+OPTIONS:
+  A. The ability to regulate body temperature.
+  B. The ability to supply oxygen to the exercising muscles.
+  C. The availability of body stores of carbohydrate.
+  D. Muscle ATP and phosphocreatine content.
+ANSWER: The marathon is a test of human endurance that requires the body to use a significant amount of energy. During the race, runners use about 75% of their maximum oxygen uptake (VO2 max). The oxygen cost of running, or the running economy, is an important factor that affects performance. The fractional utilization of VO2 max at marathon race pace (%VO2 Ma X VO2 max-1) is also a key variable that influences performance. The choice of fuels for the exercising muscles is related to the %VO2 Ma X VO2 max-1 and is an important limiting factor to marathon performance. The large amount of endurance training done by marathon runners is probably responsible for similar metabolic adaptations, which contribute to a delayed onset of fatigue and raise the VO2 Ma X VO2max-1. There is probably an upper limit in training kilometrage above which there are no improvements in the fractional utilisation of VO2 max at the marathon race pace. The influence of training on VO2 max and, to some extent, on the running economy appears to be limited by genetic factors.
+
+=== i0734 ===
+QUESTION: When using an inhaler, when should a patient be asked to rinse their mouth?
+OPTIONS:
+  A. Before using their bronchodilator inhaler.
+  B. After using their bronchodilator inhaler.
+  C. Before using their steroid inhaler.
+  D. After using their steroid inhaler.
+ANSWER: The optimal approach to managing airflow limitation before and after surgery involves a therapeutic trial of high-dose oral corticosteroids. This treatment should be initiated 1 to 2 weeks preoperatively and maintained throughout the perioperative period. After surgery, the dosage should be tapered gradually. Long-acting pharmacotherapy should be considered, with oral steroids used if needed. To optimize symptomatic control, a face mask should be used to deliver ICS (budesonide and fluticasone HFA) to children under 4 years of age. First-line management of asthma exacerbations involves the use of supplemental oxygen and repetitive or continuous administration of short-acting bronchodilators. Patients with COPD and a history of heavy smoking are at a higher risk of postoperative pulmonary complications during gynecologic surgery. Longer periods of abstinence can be counseled in these patients to reduce the risk of complications. When using an inhaler, a patient should be asked to rinse their mouth after using their bronchodilator inhaler.
+
+=== i0735 ===
+QUESTION: When using an inhaler, when should a patient be asked to rinse their mouth?
+OPTIONS:
+  A. Before using their bronchodilator inhaler.
+  B. After using their bronchodilator inhaler.
+  C. Before using their steroid inhaler.
+  D. After using their steroid inhaler.
+ANSWER: The present study aimed to investigate the influence of mouth washing procedures on the removal of drug residues following inhalation of corticosteroids. The authors used a compartment model to analyze drug removal efficiency in each area with different mouth washing procedures. Three methods of mouth washing were studied: gargling and rinsing in combination, rinsing alone, and gargling alone. The amounts of drugs recovered from areas considered to be easy to remove (X(1)) and difficult to remove (X(2)) were determined using a nonlinear least-squares program, while the removal efficiency of each of the 3 methods was also calculated. The results showed that the employed methods of mouth washing had a significant influence on the removal of drug residues following inhalation of corticosteroids, with gargling and rinsing in combination considered to be the most effective. The authors concluded that mouth washing after inhalation of corticosteroids is effective for prevention of local adverse effects such as hoarseness and oropharyngeal candidiasis, and that gargling and rinsing in combination is the most effective method.
+
+=== i0736 ===
+QUESTION: When using an inhaler, when should a patient be asked to rinse their mouth?
+OPTIONS:
+  A. Before using their bronchodilator inhaler.
+  B. After using their bronchodilator inhaler.
+  C. Before using their steroid inhaler.
+  D. After using their steroid inhaler.
+ANSWER: The study found that for children under 4 years of age, budesonide suspension is the only inhaler corticosteroid (ICS) with FDA-approved labeling. To prevent local corticosteroid side effects, it is recommended that children under 4 years of age wash their face after each treatment. The study also found that washing the face after each treatment can help prevent local corticosteroid side effects by removing any residue or buildup that may contribute to these side effects. Additionally, washing the face can help maintain healthy skin and prevent the development of acne or other skin conditions. It is important to note that washing the face should be done gently and with a mild cleanser to avoid further irritation or damage to the skin.
+The study also found that jet nebulizers are more effective than ultrasonic nebulizers for delivering suspensions. This is because ultrasonic nebulizers are not able to break down the particles in the suspension into a fine mist, which is necessary for effective delivery. The study also found that jet nebulizers are more consistent in delivering the desired dose of medication, which is important for patient safety.
+It is important to note that early administration of oral or intravenous corticosteroids is important in treating the underlying inflammation. This is because corticosteroids have anti-inflammatory properties that can help reduce swelling and pain in the affected area. The study also found that administering corticosteroids early in the treatment process can improve outcomes and reduce the risk of complications. This is likely because corticosteroids can help prevent further damage to the affected tissue and reduce the risk of infection.
+It is also important to monitor the patient's response to this treatment and adjust as needed to ensure the best possible outcomes. Additionally, it is important to use a spacer or valved holding chamber with non-breath-actuated MDIs and mouthwashing and spitting after inhalation to decrease local side effects. This is because corticosteroids can cause skin irritation, thinning, and discoloration, and washing the face after each treatment can help remove any residue or buildup that may contribute to these side effects. It is also important to use a spacer or valved holding chamber with non-breath-actuated MDIs to ensure that the medication is delivered effectively and consistently.
+
+The study found that for children under 4 years of
+
+=== i0737 ===
+QUESTION: What is the minimum time a stretch should be held for?
+OPTIONS:
+  A. 0-10 seconds.
+  B. 10-30 seconds.
+  C. 30-50 seconds.
+  D. 60 seconds.
+ANSWER: The literature suggests that the duration of a static stretch should be at least 15-30 seconds, depending on the individual and the specific muscle being stretched. However, it is important to note that the optimal duration of a stretch may vary depending on the individual's fitness level, injury history, and other factors. It is also important to consider the type of stretch being performed, as some stretches may require a longer duration to be effective. It is recommended to consult with a healthcare professional or a fitness professional to determine the appropriate duration of stretching for your individual needs.
+
+=== i0738 ===
+QUESTION: What is the minimum time a stretch should be held for?
+OPTIONS:
+  A. 0-10 seconds.
+  B. 10-30 seconds.
+  C. 30-50 seconds.
+  D. 60 seconds.
+ANSWER: The minimum time a stretch should be held for depends on the specific stretch and the individual's fitness level. However, as a general rule of thumb, it is recommended to hold a stretch for at least 10-30 seconds to allow the muscle to fully relax and release any tension that may have built up. If the stretch is being held for a longer period of time, it is important to gradually increase the duration to avoid injury. It is also important to note that stretching should be done in a controlled and safe manner, and that individuals should consult with a healthcare professional before starting any new stretching routine.
+
+=== i0739 ===
+QUESTION: What is the minimum time a stretch should be held for?
+OPTIONS:
+  A. 0-10 seconds.
+  B. 10-30 seconds.
+  C. 30-50 seconds.
+  D. 60 seconds.
+ANSWER: The minimum time a stretch should be held for depends on the specific stretch and the individual's fitness level. However, as a general rule of thumb, it is recommended to hold a stretch for at least 10-30 seconds. This allows the muscle to relax and the stretch to be effective in reducing muscle tension and improving flexibility. It is also important to note that stretching should not cause pain, and if pain is experienced, the stretch should be stopped immediately.
+
+=== i0740 ===
+QUESTION: What is the minimum time a stretch should be held for?
+OPTIONS:
+  A. 0-10 seconds.
+  B. 10-30 seconds.
+  C. 30-50 seconds.
+  D. 60 seconds.
+ANSWER: The minimum time a stretch should be held for is 10-30 seconds.
+
+=== i0741 ===
+QUESTION: What is the minimum time a stretch should be held for?
+OPTIONS:
+  A. 0-10 seconds.
+  B. 10-30 seconds.
+  C. 30-50 seconds.
+  D. 60 seconds.
+ANSWER: The minimum time a stretch should be held for is not specified in the provided context. However, the study found that stretching durations typical of those employed pre-exercise (20 seconds) were sufficient to impair muscle performance. Therefore, it is recommended to hold stretches for at least 20 seconds.
+
+=== i0742 ===
+QUESTION: Which of the following would not be done before catheterizing?
+OPTIONS:
+  A. Gain patient consent.
+  B. Patient to be washed.
+  C. Expiry dates to be checked.
+  D. Ring patient's next of kin.
+ANSWER: The claim that physicians should seek a minor's assent even if their consent is not required is supported by the following contextual information:
+
+=== i0743 ===
+QUESTION: Which of the following would not be done before catheterizing?
+OPTIONS:
+  A. Gain patient consent.
+  B. Patient to be washed.
+  C. Expiry dates to be checked.
+  D. Ring patient's next of kin.
+ANSWER: The contexts provided discuss various aspects of informed consent in healthcare, including the importance of obtaining informed consent prior to medical procedures, the impact of provided information on patient knowledge, the role of nurses in obtaining informed consent, and the ethical considerations surrounding informed consent in clinical research studies. The contexts also touch on issues related to patient privacy and record-keeping in healthcare.
+
+Informed consent is a crucial aspect of healthcare, and it is important for healthcare providers to obtain informed consent from patients before performing any medical procedures. The contexts discuss the importance of obtaining informed consent, and they provide examples of situations where informed consent may be necessary. For example, informed consent is necessary before performing a central venous catheterization in hemodialysis (HD), and it is also necessary before performing invasive coronary angiography (CA).
+
+The contexts also discuss the impact of provided information on patient knowledge. In the context discussing the validation of patients' knowledge after informed consent prior to coronary angiography, it was found that the knowledge and remembrance of patients after having detailed information about medical interventions is limited. The knowledge and remembrance of patients after having detailed information about medical interventions is limited. Optimization of the informative interview did not really improve this knowledge. In contrast to non-informed patients, the provided information did, however, increase the knowledge.
+
+The context discussing the role of nurses in obtaining informed consent provides examples of situations where nurses may not obtain informed consent from patients. For example, it was found that consent was often not obtained by those who participated in the study and that refusals of care were often ignored. In addition, participants were often uncertain how to proceed with care when the patient was unable to consent.
+
+The context discussing the ethical considerations surrounding informed consent in clinical research studies provides examples of seven requirements for the ethical conduct of clinical research studies. These requirements include value, scientific validity, fair subject selection, favorable risk-benefit ratio, independent review, informed consent, and respect for enrolled subjects.
+
+The context discussing patient privacy and record-keeping in healthcare provides examples of the potential consequences of disclosing medical information to third parties. For example, disclosing medical information to insurance companies or other health care providers may affect the patient's ability to obtain medical care, insurance, or even credit. It is important for healthcare providers to be aware of these potential consequences and to discuss them with patients so that patients can
+
+=== i0744 ===
+QUESTION: Which of the following would not be done before catheterizing?
+OPTIONS:
+  A. Gain patient consent.
+  B. Patient to be washed.
+  C. Expiry dates to be checked.
+  D. Ring patient's next of kin.
+ANSWER: The correct answer is B. Patient to be washed. The correct answer is A. Gain patient consent. The correct answer is C. Expiry dates to be checked. The correct answer is D. Ring patient's next of kin.
+
+=== i0745 ===
+QUESTION: Creatine is synthesized from:
+OPTIONS:
+  A. amino acids in the muscles.
+  B. amino acids in the liver.
+  C. amino acids in the kidneys.
+  D. creatinine in the kidneys.
+ANSWER: Creatine is synthesized from amino acids in the liver.
+
+=== i0746 ===
+QUESTION: Patients with the apolipoprotein E gene are at risk of which disease?
+OPTIONS:
+  A. Cystic fibrosis.
+  B. Huntington's dementia.
+  C. Alzheimer's disease.
+  D. Depression.
+ANSWER: The Apolipoprotein E (ApoE) gene is a major genetic risk factor for Alzheimer's disease (AD). It is involved in lipid transport and cellular metabolism, and is believed to be involved in a final common pathway of neuronal repair and remodeling. ApoE4, one of the three common alleles of ApoE, is overrepresented in AD subjects compared with age- and sex-matched controls. The genetic and epidemiologic evidence suggests that ApoE is a major susceptibility gene for AD, and it likely accounts for a major portion of the genetic heterogeneity in the disease. The role of ApoE in the development of AD is unknown, but biochemical and cell biology studies are providing important insights into how ApoE may be involved in neurodegenerative disorders.
+
+=== i0747 ===
+QUESTION: The sex of a child is dictated by the inheritance of:
+OPTIONS:
+  A. the number of X chromosomes from the mother.
+  B. a recessive allele on the X chromosome.
+  C. a single Y chromosome from the mother.
+  D. a single Y chromosome from the father.
+ANSWER: Contexts:
+
+1. PubMed: Human sex determination
+2. PubMed: Is the Y chromosome all that is required for sex determination?
+3. Internal Medicine Harrison: X-linked and Y-linked disorders
+4. PubMed: Human Y chromosome, sex determination, and spermatogenesis- a feminist view.
+5. Pediatrics Nelson: X-linked and Y-linked disorders
+
+Summary:
+
+* Human sex determination is a fascinating topic, particularly at the level of molecular genetics.
+* The Y chromosome is male determining and encodes a gene referred to as TDF (testis-determining factor), which induces the indifferent embryonic gonad to develop as a testis.
+* Subsequent male sexual differentiation is largely a consequence of hormonal secretion from the testis.
+* In the absence of the Y chromosome, the testis-determining pathway fails to be initiated, and the embryonic gonad develops as an ovary, resulting in female development.
+* Research has provided data to convince that the theory of male sex determination being correlated to the presence of the Y chromosome is only part of the truth.
+* In addition to the Y chromosome, a multitude of other genes influence sex determination and are able to cause male to female sex-reversal and vice versa.
+* These genes are located in more than one autosomal chromosome or even in the X chromosome.
+* Sex determination, according to the genetic sex, is a complicated matter that not only requires the presence of Y chromosome.
+* The characteristic features of X-linked inheritance are (1) the absence of father-to-son transmission, and (2) the fact that all daughters of an affected male are obligate carriers of the mutant allele.
+* The risk of developing disease due to a mutant X-chromosomal gene differs in the two sexes.
+* The expression of X-chromosomal genes is influenced by X chromosome inactivation.
+* The human Y chromosome has a relatively small number of genes, one such gene, the sex-region determining Y factor (SRY), which encodes the testis-determining factor (TDF), is crucial for normal male development.
+
+=== i0748 ===
+QUESTION: The sex of a child is dictated by the inheritance of:
+OPTIONS:
+  A. the number of X chromosomes from the mother.
+  B. a recessive allele on the X chromosome.
+  C. a single Y chromosome from the mother.
+  D. a single Y chromosome from the father.
+ANSWER: The original claim is that the Y chromosome is not the only determinant of sex in mammals, and that other genetic and environmental factors can also influence sex determination. This claim is supported by a range of related claims that provide additional context and help to clarify its meaning.
+
+=== i0749 ===
+QUESTION: The sex of a child is dictated by the inheritance of:
+OPTIONS:
+  A. the number of X chromosomes from the mother.
+  B. a recessive allele on the X chromosome.
+  C. a single Y chromosome from the mother.
+  D. a single Y chromosome from the father.
+ANSWER: The sex of a child is dictated by the inheritance of a single Y chromosome from the father.
+
+=== i0750 ===
+QUESTION: Hypernatraemic dehydration is:
+OPTIONS:
+  A. water intake is less than is needed to maintain balance.
+  B. water intake is more than is needed to maintain balance.
+  C. blood volume is lost due to trauma or burns.
+  D. blood volume is lost due to surgery.
+ANSWER: Hypernatremia is a condition in which the sodium concentration in the blood is higher than normal. It is most likely to occur in a child with diarrhea who has inadequate intake of water due to emesis, lack of access to water, or anorexia. Other causes of hypernatremia include renal diseases, such as obstructive uropathy, renal dysplasia, and juvenile nephronophthisis, which can cause losses of sodium and water. Ingestion of seawater can also cause hypernatremia.
+
+Symptoms of hypernatremia can include irritability, restlessness, weakness, lethargy, high-pitched cry, hyperpnea, and seizures. Brain hemorrhage is the most devastating consequence of hypernatremia, which can occur when the extracellular osmolality increases and water moves out of brain cells, resulting in a decrease in brain volume.
+
+Treatment of hypernatremia involves correcting the underlying cause, such as restoring intra-vascular volume with isotonic fluid in the case of dehydration. In acute, severe hypernatremia, the brain generates idiogenic osmoles to increase the intracellular osmolality and prevent the loss of brain water. However, this mechanism is not instantaneous and is most prominent when hypernatremia has developed gradually.
+
+It is important to note that hypernatremia can also be caused by excessive water intake, which can lead to dilutional hyponatremia. Therefore, it is important to monitor the serum sodium concentration and urine output to ensure that the patient is not experiencing either hypernatremia or hyponatremia.

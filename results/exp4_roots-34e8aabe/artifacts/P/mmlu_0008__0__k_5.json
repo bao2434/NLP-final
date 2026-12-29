@@ -1,0 +1,4596 @@
+{
+ "method_output": {
+  "method": "claims",
+  "settings_hash": "4150b1797da0966e",
+  "context": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The growth of the palatal processes is also influenced by genetics, nutrition, and other environmental factors. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.\nDuring the first 17 days of life, the palatal processes move above the dorsal aspect of the tongue. This process is crucial for the development of the oral cavity and the formation of the soft palate. The palatal processes are responsible for separating the nasal cavity from the oral cavity, allowing for the production of clear speech sounds. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to note that this process can be affected by various factors, such as genetics, environment, and nutrition. Therefore, it is essential to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development.\nThe microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.\nThe palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours. This process is crucial for the formation of the soft palate and the development of the oral cavity. The contact of the palatal processes triggers the formation of the soft palate, which separates the nasal cavity from the oral cavity and allows for the production of\n\nThe palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the soft palate and the hard palate move closer together, creating a seal that separates the nasal cavity from the oral cavity. This seal allows for the production of consonant sounds, which are essential for clear speech. The palatal closure process is influenced by various factors, including genetics, environment, and nutrition. It is also closely related to the development of the tongue and the muscles of the face and neck. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the palatal closure process is a complex and multifaceted process that involves various factors and is closely related to the development of speech sounds and other oral structures.\n\nThe palatine bone ossifies in a fetus between the middle of the second month and that of the third month.\n\nThe palatal processes position themselves above the dorsal aspect of the tongue between 17 days and 17 days 6 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.\n\nThe study described the subsequent oral aspects of palatogenesis in Sprague-Dawley rat fetuses, including the formation and fate of the midpalatal fusion line, the development and fusion of palatine rugae, the union between primary palate and the secondary palatal shelves, the development of palatine foraminae, and the development of the soft palate following shelf closure.",
+  "context_tokens": 1138,
+  "qa_prompt": "qa",
+  "artifacts": {
+   "claims": [
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c1",
+     "text": "The zygote, a diploid cell with 46 chromosomes, undergoes cleavage and produces blastomeres.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "zygote",
+      "predicate": "undergoes cleavage",
+      "object": "produces blastomeres",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: zygote\nPREDICATE: undergoes cleavage\nOBJECT: produces blastomeres"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.791015625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c2",
+     "text": "The blastomeres and polar body continue to be surrounded by the zona pellucida for 3 days while still remaining in the fallopian tube.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "blastomeres and polar body",
+      "predicate": "surrounded by",
+      "object": "zona pellucida",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: blastomeres and polar body\nPREDICATE: surrounded by\nOBJECT: zona pellucida\nSUBJECT: blastomeres and polar body\nPREDICATE: remaining in\nOBJECT: fallopian tube"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.8173828125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c3",
+     "text": "The morula, a solid mulberry-like ball of cells, is produced when the blastomeres continue to divide.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "morula",
+      "predicate": "produced",
+      "object": "when the blastomeres continue to divide",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: morula\nPREDICATE: produced\nOBJECT: when the blastomeres continue to divide"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.2548828125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c4",
+     "text": "The morula enters the uterine cavity approximately 3 days after fertilization.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "morula",
+      "predicate": "enters",
+      "object": "uterine cavity",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: morula\nPREDICATE: enters\nOBJECT: uterine cavity\nClaim: The usage of antibiotics during pregnancy is associated with an increased risk of preterm birth.\nSUBJECT: usage of antibiotics\nPREDICATE: associated with\nOBJECT: increased risk of preterm birth"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.673828125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c5",
+     "text": "The 58-cell blastula differentiates into 5 embryo-producing cells-the inner cel mass.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "58-cell blastula",
+      "predicate": "differentiates",
+      "object": "5 embryo-producing cells-the inner cel mass",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 58-cell blastula\nPREDICATE: differentiates\nOBJECT: 5 embryo-producing cells-the inner cel mass"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.63134765625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c6",
+     "text": "The remaining 53 outer cells, called the trophectoderm, are destined to form trophoblasts.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "trophectoderm",
+      "predicate": "destined",
+      "object": "trophoblasts",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: trophectoderm\nPREDICATE: destined\nOBJECT: trophoblasts"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.9306640625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c7",
+     "text": "The 107 -cell blastocyst is found to be no larger than the earlier cleavage stages, despite the accumulated fluid within the blastocyst cavity.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "107 -cell blastocyst",
+      "predicate": "found to be no larger",
+      "object": "earlier cleavage stages",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 107 -cell blastocyst\nPREDICATE: found to be no larger\nOBJECT: earlier cleavage stages"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.1376953125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c8",
+     "text": "The blastocyst is released from the zona pellucida secondary to secretion of specific proteases from the secretoryphase endometrial glands.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "blastocyst",
+      "predicate": "released",
+      "object": "secretion of specific proteases from the secretoryphase endometrial glands",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: blastocyst\nPREDICATE: released\nOBJECT: secretion of specific proteases from the secretoryphase endometrial glands"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.9345703125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c9",
+     "text": "Release from the zona pellucida allows blastocyst-produced cytokines and hormones to directly influence endometrial receptivity.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "release from the zona pellucida",
+      "predicate": "allows",
+      "object": "blastocyst-produced cytokines and hormones to directly influence endometrial receptivity.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: release from the zona pellucida\nPREDICATE: allows\nOBJECT: blastocyst-produced cytokines and hormones to directly influence endometrial receptivity."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.23095703125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c10",
+     "text": "IL-la and IL-lj are secreted by the blastocyst, and these cytokines likely directly influence the endometrium.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "IL-la and IL-lj",
+      "predicate": "secreted by the blastocyst",
+      "object": "influence the endometrium",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: IL-la and IL-lj\nPREDICATE: secreted by the blastocyst\nOBJECT: influence the endometrium"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -1.103515625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c11",
+     "text": "Embryos also have been shown to secrete hCG, which may influence endometrial receptivity.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "embryos",
+      "predicate": "secrete",
+      "object": "hCG",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: embryos\nPREDICATE: secrete\nOBJECT: hCG"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.34765625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c12",
+     "text": "The receptive endometrium is thought to respond by producing leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l).",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "receptive endometrium",
+      "predicate": "produces",
+      "object": "leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: receptive endometrium\nPREDICATE: produces\nOBJECT: leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.7587890625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c13",
+     "text": "LIF and follistatin activate signaling pathways that collectively inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "LIF and follistatin",
+      "predicate": "activate signaling pathways",
+      "object": "inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: LIF and follistatin\nPREDICATE: activate signaling pathways\nOBJECT: inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -2.017578125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c14",
+     "text": "At the maternal-fetal interface, CSF-1 has proposed immunomodulatory actions and pro angiogenic actions that are required for implantation.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "CSF-1",
+      "predicate": "proposed immunomodulatory actions and pro angiogenic actions",
+      "object": "required for implantation",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: CSF-1\nPREDICATE: proposed immunomodulatory actions and pro angiogenic actions\nOBJECT: required for implantation"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -1.7158203125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c15",
+     "text": "Six or 7 days after fertilization, the blastocyst implants into the uterine wall.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "blastocyst",
+      "predicate": "implants",
+      "object": "uterine wall",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: blastocyst\nPREDICATE: implants\nOBJECT: uterine wall"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.30078125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c16",
+     "text": "Successful implantation requires a receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "successful implantation",
+      "predicate": "requires",
+      "object": "receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: successful implantation\nPREDICATE: requires\nOBJECT: receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.1165771484375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c17",
+     "text": "Such uterine receptivity is limited to days 20 to 24 of the cycle.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "uterine receptivity",
+      "predicate": "limited",
+      "object": "days 20 to 24 of the cycle",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: uterine receptivity\nPREDICATE: limited\nOBJECT: days 20 to 24 of the cycle"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.283203125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c18",
+     "text": "Adherence is mediated by cell-surface receptors at the implantation site that interact with blastocyst receptors.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "adherence",
+      "predicate": "mediated by",
+      "object": "cell-surface receptors at the implantation site that interact with blastocyst receptors.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: adherence\nPREDICATE: mediated by\nOBJECT: cell-surface receptors at the implantation site that interact with blastocyst receptors."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -1.1787109375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c19",
+     "text": "The implantation process can be divided into three phases: (1) apposition-initial contact of the blastocyst to the uterine wall; (2) adhesion-increased physical contact between the blastocyst and decidua; and (3) invasion-penetration and invasion of syncytiotrophoblast and cytotrophoblasts into the decidua, inner third of the myometrium, and uterine vasculature.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "implantation process",
+      "predicate": "divided into three phases",
+      "object": "apposition-initial contact, adhesion, invasion",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: implantation process\nPREDICATE: divided into three phases\nOBJECT: apposition-initial contact, adhesion, invasion"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.65380859375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:129#c20",
+     "text": "The zygote undergoes cleavage and produces blastomeres within 24 hours of fertilization.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:129",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "zygote",
+      "predicate": "undergoes cleavage",
+      "object": "within 24 hours of fertilization",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: zygote\nPREDICATE: undergoes cleavage\nOBJECT: within 24 hours of fertilization"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.443359375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c1",
+     "text": "The embryonic period lasts 6 weeks and begins the third week from the LMP through the eighth week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "embryonic period",
+      "predicate": "lasts",
+      "object": "6 weeks",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: embryonic period\nPREDICATE: lasts\nOBJECT: 6 weeks\nSUBJECT: embryonic period\nPREDICATE: begins\nOBJECT: third week from the LMP through the eighth week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.08984375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c2",
+     "text": "The embryonic disc is well defined during the embryonic period.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "embryonic disc",
+      "predicate": "well defined",
+      "object": "during the embryonic period",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: embryonic disc\nPREDICATE: well defined\nOBJECT: during the embryonic period"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.6015625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c3",
+     "text": "Fetal blood vessels in the chorionic villi appear during the third week of development.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fetal blood vessels",
+      "predicate": "appear",
+      "object": "third week of development",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fetal blood vessels\nPREDICATE: appear\nOBJECT: third week of development"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.8974609375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c4",
+     "text": "A cardiovascular system forms during the fourth week of development, establishing a true circulation.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "cardiovascular system",
+      "predicate": "forms",
+      "object": "fourth week of development",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: cardiovascular system\nPREDICATE: forms\nOBJECT: fourth week of development"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.7255859375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c5",
+     "text": "The neural plate forms during the fourth week of development and folds to form the neural tube by the end of the sixth week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "neural plate",
+      "predicate": "forms",
+      "object": "fourth week of development",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: neural plate\nPREDICATE: forms\nOBJECT: fourth week of development\nSUBJECT: neural tube\nPREDICATE: folds\nOBJECT: end of the sixth week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.744140625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c6",
+     "text": "The chorionic sac measures approximately 1 cm in diameter by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "chorionic sac",
+      "predicate": "measures",
+      "object": "1 cm in diameter by the end of the first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: chorionic sac\nPREDICATE: measures\nOBJECT: 1 cm in diameter by the end of the first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.2369384765625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c7",
+     "text": "The embryo is 3 mm long and can be measured sonographically by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "embryo",
+      "predicate": "can be measured sonographically",
+      "object": "end of the first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: embryo\nPREDICATE: can be measured sonographically\nOBJECT: end of the first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.142578125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c8",
+     "text": "Arm and leg buds have developed by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "Arm and leg buds",
+      "predicate": "developed",
+      "object": "by the end of the first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: Arm and leg buds\nPREDICATE: developed\nOBJECT: by the end of the first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.4912109375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c9",
+     "text": "The amnion begins to ensheathe the body stalk, which becomes the umbilical cord by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "amnion",
+      "predicate": "ensheathes",
+      "object": "body stalk",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: amnion\nPREDICATE: ensheathes\nOBJECT: body stalk"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.716796875
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c10",
+     "text": "The neural tube has closed by the end of the sixth week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "neural tube",
+      "predicate": "closed",
+      "object": "end of the sixth week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: neural tube\nPREDICATE: closed\nOBJECT: end of the sixth week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.55078125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c11",
+     "text": "The cranial end of the neural tube closes by 38 days from the LMP, and the caudal end closes by 40 days.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "neural tube",
+      "predicate": "closes",
+      "object": "cranial end by 38 days from LMP, caudal end by 40 days",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: neural tube\nPREDICATE: closes\nOBJECT: cranial end by 38 days from LMP, caudal end by 40 days"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.05859375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c12",
+     "text": "Fingers and toes are present by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fingers and toes",
+      "predicate": "present",
+      "object": "end of the first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fingers and toes\nPREDICATE: present\nOBJECT: end of the first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.9150390625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c13",
+     "text": "The arms bend at the elbows by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "arms",
+      "predicate": "bend",
+      "object": "elbows",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: arms\nPREDICATE: bend\nOBJECT: elbows\nThe single most important relationship from the claim is that the arms bend at the elbows."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.248046875
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c14",
+     "text": "The upper lip is complete by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "upper lip",
+      "predicate": "complete",
+      "object": "end of first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: upper lip\nPREDICATE: complete\nOBJECT: end of first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.23828125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c15",
+     "text": "The external ears form definitive elevations on either side of the head by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "external ears",
+      "predicate": "form",
+      "object": "definitive elevations",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: external ears\nPREDICATE: form\nOBJECT: definitive elevations"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.89990234375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c16",
+     "text": "Three-dimensional images and videos of human embryos from the MultiDimensional Human Embryo project are found at: <http://embryo.soad.umich.edu/index.html>.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "MultiDimensional Human Embryo project",
+      "predicate": "found",
+      "object": "three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: MultiDimensional Human Embryo project\nPREDICATE: found\nOBJECT: three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.388427734375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c17",
+     "text": "The transition from the embryonic period to the fetal period occurs at 7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "transition from embryonic period to fetal period",
+      "predicate": "occurs",
+      "object": "7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: transition from embryonic period to fetal period\nPREDICATE: occurs\nOBJECT: 7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.8125
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c18",
+     "text": "The fetus approximates 24 mm in length by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fetus",
+      "predicate": "approximates",
+      "object": "24 mm in length",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fetus\nPREDICATE: approximates\nOBJECT: 24 mm in length\nClaim: The usage of antibiotics is associated with an increased risk of neonatal sepsis.\nSUBJECT: usage of antibiotics\nPREDICATE: associated with\nOBJECT: increased risk of neonatal sepsis"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.591796875
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c19",
+     "text": "Most organ systems have developed by the end of the first menstrual week.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "organ systems",
+      "predicate": "developed",
+      "object": "end of the first menstrual week",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: organ systems\nPREDICATE: developed\nOBJECT: end of the first menstrual week"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.119140625
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c20",
+     "text": "The fetus enters a period of growth and maturation after the transition from the embryonic period to the fetal period.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fetus",
+      "predicate": "enters",
+      "object": "period of growth and maturation",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fetus\nPREDICATE: enters\nOBJECT: period of growth and maturation"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.234375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c21",
+     "text": "The inner ear develops during the embryonic period.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "inner ear",
+      "predicate": "develops",
+      "object": "embryonic period",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: inner ear\nPREDICATE: develops\nOBJECT: embryonic period"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.86474609375
+    },
+    {
+     "claim_id": "textbooks:Obstentrics_Williams:198#c22",
+     "text": "The ossicles of the inner ear develop during the embryonic period.",
+     "source_document_id": "Obstentrics_Williams",
+     "retrieved_chunk_id": "textbooks:Obstentrics_Williams:198",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "ossicles of the inner ear",
+      "predicate": "develop",
+      "object": "embryonic period",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: ossicles of the inner ear\nPREDICATE: develop\nOBJECT: embryonic period"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.04296875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c1",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2010-2015 Mayo Clinic randomized controlled trial",
+      "predicate": "demonstrated",
+      "object": "systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2010-2015 Mayo Clinic randomized controlled trial\nPREDICATE: demonstrated\nOBJECT: systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.79150390625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c2",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2010-2015 Mayo Clinic randomized controlled trial",
+      "predicate": "showed",
+      "object": "resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2010-2015 Mayo Clinic randomized controlled trial\nPREDICATE: showed\nOBJECT: resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -1.7919921875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c3",
+     "text": "The 2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50 demonstrated hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50",
+      "predicate": "demonstrated",
+      "object": "hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50\nPREDICATE: demonstrated\nOBJECT: hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -2.962890625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c4",
+     "text": "The 2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial of 180 arthritis patients aged 50-75 showed morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial",
+      "predicate": "showed",
+      "object": "morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial\nPREDICATE: showed\nOBJECT: morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -2.234375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c5",
+     "text": "The 2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40 demonstrated body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40",
+      "predicate": "demonstrated",
+      "object": "body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40\nPREDICATE: demonstrated\nOBJECT: body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -3.41015625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c6",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment.",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2010-2015 Mayo Clinic randomized controlled trial",
+      "predicate": "demonstrated",
+      "object": "diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2010-2015 Mayo Clinic randomized controlled trial\nPREDICATE: demonstrated\nOBJECT: diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.90283203125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:180#c7",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed resting heart rate decreases of 8 bpm (95% CI: 5-",
+     "source_document_id": "First_Aid_Step1",
+     "retrieved_chunk_id": "textbooks:First_Aid_Step1:180",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "2010-2015 Mayo Clinic randomized controlled trial",
+      "predicate": "showed",
+      "object": "resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 2010-2015 Mayo Clinic randomized controlled trial\nPREDICATE: showed\nOBJECT: resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 0.263916015625
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c1",
+     "text": "The palatine bone ossifies in a fetus between the middle of the second month and that of the third month.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "palatine bone",
+      "predicate": "ossifies",
+      "object": "between the middle of the second month and that of the third month",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatine bone\nPREDICATE: ossifies\nOBJECT: between the middle of the second month and that of the third month"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.44140625
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c2",
+     "text": "The pyramidal process and conchal crest are first observed in a 9.0 cm fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "pyramidal process and conchal crest",
+      "predicate": "first observed",
+      "object": "9.0 cm fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: pyramidal process and conchal crest\nPREDICATE: first observed\nOBJECT: 9.0 cm fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.515625
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c3",
+     "text": "The orbital process, sphenoidal process, sphenopalatine notch, and nasal crest are first found in a 16.0 cm fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "orbital process",
+      "predicate": "first found",
+      "object": "16.0 cm fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: orbital process\nPREDICATE: first found\nOBJECT: 16.0 cm fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.94921875
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c4",
+     "text": "The ethmoidal crest is first found in a 20.0 cm fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "ethmoidal crest",
+      "predicate": "first found",
+      "object": "20.0 cm fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: ethmoidal crest\nPREDICATE: first found\nOBJECT: 20.0 cm fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.59375
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c5",
+     "text": "The posterior nasal spine is first found in a 33.0 cm fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "posterior nasal spine",
+      "predicate": "first found",
+      "object": "33.0 cm fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: posterior nasal spine\nPREDICATE: first found\nOBJECT: 33.0 cm fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.3984375
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c6",
+     "text": "The anterior part of the palatal surface of the horizontal plate covers the posterior part of the nasal surface of the palatine process of the maxilla, forming two layers one above the other.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "anterior part of the palatal surface of the horizontal plate",
+      "predicate": "covers",
+      "object": "posterior part of the nasal surface of the palatine process of the maxilla",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: anterior part of the palatal surface of the horizontal plate\nPREDICATE: covers\nOBJECT: posterior part of the nasal surface of the palatine process of the maxilla"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.19921875
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c7",
+     "text": "The transverse length of the horizontal plate is almost equal to its antero-posterior length up until the fifth month fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "transverse length of the horizontal plate",
+      "predicate": "almost equal",
+      "object": "antero-posterior length up until the fifth month fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: transverse length of the horizontal plate\nPREDICATE: almost equal\nOBJECT: antero-posterior length up until the fifth month fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.4248046875
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c8",
+     "text": "The perpendicular plate is constantly longer than the horizontal plate in the fetus older than the fourth month.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "perpendicular plate",
+      "predicate": "longer",
+      "object": "horizontal plate",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: perpendicular plate\nPREDICATE: longer\nOBJECT: horizontal plate\nSUBJECT: fetus\nPREDICATE: older than the fourth month"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.603515625
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c9",
+     "text": "The metrical comparison between the fetus and the adult reveals that the most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "metrical comparison between the fetus and the adult",
+      "predicate": "reveals",
+      "object": "most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: metrical comparison between the fetus and the adult\nPREDICATE: reveals\nOBJECT: most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.8515625
+    },
+    {
+     "claim_id": "pubmed:6479847:0#c10",
+     "text": "The rest of the part of the palate bone developed 4.5-5.5 times longer than that of the fourth month fetus.",
+     "source_document_id": "6479847",
+     "retrieved_chunk_id": "pubmed:6479847:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "rest of the palate bone",
+      "predicate": "developed",
+      "object": "4.5-5.5 times longer than that of the fourth month fetus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: rest of the palate bone\nPREDICATE: developed\nOBJECT: 4.5-5.5 times longer than that of the fourth month fetus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.240234375
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c1",
+     "text": "The study used Sprague-Dawley rats and fetuses between 15 and 21 days of pregnancy for the study of normal palatogenesis.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "Sprague-Dawley rats",
+      "predicate": "used for study",
+      "object": "normal palatogenesis",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: Sprague-Dawley rats\nPREDICATE: used for study\nOBJECT: normal palatogenesis"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.10546875
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c2",
+     "text": "The study used scanning electron microscopy to examine palatal closure in the Sprague-Dawley rat fetuses.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "scanning electron microscopy",
+      "predicate": "used to examine",
+      "object": "palatal closure in Sprague-Dawley rat fetuses",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: scanning electron microscopy\nPREDICATE: used to examine\nOBJECT: palatal closure in Sprague-Dawley rat fetuses"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.369140625
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c3",
+     "text": "The study found that palatal closure occurred between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "palatal closure",
+      "predicate": "occurred",
+      "object": "between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatal closure\nPREDICATE: occurred\nOBJECT: between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.328125
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c4",
+     "text": "The study found two distinct zones of initial surface alterations prior to palatal closure in Sprague-Dawley rat fetuses: one at the maximum anterior shelf convexity and the other at the caudal end of the posterior shelf portion.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "Sprague-Dawley rat fetuses",
+      "predicate": "found",
+      "object": "two distinct zones of initial surface alterations prior to palatal closure",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: Sprague-Dawley rat fetuses\nPREDICATE: found\nOBJECT: two distinct zones of initial surface alterations prior to palatal closure"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.7041015625
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c5",
+     "text": "The study found a similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "study",
+      "predicate": "found",
+      "object": "similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: study\nPREDICATE: found\nOBJECT: similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.1298828125
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c6",
+     "text": "The study described the subsequent oral aspects of palatogenesis in Sprague-Dawley rat fetuses, including the formation and fate of the midpalatal fusion line, the development and fusion of palatine rugae, the union between primary palate and the secondary palatal shelves, the development of palatine foraminae, and the development of the soft palate following shelf closure.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "palatogenesis",
+      "predicate": "described",
+      "object": "subsequent oral aspects in Sprague-Dawley rat fetuses",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatogenesis\nPREDICATE: described\nOBJECT: subsequent oral aspects in Sprague-Dawley rat fetuses"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.328125
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c7",
+     "text": "The study suggested that the cobblestone appearance of surface cells reflects undifferentiated epithelial status rather than marks future fusion zones in Sprague-Dawley rat fetuses.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "cobblestone appearance of surface cells",
+      "predicate": "reflects",
+      "object": "undifferentiated epithelial status",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: cobblestone appearance of surface cells\nPREDICATE: reflects\nOBJECT: undifferentiated epithelial status"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.8291015625
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c8",
+     "text": "The study suggested that closure between primary and secondary palate involves two different mechanisms in Sprague-Dawley rat fetuses: furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "closure between primary and secondary palate",
+      "predicate": "involves two different mechanisms",
+      "object": "furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: closure between primary and secondary palate\nPREDICATE: involves two different mechanisms\nOBJECT: furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.22265625
+    },
+    {
+     "claim_id": "pubmed:6619276:0#c9",
+     "text": "The study suggested that fusion of the posterior shelf portions (soft palate) may occur independently from fusion in the anterior region in Sprague-Dawley rat fetuses.",
+     "source_document_id": "6619276",
+     "retrieved_chunk_id": "pubmed:6619276:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fusion of the posterior shelf portions (soft palate)",
+      "predicate": "may occur independently from fusion in the anterior region",
+      "object": "Sprague-Dawley rat fetuses",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fusion of the posterior shelf portions (soft palate)\nPREDICATE: may occur independently from fusion in the anterior region\nOBJECT: Sprague-Dawley rat fetuses"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.20703125
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c1",
+     "text": "The palatal processes position themselves above the dorsal aspect of the tongue between 17 days and 17 days 6 hours.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "palatal processes",
+      "predicate": "position",
+      "object": "dorsal aspect of the tongue",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatal processes\nPREDICATE: position\nOBJECT: dorsal aspect of the tongue"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.17578125
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c2",
+     "text": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "palatal processes",
+      "predicate": "growth",
+      "object": "horizontal plane",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatal processes\nPREDICATE: growth\nOBJECT: horizontal plane\nClaim: The usage of antibiotics is associated with an increased risk of neonatal sepsis.\nSUBJECT: usage of antibiotics\nPREDICATE: associated\nOBJECT: increased risk of neonatal sepsis"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.70703125
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c3",
+     "text": "The degeneration of the epithelial cells of the future contact zone has already started and is materialized by the presence of an atypical nucleolus.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "degeneration of epithelial cells",
+      "predicate": "started",
+      "object": "presence of atypical nucleolus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: degeneration of epithelial cells\nPREDICATE: started\nOBJECT: presence of atypical nucleolus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.6162109375
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c4",
+     "text": "The basal lamina is discontinuous in the zone where the median extremities of the palatal processes are near each other.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "basal lamina",
+      "predicate": "discontinuous",
+      "object": "median extremities of the palatal processes",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: basal lamina\nPREDICATE: discontinuous\nOBJECT: median extremities of the palatal processes"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.609375
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c5",
+     "text": "The restructuring of the underlying mesenchyme is characterized by a concentration of cells along the partially regressed basal lamina, a regression of the adjacent collagenous fibres, and by the appearance of numerous clasmatose vesicles.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "restructuring of the underlying mesenchyme",
+      "predicate": "characterized by",
+      "object": "concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: restructuring of the underlying mesenchyme\nPREDICATE: characterized by\nOBJECT: concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -1.3525390625
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c6",
+     "text": "The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "microvilli",
+      "predicate": "interpreted as epithelial adhesive factors",
+      "object": "anchorage",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: microvilli\nPREDICATE: interpreted as epithelial adhesive factors\nOBJECT: anchorage"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.388671875
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c7",
+     "text": "The adhesive phenomenona could depend on the presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "adhesive phenomenona",
+      "predicate": "depend",
+      "object": "presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: adhesive phenomenona\nPREDICATE: depend\nOBJECT: presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.3134765625
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c8",
+     "text": "The palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "palatal processes",
+      "predicate": "come into contact",
+      "object": "between 17 days 12 hours and 17 days 18 hours",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: palatal processes\nPREDICATE: come into contact\nOBJECT: between 17 days 12 hours and 17 days 18 hours"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 7.56640625
+    },
+    {
+     "claim_id": "pubmed:6948804:0#c9",
+     "text": "The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage, which intervene later when the palatal processes come into contact.",
+     "source_document_id": "6948804",
+     "retrieved_chunk_id": "pubmed:6948804:0",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "microvilli",
+      "predicate": "interpreted as epithelial adhesive factors and as a means of anchorage",
+      "object": "palatal processes",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: microvilli\nPREDICATE: interpreted as epithelial adhesive factors and as a means of anchorage\nOBJECT: palatal processes"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.29296875
+    }
+   ],
+   "entities": [
+    {
+     "entity_id": "e00000",
+     "canonical": "1 cm in diameter by the end of the first menstrual week",
+     "surface_forms": [
+      "1 cm in diameter by the end of the first menstrual week"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00001",
+     "canonical": "107 -cell blastocyst",
+     "surface_forms": [
+      "107 -cell blastocyst"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00002",
+     "canonical": "16.0 cm fetus",
+     "surface_forms": [
+      "16.0 cm fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00003",
+     "canonical": "20.0 cm fetus",
+     "surface_forms": [
+      "20.0 cm fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00004",
+     "canonical": "2010-2015 Mayo Clinic randomized controlled trial",
+     "surface_forms": [
+      "2010-2015 Mayo Clinic randomized controlled trial"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00005",
+     "canonical": "2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40",
+     "surface_forms": [
+      "2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00006",
+     "canonical": "2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial",
+     "surface_forms": [
+      "2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00007",
+     "canonical": "2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50",
+     "surface_forms": [
+      "2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00008",
+     "canonical": "24 mm in length",
+     "surface_forms": [
+      "24 mm in length"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00009",
+     "canonical": "33.0 cm fetus",
+     "surface_forms": [
+      "33.0 cm fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00010",
+     "canonical": "4.5-5.5 times longer than that of the fourth month fetus",
+     "surface_forms": [
+      "4.5-5.5 times longer than that of the fourth month fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00011",
+     "canonical": "5 embryo-producing cells-the inner cel mass",
+     "surface_forms": [
+      "5 embryo-producing cells-the inner cel mass"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00012",
+     "canonical": "58-cell blastula",
+     "surface_forms": [
+      "58-cell blastula"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00013",
+     "canonical": "6 weeks",
+     "surface_forms": [
+      "6 weeks"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00014",
+     "canonical": "7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses.",
+     "surface_forms": [
+      "7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00015",
+     "canonical": "9.0 cm fetus",
+     "surface_forms": [
+      "9.0 cm fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00016",
+     "canonical": "Arm and leg buds",
+     "surface_forms": [
+      "Arm and leg buds"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00017",
+     "canonical": "CSF-1",
+     "surface_forms": [
+      "CSF-1"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00018",
+     "canonical": "IL-la and IL-lj",
+     "surface_forms": [
+      "IL-la and IL-lj"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00019",
+     "canonical": "LIF and follistatin",
+     "surface_forms": [
+      "LIF and follistatin"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00020",
+     "canonical": "MultiDimensional Human Embryo project",
+     "surface_forms": [
+      "MultiDimensional Human Embryo project"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00021",
+     "canonical": "Sprague-Dawley rat fetuses",
+     "surface_forms": [
+      "Sprague-Dawley rat fetuses"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00022",
+     "canonical": "Sprague-Dawley rats",
+     "surface_forms": [
+      "Sprague-Dawley rats"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00023",
+     "canonical": "adherence",
+     "surface_forms": [
+      "adherence"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00024",
+     "canonical": "adhesive phenomenona",
+     "surface_forms": [
+      "adhesive phenomenona"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00025",
+     "canonical": "amnion",
+     "surface_forms": [
+      "amnion"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00026",
+     "canonical": "anchorage",
+     "surface_forms": [
+      "anchorage"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00027",
+     "canonical": "anterior part of the palatal surface of the horizontal plate",
+     "surface_forms": [
+      "anterior part of the palatal surface of the horizontal plate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00028",
+     "canonical": "antero-posterior length up until the fifth month fetus",
+     "surface_forms": [
+      "antero-posterior length up until the fifth month fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00029",
+     "canonical": "apposition-initial contact, adhesion, invasion",
+     "surface_forms": [
+      "apposition-initial contact, adhesion, invasion"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00030",
+     "canonical": "arms",
+     "surface_forms": [
+      "arms"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00031",
+     "canonical": "basal lamina",
+     "surface_forms": [
+      "basal lamina"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00032",
+     "canonical": "between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses.",
+     "surface_forms": [
+      "between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00033",
+     "canonical": "between 17 days 12 hours and 17 days 18 hours",
+     "surface_forms": [
+      "between 17 days 12 hours and 17 days 18 hours"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00034",
+     "canonical": "between the middle of the second month and that of the third month",
+     "surface_forms": [
+      "between the middle of the second month and that of the third month"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00035",
+     "canonical": "blastocyst",
+     "surface_forms": [
+      "blastocyst"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00036",
+     "canonical": "blastocyst-produced cytokines and hormones to directly influence endometrial receptivity.",
+     "surface_forms": [
+      "blastocyst-produced cytokines and hormones to directly influence endometrial receptivity."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00037",
+     "canonical": "blastomeres and polar body",
+     "surface_forms": [
+      "blastomeres and polar body"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00038",
+     "canonical": "body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.",
+     "surface_forms": [
+      "body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00039",
+     "canonical": "body stalk",
+     "surface_forms": [
+      "body stalk"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00040",
+     "canonical": "by the end of the first menstrual week",
+     "surface_forms": [
+      "by the end of the first menstrual week"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00041",
+     "canonical": "cardiovascular system",
+     "surface_forms": [
+      "cardiovascular system"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00042",
+     "canonical": "cell-surface receptors at the implantation site that interact with blastocyst receptors.",
+     "surface_forms": [
+      "cell-surface receptors at the implantation site that interact with blastocyst receptors."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00043",
+     "canonical": "chorionic sac",
+     "surface_forms": [
+      "chorionic sac"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00044",
+     "canonical": "closure between primary and secondary palate",
+     "surface_forms": [
+      "closure between primary and secondary palate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00045",
+     "canonical": "cobblestone appearance of surface cells",
+     "surface_forms": [
+      "cobblestone appearance of surface cells"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00046",
+     "canonical": "concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles.",
+     "surface_forms": [
+      "concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00047",
+     "canonical": "cranial end by 38 days from LMP, caudal end by 40 days",
+     "surface_forms": [
+      "cranial end by 38 days from LMP, caudal end by 40 days"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00048",
+     "canonical": "days 20 to 24 of the cycle",
+     "surface_forms": [
+      "days 20 to 24 of the cycle"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00049",
+     "canonical": "definitive elevations",
+     "surface_forms": [
+      "definitive elevations"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00050",
+     "canonical": "degeneration of epithelial cells",
+     "surface_forms": [
+      "degeneration of epithelial cells"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00051",
+     "canonical": "diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment.",
+     "surface_forms": [
+      "diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00052",
+     "canonical": "dorsal aspect of the tongue",
+     "surface_forms": [
+      "dorsal aspect of the tongue"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00053",
+     "canonical": "during the embryonic period",
+     "surface_forms": [
+      "during the embryonic period"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00054",
+     "canonical": "earlier cleavage stages",
+     "surface_forms": [
+      "earlier cleavage stages"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00055",
+     "canonical": "elbows",
+     "surface_forms": [
+      "elbows"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00056",
+     "canonical": "embryo",
+     "surface_forms": [
+      "embryo"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00057",
+     "canonical": "embryonic disc",
+     "surface_forms": [
+      "embryonic disc"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00058",
+     "canonical": "embryonic period",
+     "surface_forms": [
+      "embryonic period"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00059",
+     "canonical": "embryos",
+     "surface_forms": [
+      "embryos"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00060",
+     "canonical": "end of first menstrual week",
+     "surface_forms": [
+      "end of first menstrual week"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00061",
+     "canonical": "end of the first menstrual week",
+     "surface_forms": [
+      "end of the first menstrual week"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00062",
+     "canonical": "end of the sixth week",
+     "surface_forms": [
+      "end of the sixth week"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00063",
+     "canonical": "ethmoidal crest",
+     "surface_forms": [
+      "ethmoidal crest"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00064",
+     "canonical": "external ears",
+     "surface_forms": [
+      "external ears"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00065",
+     "canonical": "fetal blood vessels",
+     "surface_forms": [
+      "fetal blood vessels"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00066",
+     "canonical": "fetus",
+     "surface_forms": [
+      "fetus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00067",
+     "canonical": "fingers and toes",
+     "surface_forms": [
+      "fingers and toes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00068",
+     "canonical": "fourth week of development",
+     "surface_forms": [
+      "fourth week of development"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00069",
+     "canonical": "furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves.",
+     "surface_forms": [
+      "furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00070",
+     "canonical": "fusion of the posterior shelf portions (soft palate)",
+     "surface_forms": [
+      "fusion of the posterior shelf portions (soft palate)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00071",
+     "canonical": "hCG",
+     "surface_forms": [
+      "hCG"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00072",
+     "canonical": "hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+     "surface_forms": [
+      "hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00073",
+     "canonical": "horizontal plane",
+     "surface_forms": [
+      "horizontal plane"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00074",
+     "canonical": "horizontal plate",
+     "surface_forms": [
+      "horizontal plate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00075",
+     "canonical": "implantation process",
+     "surface_forms": [
+      "implantation process"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00076",
+     "canonical": "influence the endometrium",
+     "surface_forms": [
+      "influence the endometrium"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00077",
+     "canonical": "inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity.",
+     "surface_forms": [
+      "inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00078",
+     "canonical": "inner ear",
+     "surface_forms": [
+      "inner ear"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00079",
+     "canonical": "leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)",
+     "surface_forms": [
+      "leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00080",
+     "canonical": "median extremities of the palatal processes",
+     "surface_forms": [
+      "median extremities of the palatal processes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00081",
+     "canonical": "metrical comparison between the fetus and the adult",
+     "surface_forms": [
+      "metrical comparison between the fetus and the adult"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00082",
+     "canonical": "microvilli",
+     "surface_forms": [
+      "microvilli"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00083",
+     "canonical": "morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.",
+     "surface_forms": [
+      "morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00084",
+     "canonical": "morula",
+     "surface_forms": [
+      "morula"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00085",
+     "canonical": "most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus.",
+     "surface_forms": [
+      "most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00086",
+     "canonical": "neural plate",
+     "surface_forms": [
+      "neural plate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00087",
+     "canonical": "neural tube",
+     "surface_forms": [
+      "neural tube"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00088",
+     "canonical": "normal palatogenesis",
+     "surface_forms": [
+      "normal palatogenesis"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00089",
+     "canonical": "orbital process",
+     "surface_forms": [
+      "orbital process"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00090",
+     "canonical": "organ systems",
+     "surface_forms": [
+      "organ systems"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00091",
+     "canonical": "ossicles of the inner ear",
+     "surface_forms": [
+      "ossicles of the inner ear"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00092",
+     "canonical": "palatal closure",
+     "surface_forms": [
+      "palatal closure"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00093",
+     "canonical": "palatal closure in Sprague-Dawley rat fetuses",
+     "surface_forms": [
+      "palatal closure in Sprague-Dawley rat fetuses"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00094",
+     "canonical": "palatal processes",
+     "surface_forms": [
+      "palatal processes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00095",
+     "canonical": "palatine bone",
+     "surface_forms": [
+      "palatine bone"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00096",
+     "canonical": "palatogenesis",
+     "surface_forms": [
+      "palatogenesis"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00097",
+     "canonical": "period of growth and maturation",
+     "surface_forms": [
+      "period of growth and maturation"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00098",
+     "canonical": "perpendicular plate",
+     "surface_forms": [
+      "perpendicular plate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00099",
+     "canonical": "posterior nasal spine",
+     "surface_forms": [
+      "posterior nasal spine"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00100",
+     "canonical": "posterior part of the nasal surface of the palatine process of the maxilla",
+     "surface_forms": [
+      "posterior part of the nasal surface of the palatine process of the maxilla"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00101",
+     "canonical": "presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery.",
+     "surface_forms": [
+      "presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00102",
+     "canonical": "presence of atypical nucleolus",
+     "surface_forms": [
+      "presence of atypical nucleolus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00103",
+     "canonical": "produces blastomeres",
+     "surface_forms": [
+      "produces blastomeres"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00104",
+     "canonical": "pyramidal process and conchal crest",
+     "surface_forms": [
+      "pyramidal process and conchal crest"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00105",
+     "canonical": "receptive endometrium",
+     "surface_forms": [
+      "receptive endometrium"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00106",
+     "canonical": "receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum",
+     "surface_forms": [
+      "receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00107",
+     "canonical": "release from the zona pellucida",
+     "surface_forms": [
+      "release from the zona pellucida"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00108",
+     "canonical": "required for implantation",
+     "surface_forms": [
+      "required for implantation"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00109",
+     "canonical": "rest of the palate bone",
+     "surface_forms": [
+      "rest of the palate bone"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00110",
+     "canonical": "resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)",
+     "surface_forms": [
+      "resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00111",
+     "canonical": "resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.",
+     "surface_forms": [
+      "resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00112",
+     "canonical": "restructuring of the underlying mesenchyme",
+     "surface_forms": [
+      "restructuring of the underlying mesenchyme"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00113",
+     "canonical": "scanning electron microscopy",
+     "surface_forms": [
+      "scanning electron microscopy"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00114",
+     "canonical": "secretion of specific proteases from the secretoryphase endometrial glands",
+     "surface_forms": [
+      "secretion of specific proteases from the secretoryphase endometrial glands"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00115",
+     "canonical": "similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses.",
+     "surface_forms": [
+      "similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00116",
+     "canonical": "study",
+     "surface_forms": [
+      "study"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00117",
+     "canonical": "subsequent oral aspects in Sprague-Dawley rat fetuses",
+     "surface_forms": [
+      "subsequent oral aspects in Sprague-Dawley rat fetuses"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00118",
+     "canonical": "successful implantation",
+     "surface_forms": [
+      "successful implantation"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00119",
+     "canonical": "systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.",
+     "surface_forms": [
+      "systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00120",
+     "canonical": "third week of development",
+     "surface_forms": [
+      "third week of development"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00121",
+     "canonical": "three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>",
+     "surface_forms": [
+      "three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00122",
+     "canonical": "transition from embryonic period to fetal period",
+     "surface_forms": [
+      "transition from embryonic period to fetal period"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00123",
+     "canonical": "transverse length of the horizontal plate",
+     "surface_forms": [
+      "transverse length of the horizontal plate"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00124",
+     "canonical": "trophectoderm",
+     "surface_forms": [
+      "trophectoderm"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00125",
+     "canonical": "trophoblasts",
+     "surface_forms": [
+      "trophoblasts"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00126",
+     "canonical": "two distinct zones of initial surface alterations prior to palatal closure",
+     "surface_forms": [
+      "two distinct zones of initial surface alterations prior to palatal closure"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00127",
+     "canonical": "undifferentiated epithelial status",
+     "surface_forms": [
+      "undifferentiated epithelial status"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00128",
+     "canonical": "upper lip",
+     "surface_forms": [
+      "upper lip"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00129",
+     "canonical": "uterine cavity",
+     "surface_forms": [
+      "uterine cavity"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00130",
+     "canonical": "uterine receptivity",
+     "surface_forms": [
+      "uterine receptivity"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00131",
+     "canonical": "uterine wall",
+     "surface_forms": [
+      "uterine wall"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00132",
+     "canonical": "when the blastomeres continue to divide",
+     "surface_forms": [
+      "when the blastomeres continue to divide"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00133",
+     "canonical": "within 24 hours of fertilization",
+     "surface_forms": [
+      "within 24 hours of fertilization"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00134",
+     "canonical": "zona pellucida",
+     "surface_forms": [
+      "zona pellucida"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00135",
+     "canonical": "zygote",
+     "surface_forms": [
+      "zygote"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    }
+   ],
+   "graph": {
+    "nodes": [
+     {
+      "entity_id": "e00000",
+      "canonical": "1 cm in diameter by the end of the first menstrual week",
+      "surface_forms": [
+       "1 cm in diameter by the end of the first menstrual week"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00001",
+      "canonical": "107 -cell blastocyst",
+      "surface_forms": [
+       "107 -cell blastocyst"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00002",
+      "canonical": "16.0 cm fetus",
+      "surface_forms": [
+       "16.0 cm fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00003",
+      "canonical": "20.0 cm fetus",
+      "surface_forms": [
+       "20.0 cm fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00004",
+      "canonical": "2010-2015 Mayo Clinic randomized controlled trial",
+      "surface_forms": [
+       "2010-2015 Mayo Clinic randomized controlled trial"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00005",
+      "canonical": "2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40",
+      "surface_forms": [
+       "2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00006",
+      "canonical": "2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial",
+      "surface_forms": [
+       "2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00007",
+      "canonical": "2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50",
+      "surface_forms": [
+       "2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00008",
+      "canonical": "24 mm in length",
+      "surface_forms": [
+       "24 mm in length"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00009",
+      "canonical": "33.0 cm fetus",
+      "surface_forms": [
+       "33.0 cm fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00010",
+      "canonical": "4.5-5.5 times longer than that of the fourth month fetus",
+      "surface_forms": [
+       "4.5-5.5 times longer than that of the fourth month fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00011",
+      "canonical": "5 embryo-producing cells-the inner cel mass",
+      "surface_forms": [
+       "5 embryo-producing cells-the inner cel mass"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00012",
+      "canonical": "58-cell blastula",
+      "surface_forms": [
+       "58-cell blastula"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00013",
+      "canonical": "6 weeks",
+      "surface_forms": [
+       "6 weeks"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00014",
+      "canonical": "7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses.",
+      "surface_forms": [
+       "7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00015",
+      "canonical": "9.0 cm fetus",
+      "surface_forms": [
+       "9.0 cm fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00016",
+      "canonical": "Arm and leg buds",
+      "surface_forms": [
+       "Arm and leg buds"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00017",
+      "canonical": "CSF-1",
+      "surface_forms": [
+       "CSF-1"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00018",
+      "canonical": "IL-la and IL-lj",
+      "surface_forms": [
+       "IL-la and IL-lj"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00019",
+      "canonical": "LIF and follistatin",
+      "surface_forms": [
+       "LIF and follistatin"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00020",
+      "canonical": "MultiDimensional Human Embryo project",
+      "surface_forms": [
+       "MultiDimensional Human Embryo project"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00021",
+      "canonical": "Sprague-Dawley rat fetuses",
+      "surface_forms": [
+       "Sprague-Dawley rat fetuses"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00022",
+      "canonical": "Sprague-Dawley rats",
+      "surface_forms": [
+       "Sprague-Dawley rats"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00023",
+      "canonical": "adherence",
+      "surface_forms": [
+       "adherence"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00024",
+      "canonical": "adhesive phenomenona",
+      "surface_forms": [
+       "adhesive phenomenona"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00025",
+      "canonical": "amnion",
+      "surface_forms": [
+       "amnion"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00026",
+      "canonical": "anchorage",
+      "surface_forms": [
+       "anchorage"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00027",
+      "canonical": "anterior part of the palatal surface of the horizontal plate",
+      "surface_forms": [
+       "anterior part of the palatal surface of the horizontal plate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00028",
+      "canonical": "antero-posterior length up until the fifth month fetus",
+      "surface_forms": [
+       "antero-posterior length up until the fifth month fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00029",
+      "canonical": "apposition-initial contact, adhesion, invasion",
+      "surface_forms": [
+       "apposition-initial contact, adhesion, invasion"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00030",
+      "canonical": "arms",
+      "surface_forms": [
+       "arms"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00031",
+      "canonical": "basal lamina",
+      "surface_forms": [
+       "basal lamina"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00032",
+      "canonical": "between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses.",
+      "surface_forms": [
+       "between 16.0 and 17.5 days of fetal age in Sprague-Dawley rat fetuses, earlier than in Wistar rat fetuses."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00033",
+      "canonical": "between 17 days 12 hours and 17 days 18 hours",
+      "surface_forms": [
+       "between 17 days 12 hours and 17 days 18 hours"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00034",
+      "canonical": "between the middle of the second month and that of the third month",
+      "surface_forms": [
+       "between the middle of the second month and that of the third month"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00035",
+      "canonical": "blastocyst",
+      "surface_forms": [
+       "blastocyst"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00036",
+      "canonical": "blastocyst-produced cytokines and hormones to directly influence endometrial receptivity.",
+      "surface_forms": [
+       "blastocyst-produced cytokines and hormones to directly influence endometrial receptivity."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00037",
+      "canonical": "blastomeres and polar body",
+      "surface_forms": [
+       "blastomeres and polar body"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00038",
+      "canonical": "body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.",
+      "surface_forms": [
+       "body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00039",
+      "canonical": "body stalk",
+      "surface_forms": [
+       "body stalk"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00040",
+      "canonical": "by the end of the first menstrual week",
+      "surface_forms": [
+       "by the end of the first menstrual week"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00041",
+      "canonical": "cardiovascular system",
+      "surface_forms": [
+       "cardiovascular system"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00042",
+      "canonical": "cell-surface receptors at the implantation site that interact with blastocyst receptors.",
+      "surface_forms": [
+       "cell-surface receptors at the implantation site that interact with blastocyst receptors."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00043",
+      "canonical": "chorionic sac",
+      "surface_forms": [
+       "chorionic sac"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00044",
+      "canonical": "closure between primary and secondary palate",
+      "surface_forms": [
+       "closure between primary and secondary palate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00045",
+      "canonical": "cobblestone appearance of surface cells",
+      "surface_forms": [
+       "cobblestone appearance of surface cells"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00046",
+      "canonical": "concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles.",
+      "surface_forms": [
+       "concentration of cells along the partially regressed basal lamina, regression of the adjacent collagenous fibres, and appearance of numerous clasmatose vesicles."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00047",
+      "canonical": "cranial end by 38 days from LMP, caudal end by 40 days",
+      "surface_forms": [
+       "cranial end by 38 days from LMP, caudal end by 40 days"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00048",
+      "canonical": "days 20 to 24 of the cycle",
+      "surface_forms": [
+       "days 20 to 24 of the cycle"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00049",
+      "canonical": "definitive elevations",
+      "surface_forms": [
+       "definitive elevations"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00050",
+      "canonical": "degeneration of epithelial cells",
+      "surface_forms": [
+       "degeneration of epithelial cells"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00051",
+      "canonical": "diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment.",
+      "surface_forms": [
+       "diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00052",
+      "canonical": "dorsal aspect of the tongue",
+      "surface_forms": [
+       "dorsal aspect of the tongue"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00053",
+      "canonical": "during the embryonic period",
+      "surface_forms": [
+       "during the embryonic period"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00054",
+      "canonical": "earlier cleavage stages",
+      "surface_forms": [
+       "earlier cleavage stages"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00055",
+      "canonical": "elbows",
+      "surface_forms": [
+       "elbows"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00056",
+      "canonical": "embryo",
+      "surface_forms": [
+       "embryo"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00057",
+      "canonical": "embryonic disc",
+      "surface_forms": [
+       "embryonic disc"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00058",
+      "canonical": "embryonic period",
+      "surface_forms": [
+       "embryonic period"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00059",
+      "canonical": "embryos",
+      "surface_forms": [
+       "embryos"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00060",
+      "canonical": "end of first menstrual week",
+      "surface_forms": [
+       "end of first menstrual week"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00061",
+      "canonical": "end of the first menstrual week",
+      "surface_forms": [
+       "end of the first menstrual week"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00062",
+      "canonical": "end of the sixth week",
+      "surface_forms": [
+       "end of the sixth week"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00063",
+      "canonical": "ethmoidal crest",
+      "surface_forms": [
+       "ethmoidal crest"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00064",
+      "canonical": "external ears",
+      "surface_forms": [
+       "external ears"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00065",
+      "canonical": "fetal blood vessels",
+      "surface_forms": [
+       "fetal blood vessels"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00066",
+      "canonical": "fetus",
+      "surface_forms": [
+       "fetus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00067",
+      "canonical": "fingers and toes",
+      "surface_forms": [
+       "fingers and toes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00068",
+      "canonical": "fourth week of development",
+      "surface_forms": [
+       "fourth week of development"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00069",
+      "canonical": "furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves.",
+      "surface_forms": [
+       "furrow closure by growth lateral to the palatine foraminae and epithelial fusion between the primary and secondary palatal shelves."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00070",
+      "canonical": "fusion of the posterior shelf portions (soft palate)",
+      "surface_forms": [
+       "fusion of the posterior shelf portions (soft palate)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00071",
+      "canonical": "hCG",
+      "surface_forms": [
+       "hCG"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00072",
+      "canonical": "hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+      "surface_forms": [
+       "hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00073",
+      "canonical": "horizontal plane",
+      "surface_forms": [
+       "horizontal plane"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00074",
+      "canonical": "horizontal plate",
+      "surface_forms": [
+       "horizontal plate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00075",
+      "canonical": "implantation process",
+      "surface_forms": [
+       "implantation process"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00076",
+      "canonical": "influence the endometrium",
+      "surface_forms": [
+       "influence the endometrium"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00077",
+      "canonical": "inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity.",
+      "surface_forms": [
+       "inhibit proliferation and promote differentiation of the endometrial epithelia and stroma to enable uterine receptivity."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00078",
+      "canonical": "inner ear",
+      "surface_forms": [
+       "inner ear"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00079",
+      "canonical": "leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)",
+      "surface_forms": [
+       "leukemia inhibitorY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00080",
+      "canonical": "median extremities of the palatal processes",
+      "surface_forms": [
+       "median extremities of the palatal processes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00081",
+      "canonical": "metrical comparison between the fetus and the adult",
+      "surface_forms": [
+       "metrical comparison between the fetus and the adult"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00082",
+      "canonical": "microvilli",
+      "surface_forms": [
+       "microvilli"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00083",
+      "canonical": "morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.",
+      "surface_forms": [
+       "morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00084",
+      "canonical": "morula",
+      "surface_forms": [
+       "morula"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00085",
+      "canonical": "most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus.",
+      "surface_forms": [
+       "most well-developing part of the palate bone is the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00086",
+      "canonical": "neural plate",
+      "surface_forms": [
+       "neural plate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00087",
+      "canonical": "neural tube",
+      "surface_forms": [
+       "neural tube"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00088",
+      "canonical": "normal palatogenesis",
+      "surface_forms": [
+       "normal palatogenesis"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00089",
+      "canonical": "orbital process",
+      "surface_forms": [
+       "orbital process"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00090",
+      "canonical": "organ systems",
+      "surface_forms": [
+       "organ systems"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00091",
+      "canonical": "ossicles of the inner ear",
+      "surface_forms": [
+       "ossicles of the inner ear"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00092",
+      "canonical": "palatal closure",
+      "surface_forms": [
+       "palatal closure"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00093",
+      "canonical": "palatal closure in Sprague-Dawley rat fetuses",
+      "surface_forms": [
+       "palatal closure in Sprague-Dawley rat fetuses"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00094",
+      "canonical": "palatal processes",
+      "surface_forms": [
+       "palatal processes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00095",
+      "canonical": "palatine bone",
+      "surface_forms": [
+       "palatine bone"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00096",
+      "canonical": "palatogenesis",
+      "surface_forms": [
+       "palatogenesis"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00097",
+      "canonical": "period of growth and maturation",
+      "surface_forms": [
+       "period of growth and maturation"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00098",
+      "canonical": "perpendicular plate",
+      "surface_forms": [
+       "perpendicular plate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00099",
+      "canonical": "posterior nasal spine",
+      "surface_forms": [
+       "posterior nasal spine"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00100",
+      "canonical": "posterior part of the nasal surface of the palatine process of the maxilla",
+      "surface_forms": [
+       "posterior part of the nasal surface of the palatine process of the maxilla"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00101",
+      "canonical": "presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery.",
+      "surface_forms": [
+       "presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00102",
+      "canonical": "presence of atypical nucleolus",
+      "surface_forms": [
+       "presence of atypical nucleolus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00103",
+      "canonical": "produces blastomeres",
+      "surface_forms": [
+       "produces blastomeres"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00104",
+      "canonical": "pyramidal process and conchal crest",
+      "surface_forms": [
+       "pyramidal process and conchal crest"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00105",
+      "canonical": "receptive endometrium",
+      "surface_forms": [
+       "receptive endometrium"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00106",
+      "canonical": "receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum",
+      "surface_forms": [
+       "receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00107",
+      "canonical": "release from the zona pellucida",
+      "surface_forms": [
+       "release from the zona pellucida"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00108",
+      "canonical": "required for implantation",
+      "surface_forms": [
+       "required for implantation"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00109",
+      "canonical": "rest of the palate bone",
+      "surface_forms": [
+       "rest of the palate bone"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00110",
+      "canonical": "resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)",
+      "surface_forms": [
+       "resting heart rate decreases of 8 bpm (95% CI: 5-10 bpm)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00111",
+      "canonical": "resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.",
+      "surface_forms": [
+       "resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00112",
+      "canonical": "restructuring of the underlying mesenchyme",
+      "surface_forms": [
+       "restructuring of the underlying mesenchyme"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00113",
+      "canonical": "scanning electron microscopy",
+      "surface_forms": [
+       "scanning electron microscopy"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00114",
+      "canonical": "secretion of specific proteases from the secretoryphase endometrial glands",
+      "surface_forms": [
+       "secretion of specific proteases from the secretoryphase endometrial glands"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00115",
+      "canonical": "similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses.",
+      "surface_forms": [
+       "similar zone of initial surface alterations at the free edge of the nasal septum in Sprague-Dawley rat fetuses."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00116",
+      "canonical": "study",
+      "surface_forms": [
+       "study"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00117",
+      "canonical": "subsequent oral aspects in Sprague-Dawley rat fetuses",
+      "surface_forms": [
+       "subsequent oral aspects in Sprague-Dawley rat fetuses"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00118",
+      "canonical": "successful implantation",
+      "surface_forms": [
+       "successful implantation"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00119",
+      "canonical": "systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.",
+      "surface_forms": [
+       "systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00120",
+      "canonical": "third week of development",
+      "surface_forms": [
+       "third week of development"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00121",
+      "canonical": "three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>",
+      "surface_forms": [
+       "three-dimensional images and videos of human embryos at <http://embryo.soad.umich.edu/index.html>"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00122",
+      "canonical": "transition from embryonic period to fetal period",
+      "surface_forms": [
+       "transition from embryonic period to fetal period"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00123",
+      "canonical": "transverse length of the horizontal plate",
+      "surface_forms": [
+       "transverse length of the horizontal plate"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00124",
+      "canonical": "trophectoderm",
+      "surface_forms": [
+       "trophectoderm"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00125",
+      "canonical": "trophoblasts",
+      "surface_forms": [
+       "trophoblasts"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00126",
+      "canonical": "two distinct zones of initial surface alterations prior to palatal closure",
+      "surface_forms": [
+       "two distinct zones of initial surface alterations prior to palatal closure"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00127",
+      "canonical": "undifferentiated epithelial status",
+      "surface_forms": [
+       "undifferentiated epithelial status"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00128",
+      "canonical": "upper lip",
+      "surface_forms": [
+       "upper lip"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00129",
+      "canonical": "uterine cavity",
+      "surface_forms": [
+       "uterine cavity"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00130",
+      "canonical": "uterine receptivity",
+      "surface_forms": [
+       "uterine receptivity"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00131",
+      "canonical": "uterine wall",
+      "surface_forms": [
+       "uterine wall"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00132",
+      "canonical": "when the blastomeres continue to divide",
+      "surface_forms": [
+       "when the blastomeres continue to divide"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00133",
+      "canonical": "within 24 hours of fertilization",
+      "surface_forms": [
+       "within 24 hours of fertilization"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00134",
+      "canonical": "zona pellucida",
+      "surface_forms": [
+       "zona pellucida"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00135",
+      "canonical": "zygote",
+      "surface_forms": [
+       "zygote"
+      ],
+      "is_numeric": false
+     }
+    ],
+    "edges": [
+     {
+      "claim_id": "pubmed:6479847:0#c1",
+      "u": "e00095",
+      "v": "e00034",
+      "relevance": 6.44140625,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c10",
+      "u": "e00109",
+      "v": "e00010",
+      "relevance": 3.240234375,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c2",
+      "u": "e00104",
+      "v": "e00015",
+      "relevance": 2.515625,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c3",
+      "u": "e00089",
+      "v": "e00002",
+      "relevance": 3.94921875,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c4",
+      "u": "e00063",
+      "v": "e00003",
+      "relevance": 1.59375,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c5",
+      "u": "e00099",
+      "v": "e00009",
+      "relevance": 1.3984375,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c6",
+      "u": "e00027",
+      "v": "e00100",
+      "relevance": 4.19921875,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c7",
+      "u": "e00123",
+      "v": "e00028",
+      "relevance": 1.4248046875,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c8",
+      "u": "e00098",
+      "v": "e00074",
+      "relevance": 1.603515625,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c9",
+      "u": "e00081",
+      "v": "e00085",
+      "relevance": 1.8515625,
+      "doc_id": "6479847"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c1",
+      "u": "e00022",
+      "v": "e00088",
+      "relevance": 4.10546875,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c2",
+      "u": "e00113",
+      "v": "e00093",
+      "relevance": 2.369140625,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c3",
+      "u": "e00092",
+      "v": "e00032",
+      "relevance": 3.328125,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c4",
+      "u": "e00021",
+      "v": "e00126",
+      "relevance": 1.7041015625,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c5",
+      "u": "e00116",
+      "v": "e00115",
+      "relevance": 1.1298828125,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c6",
+      "u": "e00096",
+      "v": "e00117",
+      "relevance": 5.328125,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c7",
+      "u": "e00045",
+      "v": "e00127",
+      "relevance": 1.8291015625,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c8",
+      "u": "e00044",
+      "v": "e00069",
+      "relevance": 4.22265625,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c9",
+      "u": "e00070",
+      "v": "e00021",
+      "relevance": 4.20703125,
+      "doc_id": "6619276"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c1",
+      "u": "e00094",
+      "v": "e00052",
+      "relevance": 6.17578125,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c2",
+      "u": "e00094",
+      "v": "e00073",
+      "relevance": 6.70703125,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c3",
+      "u": "e00050",
+      "v": "e00102",
+      "relevance": 1.6162109375,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c4",
+      "u": "e00031",
+      "v": "e00080",
+      "relevance": 4.609375,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c5",
+      "u": "e00112",
+      "v": "e00046",
+      "relevance": -1.3525390625,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c6",
+      "u": "e00082",
+      "v": "e00026",
+      "relevance": 3.388671875,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c7",
+      "u": "e00024",
+      "v": "e00101",
+      "relevance": -0.3134765625,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c8",
+      "u": "e00094",
+      "v": "e00033",
+      "relevance": 7.56640625,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c9",
+      "u": "e00082",
+      "v": "e00094",
+      "relevance": 4.29296875,
+      "doc_id": "6948804"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c1",
+      "u": "e00004",
+      "v": "e00119",
+      "relevance": -0.79150390625,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c2",
+      "u": "e00004",
+      "v": "e00111",
+      "relevance": -1.7919921875,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c3",
+      "u": "e00007",
+      "v": "e00072",
+      "relevance": -2.962890625,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c4",
+      "u": "e00006",
+      "v": "e00083",
+      "relevance": -2.234375,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c5",
+      "u": "e00005",
+      "v": "e00038",
+      "relevance": -3.41015625,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c6",
+      "u": "e00004",
+      "v": "e00051",
+      "relevance": -0.90283203125,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:First_Aid_Step1:180#c7",
+      "u": "e00004",
+      "v": "e00110",
+      "relevance": 0.263916015625,
+      "doc_id": "First_Aid_Step1"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c1",
+      "u": "e00135",
+      "v": "e00103",
+      "relevance": 1.791015625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c10",
+      "u": "e00018",
+      "v": "e00076",
+      "relevance": -1.103515625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c11",
+      "u": "e00059",
+      "v": "e00071",
+      "relevance": -0.34765625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c12",
+      "u": "e00105",
+      "v": "e00079",
+      "relevance": -0.7587890625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c13",
+      "u": "e00019",
+      "v": "e00077",
+      "relevance": -2.017578125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c14",
+      "u": "e00017",
+      "v": "e00108",
+      "relevance": -1.7158203125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c15",
+      "u": "e00035",
+      "v": "e00131",
+      "relevance": 4.30078125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c16",
+      "u": "e00118",
+      "v": "e00106",
+      "relevance": 0.1165771484375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c17",
+      "u": "e00130",
+      "v": "e00048",
+      "relevance": 1.283203125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c18",
+      "u": "e00023",
+      "v": "e00042",
+      "relevance": -1.1787109375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c19",
+      "u": "e00075",
+      "v": "e00029",
+      "relevance": -0.65380859375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c2",
+      "u": "e00037",
+      "v": "e00134",
+      "relevance": 0.8173828125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c20",
+      "u": "e00135",
+      "v": "e00133",
+      "relevance": 2.443359375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c3",
+      "u": "e00084",
+      "v": "e00132",
+      "relevance": 1.2548828125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c4",
+      "u": "e00084",
+      "v": "e00129",
+      "relevance": 2.673828125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c5",
+      "u": "e00012",
+      "v": "e00011",
+      "relevance": 0.63134765625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c6",
+      "u": "e00124",
+      "v": "e00125",
+      "relevance": -0.9306640625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c7",
+      "u": "e00001",
+      "v": "e00054",
+      "relevance": 1.1376953125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c8",
+      "u": "e00035",
+      "v": "e00114",
+      "relevance": 1.9345703125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:129#c9",
+      "u": "e00107",
+      "v": "e00036",
+      "relevance": 0.23095703125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c1",
+      "u": "e00058",
+      "v": "e00013",
+      "relevance": 4.08984375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c10",
+      "u": "e00087",
+      "v": "e00062",
+      "relevance": 4.55078125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c11",
+      "u": "e00087",
+      "v": "e00047",
+      "relevance": 2.05859375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c12",
+      "u": "e00067",
+      "v": "e00061",
+      "relevance": 1.9150390625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c13",
+      "u": "e00030",
+      "v": "e00055",
+      "relevance": 1.248046875,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c14",
+      "u": "e00128",
+      "v": "e00060",
+      "relevance": 2.23828125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c15",
+      "u": "e00064",
+      "v": "e00049",
+      "relevance": 0.89990234375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c16",
+      "u": "e00020",
+      "v": "e00121",
+      "relevance": -0.388427734375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c17",
+      "u": "e00122",
+      "v": "e00014",
+      "relevance": 2.8125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c18",
+      "u": "e00066",
+      "v": "e00008",
+      "relevance": 1.591796875,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c19",
+      "u": "e00090",
+      "v": "e00061",
+      "relevance": 2.119140625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c2",
+      "u": "e00057",
+      "v": "e00053",
+      "relevance": 1.6015625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c20",
+      "u": "e00066",
+      "v": "e00097",
+      "relevance": 2.234375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c21",
+      "u": "e00078",
+      "v": "e00058",
+      "relevance": 0.86474609375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c22",
+      "u": "e00091",
+      "v": "e00058",
+      "relevance": 1.04296875,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c3",
+      "u": "e00065",
+      "v": "e00120",
+      "relevance": 1.8974609375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c4",
+      "u": "e00041",
+      "v": "e00068",
+      "relevance": 1.7255859375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c5",
+      "u": "e00086",
+      "v": "e00068",
+      "relevance": 2.744140625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c6",
+      "u": "e00043",
+      "v": "e00000",
+      "relevance": 0.2369384765625,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c7",
+      "u": "e00056",
+      "v": "e00061",
+      "relevance": 1.142578125,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c8",
+      "u": "e00016",
+      "v": "e00040",
+      "relevance": 1.4912109375,
+      "doc_id": "Obstentrics_Williams"
+     },
+     {
+      "claim_id": "textbooks:Obstentrics_Williams:198#c9",
+      "u": "e00025",
+      "v": "e00039",
+      "relevance": 0.716796875,
+      "doc_id": "Obstentrics_Williams"
+     }
+    ]
+   },
+   "root_selection": {
+    "strategy": "topk",
+    "k": 5,
+    "candidates": [
+     {
+      "claim_id": "pubmed:6948804:0#c8",
+      "relevance": 7.56640625
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c2",
+      "relevance": 6.70703125
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c1",
+      "relevance": 6.44140625
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c1",
+      "relevance": 6.17578125
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c6",
+      "relevance": 5.328125
+     }
+    ],
+    "test_summaries": [],
+    "pruned": [],
+    "roots": [
+     {
+      "claim_id": "pubmed:6948804:0#c8",
+      "score": 7.56640625,
+      "rank": 1
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c2",
+      "score": 6.70703125,
+      "rank": 2
+     },
+     {
+      "claim_id": "pubmed:6479847:0#c1",
+      "score": 6.44140625,
+      "rank": 3
+     },
+     {
+      "claim_id": "pubmed:6948804:0#c1",
+      "score": 6.17578125,
+      "rank": 4
+     },
+     {
+      "claim_id": "pubmed:6619276:0#c6",
+      "score": 5.328125,
+      "rank": 5
+     }
+    ],
+    "flags": []
+   },
+   "root_summaries": [
+    {
+     "root_claim_id": "pubmed:6948804:0#c8",
+     "layers": [
+      [
+       "pubmed:6948804:0#c8"
+      ],
+      [
+       "pubmed:6948804:0#c2",
+       "pubmed:6948804:0#c1",
+       "pubmed:6948804:0#c9"
+      ],
+      [
+       "pubmed:6948804:0#c6"
+      ]
+     ],
+     "node_summaries": {
+      "pubmed:6948804:0#c6": "The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage.",
+      "pubmed:6948804:0#c2": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The growth of the palatal processes is also influenced by genetics, nutrition, and other environmental factors. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.",
+      "pubmed:6948804:0#c1": "During the first 17 days of life, the palatal processes move above the dorsal aspect of the tongue. This process is crucial for the development of the oral cavity and the formation of the soft palate. The palatal processes are responsible for separating the nasal cavity from the oral cavity, allowing for the production of clear speech sounds. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to note that this process can be affected by various factors, such as genetics, environment, and nutrition. Therefore, it is essential to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development.",
+      "pubmed:6948804:0#c9": "The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.",
+      "pubmed:6948804:0#c8": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The growth of the palatal processes is also influenced by genetics, nutrition, and other environmental factors. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.\nDuring the first 17 days of life, the palatal processes move above the dorsal aspect of the tongue. This process is crucial for the development of the oral cavity and the formation of the soft palate. The palatal processes are responsible for separating the nasal cavity from the oral cavity, allowing for the production of clear speech sounds. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to note that this process can be affected by various factors, such as genetics, environment, and nutrition. Therefore, it is essential to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development.\nThe microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.\nThe palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours. This process is crucial for the formation of the soft palate and the development of the oral cavity. The contact of the palatal processes triggers the formation of the soft palate, which separates the nasal cavity from the oral cavity and allows for the production of"
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 5,
+      "n_layers": 3,
+      "prompt5_calls": 4,
+      "compression_calls": 0,
+      "seconds": 7.7718,
+      "batched_roots": 5
+     },
+     "summary": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The growth of the palatal processes is also influenced by genetics, nutrition, and other environmental factors. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.\nDuring the first 17 days of life, the palatal processes move above the dorsal aspect of the tongue. This process is crucial for the development of the oral cavity and the formation of the soft palate. The palatal processes are responsible for separating the nasal cavity from the oral cavity, allowing for the production of clear speech sounds. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to note that this process can be affected by various factors, such as genetics, environment, and nutrition. Therefore, it is essential to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development.\nThe microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.\nThe palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours. This process is crucial for the formation of the soft palate and the development of the oral cavity. The contact of the palatal processes triggers the formation of the soft palate, which separates the nasal cavity from the oral cavity and allows for the production of"
+    },
+    {
+     "root_claim_id": "pubmed:6948804:0#c2",
+     "layers": [
+      [
+       "pubmed:6948804:0#c2"
+      ],
+      [
+       "pubmed:6948804:0#c8",
+       "pubmed:6948804:0#c1",
+       "pubmed:6948804:0#c9"
+      ],
+      [
+       "pubmed:6948804:0#c6"
+      ]
+     ],
+     "node_summaries": {
+      "pubmed:6948804:0#c6": "The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage.",
+      "pubmed:6948804:0#c8": "The palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours. This period is significant because it marks the beginning of the process of palatal closure, which is essential for the development of speech sounds. During this time, the soft palate and the hard palate move closer together, creating a seal that separates the nasal cavity from the oral cavity. This seal allows for the production of consonant sounds, which are essential for clear speech. The palatal closure process is influenced by various factors, including genetics, environment, and nutrition. It is also closely related to the development of the tongue and the muscles of the face and neck.",
+      "pubmed:6948804:0#c1": "During the first 17 days of life, the palatal processes move above the dorsal aspect of the tongue. This process is crucial for the development of the oral cavity and the formation of the soft palate. The palatal processes are responsible for separating the nasal cavity from the oral cavity, allowing for the production of clear speech sounds. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to note that this process can be affected by various factors, such as genetics, environment, and nutrition. Therefore, it is essential to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development.",
+      "pubmed:6948804:0#c9": "The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.",
+      "pubmed:6948804:0#c2": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the soft palate and the hard palate move closer together, creating a seal that separates the nasal cavity from the oral cavity. This seal allows for the production of consonant sounds, which are essential for clear speech. The palatal closure process is influenced by various factors, including genetics, environment, and nutrition. It is also closely related to the development of the tongue and the muscles of the face and neck. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the palatal closure process is a complex and multifaceted process that involves various factors and is closely related to the development of speech sounds and other oral structures."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 5,
+      "n_layers": 3,
+      "prompt5_calls": 4,
+      "compression_calls": 0,
+      "seconds": 7.7718,
+      "batched_roots": 5
+     },
+     "summary": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the soft palate and the hard palate move closer together, creating a seal that separates the nasal cavity from the oral cavity. This seal allows for the production of consonant sounds, which are essential for clear speech. The palatal closure process is influenced by various factors, including genetics, environment, and nutrition. It is also closely related to the development of the tongue and the muscles of the face and neck. The movement of the palatal processes is a natural process that occurs in all mammals, including humans. It is important to monitor the development of the palate in infants and ensure that they receive proper care and nutrition to support their growth and development. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the palatal closure process is a complex and multifaceted process that involves various factors and is closely related to the development of speech sounds and other oral structures."
+    },
+    {
+     "root_claim_id": "pubmed:6479847:0#c1",
+     "layers": [
+      [
+       "pubmed:6479847:0#c1"
+      ]
+     ],
+     "node_summaries": {
+      "pubmed:6479847:0#c1": "The palatine bone ossifies in a fetus between the middle of the second month and that of the third month."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 7.7718,
+      "batched_roots": 5
+     },
+     "summary": "The palatine bone ossifies in a fetus between the middle of the second month and that of the third month."
+    },
+    {
+     "root_claim_id": "pubmed:6948804:0#c1",
+     "layers": [
+      [
+       "pubmed:6948804:0#c1"
+      ],
+      [
+       "pubmed:6948804:0#c8",
+       "pubmed:6948804:0#c2",
+       "pubmed:6948804:0#c9"
+      ],
+      [
+       "pubmed:6948804:0#c6"
+      ]
+     ],
+     "node_summaries": {
+      "pubmed:6948804:0#c6": "The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage.",
+      "pubmed:6948804:0#c8": "The palatal processes come into contact with each other between 17 days 12 hours and 17 days 18 hours. This period is significant because it marks the beginning of the process of palatal closure, which is essential for the development of speech sounds. During this time, the soft palate and the hard palate move closer together, creating a seal that separates the nasal cavity from the oral cavity. This seal allows for the production of consonant sounds, which are essential for clear speech. The palatal closure process is influenced by various factors, including genetics, environment, and nutrition. It is also closely related to the development of the tongue and the muscles of the face and neck.",
+      "pubmed:6948804:0#c2": "The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The growth of the palatal processes is also influenced by genetics, nutrition, and other environmental factors. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.",
+      "pubmed:6948804:0#c9": "The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. Overall, the microvilli on the free extremities of the palatal processes are an important factor in the development and function of the palate.",
+      "pubmed:6948804:0#c1": "The palatal processes position themselves above the dorsal aspect of the tongue between 17 days and 17 days 6 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 5,
+      "n_layers": 3,
+      "prompt5_calls": 4,
+      "compression_calls": 0,
+      "seconds": 7.7718,
+      "batched_roots": 5
+     },
+     "summary": "The palatal processes position themselves above the dorsal aspect of the tongue between 17 days and 17 days 6 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally."
+    },
+    {
+     "root_claim_id": "pubmed:6619276:0#c6",
+     "layers": [
+      [
+       "pubmed:6619276:0#c6"
+      ]
+     ],
+     "node_summaries": {
+      "pubmed:6619276:0#c6": "The study described the subsequent oral aspects of palatogenesis in Sprague-Dawley rat fetuses, including the formation and fate of the midpalatal fusion line, the development and fusion of palatine rugae, the union between primary palate and the secondary palatal shelves, the development of palatine foraminae, and the development of the soft palate following shelf closure."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 7.7718,
+      "batched_roots": 5
+     },
+     "summary": "The study described the subsequent oral aspects of palatogenesis in Sprague-Dawley rat fetuses, including the formation and fate of the midpalatal fusion line, the development and fusion of palatine rugae, the union between primary palate and the secondary palatal shelves, the development of palatine foraminae, and the development of the soft palate following shelf closure."
+    }
+   ],
+   "final_compression": [],
+   "attribution": [
+    {
+     "doc_id": "6948804",
+     "score": 11.953125
+    },
+    {
+     "doc_id": "6619276",
+     "score": 8.609375
+    },
+    {
+     "doc_id": "6479847",
+     "score": 7.62890625
+    }
+   ]
+  },
+  "attribution": [
+   "6948804",
+   "6619276",
+   "6479847"
+  ],
+  "flags": [],
+  "stats": {
+   "n_claims": 77,
+   "n_entities": 136,
+   "n_claim_edges": 77,
+   "n_components": 59,
+   "max_component_claims": 5,
+   "n_triple_failed": 0,
+   "triple_methods": {
+    "direct": 77,
+    "repair": 0,
+    "entity_relation": 0,
+    "scispacy": 0
+   },
+   "n_roots": 5,
+   "component_claims_mean": 3.4,
+   "component_claims_max": 5,
+   "n_layers_max": 3,
+   "prompt5_calls": 12,
+   "compression_calls": 0
+  },
+  "stage_timings": {
+   "context": 0.004175,
+   "claim_extraction": 140.472988,
+   "relevance": 2.847106,
+   "triple_extraction": 34.255251,
+   "graph": 0.003367,
+   "root_selection": 0.000118,
+   "summarization": 38.863568,
+   "final_compression": 0.006696,
+   "attribution": 0.956573
+  },
+  "cache_hits": [
+   "claim_extraction",
+   "graph",
+   "relevance",
+   "triple_extraction"
+  ]
+ },
+ "retrieval": {
+  "query_hash": "25a9332536bb2a8344e33877f34dd37ff10dc1717a16ba9f0f93e2f0a18e5f2c",
+  "corpus_level": "TP",
+  "hits": [
+   {
+    "chunk_id": "textbooks:Obstentrics_Williams:129",
+    "doc_id": "Obstentrics_Williams",
+    "source": "textbooks",
+    "title": "Obstentrics Williams",
+    "rank": 1,
+    "score": 0.03279569892473118,
+    "fused_rank": 1,
+    "text": "Fusion of the two nuclei and intermingling of maternal and paternal chromosomes creates the zygote.\nEarly human development is described by days or weeks postfertilization, that is, postconceptional. By contrast, in most chapters of this book, clinical pregnancy dating is calculated from the irst day of the last menstrual period (LMP). hus, 1 week postfertilization corresponds to approximately 3 weeks from the LMP in women with regular 28-day cycles. As an example, 8 weeks' gestation refers to 8 completed weeks following the LMP.\nAfter fertilization, the zygote-a diploid cell with 46 chromosomes-undergoes cleavage, and zygote cells produced by this division are called blastomeres (Fig. 5-7). In the two-cell\nFIGURE 5-7 Zygote cleavage and blastocyst formation. The morula period begins at the 12-to 16-cell stage and ends when the blastocyst forms, which occurs when there are 50 to 60 blastomeres present. The polar bodies, shown in the 2-cell stage, are small nonfunctional cells that soon degenerate.\nzygote, the blastomeres and polar body continue to be surrounded by the zona pellucida. he zygote undergoes slow cleavage for 3 days while still remaining in the fallopian tube. As the blastomeres continue to divide, a solid mulberry-like ball of cells-the morula-is produced. The morula enters the uterine cavity approximately 3 days after fertilization. Gradual accumulation of luid beween the morula cells leads to formation of the early blastocyst.\nAs early as 4 to 5 days after fertilization, the 58-cell blastula diferentiates into ive embryo-producing cells-the inner cel mass (see Fig. 5-7). he remaining 53 outer cells, called the trophectoderm, are destined to form trophoblasts (Hertig, 1962).\nInterestingly, the 107 -cell blastocyst is found to be no larger than the earlier cleavage stages, despite the accumulated fluid within the blastocyst cavity. At this stage, the eight formative, embryo-producing cells are surrounded by 99 trophoblastic cells. And, the blastocyst is released from the zona pellucida secondary to secretion of specific proteases from the secretoryphase endometrial glands (O'Sullivan, 2002).\nRelease from the zona pellucida allows blastocyst-produced cytokines and hormones to directly influence endometrial receptivity (Lindhard, 2002). IL-la and IL-lj are secreted by the blastocyst, and these cytokines likely directly influence the endometrium. Embryos also have been shown to secrete hCG, which may influence endometrial receptivity (Licht, 2001; Lobo, 2001). The receptive endometrium is thought to respond by producing leukemia inhibitoY factor (LIF), follistatin, and colony-stimulating factor-l (CSF-l). LIF and follistatin activate signaling pathways that collectively inhibit proliferation and promote diferentiation of the endometrial epithelia and stroma to enable uterine receptivity (Rosario, 20 16b). At the maternal-fetal interface, CSF-1 has proposed immunomodulatory actions and pro angiogenic actions that are required for implantation (Rahmati, 2015).\nSix or 7 days after fertilization, the blastocyst implants into the uterine wall. This process can be divided into three phases: (1) apposition-initial contact of the blastocyst to the uterine wall; (2) adhesion-increased physical contact between the blastocyst and decidua; and (3) invasion-penetration and invasion of syncytiotrophoblast and cytotrophoblasts into the decidua, inner third of the myometrium, and uterine vasculature.\nSuccessful implantation requires a receptive endometrium appropriately primed with estrogen and progesterone by the corpus luteum. Such uterine receptivity is limited to days 20 to 24 of the cycle. Adherence is mediated by cell-surface receptors at the implantation site that interact with blastocyst receptors (Carson, 2002; Lessey, 2002; Lindhard, 2002)."
+   },
+   {
+    "chunk_id": "textbooks:Obstentrics_Williams:198",
+    "doc_id": "Obstentrics_Williams",
+    "source": "textbooks",
+    "title": "Obstentrics Williams",
+    "rank": 2,
+    "score": 0.029653679653679654,
+    "fused_rank": 2,
+    "text": "inner ears. ossicles --Yolksac . Developing\nFIGURE 7-3 Early human embryos. Ovulation ages: A. 19 days (presomite). B. 21 days (7 somites). C. 22 days (1o7 somites). (After drawings and models in the Carnegie Institute.) he conceptus is termed an embryo at the beginning of the third week after ovulation and fertilization. Primitive chorionic villi form, and this coincides with the expected day of menses. he embryonic period, during which time organogenesis takes place, lasts 6 weeks. It begins the third week from the LMP through the eighth week. The embryonic disc is well deined, and most pregnancy tests that measure human chorionic\nFIGURE 7-4 Three-to four-week-old embryos. A, B. Dorsal views of embryos during 22 to 23 days of development showing 8 and 12 somites, gonadotropin (hCG) become positive by this time. As shown in Figure 7-3, the body stalk is now diferentiated. There are villous cores in which angioblastic chorionic mesoderm can be distinguished and a true intervillous space that contains maternal blood.\nDuring the third week, fetal blood vessels in the chorionic villi appear. In the fourth week, a cardiovascular system has formed (Fig. 7-4). hereby, a true circulation is established respectively. (-E. Lateral views of embryos during 24 to 28 days, showing 16, 27, and 33 somites, respectively. (Redrawn from Moore KL: The Developing Human: Clinically Oriented Embryology, 4th ed. Philadelphia, Saunders, 1988.)\nFIGURE 7-5 Embyro photographs. A. Dorsal view of an embryo at 24 to 26 days and corresponding to Figure 7-4C. B. Lateral view of an embryo at 28 days and corresponding to Figure 7-40. C. Lateral view of embryofetus at 56 days, which marks the end of the embryonic period and the beginning of the fetal period. The liver is within the white, halo circle. (From Werth B, Tsiaras A: From Conception to Birth:\nA Life Unfolds. New York, Doubleday, 2002.) both within the embryo and between the embryo and the chorionic villi. Partitioning of the primitive heart begins. Also in the fourth week, the neural plate forms, and it subsequently folds to form the neural tube. By the end of the ifth menstrual week, the chorionic sac measures approximately 1 cm in diameter. he embryo is 3 mm long and can be measured sonographically. Arm and leg buds have developed, and the amnion is beginning to ensheathe the body stalk, which thereafter becomes the umbilical cord. At the end of the sixth week, the embryo measures approximately 9 mm long, and the neural tube has closed (Fig. 7-5). Cardiac motion is almost always discern able sonographically (Fig. 7-6). The cranial end of the neural tube closes by 38 days from the LMP, and the caudal end closes by 40 days. Thus, the neural tube has closed by the end of the sixth week. And by the end of the eighth week, the crownrump length approximates 22 mm. Fingers and toes are present, and the arms bend at the elbows. The upper lip is complete, and the external ears form definitive elevations on either side of the head. hree-dimensional images and videos of human embryos from the MultiDimensional Human Embryo project are found at: http://embryo.soad. umich.edu/index.html.\nFIGURE 7-6 A. This image of a 6-week, 4-day embryo depicts measurement of the crown-rump length, which is 7.4 mm at this gestational age. B. Despite the early gestational age, M-mode imaging readily demonstrates embryonic cardiac activity. The heart rate in this image is 124 beats per minute.\nTransition from the embryonic period to the fetal period occurs at 7 weeks after fertilization, corresponding to 9 weeks after onset of the last menses. At this time, the fetus approximates 24 mm in length, most organ systems have developed, and the fetus enters a period of growth and maturation. These phases are outlined in Figure 7-2."
+   },
+   {
+    "chunk_id": "textbooks:First_Aid_Step1:180",
+    "doc_id": "First_Aid_Step1",
+    "source": "textbooks",
+    "title": "First Aid Step1",
+    "rank": 3,
+    "score": 0.026500526500526502,
+    "fused_rank": 3,
+    "text": "Prolactin is pro-lactation.\nOogenesis 1° oocytes begin meiosis I during fetal life and complete meiosis I just prior to ovulation. Meiosis I is arrested in prOphase I for years until Ovulation (1° oocytes). Meiosis II is arrested in metaphase II until fertilization (2° oocytes). An egg met a sperm. If fertilization does not occur within 1 day, the 2° oocyte degenerates.\nOogonium 1° oocyte 2° oocyte Ovum Diploid Diploid Haploid Haploid (2N, 2C) (2N, 4C) (1N, 2C) (1N, 1C)\nN = ploidy C = # of chromatids\nMenstrual cycle Follicular phase can vary in length. Luteal phase is 14 days. Ovulation day + 14 days = menstruation. Follicular growth is fastest during 2nd week of the follicular phase. Estrogen stimulates endometrial proliferation. Progesterone maintains endometrium to support implantation.\nprogesterone fertility.\nAbnormal uterine Characterized as either heavy menstrual Terms such as dysfunctional uterine bleeding, bleeding bleeding (AUB/HMB) or intermenstrual menorrhagia, oligomenorrhea are no longer bleeding (AUB/IMB). recommended. These are further subcategorized by PALM\nCOEIN:\nStructural causes (PALM): Polyp, Adenomyosis, Leiomyoma, or Malignancy/ hyperplasia\nNon-structural causes (COEIN): Coagulopathy, Ovulatory, Endometrial, Iatrogenic, Not yet classified\nPregnancy Fertilization most commonly occurs in upper end of fallopian tube (the ampulla). Occurs within 1 day of ovulation.\nImplantation within the wall of the uterus occurs 6 days after fertilization.\nSyncytiotrophoblasts secrete hCG, which is conception. Gestational age calculated from date of last menstrual period.\nPhysiologic adaptations in pregnancy:\nWeeks of pregnancy GFR BUN and creatinine, Placental hormone secretion generally increases glucosuria threshold over the course of pregnancy, but hCG peaks at cardiac output ( preload, afterload, 8 10 weeks.\nAnemia ( plasma, RBCs) lipolysis and fat utilization (due to maternal hypoglycemia and insulin resistance) preserves glucose and amino acids for utilization by the fetus\nSOURCE Syncytiotrophoblast of placenta. FUNCTION Maintains corpus luteum (and thus progesterone) for first 8 10 weeks of pregnancy by acting like LH (otherwise no luteal cell stimulation abortion). After 8 10 weeks, placenta synthesizes its own estriol and progesterone and corpus luteum degenerates. Used to detect pregnancy because it appears early in urine (see above). Has identical α subunit as LH, FSH, TSH (states of hCG can cause hyperthyroidism). β subunit is unique (pregnancy tests detect β subunit). hCG is in multiple gestations, hydatidiform moles, choriocarcinomas, and Down syndrome; hCG is in ectopic/failing pregnancy, Edwards syndrome, and Patau syndrome.\nHuman placental Also called chorionic somatomammotropin. lactogen\nSOURCE Syncytiotrophoblast of placenta.\nFUNCTION Stimulates insulin production; overall insulin resistance. Gestational diabetes can occur if maternal pancreatic function cannot overcome the insulin resistance.\nAssessment of newborn vital signs following delivery via a 10-point scale evaluated at 1 minute and 5 minutes. Apgar score is based on Appearance, Pulse, Grimace,\nActivity, and Respiration. Apgar scores < 7 may require further evaluation. If Apgar score remains low at later time points, there is risk the child will develop long-term neurologic damage.\nMilestone dates are ranges that have been approximated and vary by source. Children not meeting milestones may need assessment for potential developmental delay.\nCruises, takes first steps (by = age (yr) × 3 Cutlery feeds self with fork and spoon (by 20 mo) Kicks ball (by 24 mo)\nDefined as < 2500 g. Caused by prematurity or intrauterine growth restriction (IUGR). Associated with risk of sudden infant death syndrome (SIDS) and with overall mortality."
+   },
+   {
+    "chunk_id": "pubmed:6479847:0",
+    "doc_id": "6479847",
+    "source": "pubmed",
+    "title": "[Developmental studies on the palatine bone in the human skull. With special references to the development of its nasal surface].",
+    "rank": 1,
+    "score": 0.03306010928961749,
+    "fused_rank": 1,
+    "text": "For the purpose of these studies 83 cases of fetus skulls and 4 cases of adult skulls were used and the following results were obtained ; The palatine bone was found to ossify in a fetus between the middle of the second month and that of the third month. The pyramidal process and conchal crest were first observed in a 9.0 cm fetus. The orbital process, sphenoidal process, sphenopalatine notch and nasal crest were first found in a 16.0 cm fetus. The ethmoidal crest was first found in a 20.0 cm fetus. The posterior nasal spine was first found in a 33.0 cm fetus. The anterior part of the palatal surface of the horizontal plate was found to cover the posterior part of the nasal surface of the palatine process of the maxilla so as to form two layers one above the other. However, the covered surface gradually reduced in size finally to make the transverse palatine suture between the maxilla and the palatine bone in the adult. The transverse length of the horizontal plate was almost equal to its antero-posterior length up until the fifth month fetus, while the former was constantly longer than the latter in the fetus older than the sixth month. The perpendicular plate was constantly longer than the horizontal plate in the fetus older than the fourth month. The metrical comparison between the fetus and the adult revealed that the most well-developing part of the palate bone was the height of the perpendicular plate, which developed 10.9 times longer than that of the fourth month fetus. The rest of the part developed 4.5-5.5 times longer than that of the fourth month fetus."
+   },
+   {
+    "chunk_id": "pubmed:6619276:0",
+    "doc_id": "6619276",
+    "source": "pubmed",
+    "title": "Development of the secondary palate in the rat: a scanning electron microscopic study.",
+    "rank": 2,
+    "score": 0.03306010928961749,
+    "fused_rank": 2,
+    "text": "Normal palatogenesis was studied in the Sprague-Dawley rat, using fetuses of a precise, individually determined age (between 15 and 21 days of pregnancy) and scanning electron microscopy. Individual fetal age deviated markedly from gestational age determined by the vaginal smear method. Palatal closure, ie elevation and fusion of the anterior and remodeling of the middle zones as well as fusion of the posterior zone all occurred between 16.0 and 17.5 days of fetal age, ie earlier than in Wistar rat fetuses. Prior to fusion, the medial edges of palatal shelves revealed two distinct zones of initial surface alterations: one at the maximum anterior shelf convexity, the other at the caudal end of the posterior shelf portion. A similar zone was found at the free edge of the nasal septum. Subsequent oral aspects of palatogenesis including formation and fate of the midpalatal fusion line, the development and fusion of palatine rugae, the union between primary palate and the secondary palatal shelves, the development of palatine foraminae as well as the development of the soft palate following shelf closure are described in detail. It is suggested that (1) cobblestone appearance of surface cells reflects undifferentiated epithelial status rather than marks future fusion zones ; (2) closure between primary and secondary palate involves two different mechanisms, ie furrow closure by growth lateral to and epithelial fusion between the palatine foraminae ; and (3) fusion of the posterior shelf portions (soft palate) may occur independently from fusion in the anterior region."
+   },
+   {
+    "chunk_id": "pubmed:6948804:0",
+    "doc_id": "6948804",
+    "source": "pubmed",
+    "title": "[Ultrastructural analysis of the supralingual growth of the palatine processes in Oryctolagus cuniculus (Burgundy brown rabbit)].",
+    "rank": 3,
+    "score": 0.03225806451612903,
+    "fused_rank": 3,
+    "text": "During the period between 17 days and 17 days 6 hours, the palatal processes position themselves above the dorsal aspect of the tongue. Between 17 days 6 hours and 17 days 12 hours, they continue their growth in a horizontal plane. The degeneration of the epithelial cells of the future contact zone has already started and is materialized by the presence of an atypical nucleolus. In the zone where the median extremities of the palatal processes are near each other, the basal lamina is discontinuous. The restructuring of the underlying mesenchyme is characterized by a concentration of cells along the partially regressed basal lamina, a regression of the adjacent collagenous fibres, and by the appearance of numerous clasmatose vesicles. The microvilli situated particularly in the free extremities of the palatal processes can be interpreted as epithelial adhesive factors and as a means of anchorage ; this would intervene later when the palatal processes come into contact. In addition, the adhesive phenomenona could depend on the presence of a glycoproteic surface coating corresponding to the cell-coat of the cell periphery."
+   }
+  ],
+  "pubmed_status": "cached"
+ },
+ "prepared_query": {
+  "rewritten_question": "\"Palatine processes fusion time post-fertilization\"",
+  "hyde_choice": "B",
+  "hyde_explanation": "The correct answer is B. eight weeks post-fertilization.\n\nThe palatine processes are a set of bony structures located at the back of the roof of the mouth. They begin to fuse together during fetal development and continue to do so throughout early childhood. The process typically begins around eight weeks post-fertilization and is complete by around 12-18 months of age.\n\nTherefore, the correct answer is B. eight weeks post-fertilization.",
+  "query_text": "\"Palatine processes fusion time post-fertilization\"\nA. six weeks post-fertilization.\nB. eight weeks post-fertilization.\nC. ten weeks post-fertilization.\nD. twelve weeks post-fertilization.\nThe correct answer is B. eight weeks post-fertilization.\n\nThe palatine processes are a set of bony structures located at the back of the roof of the mouth. They begin to fuse together during fetal development and continue to do so throughout early childhood. The process typically begins around eight weeks post-fertilization and is complete by around 12-18 months of age.\n\nTherefore, the correct answer is B. eight weeks post-fertilization.",
+  "query_hash": "25a9332536bb2a8344e33877f34dd37ff10dc1717a16ba9f0f93e2f0a18e5f2c"
+ },
+ "options": {
+  "A": "six weeks post-fertilization.",
+  "B": "eight weeks post-fertilization.",
+  "C": "ten weeks post-fertilization.",
+  "D": "twelve weeks post-fertilization."
+ },
+ "variant": "k=5"
+}

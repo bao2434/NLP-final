@@ -1,0 +1,906 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0001 to i0075). Example: i0001,B
+
+=== i0001 ===
+QUESTION: A 46-year-old man is brought to the emergency department for evaluation of altered mental status. He was found on the floor in front of his apartment. He is somnolent but responsive when aroused. His pulse is 64/min, respiratory rate is 15/min, and blood pressure is 120/75 mm Hg. On physical examination, an alcoholic smell and slurred speech are noted. Neurological exam shows diminished deep tendon reflexes bilaterally and an ataxic gait. His pupils are normal. Blood alcohol concentration is 0.04%. An ECG shows no abnormalities. Which of the following is the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Hypoglycemia
+  B. Ethanol intoxication
+  C. Cannabis intoxication
+  D. Benzodiazepine intoxication
+ANSWER: The most likely cause of this patient's symptoms is ethanol intoxication. The patient's somnolence, slurred speech, diminished deep tendon reflexes, ataxic gait, and alcoholic smell are all consistent with ethanol intoxication. The patient's blood alcohol concentration of 0.04% is also consistent with ethanol intoxication. While other causes such as hypoglycemia, cannabis intoxication, and benzodiazepine intoxication can also cause similar symptoms, the patient's normal pupils and ECG findings suggest that ethanol intoxication is the most likely cause.
+
+=== i0002 ===
+QUESTION: A 46-year-old man is brought to the emergency department for evaluation of altered mental status. He was found on the floor in front of his apartment. He is somnolent but responsive when aroused. His pulse is 64/min, respiratory rate is 15/min, and blood pressure is 120/75 mm Hg. On physical examination, an alcoholic smell and slurred speech are noted. Neurological exam shows diminished deep tendon reflexes bilaterally and an ataxic gait. His pupils are normal. Blood alcohol concentration is 0.04%. An ECG shows no abnormalities. Which of the following is the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Hypoglycemia
+  B. Ethanol intoxication
+  C. Cannabis intoxication
+  D. Benzodiazepine intoxication
+ANSWER: The most likely cause of this patient's symptoms is ethanol intoxication. The patient's somnolence, slurred speech, diminished deep tendon reflexes, ataxic gait, and normal pupils are all consistent with ethanol intoxication. The patient's blood alcohol concentration of 0.04% is also consistent with ethanol intoxication. The patient's ECG shows no abnormalities, which is also consistent with ethanol intoxication. Hypoglycemia, cannabis intoxication, and benzodiazepine intoxication are not consistent with the patient's symptoms and blood alcohol concentration.
+
+=== i0003 ===
+QUESTION: A 5-year-old female suffers from recurrent infections by Aspergillus species, Pseudomonas species, and Staphylococcus aureus. The patient's neutrophils are examined in the laboratory and they fail to react during the nitroblue tetrazolium test. Which of the following is most likely dysfunctional in this patient?
+OPTIONS:
+  A. Immunoglobulin class switching
+  B. Superoxide dismutase
+  C. Myeloperoxidase
+  D. Respiratory burst
+ANSWER: The cytochemical nitroblue tetrazolium (NBT) reduction test is used to detect defects in the oxidative metabolism of phagocytes, specifically neutrophils. However, the specificity of the test is controversial and it is not clear whether NBT reduction reflects the microbicidal activity of these cells. In the present study, the authors evaluated the killing of Staphylococcus aureus by neutrophils from healthy adult individuals and from patients with phagocyte dysfunctions using a fluorochrome phagocytic assay, and compared the results with those obtained with a cytochemical NBT test performed simultaneously. The authors found that the ability of neutrophils to reduce NBT (expressed as percent reducing neutrophils) with or without a lipopolysaccharide stimulus was not correlated with the bactericidal activity of these cells (expressed as percent killed bacteria per 100 neutrophils). The age and sex of the healthy adults did not influence the results of either assay. The authors conclude that the only clinical usefulness of the NBT test is for the screening of chronic granulomatous disease (CGD), and that bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils.
+
+=== i0004 ===
+QUESTION: A 3-week-old male newborn is brought to the physician because of an inward turning of his left forefoot. He was born at 38 weeks' gestation by cesarean section because of breech presentation. The pregnancy was complicated by oligohydramnios. Examination shows concavity of the medial border of the left foot with a skin crease just below the ball of the great toe. The lateral border of the left foot is convex. The heel is in neutral position. Tickling the lateral border of the foot leads to correction of the deformity. The remainder of the examination shows no abnormalities. X-ray of the left foot shows an increased angle between the 1st and 2nd metatarsal bones. Which of the following is the most appropriate next step in the management of this patient?
+OPTIONS:
+  A. Foot abduction brace
+  B. Arthrodesis of the forefoot
+  C. Reassurance
+  D. Tarsometatarsal capsulotomy
+ANSWER: The most appropriate next step in the management of this patient would be to recommend a foot abduction brace. This is because the patient has a metatarsus varus deformity, which is characterized by an inward curvature of the metatarsal bones in the feet. The use of a foot abduction brace can help correct the deformity and prevent further progression. It is important to note that the specific treatment plan will depend on the severity of the deformity and the patient's overall health. Reassurance is not appropriate in this case as it may not be sufficient to correct the deformity. Arthrodesis of the forefoot and tarsometatarsal capsulotomy are surgical procedures that may be considered in severe cases, but they are typically reserved for older children or adults.
+
+=== i0005 ===
+QUESTION: An otherwise healthy 50-year-old man comes to the physician because of a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea. He has had a 3.2-kg (7-lb) weight loss during this time. Physical examination shows bilateral pitting pedal edema. An endoscopy shows prominent rugae in the gastric fundus. Biopsy shows parietal cell atrophy. Which of the following is the most likely underlying cause?
+OPTIONS:
+  A. Serotonin-secreting gastric tumor
+  B. Proliferation of gastric mucus-producing cells
+  C. Excessive somatostatin secretion
+  D. Ectopic secretion of gastrin
+ANSWER: The most likely underlying cause of the patient's symptoms is a gastrinoma, a rare tumor that secretes excessive amounts of gastrin, leading to gastric acid hypersecretion and the development of Zollinger-Ellison syndrome (ZES). The patient's symptoms of abdominal pain, diarrhea, and nausea are consistent with ZES, and the presence of hyperplasia of the gastric antrum and micronodular hyperplasia of endocrine cells in the gastric fundus on biopsy supports this diagnosis. The patient's weight loss and bilateral pitting pedal edema are also consistent with ZES. Treatment options for ZES include medications that block the effects of gastrin, as well as surgery to remove the tumor.
+
+=== i0006 ===
+QUESTION: An otherwise healthy 50-year-old man comes to the physician because of a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea. He has had a 3.2-kg (7-lb) weight loss during this time. Physical examination shows bilateral pitting pedal edema. An endoscopy shows prominent rugae in the gastric fundus. Biopsy shows parietal cell atrophy. Which of the following is the most likely underlying cause?
+OPTIONS:
+  A. Serotonin-secreting gastric tumor
+  B. Proliferation of gastric mucus-producing cells
+  C. Excessive somatostatin secretion
+  D. Ectopic secretion of gastrin
+ANSWER: The most likely underlying cause of the patient's symptoms is a gastrinoma, which is a neuroendocrine tumor that secretes gastrin and causes gastric acid hypersecretion. The patient's symptoms of abdominal pain, diarrhea, and gastroesophageal reflux disease are consistent with Zollinger-Ellison syndrome (ZES), which is caused by a gastrinoma. The patient's somatostatin receptor scintigraphy results showed two small lesions in the gastrinoma triangle, which further supported the diagnosis of ZES. The patient's elevated chromogranin A level increased clinical suspicion for a gastrinoma in our patient. The patient's symptoms of chronic abdominal pain, nausea, and diarrhea were not caused by a gastric ulcer or other common GI conditions. The association of this gastric carcinoid with chronic atrophic gastritis type A, hypergastrinemia, hyperplasia of the gastrin-producing antral cells and micronodular hyperplasia of endocrine cells in the gastric fundus, confirms the hypothesis about the pathogenesis of these extremely rare gastric tumors.
+
+=== i0007 ===
+QUESTION: An otherwise healthy 50-year-old man comes to the physician because of a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea. He has had a 3.2-kg (7-lb) weight loss during this time. Physical examination shows bilateral pitting pedal edema. An endoscopy shows prominent rugae in the gastric fundus. Biopsy shows parietal cell atrophy. Which of the following is the most likely underlying cause?
+OPTIONS:
+  A. Serotonin-secreting gastric tumor
+  B. Proliferation of gastric mucus-producing cells
+  C. Excessive somatostatin secretion
+  D. Ectopic secretion of gastrin
+ANSWER: The most likely underlying cause of the patient's symptoms is a serotonin-secreting gastric tumor (gastric carcinoid). The patient's symptoms of upper abdominal pain, nausea, vomiting, diarrhea, and weight loss are consistent with carcinoid syndrome, which is often associated with gastric carcinoids. The patient's physical examination findings of bilateral pitting pedal edema and prominent rugae in the gastric fundus are also consistent with carcinoid syndrome. The biopsy findings of parietal cell atrophy are consistent with chronic atrophic gastritis, which can be a precursor to gastric carcinoids. The patient's prognosis is good, with a 5-year survival rate of 80-90%.
+
+=== i0008 ===
+QUESTION: An otherwise healthy 50-year-old man comes to the physician because of a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea. He has had a 3.2-kg (7-lb) weight loss during this time. Physical examination shows bilateral pitting pedal edema. An endoscopy shows prominent rugae in the gastric fundus. Biopsy shows parietal cell atrophy. Which of the following is the most likely underlying cause?
+OPTIONS:
+  A. Serotonin-secreting gastric tumor
+  B. Proliferation of gastric mucus-producing cells
+  C. Excessive somatostatin secretion
+  D. Ectopic secretion of gastrin
+ANSWER: The most likely underlying cause of the symptoms described is a serotonin-secreting gastric tumor (A).
+
+=== i0009 ===
+QUESTION: An otherwise healthy 50-year-old man comes to the physician because of a 6-month history of increasingly frequent episodes of upper abdominal pain, nausea, vomiting, and diarrhea. He has had a 3.2-kg (7-lb) weight loss during this time. Physical examination shows bilateral pitting pedal edema. An endoscopy shows prominent rugae in the gastric fundus. Biopsy shows parietal cell atrophy. Which of the following is the most likely underlying cause?
+OPTIONS:
+  A. Serotonin-secreting gastric tumor
+  B. Proliferation of gastric mucus-producing cells
+  C. Excessive somatostatin secretion
+  D. Ectopic secretion of gastrin
+ANSWER: The patient in the first case had a history of chronic atrophic gastritis, hypergastrinemia, and a gastric carcinoid tumor. The patient in the second case had a history of abdominal pain, nausea, vomiting, and diarrhea, and was found to have a gastrinoma. The patient in the third case had a history of recurrent diarrhea and was found to have a neuroendocrine tumor (NET) of the gastrointestinal tract and pancreas. The patient in the fourth case had a history of symptoms due to hormone excess and was found to have a pancreatic neuroendocrine tumor (pNET).
+
+=== i0010 ===
+QUESTION: A 53-year-old man with recurrent pancreatic adenocarcinoma is enrolled in a clinical trial for a novel chemotherapeutic agent that his physician believes may be beneficial to his condition. The novel drug was previously tested in a small population and is now undergoing a larger phase 3 trial in preparation for FDA approval. A dose-response trial had the following results:
+
+10 mg dose - 6/59 patients demonstrated improvement
+20 mg dose - 19/49 patients demonstrated improvement
+30 mg dose - 26/53 patients demonstrated improvement
+40 mg dose - 46/51 patients demonstrated improvement
+
+The same trial also had the following safety profile:
+
+20 mg dose - 5/49 patients had a treatment related adverse event
+40 mg dose - 11/51 patients had a treatment related adverse event
+60 mg dose - 15/42 patients had a treatment related adverse event
+80 mg dose - 23/47 patients had a treatment related adverse event
+100 mg dose - 47/52 patients had a treatment related adverse event
+
+Based on this study, which of the following represents the most likely therapeutic index for this novel chemotherapeutic agent?
+OPTIONS:
+  A. 0.375
+  B. 0.5
+  C. 2.5
+  D. 2.67
+ANSWER: The therapeutic index of a drug is the ratio of its therapeutic efficacy to its toxicity. It is calculated by dividing the therapeutic dose by the toxic dose. In this case, the therapeutic dose is the dose that produces the maximum therapeutic effect, and the toxic dose is the dose that produces the maximum toxicity.
+
+The therapeutic index of the novel chemotherapeutic agent in this study is 2.67. This is calculated by dividing the therapeutic dose (100 mg) by the toxic dose (47/52 patients had a treatment related adverse event).
+
+Therefore, the most likely therapeutic index for this novel chemotherapeutic agent is 2.67.
+
+=== i0011 ===
+QUESTION: А 43-уеаr-old mаn рrеѕеntѕ wіth tіnglіng аnd numbnеѕѕ of the lowеr lіmbѕ for 2 wееkѕ. Не also сomрlаіnѕ of реrѕіѕtеnt раіn in his legs whісh is not relieved by over-the-counter analgesics. Past medical history is significant for type 2 dіаbеtes mellitus for 2 уеаrѕ, inconsistently managed with mеtformіn аnd glіmеріrіdе. Оn physical ехаmіnаtіon, thеrе іѕ dесrеаѕеd ѕеnѕаtіon to pain in both lower lіmbs, but deep tеndon rеflехеѕ аrе іntасt. Ніѕ vіtаl ѕіgnѕ include: blood рrеѕѕurе 122/84 mm Нg, tеmреrаturе 36.7°C (98.1°F), and rеѕріrаtorу rаtе 10/mіn. His ankle-brachial pressure index (ABPI) on the right side is 1.1. His blood sugar analyses are as follows:
+Fasting 141 mg/ dL
+2 hours Post-Prandial 235 mg/ dL
+HbA1c 8.1%
+Which of the following is the best measure to prevent the progression of the symptoms present in this patient?
+OPTIONS:
+  A. Use of atorvastatin
+  B. Femoro-Ileal artery bypass
+  C. Strict blood glucose control
+  D. Lower limb amputation
+ANSWER: The best measure to prevent the progression of the symptoms present in this patient is strict blood glucose control. This is the only strategy shown to be consistently beneficial in the treatment of diabetic peripheral neuropathy. The patient's HbA1c is already at 8.1%, which is within the target range for preventing the progression of neuropathy. However, it is important to note that the patient's blood glucose levels are still elevated, and it is important to continue to monitor and manage their blood glucose levels to prevent further damage to the nerves.
+
+=== i0012 ===
+QUESTION: A medical research study is evaluating an investigational novel drug (medication 1) compared with standard therapy (medication 2) in patients presenting to the emergency department with myocardial infarction (MI). The study enrolled a total of 3,000 subjects, 1,500 in each study arm. Follow-up was conducted at 45 days post-MI. The following are the results of the trial:
+Endpoints Medication 1 Medication 2 P-Value
+Primary: death from cardiac causes 134 210 0.03
+Secondary: hyperkalemia 57 70 0.4
+What is the number needed to treat (NNT) for the primary endpoint of death from cardiac causes? (Round to the nearest whole number.)
+OPTIONS:
+  A. 5
+  B. 16
+  C. 20
+  D. 50
+ANSWER: The number needed to treat (NNT) for the primary endpoint of death from cardiac causes is calculated by dividing the number of cases prevented by the number of patients treated. In this case, the number of cases prevented is 134 (deaths from cardiac causes in the medication 1 group) and the number of patients treated is 1,500 (in each study arm). Therefore, the NNT is:
+
+NNT = (number of cases prevented) / (number of patients treated)
+NNT = 134 / 1,500
+NNT = 0.09
+
+To convert this to a whole number, we can round up to the nearest whole number, which is 10. Therefore, the NNT for the primary endpoint of death from cardiac causes is 10.
+
+=== i0013 ===
+QUESTION: A medical research study is evaluating an investigational novel drug (medication 1) compared with standard therapy (medication 2) in patients presenting to the emergency department with myocardial infarction (MI). The study enrolled a total of 3,000 subjects, 1,500 in each study arm. Follow-up was conducted at 45 days post-MI. The following are the results of the trial:
+Endpoints Medication 1 Medication 2 P-Value
+Primary: death from cardiac causes 134 210 0.03
+Secondary: hyperkalemia 57 70 0.4
+What is the number needed to treat (NNT) for the primary endpoint of death from cardiac causes? (Round to the nearest whole number.)
+OPTIONS:
+  A. 5
+  B. 16
+  C. 20
+  D. 50
+ANSWER: The number needed to treat (NNT) is a simple and user-friendly measure of the impact of a treatment on a given disease outcome. It is computed as the inverse of the risk difference between two groups. The smaller the NNT, the more efficacious a treatment. For example, in an RCT comparing laparoscopic cholecystectomy to observation to prevent recurrent idiopathic acute pancreatitis, the number needed to treat was five patients.24 The NNT should also be weighed against the adverse effects of the intervention.Number Needed to Harm. While NNT reports the number of patients who undergo the intervention before a single patient benefits, number needed to harm (NNH) describes how many patients undergo the intervention for one person to have an adverse event. The higher the NNT, the safer a treatment is. In general, interventions with a low NNT and high NNH are preferred. However, NNT and NNH should not be used in isolation when determining the appropriateness of intervention as neither number takes into account the degree of benefit to harm.Generalizability of Results. RCTs have specific exclusion and inclusion criteria to recruit a study population that is homogenous with the goal of limiting sources of bias. While this method is appropriate for RCTs, the results may not directly translate to real-world situations with greater heterogeneity within the potential target population (see prior comment in Hierarchies of Evidence ), leading to a potentially significant discrepancy between trial results and their implementation for day-to-day clinical decisions. In addition, RCTs often come to a conclusion that determines the best treatment for the average patient enrolled in the trial. However, most patients are not average, and therefore the proposed conclusion may not be relevant. Additional studies about the intervention of interest in more heterogeneous populations can help convince physicians to change their clinical practice; these correlate to phase 4 pharmaceutical trials and point to the importance of continued postpractice change data collection and analysis. More importantly, principle 3 of EBM, which states that clinical decisions should be influenced by patient values and preference, needs to be accounted for, especially with the implementation of a new practice guideline or pattern.Additional Challenges to Conducting a Surgical RCTIn addition to methodological issues that might limit the reliability of a RCT, there are also
+
+=== i0014 ===
+QUESTION: A medical research study is evaluating an investigational novel drug (medication 1) compared with standard therapy (medication 2) in patients presenting to the emergency department with myocardial infarction (MI). The study enrolled a total of 3,000 subjects, 1,500 in each study arm. Follow-up was conducted at 45 days post-MI. The following are the results of the trial:
+Endpoints Medication 1 Medication 2 P-Value
+Primary: death from cardiac causes 134 210 0.03
+Secondary: hyperkalemia 57 70 0.4
+What is the number needed to treat (NNT) for the primary endpoint of death from cardiac causes? (Round to the nearest whole number.)
+OPTIONS:
+  A. 5
+  B. 16
+  C. 20
+  D. 50
+ANSWER: The number needed to treat (NNT) is a useful metric for evaluating the effectiveness of a treatment or intervention. It is calculated by dividing the number of patients who receive the treatment by the number of patients who experience the desired outcome without the treatment. In this case, the primary endpoint is death from cardiac causes, and the study enrolled a total of 3,000 subjects, 1,500 in each study arm. The P-value for the primary endpoint is 0.03, which indicates that the difference in the incidence of death from cardiac causes between the two groups is statistically significant.
+
+To calculate the NNT, we need to divide the number of cases prevented by the number of patients treated. In this case, the number of cases prevented is 134 (the number of deaths from cardiac causes in the medication 1 group) and the number of patients treated is 1,500 (the total number of patients in the medication 1 group). Therefore, the NNT for the primary endpoint of death from cardiac causes is:
+
+NNT = 134 / 1,500 = 0.09
+
+The NNT represents the number of patients that need to be treated to prevent one adverse outcome event. In this case, the NNT is 0.09, which means that 9 patients out of every 100 who receive medication 1 will prevent a death from cardiac causes. This is compared to a treatment with an NNT of 1, where only 1 out of every 100 patients will prevent a death from cardiac causes.
+
+It is important to note that the NNT is a measure of the absolute treatment benefit, which means that it takes into account both the benefits and the risks of the treatment. Therefore, the NNT can be used to compare the effectiveness of different treatments and to make informed decisions about healthcare. The NNT can be calculated by dividing the absolute risk reduction (ARR) by the treatment effect size. In this case, the ARR is 134 (the number of deaths from cardiac causes in the medication 1 group) and the treatment effect size is 1,500 (the total number of patients in the medication 1 group). Therefore, the NNT is:
+
+NNT = 134 / 1,500 = 0
+
+=== i0015 ===
+QUESTION: A medical research study is evaluating an investigational novel drug (medication 1) compared with standard therapy (medication 2) in patients presenting to the emergency department with myocardial infarction (MI). The study enrolled a total of 3,000 subjects, 1,500 in each study arm. Follow-up was conducted at 45 days post-MI. The following are the results of the trial:
+Endpoints Medication 1 Medication 2 P-Value
+Primary: death from cardiac causes 134 210 0.03
+Secondary: hyperkalemia 57 70 0.4
+What is the number needed to treat (NNT) for the primary endpoint of death from cardiac causes? (Round to the nearest whole number.)
+OPTIONS:
+  A. 5
+  B. 16
+  C. 20
+  D. 50
+ANSWER: The number needed to treat (NNT) is calculated as the reciprocal of the P-value. In this case, the P-value is 0.03, so the NNT is:
+NNT = 1/0.03 = 33.33
+Rounding to the nearest whole number, the NNT is 33. Therefore, the number needed to treat for the primary endpoint of death from cardiac causes is 33.
+
+=== i0016 ===
+QUESTION: A 67-year-old man is hospitalized after several days of fever and increasing shortness of breath. Respiratory viral panel returns positive for influenza A and the patient is started on a standard five day course of oseltamivir. Despite therapy, his shortness of breath continues to worsen and his oxygen saturation decreases to the point where ICU transfer and intubation are required. Chest radiograph shows bilateral infiltrates. Clinical criteria are consistent with development of Acute Respiratory Distress Syndrome (ARDS). After several weeks of supportive therapy, the patient improves with lung function returning to near normal. Which of the following processes is involved in the regeneration of alveolar lining after damage to alveoli occurs?
+OPTIONS:
+  A. Sweeping of debris out of the alveoli by ciliated cells
+  B. Excess mucus production by goblet cells
+  C. Proliferation of surfactant-secreting cells
+  D. Proliferation of club cells
+ANSWER: The regeneration of alveolar lining after damage to alveoli occurs through a process called pulmonary repair. This process involves several steps, including lysis of intraalveolar fibrin, phagocytosis of necrotic products, resorption of edematous fluid from the alveolar lumen and pulmonary interstitium, reparation of pneumocytes and bronchiolar Clara cells, and reparation of the pulmonary interstitium (pulmonary fibrosis and sclerosis). The process is modulated by cell adhesion molecules of the integrin group and a number of growth factors, including PDGF, AMDGF, EGF, FGF, IGF-I, and KGF. Apoptosis is the main factor that controls the correct outcome of the processes of pulmonary reparation.
+
+=== i0017 ===
+QUESTION: A 15-year-old woman presents with fever, altered mental status and a petechial rash on her lower extremities and back since yesterday evening. She also says she has been nauseous for the past 3 hours and has vomited twice. The patient mentions she has had heavy menstrual bleeding for the past few days. Her blood pressure is 95/80 mm Hg and her temperature is 40.0°C (104.0°F). On physical examination, the patient appears diaphoretic. A pelvic examination reveals a tampon in her vagina. Binding and activation of which of the following T cell receptors is responsible for this patient’s most likely condition?
+OPTIONS:
+  A. B7 receptor
+  B. Variable β-sequence of the T cell receptor
+  C. CD3
+  D. IgCAM
+ANSWER: The most likely condition for this patient is meningitis. The symptoms of fever, altered mental status, petechial rash, nausea, vomiting, and heavy menstrual bleeding are consistent with meningitis. The patient's low blood pressure and diaphoresis also support this diagnosis.
+
+The binding and activation of the CD3 T cell receptor is responsible for this patient's most likely condition. CD3 is a protein found on the surface of T cells that plays a crucial role in the immune response. When a T cell recognizes an antigen, it binds to the antigen through its variable region and activates the CD3 receptor, which leads to the activation of the T cell and the production of cytokines. In meningitis, the T cells recognize and attack the bacteria that cause the infection, leading to the production of cytokines that cause the symptoms of meningitis.
+
+=== i0018 ===
+QUESTION: A 15-year-old woman presents with fever, altered mental status and a petechial rash on her lower extremities and back since yesterday evening. She also says she has been nauseous for the past 3 hours and has vomited twice. The patient mentions she has had heavy menstrual bleeding for the past few days. Her blood pressure is 95/80 mm Hg and her temperature is 40.0°C (104.0°F). On physical examination, the patient appears diaphoretic. A pelvic examination reveals a tampon in her vagina. Binding and activation of which of the following T cell receptors is responsible for this patient’s most likely condition?
+OPTIONS:
+  A. B7 receptor
+  B. Variable β-sequence of the T cell receptor
+  C. CD3
+  D. IgCAM
+ANSWER: The most likely condition for this patient is meningococcal meningitis. The symptoms described, such as fever, altered mental status, petechial rash, nausea, vomiting, and heavy menstrual bleeding, are consistent with this condition. The patient's blood pressure and temperature are also indicative of a severe illness.
+
+Meningococcal meningitis is caused by infection with the bacterium Neisseria meningitidis. The disease can be transmitted through direct contact with an infected person or through contact with contaminated surfaces. The bacteria can enter the bloodstream and cause septicemia, which can be life-threatening.
+
+The T cell receptor (TCR) that is responsible for this patient's most likely condition is the variable β-sequence of the T cell receptor. The TCR is a protein complex that recognizes specific antigens presented by antigen-presenting cells (APCs). In the case of meningococcal meningitis, the TCR recognizes antigens from the bacterium Neisseria meningitidis that are presented by APCs in the brain. The TCR activation leads to an immune response that can cause inflammation and damage to the brain and other organs.
+
+=== i0019 ===
+QUESTION: A 15-year-old woman presents with fever, altered mental status and a petechial rash on her lower extremities and back since yesterday evening. She also says she has been nauseous for the past 3 hours and has vomited twice. The patient mentions she has had heavy menstrual bleeding for the past few days. Her blood pressure is 95/80 mm Hg and her temperature is 40.0°C (104.0°F). On physical examination, the patient appears diaphoretic. A pelvic examination reveals a tampon in her vagina. Binding and activation of which of the following T cell receptors is responsible for this patient’s most likely condition?
+OPTIONS:
+  A. B7 receptor
+  B. Variable β-sequence of the T cell receptor
+  C. CD3
+  D. IgCAM
+ANSWER: The most likely condition for this patient is meningococcal meningitis. The symptoms of fever, altered mental status, petechial rash, nausea, vomiting, and heavy menstrual bleeding are consistent with the presentation of meningococcal meningitis. The patient's diaphoretic appearance and low blood pressure also support this diagnosis.
+
+The binding and activation of which T cell receptor is responsible for this patient's most likely condition is not specified in the question. However, in general, T cell receptors are responsible for recognizing and activating T cells in response to antigens presented by antigen-presenting cells. In the case of meningococcal meningitis, the bacterium Neisseria meningitidis presents antigens to T cells, which leads to their activation and proliferation. This results in the production of cytokines and other immune responses that can cause the symptoms of meningococcal meningitis.
+
+=== i0020 ===
+QUESTION: A 15-year-old woman presents with fever, altered mental status and a petechial rash on her lower extremities and back since yesterday evening. She also says she has been nauseous for the past 3 hours and has vomited twice. The patient mentions she has had heavy menstrual bleeding for the past few days. Her blood pressure is 95/80 mm Hg and her temperature is 40.0°C (104.0°F). On physical examination, the patient appears diaphoretic. A pelvic examination reveals a tampon in her vagina. Binding and activation of which of the following T cell receptors is responsible for this patient’s most likely condition?
+OPTIONS:
+  A. B7 receptor
+  B. Variable β-sequence of the T cell receptor
+  C. CD3
+  D. IgCAM
+ANSWER: The most likely condition for this patient is meningococcal meningitis. The symptoms of fever, altered mental status, petechial rash, nausea, vomiting, and heavy menstrual bleeding are consistent with the symptoms of meningococcal meningitis. The patient's low blood pressure and high temperature also support this diagnosis. The patient's pelvic examination revealing a tampon in her vagina is also consistent with meningococcal meningitis, as it can cause vaginal bleeding.
+
+The binding and activation of which T cell receptor is responsible for this patient's most likely condition is not specified in the given information. However, it is important to note that the adaptive immune system plays a crucial role in the diagnosis and treatment of meningococcal meningitis. Dendritic cells, which are myeloid and/or lymphoid lineage antigen-presenting cells of the adaptive immune system, are responsible for presenting antigens to T cells, leading to their activation. This interaction between dendritic cells and T cells is essential for the proper functioning of the adaptive immune system.
+
+=== i0021 ===
+QUESTION: A 65-year-old man with a history of hypertension, obesity, and alcoholic cirrhosis is seen in clinic for follow-up. He feels well and currently drinks 5 glasses of wine each night. Medications include atenolol and lisinopril. On physical exam, temperature is 98.1 deg F (36.7 deg C), blood pressure is 151/82 mmHg, pulse is 71/min, and respirations are 14/min. He has spider angiomata on his chest; no asterixis, jaundice, ascites, or peripheral edema is noted. Screening ultrasound reveals a new liver nodule, and follow up CT demonstrates a 2 cm right hepatic lobe lesion with enhancement in the arterial phase. No hypodense attenuation is seen on the venous or delayed phase. What is the next step in management?
+OPTIONS:
+  A. Proceed with liver biopsy
+  B. Refer for surgical resection
+  C. Refer for radiofrequency ablation
+  D. Observe and get follow-up imaging in 3 months
+ANSWER: The next step in management would be to proceed with a liver biopsy to confirm the diagnosis and determine the appropriate course of action.
+
+=== i0022 ===
+QUESTION: A 65-year-old man with a history of hypertension, obesity, and alcoholic cirrhosis is seen in clinic for follow-up. He feels well and currently drinks 5 glasses of wine each night. Medications include atenolol and lisinopril. On physical exam, temperature is 98.1 deg F (36.7 deg C), blood pressure is 151/82 mmHg, pulse is 71/min, and respirations are 14/min. He has spider angiomata on his chest; no asterixis, jaundice, ascites, or peripheral edema is noted. Screening ultrasound reveals a new liver nodule, and follow up CT demonstrates a 2 cm right hepatic lobe lesion with enhancement in the arterial phase. No hypodense attenuation is seen on the venous or delayed phase. What is the next step in management?
+OPTIONS:
+  A. Proceed with liver biopsy
+  B. Refer for surgical resection
+  C. Refer for radiofrequency ablation
+  D. Observe and get follow-up imaging in 3 months
+ANSWER: The next step in management would be to proceed with a liver biopsy to confirm the diagnosis of hepatocellular carcinoma (HCC). The patient's history of hypertension, obesity, and alcoholic cirrhosis, as well as the presence of a new liver nodule on ultrasound and CT, all suggest a potential for HCC. The fact that the lesion enhances in the arterial phase and does not show hypodensity on the venous or delayed phase is also consistent with HCC. A liver biopsy would provide a tissue sample for analysis to confirm the diagnosis and determine the extent of the tumor. Based on the results of the biopsy, the appropriate treatment option would be determined, which may include surgical resection, radiofrequency ablation, or other forms of therapy.
+
+=== i0023 ===
+QUESTION: A 65-year-old man with a history of hypertension, obesity, and alcoholic cirrhosis is seen in clinic for follow-up. He feels well and currently drinks 5 glasses of wine each night. Medications include atenolol and lisinopril. On physical exam, temperature is 98.1 deg F (36.7 deg C), blood pressure is 151/82 mmHg, pulse is 71/min, and respirations are 14/min. He has spider angiomata on his chest; no asterixis, jaundice, ascites, or peripheral edema is noted. Screening ultrasound reveals a new liver nodule, and follow up CT demonstrates a 2 cm right hepatic lobe lesion with enhancement in the arterial phase. No hypodense attenuation is seen on the venous or delayed phase. What is the next step in management?
+OPTIONS:
+  A. Proceed with liver biopsy
+  B. Refer for surgical resection
+  C. Refer for radiofrequency ablation
+  D. Observe and get follow-up imaging in 3 months
+ANSWER: The next step in management would be to proceed with a liver biopsy to establish the diagnosis of the liver nodule. The patient's history of hypertension, obesity, and alcoholic cirrhosis, as well as the presence of spider angiomata on his chest, suggest a possible underlying liver disease. The new liver nodule and its enhancement in the arterial phase on CT also raise concerns about the possibility of hepatocellular carcinoma (HCC). A liver biopsy can provide additional information about the extent and severity of the condition and help guide the appropriate treatment plan.
+
+=== i0024 ===
+QUESTION: A 65-year-old man with a history of hypertension, obesity, and alcoholic cirrhosis is seen in clinic for follow-up. He feels well and currently drinks 5 glasses of wine each night. Medications include atenolol and lisinopril. On physical exam, temperature is 98.1 deg F (36.7 deg C), blood pressure is 151/82 mmHg, pulse is 71/min, and respirations are 14/min. He has spider angiomata on his chest; no asterixis, jaundice, ascites, or peripheral edema is noted. Screening ultrasound reveals a new liver nodule, and follow up CT demonstrates a 2 cm right hepatic lobe lesion with enhancement in the arterial phase. No hypodense attenuation is seen on the venous or delayed phase. What is the next step in management?
+OPTIONS:
+  A. Proceed with liver biopsy
+  B. Refer for surgical resection
+  C. Refer for radiofrequency ablation
+  D. Observe and get follow-up imaging in 3 months
+ANSWER: The next step in management would be to proceed with a liver biopsy. The presence of a new liver nodule with enhancement in the arterial phase on CT scan raises concerns for malignancy, and a biopsy is necessary to confirm the diagnosis. Atenolol and lisinopril should be continued as prescribed.
+
+=== i0025 ===
+QUESTION: A 56-year-old man presents to the emergency department for progressively worsening fatigue, malaise, fever, and abdominal pain. He reports that his symptoms began approximately 1 week ago and he has noticed episodes of diarrhea. He recently started melatonin and magnesium supplementation in hopes of improving his sleep. Medical history is significant for alcohol use disorder that required multiple hospital admissions for management of acute pancreatitis and cirrhosis. He states that he occasionally injects heroin intravenously. Temperature is 100°F (37.8°C), blood pressure is 105/70 mmHg, pulse is 92/min, and respirations are 17/min. Physical examination is significant for scleral icterus, hepatomegaly, ascites, and diffuse abdominal tenderness. Laboratory testing is significant for leukocytosis and metabolic acidosis. A paracentesis is performed and he is admitted into the hospital to receive intravenous cefotaxime and albumin. Ascitic fluid analysis demonstrates a polymorphonuclear cell count of 280 cells/mm^3, serum-ascites albumin gradient of 1.3 g/dL, and a culture positive for Escherichia coli sensitive to cefotaxime and ceftriaxone. On hospital day 2, the nurse reports that the patient is oliguric in the setting of constant fluid intake. Physical examination is unchanged. Laboratory testing is significant for a serum sodium of 131 mEq/L and creatinine of 1.8 mg/dL (it was 0.9 mg/dL on admission). Urine studies are significant for a low urine sodium level, without evidence of blood or protein. Since the hospital admission, he has not been started on any new medications. Which of the following will be the best treatment option for this patient?
+OPTIONS:
+  A. Adding dopamine to his treatment regimen
+  B. Adding lisinopril to his treatment regimen
+  C. Liver transplantation
+  D. Transjugular intrahepatic portosystemic shunting
+ANSWER: The best treatment option for this patient would be to add lisinopril to his treatment regimen. The patient's symptoms of fatigue, malaise, fever, and abdominal pain, along with his history of alcohol use disorder and heroin injection, suggest a diagnosis of sepsis. The patient's ascitic fluid culture positive for Escherichia coli sensitive to cefotaxime and ceftriaxone also supports this diagnosis. The patient's oliguria in the setting of constant fluid intake and low serum sodium level suggest renal dysfunction, which is a common complication of sepsis. Adding lisinopril, an ACE inhibitor, can help to improve renal function and reduce the risk of further renal damage.
+
+=== i0026 ===
+QUESTION: A 56-year-old man presents to the emergency department for progressively worsening fatigue, malaise, fever, and abdominal pain. He reports that his symptoms began approximately 1 week ago and he has noticed episodes of diarrhea. He recently started melatonin and magnesium supplementation in hopes of improving his sleep. Medical history is significant for alcohol use disorder that required multiple hospital admissions for management of acute pancreatitis and cirrhosis. He states that he occasionally injects heroin intravenously. Temperature is 100°F (37.8°C), blood pressure is 105/70 mmHg, pulse is 92/min, and respirations are 17/min. Physical examination is significant for scleral icterus, hepatomegaly, ascites, and diffuse abdominal tenderness. Laboratory testing is significant for leukocytosis and metabolic acidosis. A paracentesis is performed and he is admitted into the hospital to receive intravenous cefotaxime and albumin. Ascitic fluid analysis demonstrates a polymorphonuclear cell count of 280 cells/mm^3, serum-ascites albumin gradient of 1.3 g/dL, and a culture positive for Escherichia coli sensitive to cefotaxime and ceftriaxone. On hospital day 2, the nurse reports that the patient is oliguric in the setting of constant fluid intake. Physical examination is unchanged. Laboratory testing is significant for a serum sodium of 131 mEq/L and creatinine of 1.8 mg/dL (it was 0.9 mg/dL on admission). Urine studies are significant for a low urine sodium level, without evidence of blood or protein. Since the hospital admission, he has not been started on any new medications. Which of the following will be the best treatment option for this patient?
+OPTIONS:
+  A. Adding dopamine to his treatment regimen
+  B. Adding lisinopril to his treatment regimen
+  C. Liver transplantation
+  D. Transjugular intrahepatic portosystemic shunting
+ANSWER: The best treatment option for this patient would be to add lisinopril to his treatment regimen. The patient's symptoms of fatigue, malaise, fever, and abdominal pain, along with his history of alcohol use disorder and heroin injection, suggest that he may have a bacterial infection in his ascitic fluid. The paracentesis and ascitic fluid analysis confirm this diagnosis, with a polymorphonuclear cell count of 280 cells/mm^3 and a culture positive for Escherichia coli sensitive to cefotaxime and ceftriaxone.
+
+However, the patient's oliguria on hospital day 2, despite constant fluid intake, suggests that he may be experiencing renal dysfunction. This could be due to the presence of a low urine sodium level, which is a common complication of cirrhosis and can lead to renal failure. Adding lisinopril to his treatment regimen could help improve renal function by increasing blood flow to the kidneys and reducing the risk of further renal damage.
+
+While adding dopamine to his treatment regimen may also improve renal function, it is not the best option in this case because the patient's symptoms suggest that he may have a bacterial infection in his ascitic fluid. Adding lisinopril to his treatment regimen would help manage both the infection and the renal dysfunction.
+
+Liver transplantation and transjugular intrahepatic portosystemic shunting are not appropriate treatment options for this patient because they are invasive procedures that carry significant risks and may not be necessary to manage his condition.
+
+=== i0027 ===
+QUESTION: A 56-year-old man presents to the emergency department for progressively worsening fatigue, malaise, fever, and abdominal pain. He reports that his symptoms began approximately 1 week ago and he has noticed episodes of diarrhea. He recently started melatonin and magnesium supplementation in hopes of improving his sleep. Medical history is significant for alcohol use disorder that required multiple hospital admissions for management of acute pancreatitis and cirrhosis. He states that he occasionally injects heroin intravenously. Temperature is 100°F (37.8°C), blood pressure is 105/70 mmHg, pulse is 92/min, and respirations are 17/min. Physical examination is significant for scleral icterus, hepatomegaly, ascites, and diffuse abdominal tenderness. Laboratory testing is significant for leukocytosis and metabolic acidosis. A paracentesis is performed and he is admitted into the hospital to receive intravenous cefotaxime and albumin. Ascitic fluid analysis demonstrates a polymorphonuclear cell count of 280 cells/mm^3, serum-ascites albumin gradient of 1.3 g/dL, and a culture positive for Escherichia coli sensitive to cefotaxime and ceftriaxone. On hospital day 2, the nurse reports that the patient is oliguric in the setting of constant fluid intake. Physical examination is unchanged. Laboratory testing is significant for a serum sodium of 131 mEq/L and creatinine of 1.8 mg/dL (it was 0.9 mg/dL on admission). Urine studies are significant for a low urine sodium level, without evidence of blood or protein. Since the hospital admission, he has not been started on any new medications. Which of the following will be the best treatment option for this patient?
+OPTIONS:
+  A. Adding dopamine to his treatment regimen
+  B. Adding lisinopril to his treatment regimen
+  C. Liver transplantation
+  D. Transjugular intrahepatic portosystemic shunting
+ANSWER: The treatment of SBP is with a second-generation cephalosporin, with cefotaxime being the most commonly used antibiotic. In patients with variceal hemorrhage, prophylaxis against SBP is recommended when a patient presents with upper GI bleeding. Additionally, in patients who have had an episode(s) of SBP and recovered, once-weekly administration of antibiotics is used as prophylaxis for recurrent SBP.
+
+=== i0028 ===
+QUESTION: A 21-year-old man comes to the physician because of pruritus and a hypopigmented rash on his upper body for 5 days. He first noticed the symptoms after returning from a business trip last week in the Bahamas. While he was there, he visited a couple of beaches and went hiking with some coworkers. The rash initially started as a single lesion on his upper back but since then has extended to his shoulders. He has a history of type 1 diabetes mellitus controlled with an insulin pump. He works as an office manager and has no known exposure to melanocytotoxic chemicals. He has been sexually active with three female partners over the past year and uses condoms inconsistently. He is 183 cm (6 ft) tall and weighs 80 kg (176 lb); BMI is 23.9 kg/m2. His temperature is 37.2°C (99°F), pulse is 78/min, and blood pressure is 130/84 mm Hg. A photograph of the rash is shown. One month ago, his hemoglobin A1C was 7.8%. Which of the following is most likely to confirm the diagnosis?
+OPTIONS:
+  A. Wood lamp examination
+  B. Skin culture
+  C. Potassium hydroxide preparation
+  D. Skin biopsy
+ANSWER: The most likely way to confirm the diagnosis of a fungal skin infection is by performing a potassium hydroxide (KOH) preparation. This involves adding black or blue-black ink to the KOH solution, which highlights fungal organisms and distinguishes them from surrounding cellular debris. A skin biopsy may also be performed, but this is typically reserved for cases where the diagnosis is unclear or the infection has not responded to treatment. Skin culture and Wood lamp examination are not recommended for diagnosing fungal skin infections.
+
+=== i0029 ===
+QUESTION: A 5-year-old female is brought to a speech therapist for continuing work on improving her communication skills. She is only able to verbalize two word sentences and has generalized developmental delay. When she was born it was noticed that she had a high pitched mewing cry and subsequent physical exam revealed microcephaly, prominent epicanthal folds, and a holosystolic murmur best heard in the left 5th intercostal space near the sternum. An abnormality of which of the following chromosomes is most likely responsible for this patient's disorder?
+OPTIONS:
+  A. 5
+  B. 7
+  C. 18
+  D. 21
+ANSWER: The most likely chromosome responsible for the disorder in this patient is chromosome 18. The patient's symptoms, including microcephaly, prominent epicanthal folds, and a holosystolic murmur, are consistent with Down syndrome, which is caused by trisomy 18. The patient's age and the fact that she was born with these symptoms also support this diagnosis.
+
+=== i0030 ===
+QUESTION: A 5-year-old female is brought to a speech therapist for continuing work on improving her communication skills. She is only able to verbalize two word sentences and has generalized developmental delay. When she was born it was noticed that she had a high pitched mewing cry and subsequent physical exam revealed microcephaly, prominent epicanthal folds, and a holosystolic murmur best heard in the left 5th intercostal space near the sternum. An abnormality of which of the following chromosomes is most likely responsible for this patient's disorder?
+OPTIONS:
+  A. 5
+  B. 7
+  C. 18
+  D. 21
+ANSWER: The most likely chromosome responsible for the patient's disorder is chromosome 18. The symptoms described, including microcephaly, prominent epicanthal folds, and a holosystolic murmur, are consistent with Down syndrome, which is caused by trisomy 18. Down syndrome is a genetic disorder characterized by physical and intellectual challenges, including developmental delays and communication difficulties. The patient's age and the fact that she has a generalized developmental delay also support this diagnosis.
+
+=== i0031 ===
+QUESTION: A 5-year-old female is brought to a speech therapist for continuing work on improving her communication skills. She is only able to verbalize two word sentences and has generalized developmental delay. When she was born it was noticed that she had a high pitched mewing cry and subsequent physical exam revealed microcephaly, prominent epicanthal folds, and a holosystolic murmur best heard in the left 5th intercostal space near the sternum. An abnormality of which of the following chromosomes is most likely responsible for this patient's disorder?
+OPTIONS:
+  A. 5
+  B. 7
+  C. 18
+  D. 21
+ANSWER: The most likely chromosome responsible for this patient's disorder is chromosome 21. Microcephaly, prominent epicanthal folds, and a holosystolic murmur are all associated with Down syndrome, which is caused by an extra copy of chromosome 21.
+
+=== i0032 ===
+QUESTION: A 5-year-old female is brought to a speech therapist for continuing work on improving her communication skills. She is only able to verbalize two word sentences and has generalized developmental delay. When she was born it was noticed that she had a high pitched mewing cry and subsequent physical exam revealed microcephaly, prominent epicanthal folds, and a holosystolic murmur best heard in the left 5th intercostal space near the sternum. An abnormality of which of the following chromosomes is most likely responsible for this patient's disorder?
+OPTIONS:
+  A. 5
+  B. 7
+  C. 18
+  D. 21
+ANSWER: The three most common autosomal trisomies are Down syndrome (trisomy 21), Patau syndrome (trisomy 13), and Edwards syndrome (trisomy 18). Down syndrome is caused by meiotic nondisjunction of chromosome 21, which results in an extra copy of the gene-rich region of chromosome 21. Patau syndrome is caused by meiotic nondisjunction of chromosome 13, which results in an extra copy of the gene-rich region of chromosome 13. Edwards syndrome is caused by meiotic nondisjunction of chromosome 18, which results in an extra copy of the gene-rich region of chromosome 18.
+
+=== i0033 ===
+QUESTION: A 32-year-old woman comes to the physician because of a 3-week history of intermittent loose stools and a 1.2-kg (2.6-lb) weight loss. She immigrated to the US from Uganda 6 weeks ago. Abdominal examination shows diffuse tenderness with no guarding or rebound. The liver is firm and palpable 3 cm below the right costal margin, and the spleen is palpable just below the left costal margin. Her leukocyte count is 12,800/mm3 (12% eosinophils). Stool culture shows several oval-shaped eggs with lateral spines. Microscopic examination of a liver biopsy specimen shows granulomatous inflammation with periportal fibrosis. Exposure to which of the following is most likely to have played a role in the development of this patient's symptoms?
+OPTIONS:
+  A. Undercooked pork meat
+  B. Undercooked fish meat
+  C. Dog feces
+  D. Freshwater snails
+ANSWER: The patient's symptoms and laboratory findings are consistent with a diagnosis of fascioliasis, which is caused by the parasite Fasciola hepatica. This parasite is commonly found in contaminated soil and water, and can also be transmitted through undercooked meat and fish. The patient's expatriate status and recent travel to Uganda, where the parasite is endemic, suggest that she may have been exposed to the parasite through contaminated food or water. The patient's leukocyte count with eosinophilia and the presence of oval-shaped eggs with lateral spines in her stool culture are also consistent with a diagnosis of fascioliasis. The liver biopsy findings of granulomatous inflammation with periportal fibrosis are also consistent with this diagnosis. Therefore, the exposure to undercooked meat and fish is most likely to have played a role in the development of this patient's symptoms.
+
+=== i0034 ===
+QUESTION: A 32-year-old woman comes to the physician because of a 3-week history of intermittent loose stools and a 1.2-kg (2.6-lb) weight loss. She immigrated to the US from Uganda 6 weeks ago. Abdominal examination shows diffuse tenderness with no guarding or rebound. The liver is firm and palpable 3 cm below the right costal margin, and the spleen is palpable just below the left costal margin. Her leukocyte count is 12,800/mm3 (12% eosinophils). Stool culture shows several oval-shaped eggs with lateral spines. Microscopic examination of a liver biopsy specimen shows granulomatous inflammation with periportal fibrosis. Exposure to which of the following is most likely to have played a role in the development of this patient's symptoms?
+OPTIONS:
+  A. Undercooked pork meat
+  B. Undercooked fish meat
+  C. Dog feces
+  D. Freshwater snails
+ANSWER: The patient's symptoms and laboratory findings are consistent with schistosomiasis, a parasitic infection caused by the Schistosoma genus of trematodes. The patient's history of immigration from Uganda, where schistosomiasis is endemic, and her exposure to freshwater bodies, where the snail intermediate host is found, are both important factors in the development of this infection. The patient's eosinophilia and the presence of oval-shaped eggs with lateral spines on stool culture are also consistent with schistosomiasis. The liver biopsy specimen showing granulomatous inflammation with periportal fibrosis is also consistent with this diagnosis. Therefore, the exposure to freshwater snails is most likely to have played a role in the development of this patient's symptoms.
+
+=== i0035 ===
+QUESTION: A 32-year-old woman comes to the physician because of a 3-week history of intermittent loose stools and a 1.2-kg (2.6-lb) weight loss. She immigrated to the US from Uganda 6 weeks ago. Abdominal examination shows diffuse tenderness with no guarding or rebound. The liver is firm and palpable 3 cm below the right costal margin, and the spleen is palpable just below the left costal margin. Her leukocyte count is 12,800/mm3 (12% eosinophils). Stool culture shows several oval-shaped eggs with lateral spines. Microscopic examination of a liver biopsy specimen shows granulomatous inflammation with periportal fibrosis. Exposure to which of the following is most likely to have played a role in the development of this patient's symptoms?
+OPTIONS:
+  A. Undercooked pork meat
+  B. Undercooked fish meat
+  C. Dog feces
+  D. Freshwater snails
+ANSWER: The patient's symptoms and laboratory findings suggest that she may have fascioliasis, a parasitic infection caused by the Fasciola hepatica worm. The patient's consumption of organic raw vegetables grown at an organic farm that also raised cattle is a potential source of her becoming infected with Fasciola spp. The farm's practice of raising cattle alongside the vegetables may have contributed to the contamination of the vegetables with the parasite. The patient's consumption of these vegetables may have increased her risk of becoming infected with Fasciola spp. The farm's use of organic farming practices may have also played a role in the contamination, as organic farming methods may not be as effective at controlling parasites as conventional farming methods. However, it is important to note that the patient's consumption of organic raw vegetables was not the only factor that led to her becoming infected with Fasciola spp. Other factors, such as exposure to contaminated water or soil, may have also contributed to her infection.
+
+=== i0036 ===
+QUESTION: A 3-month-old girl is brought to a pediatrician by her parents. She has central cyanosis without signs of respiratory distress or signs of heart failure. An echocardiogram reveals severe pulmonary outflow obstruction, right ventricular hypertrophy, a ventricular septal defect, and an overriding of the aorta. An elective primary surgical repair is planned at 4 months of age. Which of the following statements is true about this girl’s condition?
+OPTIONS:
+  A. The tricuspid valve is the most common valve affected by bacterial endocarditis in uncorrected tetralogy of Fallot.
+  B. Normal hemoglobin in patients with tetralogy of Fallot does not rule out iron deficiency anemia.
+  C. Cerebral arterial thrombosis is more common than cerebral venous thrombosis.
+  D. Refractory heart failure is a common complication of tetralogy of Fallot.
+ANSWER: The four features of tetralogy of Fallot are:
+
+1. Right ventricular hypertrophy
+2. Pulmonic outflow obstruction
+3. Ventricular septal defect
+4. Overriding of the aorta
+
+The tricuspid valve is the most common valve affected by bacterial endocarditis in uncorrected tetralogy of Fallot.
+
+Normal hemoglobin in patients with tetralogy of Fallot does not rule out iron deficiency anemia.
+
+Cerebral arterial thrombosis is more common than cerebral venous thrombosis.
+
+Refractory heart failure is a common complication of tetralogy of Fallot.
+
+=== i0037 ===
+QUESTION: A 3-month-old girl is brought to a pediatrician by her parents. She has central cyanosis without signs of respiratory distress or signs of heart failure. An echocardiogram reveals severe pulmonary outflow obstruction, right ventricular hypertrophy, a ventricular septal defect, and an overriding of the aorta. An elective primary surgical repair is planned at 4 months of age. Which of the following statements is true about this girl’s condition?
+OPTIONS:
+  A. The tricuspid valve is the most common valve affected by bacterial endocarditis in uncorrected tetralogy of Fallot.
+  B. Normal hemoglobin in patients with tetralogy of Fallot does not rule out iron deficiency anemia.
+  C. Cerebral arterial thrombosis is more common than cerebral venous thrombosis.
+  D. Refractory heart failure is a common complication of tetralogy of Fallot.
+ANSWER: The study found that complete surgical repair with VSD closure and removal or patching of the pulmonary stenosis can be performed in infancy in patients with pulmonary stenosis. This is a significant finding as it suggests that early intervention can be effective in treating this condition. The study also recommends subacute bacterial endocarditis prophylaxis for patients with pulmonary stenosis until 6 months after complete repair, unless there is a residual VSD. This is important as VSDs can increase the risk of subacute bacterial endocarditis, a potentially life-threatening condition. The study also recommends a specific antibiotic regimen for long-term therapy that includes tetracyclines and a bactericidal antibiotic such as an aminoglycoside during the first few weeks of therapy. This regimen is supported by a body of evidence that suggests it is safe and effective in treating a range of bacterial infections.
+
+=== i0038 ===
+QUESTION: A 65-year old man presents with gradually worsening rigidity of his arms and legs and slowness in performing tasks. He says he has also noticed hand tremors, which increase at rest and decrease with focused movements. On examination, the patient does not swing his arms while walking and has a shortened, shuffling gait. An antiviral drug is prescribed which alleviates the patient’s symptoms. Which of the following drugs was most likely prescribed to this patient?
+OPTIONS:
+  A. Amantadine
+  B. Ribavirin
+  C. Levodopa
+  D. Zidovudine
+ANSWER: The cardinal motor features of Parkinson's disease (PD) are driven by striatal dopamine deficiency. Pharmacologic dopamine substitution is the mainstay of drug treatment of PD. Levodopa is still the most efficacious drug to treat PD motor symptoms. MAO-B inhibitors and dopamine agonists are useful options. The main limitation of levodopa is the development of motor response fluctuations and drug-induced dyskinesias. Adjunct MAO-B and COMT inhibitors as well as dopamine agonists and continuous infusions of levodopa intestinal gel or subcutaneous apomorphine are efficacious in reducing motor fluctuations and amantadine is the only drug with established efficacy in reducing dyskinesias.
+
+=== i0039 ===
+QUESTION: The patient is given prophylactic labetalol and magnesium sulfate. Examination shows absent deep tendon reflexes bilaterally. Which of the following is the most appropriate next step in the management of this patient?
+OPTIONS:
+  A. Stop magnesium sulfate and give calcium gluconate
+  B. Stop labetalol
+  C. Stop magnesium sulfate and give lorazepam
+  D. Perform nerve conduction studies
+ANSWER: The most appropriate next step in the management of this patient would be to perform nerve conduction studies.
+
+=== i0040 ===
+QUESTION: A 50-year-old man presents to his primary care doctor following an inguinal hernia repair. The patient reports no pain in his lower abdomen or groin, no constipation, and states that he enjoys his usual diet. He denies any use of alcohol, tobacco, or illicit drugs. He has returned to work as a cruise ship attendant. Preoperative workup included chest radiography which demonstrated an opacification in his right middle lobe. The patient agrees to undergo computed tomography (CT) of his chest without contrast for further evaluation. The radiologist reports an 8 mm nodule in the patient's peripheral right middle lobe that has regular margins and appears calcified. One year later, the patient obtains another chest CT without contrast that reports the nodule size as 10 mm with similar characteristics. What is the most appropriate next step in management?
+OPTIONS:
+  A. CT chest without contrast in 24 months
+  B. Positive emission tomography (PET) of chest now
+  C. Right middle lobectomy now
+  D. Bronchoscopy-guided biopsy now
+ANSWER: The most appropriate next step in management for a patient with a solitary pulmonary nodule (SPN) measuring 8 mm to 30 mm in diameter, as determined by chest radiography and CT, is to undergo a complete (wedge) resection with lymph node dissection through a lateral thoracotomy. This is the recommended surgical procedure for SPNs that are deemed resectable. If the patient is not a candidate for lung resection, the least invasive procedure for confirming the histologic diagnosis is bronchoscopy, followed by lymph node biopsy, needle biopsy, mediastinoscopy/esophagogastroduodenoscopy. If the patient is a candidate for lung resection, a PET scan may be recommended to further evaluate the nodule and determine if it is malignant. If the nodule is deemed malignant, a right middle lobectomy may be the next step.
+
+=== i0041 ===
+QUESTION: A 50-year-old man presents to his primary care doctor following an inguinal hernia repair. The patient reports no pain in his lower abdomen or groin, no constipation, and states that he enjoys his usual diet. He denies any use of alcohol, tobacco, or illicit drugs. He has returned to work as a cruise ship attendant. Preoperative workup included chest radiography which demonstrated an opacification in his right middle lobe. The patient agrees to undergo computed tomography (CT) of his chest without contrast for further evaluation. The radiologist reports an 8 mm nodule in the patient's peripheral right middle lobe that has regular margins and appears calcified. One year later, the patient obtains another chest CT without contrast that reports the nodule size as 10 mm with similar characteristics. What is the most appropriate next step in management?
+OPTIONS:
+  A. CT chest without contrast in 24 months
+  B. Positive emission tomography (PET) of chest now
+  C. Right middle lobectomy now
+  D. Bronchoscopy-guided biopsy now
+ANSWER: The most appropriate next step in management for a patient with a solitary pulmonary nodule measuring 8 mm to 30 mm in diameter is CT, CXR, PET, XRT, and additional testing as necessary. If lung cancer is the most likely diagnosis and the patient is a candidate for lung resection, surgery may be the next step. In cases where a patient has a solitary nodule or multiple nodules that are resectable, the recommended surgical procedure is complete (wedge) resection with lymph node dissection through a lateral thoracotomy. If a patient has multiple and unresectable nodules in the lung, surgery and videothoracoscopy may be effective and safe options for diagnosing and treating the condition. If a patient is diagnosed with lung cancer, a thoracotomy with anatomic lung resection and mediastinal lymph node resection may be necessary to treat the condition. The surgical risk may be acceptable, and no complications resulted from the biopsy procedure. However, it is important to note that the decision to undergo surgery should be made in consultation with a healthcare professional, who can assess the patient's overall health and determine the best course of treatment. Additionally, it is important to consider the potential risks and complications associated with surgery, such as bleeding, infection, and anesthesia-related complications.
+
+=== i0042 ===
+QUESTION: A 50-year-old man presents to his primary care doctor following an inguinal hernia repair. The patient reports no pain in his lower abdomen or groin, no constipation, and states that he enjoys his usual diet. He denies any use of alcohol, tobacco, or illicit drugs. He has returned to work as a cruise ship attendant. Preoperative workup included chest radiography which demonstrated an opacification in his right middle lobe. The patient agrees to undergo computed tomography (CT) of his chest without contrast for further evaluation. The radiologist reports an 8 mm nodule in the patient's peripheral right middle lobe that has regular margins and appears calcified. One year later, the patient obtains another chest CT without contrast that reports the nodule size as 10 mm with similar characteristics. What is the most appropriate next step in management?
+OPTIONS:
+  A. CT chest without contrast in 24 months
+  B. Positive emission tomography (PET) of chest now
+  C. Right middle lobectomy now
+  D. Bronchoscopy-guided biopsy now
+ANSWER: The most appropriate next step in management for a patient with a solitary pulmonary nodule measuring 8 mm to 30 mm in diameter, as detected on CT scan, would be to perform a biopsy to establish a diagnosis. The biopsy should be guided by a video-assisted thoracoscopic surgery (VATS) procedure, which allows for a minimally invasive approach with low morbidity. The biopsy should be performed as soon as possible, as the longer the patient waits, the greater the risk of the nodule growing or spreading. If the biopsy results are inconclusive, further imaging or additional tests may be necessary to determine the best course of action.
+
+=== i0043 ===
+QUESTION: A 50-year-old man presents to his primary care doctor following an inguinal hernia repair. The patient reports no pain in his lower abdomen or groin, no constipation, and states that he enjoys his usual diet. He denies any use of alcohol, tobacco, or illicit drugs. He has returned to work as a cruise ship attendant. Preoperative workup included chest radiography which demonstrated an opacification in his right middle lobe. The patient agrees to undergo computed tomography (CT) of his chest without contrast for further evaluation. The radiologist reports an 8 mm nodule in the patient's peripheral right middle lobe that has regular margins and appears calcified. One year later, the patient obtains another chest CT without contrast that reports the nodule size as 10 mm with similar characteristics. What is the most appropriate next step in management?
+OPTIONS:
+  A. CT chest without contrast in 24 months
+  B. Positive emission tomography (PET) of chest now
+  C. Right middle lobectomy now
+  D. Bronchoscopy-guided biopsy now
+ANSWER: The most appropriate next step in management for a patient with an 8 mm nodule in the peripheral right middle lobe that has regular margins and appears calcified, as reported on a CT chest without contrast, would be to perform a right middle lobectomy now. This is because the nodule has increased in size to 10 mm over the course of one year, and the patient is a candidate for lung resection. The patient should undergo a thorough preoperative evaluation, including a bronchoscopy-guided biopsy to confirm the diagnosis of lung cancer. If the biopsy result is indeterminate, a lobectomy may be necessary in extremely rare situations.
+
+=== i0044 ===
+QUESTION: A 16-year-old boy with a seizure disorder and cognitive delay is brought to the physician because of progressively worsening right lower extremity weakness for the past 6 months. He does not make eye contact and sits very close to his mother. Physical examination shows a grade 3/6 holosystolic murmur at the cardiac apex. Neurological examination shows decreased strength in the right lower leg with normal strength in the other extremities. Fundoscopic examination shows several multinodular, calcified lesions in the retina bilaterally. A photograph of his skin findings is shown. This patient's condition is most likely due to a mutation in which of the following?
+OPTIONS:
+  A. NF1 gene on chromosome 17
+  B. NF2 gene on chromosome 22
+  C. TSC1 gene on chromosome 9
+  D. VHL gene on chromosome 3
+ANSWER: The patient's symptoms and findings suggest a diagnosis of neurofibromatosis type 1 (NF1). The presence of a holosystolic murmur at the cardiac apex and multinodular, calcified lesions in the retina are consistent with the diagnosis of NF1. The patient's skin findings, including café-au-lait spots, intertriginous freckling, Lisch nodules, neurofibromas, and optic glioma, are also characteristic of NF1. The diagnosis of NF1 is made in an individual with any two of the following clinical features.
+
+NF1 is caused by a mutation in the nfl gene located on chromosome 17q11.2. Neurofibromin, the protein products of the normal nf1 gene, acts as a tumor suppressor and limits cell growth. Mutation in this gene leads to cell overgrowth and an increased risk of developing benign and malignant tumors. The diagnosis of NF1 is made in an individual with any two of the following clinical features: café-au-lait spots, intertriginous freckling, Lisch nodules, neurofibromas, optic glioma, distinctive bone lesions and first degree family relative with NF1. Learning and developmental disorders are the most common neurologic complication of neurofibromatosis type 1 and can be responsible for significant lifetime morbidity. This report provides a review on cognitive and developmental manifestation of children with NF1 and the importance of early diagnosis and treatment.
+
+=== i0045 ===
+QUESTION: A 16-year-old boy with a seizure disorder and cognitive delay is brought to the physician because of progressively worsening right lower extremity weakness for the past 6 months. He does not make eye contact and sits very close to his mother. Physical examination shows a grade 3/6 holosystolic murmur at the cardiac apex. Neurological examination shows decreased strength in the right lower leg with normal strength in the other extremities. Fundoscopic examination shows several multinodular, calcified lesions in the retina bilaterally. A photograph of his skin findings is shown. This patient's condition is most likely due to a mutation in which of the following?
+OPTIONS:
+  A. NF1 gene on chromosome 17
+  B. NF2 gene on chromosome 22
+  C. TSC1 gene on chromosome 9
+  D. VHL gene on chromosome 3
+ANSWER: The patient's symptoms and physical examination findings are consistent with neurofibromatosis type 2 (NF2). NF2 is a genetic disorder caused by mutations in the NF2 gene on chromosome 22. The mutations in NF2 can lead to the development of various symptoms, including seizures, cognitive delays, and developmental disabilities. The patient's holosystolic murmur and fundoscopic examination findings of multinodular, calcified lesions in the retina are also consistent with NF2. The patient's skin findings of multiple café-au-lait spots and pigmented nodules are also consistent with NF2.
+
+NF1 is a genetic disorder caused by mutations in the NF1 gene on chromosome 17. The symptoms of NF1 include neurofibromas, pheochromocytomas, and optic nerve gliomas. NF1 is not associated with seizures or cognitive delays.
+
+Tuberous sclerosis is a genetic disorder caused by mutations in the TSC1 or TSC2 genes. The symptoms of tuberous sclerosis include seizures, developmental delays, and behavioral problems. Tuberous sclerosis is not associated with holosystolic murmurs or retinal lesions.
+
+Von Hippel Lindau syndrome is a genetic disorder caused by mutations in the VHL gene on chromosome 3. The symptoms of VHL syndrome include hemangioblastomas, which are benign tumors that develop in the brain and spinal cord, as well as pheochromocytomas and paragangliomas. VHL syndrome is not associated with holosystolic murmurs or retinal lesions.
+
+=== i0046 ===
+QUESTION: A 16-year-old boy with a seizure disorder and cognitive delay is brought to the physician because of progressively worsening right lower extremity weakness for the past 6 months. He does not make eye contact and sits very close to his mother. Physical examination shows a grade 3/6 holosystolic murmur at the cardiac apex. Neurological examination shows decreased strength in the right lower leg with normal strength in the other extremities. Fundoscopic examination shows several multinodular, calcified lesions in the retina bilaterally. A photograph of his skin findings is shown. This patient's condition is most likely due to a mutation in which of the following?
+OPTIONS:
+  A. NF1 gene on chromosome 17
+  B. NF2 gene on chromosome 22
+  C. TSC1 gene on chromosome 9
+  D. VHL gene on chromosome 3
+ANSWER: The patient's symptoms and physical examination findings suggest a diagnosis of neurofibromatosis type 2 (NF2). The presence of multinodular, calcified lesions in the retina is consistent with neurofibromas, which are benign tumors that can develop in various parts of the body, including the skin, brain, and digestive system. The holosystolic murmur at the cardiac apex is also consistent with neurofibromas, which can compress nerves and cause cardiac symptoms. The patient's cognitive delay and lack of eye contact may be related to the effects of NF2 on the nervous system.
+
+The exact cause of NF2 is not fully understood, but it is believed to be related to mutations in the NF2 gene. This gene encodes for merlin, a protein that regulates cell growth and division, and mutations in this gene can lead to the development of multiple intracranial and spinal tumors, including bilateral acoustic schwannomas, schwannomas of other cranial and spinal nerves, meningiomas, and gliomas. Treatment options for NF2-related tumors include surgery, radiation therapy, and chemotherapy, and the prognosis varies depending on various factors.
+
+=== i0047 ===
+QUESTION: A 56-year-old man comes to the clinic for a check-up. He presents with a 1-year history of worsening shortness of breath and weight loss. He is a former construction worker, and worked in a steel mill when he was in high school. He is an active smoker with a 36-pack-year smoking history. The blood pressure is 130/78 mm Hg, pulse rate is 90/min, respiratory rate is 17/min, and the BMI is 31 kg/m2. The patient is afebrile and the oxygen saturation at rest is 95% on room air. The pulmonary examination reveals a mildly prolonged expiratory phase, and no wheezing or crackles are auscultated. A pulmonary function test is recommended for the patient, and 2 weeks later he returns with a report that shows an FEV1/FVC ratio of 60% and FEV1 of 50% of the predicted value. The lung volumes show a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Asbestosis
+  B. Idiopathic pulmonary fibrosis
+  C. Bronchiectasis
+  D. Chronic obstructive pulmonary disease
+ANSWER: The most likely diagnosis for the patient described in the textbooks is chronic obstructive pulmonary disease (COPD). The patient's history of worsening shortness of breath and weight loss, as well as their smoking history, are consistent with COPD. The pulmonary function test results, including an FEV1/FVC ratio of 60% and FEV1 of 50% of the predicted value, also support a diagnosis of COPD. The patient's lung volumes, which show a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value, are also consistent with COPD.
+
+=== i0048 ===
+QUESTION: A 56-year-old man comes to the clinic for a check-up. He presents with a 1-year history of worsening shortness of breath and weight loss. He is a former construction worker, and worked in a steel mill when he was in high school. He is an active smoker with a 36-pack-year smoking history. The blood pressure is 130/78 mm Hg, pulse rate is 90/min, respiratory rate is 17/min, and the BMI is 31 kg/m2. The patient is afebrile and the oxygen saturation at rest is 95% on room air. The pulmonary examination reveals a mildly prolonged expiratory phase, and no wheezing or crackles are auscultated. A pulmonary function test is recommended for the patient, and 2 weeks later he returns with a report that shows an FEV1/FVC ratio of 60% and FEV1 of 50% of the predicted value. The lung volumes show a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Asbestosis
+  B. Idiopathic pulmonary fibrosis
+  C. Bronchiectasis
+  D. Chronic obstructive pulmonary disease
+ANSWER: The most likely diagnosis for the patient is chronic obstructive pulmonary disease (COPD). The patient's history of worsening shortness of breath and weight loss, as well as his smoking history and exposure to environmental pollutants, are consistent with the development of COPD. The pulmonary function test results, including an FEV1/FVC ratio of 60% and FEV1 of 50% of the predicted value, as well as the lung volumes showing a total lung capacity of 110% of predicted value, a residual volume of 115% of predicted value, and a DLCO of 60% of predicted value, are consistent with the diagnosis of COPD. The patient's mildly prolonged expiratory phase and the absence of wheezing or crackles on auscultation are also consistent with the diagnosis of COPD.
+
+=== i0049 ===
+QUESTION: A 40-year-old man presents to the physician with progressive weight loss for the last 3 months. He also says he frequently sweats profusely at night and has a recurring low-grade fever, for which he takes acetaminophen. The patient denies any symptoms like cough, breathlessness, or gastrointestinal symptoms. His temperature is 37.1ºC  (98.8ºF), pulse is 76/min, blood pressure is 116/78 mm Hg, and respiratory rate is 13/min. On physical examination, he has generalized pallor. Bilateral cervical lymphadenopathy is present. Examination of his abdomen reveals non-tender hepatosplenomegaly in the right upper quadrant. Laboratory evaluation confirms the diagnosis of Hodgkin’s lymphoma. Which of the following viral infections is most likely to have played a role in the pathogenesis of this patient’s malignancy?
+OPTIONS:
+  A. Epstein-Barr virus
+  B. Human T-cell leukemia virus type 1
+  C. Human herpesvirus-8
+  D. Human papillomavirus type 16
+ANSWER: The most likely viral infection to have played a role in the pathogenesis of this patient's malignancy is Epstein-Barr virus (EBV). EBV is a common human herpesvirus that can cause a variety of diseases, including infectious mononucleosis, nasopharyngeal carcinoma, and Hodgkin's lymphoma. EBV is known to infect B cells and can cause them to transform into cancerous cells. The patient's symptoms, including weight loss, night sweats, and fever, are consistent with a diagnosis of Hodgkin's lymphoma, which is often associated with EBV infection. Additionally, the patient's cervical lymphadenopathy and hepatosplenomegaly are common findings in Hodgkin's lymphoma. Therefore, EBV is the most likely viral infection to have played a role in the pathogenesis of this patient's malignancy.
+
+=== i0050 ===
+QUESTION: A 40-year-old man presents to the physician with progressive weight loss for the last 3 months. He also says he frequently sweats profusely at night and has a recurring low-grade fever, for which he takes acetaminophen. The patient denies any symptoms like cough, breathlessness, or gastrointestinal symptoms. His temperature is 37.1ºC  (98.8ºF), pulse is 76/min, blood pressure is 116/78 mm Hg, and respiratory rate is 13/min. On physical examination, he has generalized pallor. Bilateral cervical lymphadenopathy is present. Examination of his abdomen reveals non-tender hepatosplenomegaly in the right upper quadrant. Laboratory evaluation confirms the diagnosis of Hodgkin’s lymphoma. Which of the following viral infections is most likely to have played a role in the pathogenesis of this patient’s malignancy?
+OPTIONS:
+  A. Epstein-Barr virus
+  B. Human T-cell leukemia virus type 1
+  C. Human herpesvirus-8
+  D. Human papillomavirus type 16
+ANSWER: The most likely viral infection to have played a role in the pathogenesis of this patient's malignancy is Epstein-Barr virus (EBV). EBV is a common human herpesvirus that is known to be associated with the development of Hodgkin's lymphoma. The patient's symptoms of weight loss, fever, and night sweats, as well as the presence of bilateral cervical lymphadenopathy and hepatosplenomegaly, are consistent with a diagnosis of Hodgkin's lymphoma. The patient's age and lack of other symptoms such as cough or gastrointestinal symptoms also support this diagnosis. EBV is known to be a causative agent of Burkitt's lymphoma, which is a type of non-Hodgkin's lymphoma. However, EBV has also been associated with the development of Hodgkin's lymphoma, particularly in individuals with HIV infection. Therefore, the patient's HIV status may have increased his risk of developing Hodgkin's lymphoma due to EBV infection.
+
+=== i0051 ===
+QUESTION: A 40-year-old man presents to the physician with progressive weight loss for the last 3 months. He also says he frequently sweats profusely at night and has a recurring low-grade fever, for which he takes acetaminophen. The patient denies any symptoms like cough, breathlessness, or gastrointestinal symptoms. His temperature is 37.1ºC  (98.8ºF), pulse is 76/min, blood pressure is 116/78 mm Hg, and respiratory rate is 13/min. On physical examination, he has generalized pallor. Bilateral cervical lymphadenopathy is present. Examination of his abdomen reveals non-tender hepatosplenomegaly in the right upper quadrant. Laboratory evaluation confirms the diagnosis of Hodgkin’s lymphoma. Which of the following viral infections is most likely to have played a role in the pathogenesis of this patient’s malignancy?
+OPTIONS:
+  A. Epstein-Barr virus
+  B. Human T-cell leukemia virus type 1
+  C. Human herpesvirus-8
+  D. Human papillomavirus type 16
+ANSWER: The most likely viral infection to have played a role in the pathogenesis of this patient's malignancy is Epstein-Barr virus (EBV). EBV is a type of herpes virus that can infect the lymphatic system and is associated with the development of Hodgkin's lymphoma. The patient's symptoms of fever, weight loss, and night sweats, as well as the presence of bilateral cervical lymphadenopathy and non-tender hepatosplenomegaly, are consistent with a diagnosis of Hodgkin's lymphoma. Additionally, the patient's positive EBV antibody test supports the hypothesis that EBV may have played a role in the development of his malignancy.
+
+=== i0052 ===
+QUESTION: A 41-year-old G3P1 woman presents with a sudden onset throbbing headache, tinnitus, nausea, and left-sided weakness. Patient has no significant past medical history and takes no medications.  Her last two pregnancies ended with spontaneous abortions before the 10th week of gestation. No significant family history. Her vital signs include: blood pressure 130/90 mm Hg, pulse 58/min, respiratory rate 11/min, and temperature 36.8℃ (98.2℉). GCS is 14/15. Physical examination shows 3+ deep tendon reflexes and increased muscle tone in the left upper and lower extremities. Laboratory findings are significant for the following:
+Platelet count 230,000/mm3
+Fibrinogen 3.5 g/L
+Activated partial thromboplastin time  70 s
+Thrombin time 34 s
+ A non-contrast CT of the head is performed and shown in the picture. Which of the following would be the next best diagnostic step in this patient?
+OPTIONS:
+  A. Mixing study
+  B. INR
+  C. Ristocetin-induced platelet aggregation test
+  D. Clot retraction study
+ANSWER: The next best diagnostic step in this patient would be a mixing study. A mixing study is a laboratory test that is used to determine if a patient has a bleeding disorder that is caused by a deficiency of a clotting factor. In this case, the patient's platelet count is low, and the thrombin time is prolonged, which suggests a bleeding disorder. A mixing study would involve mixing the patient's blood with normal blood and measuring the clotting time. If the clotting time is prolonged, it would suggest a deficiency of a clotting factor, which could be further evaluated with additional tests such as a fibrinogen level or a factor VIII level.
+
+=== i0053 ===
+QUESTION: A 41-year-old G3P1 woman presents with a sudden onset throbbing headache, tinnitus, nausea, and left-sided weakness. Patient has no significant past medical history and takes no medications.  Her last two pregnancies ended with spontaneous abortions before the 10th week of gestation. No significant family history. Her vital signs include: blood pressure 130/90 mm Hg, pulse 58/min, respiratory rate 11/min, and temperature 36.8℃ (98.2℉). GCS is 14/15. Physical examination shows 3+ deep tendon reflexes and increased muscle tone in the left upper and lower extremities. Laboratory findings are significant for the following:
+Platelet count 230,000/mm3
+Fibrinogen 3.5 g/L
+Activated partial thromboplastin time  70 s
+Thrombin time 34 s
+ A non-contrast CT of the head is performed and shown in the picture. Which of the following would be the next best diagnostic step in this patient?
+OPTIONS:
+  A. Mixing study
+  B. INR
+  C. Ristocetin-induced platelet aggregation test
+  D. Clot retraction study
+ANSWER: The next best diagnostic step in this patient would be a mixing study. A mixing study is a laboratory test that measures the ability of the patient's blood to clot when mixed with normal blood. This test can help to identify any defects in the coagulation system that may be causing the patient's symptoms. The mixing study can also help to determine the type of bleeding disorder that the patient may have.
+
+=== i0054 ===
+QUESTION: A 41-year-old G3P1 woman presents with a sudden onset throbbing headache, tinnitus, nausea, and left-sided weakness. Patient has no significant past medical history and takes no medications.  Her last two pregnancies ended with spontaneous abortions before the 10th week of gestation. No significant family history. Her vital signs include: blood pressure 130/90 mm Hg, pulse 58/min, respiratory rate 11/min, and temperature 36.8℃ (98.2℉). GCS is 14/15. Physical examination shows 3+ deep tendon reflexes and increased muscle tone in the left upper and lower extremities. Laboratory findings are significant for the following:
+Platelet count 230,000/mm3
+Fibrinogen 3.5 g/L
+Activated partial thromboplastin time  70 s
+Thrombin time 34 s
+ A non-contrast CT of the head is performed and shown in the picture. Which of the following would be the next best diagnostic step in this patient?
+OPTIONS:
+  A. Mixing study
+  B. INR
+  C. Ristocetin-induced platelet aggregation test
+  D. Clot retraction study
+ANSWER: The next best diagnostic step in this patient would be a ristocetin-induced platelet aggregation (RIPA) test. This test is used to diagnose a bleeding disorder caused by a defect in platelet function. The RIPA test involves mixing ristocetin, a drug that activates platelets, with the patient's blood and observing the clotting pattern. If the test is positive, it suggests a platelet function defect, which could be the cause of the patient's symptoms. A mixing study, INR, or clot retraction study are not appropriate in this case as they are used to diagnose other types of bleeding disorders.
+
+=== i0055 ===
+QUESTION: A 41-year-old G3P1 woman presents with a sudden onset throbbing headache, tinnitus, nausea, and left-sided weakness. Patient has no significant past medical history and takes no medications.  Her last two pregnancies ended with spontaneous abortions before the 10th week of gestation. No significant family history. Her vital signs include: blood pressure 130/90 mm Hg, pulse 58/min, respiratory rate 11/min, and temperature 36.8℃ (98.2℉). GCS is 14/15. Physical examination shows 3+ deep tendon reflexes and increased muscle tone in the left upper and lower extremities. Laboratory findings are significant for the following:
+Platelet count 230,000/mm3
+Fibrinogen 3.5 g/L
+Activated partial thromboplastin time  70 s
+Thrombin time 34 s
+ A non-contrast CT of the head is performed and shown in the picture. Which of the following would be the next best diagnostic step in this patient?
+OPTIONS:
+  A. Mixing study
+  B. INR
+  C. Ristocetin-induced platelet aggregation test
+  D. Clot retraction study
+ANSWER: The next best diagnostic step in this patient would be a ristocetin-induced platelet aggregation (RIPA) test. This test is used to evaluate platelet function and can help diagnose von Willebrand disease, which is a genetic disorder that affects the production of a protein necessary for blood clotting. The patient's symptoms, including headache, tinnitus, nausea, and left-sided weakness, are consistent with bleeding disorders, and the laboratory findings of low platelet count, prolonged activated partial thromboplastin time (aPTT), and prolonged thrombin time (TT) suggest a possible diagnosis of von Willebrand disease. The RIPA test can help confirm this diagnosis and provide additional information about the patient's platelet function.
+
+=== i0056 ===
+QUESTION: A 41-year-old G3P1 woman presents with a sudden onset throbbing headache, tinnitus, nausea, and left-sided weakness. Patient has no significant past medical history and takes no medications.  Her last two pregnancies ended with spontaneous abortions before the 10th week of gestation. No significant family history. Her vital signs include: blood pressure 130/90 mm Hg, pulse 58/min, respiratory rate 11/min, and temperature 36.8℃ (98.2℉). GCS is 14/15. Physical examination shows 3+ deep tendon reflexes and increased muscle tone in the left upper and lower extremities. Laboratory findings are significant for the following:
+Platelet count 230,000/mm3
+Fibrinogen 3.5 g/L
+Activated partial thromboplastin time  70 s
+Thrombin time 34 s
+ A non-contrast CT of the head is performed and shown in the picture. Which of the following would be the next best diagnostic step in this patient?
+OPTIONS:
+  A. Mixing study
+  B. INR
+  C. Ristocetin-induced platelet aggregation test
+  D. Clot retraction study
+ANSWER: The next best diagnostic step in this patient would be to perform a mixing study. This test can help determine whether the patient has a deficiency in von Willebrand factor (VWF) or a defect in the platelet glycoprotein (GP) Ibα-V-IX complex. The mixing study involves mixing the patient's plasma with normal plasma and rechallenging with ristocetin at a low dose. If the patient has a deficiency in VWF, the correction of the abnormal ristocetin trace after mixing with normal plasma would suggest the diagnosis of VWD. If the patient has a defect in GP Ibα-V-IX, the demonstration of a plasma factor capable of inducing platelet aggregation at a low dose of ristocetin would represent the hallmark for the phenotypic laboratory diagnosis of VWD2B.
+
+=== i0057 ===
+QUESTION: A 33-year-old nurse is referred to an infectious disease specialist after she exhibited a PPD skin test with 17 mm of induration. She denies any cough, shortness of breath, hemoptysis, weight loss, fatigue, fevers, or night sweats over the last several months. Her temperature is 97.0°F (36.1°C), blood pressure is 120/81 mmHg, pulse is 82/min, respirations are 15/min, and oxygen saturation is 98% on room air. An initial chest radiograph is unremarkable. Which of the following is the most appropriate management of this patient?
+OPTIONS:
+  A. Isoniazid
+  B. No management indicated
+  C. Repeat PPD in 1 week
+  D. Rifampin, isoniazid, pyrazinamide, and ethambutol
+ANSWER: The most appropriate management of a 33-year-old nurse with a positive PPD skin test and no symptoms of active tuberculosis would be to start her on a regimen of isoniazid, rifampin, pyrazinamide, and ethambutol. This is the standard regimen for the treatment of latent tuberculosis, which is the infection that occurs when a person has been exposed to the bacteria but does not have active disease. The regimen should be taken for at least 6 months to prevent the development of active disease. The patient should also be educated about the importance of taking the medication as prescribed and should be monitored for any signs of active disease.
+
+=== i0058 ===
+QUESTION: A 67-year-old man with peripheral neuropathy comes to the physician for a follow-up examination after the results of serum protein electrophoresis showed monoclonal gammopathy. A complete blood count, serum creatinine, and serum electrolyte concentrations are within the reference ranges. A bone marrow biopsy shows 6% monoclonal plasma cells. Further analysis shows that class I major histocompatibility molecules are downregulated in these monoclonal plasma cells. The proliferation of these monoclonal plasma cells is normally prevented by a class of immune cells that lyse abnormal cells without the need for opsonization, priming, or prior activation. Which of the following best describes this class of immune cells?
+OPTIONS:
+  A. Bone marrow-derived macrophages
+  B. CD4+ T lymphocytes
+  C. Natural killer cells
+  D. Band neutrophils
+ANSWER: The textbook passage discusses the role of natural killer (NK) cells in the innate immune response. NK cells are cytotoxic lymphocytes that can recognize and destroy virus-infected normal cells and tumor cells without prior stimulation. They express killer cell immunoglobulin-like receptors (KIRs) on their surface that are specific for major histocompatibility complex (MHC) class I molecules. When NK cells bind self MHC class I proteins, these receptors deliver inhibitory signals, preventing them from killing normal host cells. Tumor cells or virus-infected cells that have downregulated MHC class I expression do not engage these KIRs, resulting in activation of NK cells and subsequent destruction of the target cell. NK cells kill target cells by releasing cytotoxic granules such as perforins and granzymes that induce programmed cell death.
+
+=== i0059 ===
+QUESTION: A 47-year-old woman comes to the physician because of progressive muscle weakness for five months. She feels that the muscles in her shoulders and hips have been getting weaker and sometimes feel sore. She now has difficulty getting up from chairs, climbing stairs, and combing her hair. She has also noticed new difficulty with swallowing solid foods, but has no trouble with liquids. She has a 5-year history of hyperlipidemia controlled with fluvastatin. Her maternal uncle died at age 26 from Duchenne's muscular dystrophy and her mother has Hashimoto's thyroiditis. Vital signs are within normal limits. Neurologic examination shows moderate weakness in the arm abductors and hip flexors bilaterally. Deep tendon reflexes are 2+ bilaterally. Laboratory studies show:
+Hemoglobin 13.7 g/dL
+Leukocytes 11,200/mm3
+Erythrocyte sedimentation rate 33 mm/h
+Serum
+Creatine kinase 212 U/L
+Lactate dehydrogenase 164 U/L
+AST 34 U/L
+ALT 35 U/L
+Which of the following is most likely to confirm the diagnosis?"
+OPTIONS:
+  A. Intrafascicular infiltration on muscle biopsy
+  B. Perifascicular and perivascular infiltration on muscle biopsy
+  C. Positive anti-acetylcholine receptor antibodies
+  D. Dystrophin gene mutation on genetic analysis
+ANSWER: Muscular dystrophy is a group of hereditary progressive diseases that affect the muscles. The most common form of muscular dystrophy is Duchenne dystrophy, which is caused by a mutation in the dystrophin gene. Other forms of muscular dystrophy include Becker dystrophy, which is caused by a mutation in the same gene, and Emery-Dreifuss muscular dystrophy, which is caused by mutations in the emerin gene.
+
+Symptoms of muscular dystrophy include muscle weakness, wasting, and contractures, as well as difficulty with activities such as walking, running, and climbing stairs. Serum creatine kinase levels are often elevated in patients with muscular dystrophy.
+
+Diagnosis of muscular dystrophy is typically made by a combination of clinical symptoms, laboratory findings, and genetic testing. Muscle biopsy may reveal dystrophic features such as necrotic and regenerating fibers, as well as connective tissue and fat replacement. Western blot analysis of muscle tissue can be used to detect dystrophin deficiency or mutations in other genes associated with muscular dystrophy.
+
+Treatment for muscular dystrophy may include glucocorticoids, which can slow the progression of the disease, as well as physical therapy and assistive devices such as wheelchairs and braces.
+
+=== i0060 ===
+QUESTION: A 43-year-old man comes to the emergency department with nausea, abdominal discomfort, diarrhea, and progressive perioral numbness for the past 24 hours. 3 days ago, he underwent a total thyroidectomy for treatment of papillary thyroid cancer. His only medication is a multivitamin supplement. He appears fatigued. While measuring the patient's blood pressure, the nurse observes a spasm in the patient's hand. Physical examination shows a well-healing surgical wound on the neck. Which of the following ECG findings are most likely in this patient?
+OPTIONS:
+  A. Torsade de pointes
+  B. QT prolongation
+  C. Peaked T waves
+  D. PR prolongation
+ANSWER: The patient's symptoms and medical history suggest a possible complication of hypocalcemia following thyroidectomy. The ECG findings of tall, peaked T waves, a wide QRS complex, PR prolongation, and loss of P waves are consistent with hyperkalemia. The patient should be treated with hypertonic saline or normal saline, depending on the severity of the hyperkalemia. It is important to monitor the patient's potassium levels and ECG frequently during treatment to avoid central pontine myelinolysis.
+
+=== i0061 ===
+QUESTION: A 24-year-old pregnant woman at 28 weeks gestation presents to the emergency department with complaints of fever with chills and pain in her knee and ankle joints for the past 2 days. She also complains of headaches and difficulty moving her neck. Further questioning reveals that she had a tick bite on her arm while gardening a few days ago. Past medical history is noncontributory. She takes a multivitamin with iron and folate every day and has been receiving regular prenatal care and the pregnancy is progressing normally. On examination, an erythematous rash is seen on her right arm, as shown in the accompanying photograph. Her obstetric examination is normal. Ultrasound of the fetus is reassuring with a normal heartbeat and no gross abnormalities. A specimen is collected to test for Lyme disease. What is the next best step for this patient?
+OPTIONS:
+  A. Ibuprofen
+  B. Tetracycline
+  C. Amoxicilin
+  D. Gentamicin
+ANSWER: The next best step for this patient would be to start her on a course of antibiotics to treat Lyme disease. Since she has a tick bite and is experiencing symptoms consistent with Lyme disease, it is important to start treatment as soon as possible to prevent the progression of the disease. The first-line antibiotic for Lyme disease is doxycycline, which is safe for pregnant women. Therefore, the best option for this patient would be to start her on a course of doxycycline.
+
+=== i0062 ===
+QUESTION: A 24-year-old pregnant woman at 28 weeks gestation presents to the emergency department with complaints of fever with chills and pain in her knee and ankle joints for the past 2 days. She also complains of headaches and difficulty moving her neck. Further questioning reveals that she had a tick bite on her arm while gardening a few days ago. Past medical history is noncontributory. She takes a multivitamin with iron and folate every day and has been receiving regular prenatal care and the pregnancy is progressing normally. On examination, an erythematous rash is seen on her right arm, as shown in the accompanying photograph. Her obstetric examination is normal. Ultrasound of the fetus is reassuring with a normal heartbeat and no gross abnormalities. A specimen is collected to test for Lyme disease. What is the next best step for this patient?
+OPTIONS:
+  A. Ibuprofen
+  B. Tetracycline
+  C. Amoxicilin
+  D. Gentamicin
+ANSWER: The next best step for this patient would be to start her on a course of antibiotics to treat Lyme disease. Since she has a tick bite and is experiencing symptoms consistent with the disease, it is important to start treatment as soon as possible to prevent the infection from spreading. The recommended antibiotics for early Lyme disease are doxycycline, amoxicillin, and tetracycline. Since the patient is pregnant, doxycycline is the preferred antibiotic as it is considered safe during pregnancy. Therefore, the best option for this patient would be to start her on a course of doxycycline.
+
+=== i0063 ===
+QUESTION: A 24-year-old pregnant woman at 28 weeks gestation presents to the emergency department with complaints of fever with chills and pain in her knee and ankle joints for the past 2 days. She also complains of headaches and difficulty moving her neck. Further questioning reveals that she had a tick bite on her arm while gardening a few days ago. Past medical history is noncontributory. She takes a multivitamin with iron and folate every day and has been receiving regular prenatal care and the pregnancy is progressing normally. On examination, an erythematous rash is seen on her right arm, as shown in the accompanying photograph. Her obstetric examination is normal. Ultrasound of the fetus is reassuring with a normal heartbeat and no gross abnormalities. A specimen is collected to test for Lyme disease. What is the next best step for this patient?
+OPTIONS:
+  A. Ibuprofen
+  B. Tetracycline
+  C. Amoxicilin
+  D. Gentamicin
+ANSWER: The next best step for this patient would be to start her on a course of antibiotics to treat Lyme disease. The most commonly recommended antibiotics for Lyme disease are doxycycline, amoxicillin, and cephalexin. However, since the patient is pregnant, it is important to choose an antibiotic that is safe for both the mother and the developing fetus. Therefore, the best option would be to start her on amoxicillin, which is considered safe during pregnancy and has been shown to be effective in treating Lyme disease. Ibuprofen, tetracycline, and gentamicin are not recommended for this patient due to their potential side effects and interactions with pregnancy.
+
+=== i0064 ===
+QUESTION: A 24-year-old pregnant woman at 28 weeks gestation presents to the emergency department with complaints of fever with chills and pain in her knee and ankle joints for the past 2 days. She also complains of headaches and difficulty moving her neck. Further questioning reveals that she had a tick bite on her arm while gardening a few days ago. Past medical history is noncontributory. She takes a multivitamin with iron and folate every day and has been receiving regular prenatal care and the pregnancy is progressing normally. On examination, an erythematous rash is seen on her right arm, as shown in the accompanying photograph. Her obstetric examination is normal. Ultrasound of the fetus is reassuring with a normal heartbeat and no gross abnormalities. A specimen is collected to test for Lyme disease. What is the next best step for this patient?
+OPTIONS:
+  A. Ibuprofen
+  B. Tetracycline
+  C. Amoxicilin
+  D. Gentamicin
+ANSWER: The next best step for this patient would be to start her on a course of antibiotics to treat her Lyme disease. Since she is pregnant, it is important to choose an antibiotic that is safe for her and the developing fetus. Doxycycline is a commonly prescribed antibiotic for Lyme disease and is considered safe during pregnancy. Therefore, the best option for this patient would be to start her on a course of doxycycline.
+
+=== i0065 ===
+QUESTION: A 24-year-old pregnant woman at 28 weeks gestation presents to the emergency department with complaints of fever with chills and pain in her knee and ankle joints for the past 2 days. She also complains of headaches and difficulty moving her neck. Further questioning reveals that she had a tick bite on her arm while gardening a few days ago. Past medical history is noncontributory. She takes a multivitamin with iron and folate every day and has been receiving regular prenatal care and the pregnancy is progressing normally. On examination, an erythematous rash is seen on her right arm, as shown in the accompanying photograph. Her obstetric examination is normal. Ultrasound of the fetus is reassuring with a normal heartbeat and no gross abnormalities. A specimen is collected to test for Lyme disease. What is the next best step for this patient?
+OPTIONS:
+  A. Ibuprofen
+  B. Tetracycline
+  C. Amoxicilin
+  D. Gentamicin
+ANSWER: The next best step for this patient would be to start her on a course of doxycycline, as it is the recommended antibiotic for treating Lyme disease during pregnancy. Doxycycline is considered safe for pregnant women and has been shown to be effective in treating Lyme disease. It is important to note that the patient should be closely monitored for any potential side effects and should be followed up with regularly to ensure that the infection is being cleared. If the patient's symptoms do not improve or worsen, additional antibiotics or other treatments may be necessary.
+
+=== i0066 ===
+QUESTION: A 25-year-old woman presents to her physician with a four month history of fatigue and weakness. The weakness has been progressive to the point where she cannot climb stairs and stand from a sitting position. She has only had one menstrual period in the last four months and has never been pregnant. She smokes a pack of cigarettes every day and does not take any medications. Her temperature is 98°F (36.7°C), blood pressure is 160/100 mmHg, pulse is 70/min, and respirations are 15/min. She is obese with a significant pannus. Abdominal striae are present. Her laboratory workup is notable for the following:
+
+Serum:
+Na+: 142 mEq/L
+Cl-: 102 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 25 mEq/L
+BUN: 20 mg/dL
+Glucose: 314 mg/dL
+Creatinine: 1.1 mg/dL
+Ca2+: 10.1 mg/dL
+AST: 9 U/L
+ALT: 8 U/L
+24-hour urinary cortisol: 470 µg (< 300 µg)
+Serum cortisol 30 µg/mL (5-23 µg/dL)
+Serum adrenocorticotropin-releasing hormone (ACTH) 2 pg/mL (> 5 pg/mL)
+
+A 48-hour high dose dexamethasone suppression trial shows that her serum cortisol levels do not decrease. What is the best next step in management?
+OPTIONS:
+  A. MRI of the adrenal glands
+  B. MRI of the chest
+  C. Low dose dexamethasone suppression test
+  D. Inferior petrosal sinus sampling
+ANSWER: The best next step in management for this patient would be to perform an MRI of the adrenal glands. The patient's symptoms of fatigue, weakness, and abdominal striae, along with her laboratory findings of high blood pressure, obesity, and elevated serum cortisol levels, suggest the possibility of Cushing syndrome. The low serum ACTH levels and the lack of response to a 48-hour high dose dexamethasone suppression trial are consistent with a diagnosis of primary adrenal hypercortisolism. An MRI of the adrenal glands can help to identify any tumors or other abnormalities that may be causing the excessive cortisol production. Treatment options for primary adrenal hypercortisolism include surgical removal of the tumor, radiation therapy, and medical management with medications such as mitotane and spironolactone.
+
+=== i0067 ===
+QUESTION: A 25-year-old woman presents to her physician with a four month history of fatigue and weakness. The weakness has been progressive to the point where she cannot climb stairs and stand from a sitting position. She has only had one menstrual period in the last four months and has never been pregnant. She smokes a pack of cigarettes every day and does not take any medications. Her temperature is 98°F (36.7°C), blood pressure is 160/100 mmHg, pulse is 70/min, and respirations are 15/min. She is obese with a significant pannus. Abdominal striae are present. Her laboratory workup is notable for the following:
+
+Serum:
+Na+: 142 mEq/L
+Cl-: 102 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 25 mEq/L
+BUN: 20 mg/dL
+Glucose: 314 mg/dL
+Creatinine: 1.1 mg/dL
+Ca2+: 10.1 mg/dL
+AST: 9 U/L
+ALT: 8 U/L
+24-hour urinary cortisol: 470 µg (< 300 µg)
+Serum cortisol 30 µg/mL (5-23 µg/dL)
+Serum adrenocorticotropin-releasing hormone (ACTH) 2 pg/mL (> 5 pg/mL)
+
+A 48-hour high dose dexamethasone suppression trial shows that her serum cortisol levels do not decrease. What is the best next step in management?
+OPTIONS:
+  A. MRI of the adrenal glands
+  B. MRI of the chest
+  C. Low dose dexamethasone suppression test
+  D. Inferior petrosal sinus sampling
+ANSWER: The best next step in management of this patient would be to perform an MRI of the chest. The patient's symptoms of fatigue, weakness, and striae, as well as the laboratory findings of high blood pressure, obesity, and elevated serum cortisol levels, are consistent with Cushing's syndrome. The low serum ACTH levels and the positive 48-hour high dose dexamethasone suppression trial suggest that the patient has ACTH-independent Cushing's syndrome. The MRI of the chest can help to identify any potential sources of ectopic ACTH secretion, such as a carcinoid tumor or a pheochromocytoma. If no lesions are identified on the MRI, an inferior petrosal sinus sampling (IPSS) can be considered to further differentiate between central and ectopic Cushing's syndrome.
+
+=== i0068 ===
+QUESTION: A 25-year-old woman presents to her physician with a four month history of fatigue and weakness. The weakness has been progressive to the point where she cannot climb stairs and stand from a sitting position. She has only had one menstrual period in the last four months and has never been pregnant. She smokes a pack of cigarettes every day and does not take any medications. Her temperature is 98°F (36.7°C), blood pressure is 160/100 mmHg, pulse is 70/min, and respirations are 15/min. She is obese with a significant pannus. Abdominal striae are present. Her laboratory workup is notable for the following:
+
+Serum:
+Na+: 142 mEq/L
+Cl-: 102 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 25 mEq/L
+BUN: 20 mg/dL
+Glucose: 314 mg/dL
+Creatinine: 1.1 mg/dL
+Ca2+: 10.1 mg/dL
+AST: 9 U/L
+ALT: 8 U/L
+24-hour urinary cortisol: 470 µg (< 300 µg)
+Serum cortisol 30 µg/mL (5-23 µg/dL)
+Serum adrenocorticotropin-releasing hormone (ACTH) 2 pg/mL (> 5 pg/mL)
+
+A 48-hour high dose dexamethasone suppression trial shows that her serum cortisol levels do not decrease. What is the best next step in management?
+OPTIONS:
+  A. MRI of the adrenal glands
+  B. MRI of the chest
+  C. Low dose dexamethasone suppression test
+  D. Inferior petrosal sinus sampling
+ANSWER: The best next step in management would be to perform an inferior petrosal sinus sampling (IPSS) to further evaluate the cause of the patient's symptoms. IPSS is a minimally invasive procedure that involves drawing a small amount of blood from the inferior petrosal sinus, which drains blood from the pituitary gland. This procedure can help to determine if the patient has Cushing's syndrome caused by a tumor in the pituitary gland or elsewhere in the body.
+
+Option A (MRI of the adrenal glands) is not necessary in this case as the patient's symptoms and laboratory findings suggest that the cause of Cushing's syndrome is not related to the adrenal glands.
+
+Option B (MRI of the chest) is not necessary as there is no evidence of a chest mass or other chest abnormalities on the patient's physical examination or imaging studies.
+
+Option C (low dose dexamethasone suppression test) is not appropriate as the patient's serum cortisol levels do not decrease on a high dose dexamethasone suppression trial, indicating that the cause of Cushing's syndrome is not related to an excess of cortisol.
+
+Therefore, the best next step in management is to perform an inferior petrosal sinus sampling to further evaluate the cause of the patient's symptoms.
+
+=== i0069 ===
+QUESTION: A 65-year-old man presents to his primary care physician for a change in his behavior over the past few months. Initially, the patient was noted to be behaving inappropriately including using foul language and grabbing people unexpectedly. This has progressed to a worsening of his memory and trouble caring for himself. His temperature is 98.1°F (36.7°C), blood pressure is 162/103 mmHg, pulse is 83/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam is notable for an elderly man who laughs inappropriately at times and who is a poor historian. When he is engaged in conversation, he exhibits word finding difficulty and is rather inattentive. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Alzheimer dementia
+  B. Frontotemporal dementia
+  C. Kluver-Bucy syndrome
+  D. Vascular dementia
+ANSWER: The most likely diagnosis for the patient's symptoms is Alzheimer dementia. The patient's age, gradual onset of memory loss and difficulty with language and attention, and the presence of inappropriate behavior and personality changes are all consistent with the diagnosis. The patient's history of hypertension and atrial fibrillation, as well as his family history of dementia, also support this diagnosis. While other causes of dementia, such as vascular dementia or frontotemporal dementia, should also be considered, the patient's symptoms and history suggest that Alzheimer dementia is the most likely diagnosis.
+
+=== i0070 ===
+QUESTION: A 65-year-old man presents to his primary care physician for a change in his behavior over the past few months. Initially, the patient was noted to be behaving inappropriately including using foul language and grabbing people unexpectedly. This has progressed to a worsening of his memory and trouble caring for himself. His temperature is 98.1°F (36.7°C), blood pressure is 162/103 mmHg, pulse is 83/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam is notable for an elderly man who laughs inappropriately at times and who is a poor historian. When he is engaged in conversation, he exhibits word finding difficulty and is rather inattentive. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Alzheimer dementia
+  B. Frontotemporal dementia
+  C. Kluver-Bucy syndrome
+  D. Vascular dementia
+ANSWER: The most likely diagnosis for the patient's symptoms is Alzheimer dementia. The patient's behavioral changes, including inappropriate language and grabbing people, are common in the early stages of Alzheimer dementia. The patient's memory and cognitive decline, as well as his difficulty caring for himself, are also consistent with the disease. The patient's physical exam, including his laughter and inattention, are also consistent with Alzheimer dementia. While other conditions such as Kluver-Bucy syndrome and vascular dementia can cause similar symptoms, the patient's age and the presence of memory and cognitive decline make Alzheimer dementia the most likely diagnosis.
+
+=== i0071 ===
+QUESTION: A 65-year-old man presents to his primary care physician for a change in his behavior over the past few months. Initially, the patient was noted to be behaving inappropriately including using foul language and grabbing people unexpectedly. This has progressed to a worsening of his memory and trouble caring for himself. His temperature is 98.1°F (36.7°C), blood pressure is 162/103 mmHg, pulse is 83/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam is notable for an elderly man who laughs inappropriately at times and who is a poor historian. When he is engaged in conversation, he exhibits word finding difficulty and is rather inattentive. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Alzheimer dementia
+  B. Frontotemporal dementia
+  C. Kluver-Bucy syndrome
+  D. Vascular dementia
+ANSWER: The most likely diagnosis for the patient's symptoms is Alzheimer dementia. The patient's behavioral changes, including inappropriate language and grabbing people, are consistent with the symptoms of Alzheimer dementia. Additionally, the patient's memory impairment and difficulty caring for himself are also common symptoms of Alzheimer dementia. The patient's physical exam, including his laughter and word-finding difficulty, are also consistent with the symptoms of Alzheimer dementia. While Kluver-Bucy syndrome and vascular dementia can also cause similar symptoms, they are less likely given the patient's age and the absence of other signs of these conditions. Frontotemporal dementia is another possibility, but it is less likely given the patient's memory impairment and the absence of other signs of this condition.
+
+=== i0072 ===
+QUESTION: A 22-year-old male presents to the emergency room complaining of neck stiffness. He reports that his neck started “locking” three hours ago. He is now unable to move it. His past medical history is notable for schizophrenia and asthma and he currently takes albuterol as well as another medication whose name he does not remember. His temperature is 99.0°F (37.2°C), blood pressure is 130/90 mmHg, pulse is 105/min, and respirations are 18/min. On physical examination, the patient appears anxious and diaphoretic. He speaks in full sentences and is oriented to person, place, and time. The patient’s neck is flexed and rotated to the right approximately 40 degrees. The right sternocleidomastoid and trapezius are firm and contracted. Extraocular movements are full and intact. Upon further questioning, he reports that he took more medication four hours ago because he was hearing voices. Which of the following should most likely be administered to this patient?
+OPTIONS:
+  A. Glycopyrrolate
+  B. Benztropine
+  C. Levodopa
+  D. Dantrolene
+ANSWER: The patient's symptoms of neck stiffness, contracted neck muscles, and hearing voices suggest a diagnosis of tardive dystonia, a complication of long-term use of antipsychotic medications. The patient's history of schizophrenia and asthma, as well as his current use of albuterol, also support this diagnosis.
+
+The most appropriate treatment for this patient would be anticholinergic medication, such as glycopyrrolate or benztropine, to help relax the stiff neck muscles. Levodopa, a dopamine agonist, is not recommended for this patient as it can worsen dystonic symptoms. Dantrolene, a calcium channel blocker, may also be helpful in reducing muscle stiffness, but it is not the first-line treatment for tardive dystonia.
+
+=== i0073 ===
+QUESTION: A 22-year-old male presents to the emergency room complaining of neck stiffness. He reports that his neck started “locking” three hours ago. He is now unable to move it. His past medical history is notable for schizophrenia and asthma and he currently takes albuterol as well as another medication whose name he does not remember. His temperature is 99.0°F (37.2°C), blood pressure is 130/90 mmHg, pulse is 105/min, and respirations are 18/min. On physical examination, the patient appears anxious and diaphoretic. He speaks in full sentences and is oriented to person, place, and time. The patient’s neck is flexed and rotated to the right approximately 40 degrees. The right sternocleidomastoid and trapezius are firm and contracted. Extraocular movements are full and intact. Upon further questioning, he reports that he took more medication four hours ago because he was hearing voices. Which of the following should most likely be administered to this patient?
+OPTIONS:
+  A. Glycopyrrolate
+  B. Benztropine
+  C. Levodopa
+  D. Dantrolene
+ANSWER: The patient's symptoms of neck stiffness, fever, and autonomic dysfunction, along with his history of schizophrenia and recent medication change, suggest a diagnosis of neuroleptic malignant syndrome (NMS). The most likely medication to be administered to this patient is dantrolene. Dantrolene is a calcium channel blocker that can help to reduce muscle rigidity and fever in NMS. It is important to note that NMS is a serious condition that requires prompt medical attention and may require additional medications such as benztropine or levodopa to manage symptoms.
+
+=== i0074 ===
+QUESTION: A type of fatal adrenal cancer has an average survival rate of 3 years after the onset of clinically significant symptoms. It is determined that patients have a 4-year asymptomatic period prior to developing clinical symptoms from this adrenal cancer. A new screening test is developed, and the cancer can now be detected 2 years prior to developing clinical symptoms. A new observational case-control study of screened and unscreened patients measures the median 5-year survival of patients who decline medical and surgical treatment. The screened population has statistically better outcomes. Which step should be undertaken to prevent bias in these conclusions?
+OPTIONS:
+  A. Using survival rates in the analysis
+  B. Using mortality rates in the analysis
+  C. Increasing the number of screened individuals
+  D. Decreasing the number of screened individuals
+ANSWER: The contexts provided are related to the analysis of case-control studies of the efficacy of screening for cancer. The first context discusses the importance of using disease incidence or mortality as the primary endpoint in these studies, rather than length of disease survival. The second context provides a variety of endpoints that are used to assess the potential gain from screening and preventive interventions, including the absolute and relative impact on disease incidence or mortality, the number of subjects screened to prevent disease or death in one individual, and the increase in average life expectancy for a population. The third context discusses the limitations of observational studies of screening effectiveness, including the healthy screenee bias, length bias, and effects of lead time. The fourth context presents a method for the analysis of observational cohort studies of screening effectiveness that avoids these biases and allows an empirical approach to analysis that need not depend highly on distributional assumptions. The fifth context discusses the psychosocial impact of cancer screening on the entire population.
+
+=== i0075 ===
+QUESTION: An investigator conducts a study to determine whether earlier detection of glioblastoma multiforme (GBM) in patients increases survival time. One subset of study participants consists of asymptomatic individuals who were diagnosed with GBM after undergoing a screening MRI of the brain. The other subset of study participants was diagnosed with GBM only after they developed symptoms. Results from the study show that the asymptomatic patients who were diagnosed with screening MRI had an average survival time that was 6 weeks longer than that of the patients who were diagnosed after symptom onset. Which of the following statistical biases is most likely to have occurred as a result of the endpoint selected for this study?
+OPTIONS:
+  A. Observer-expectancy bias
+  B. Length-time bias
+  C. Surveillance bias
+  D. Lead-time bias
+ANSWER: The most likely statistical bias that occurred as a result of the endpoint selected for this study is lead-time bias. This occurs because the screening test (MRI) only detects the presence of the disease at an earlier time, but does not actually extend the lifespan of the patient. The increase in survival time observed in the asymptomatic patients who underwent screening MRI is likely due to the fact that they were diagnosed at an earlier stage of the disease, which may have allowed for more effective treatment.

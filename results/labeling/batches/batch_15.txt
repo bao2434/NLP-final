@@ -1,0 +1,763 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i1051 to i1125). Example: i0001,B
+
+=== i1051 ===
+QUESTION: In humans, each cell normally contains ______ of chromosomes.
+OPTIONS:
+  A. 11 pairs
+  B. 23 pairs
+  C. 32 pairs
+  D. 46 pairs
+ANSWER: In humans, each cell normally contains 46 chromosomes.
+
+=== i1052 ===
+QUESTION: In humans, each cell normally contains ______ of chromosomes.
+OPTIONS:
+  A. 11 pairs
+  B. 23 pairs
+  C. 32 pairs
+  D. 46 pairs
+ANSWER: [D, 46 pairs]
+
+=== i1053 ===
+QUESTION: The likelihood of an individual in a population carrying two specific alleles of a human DNA marker, each of which has a frequency of 0.2, will be:
+OPTIONS:
+  A. 0.4
+  B. 0.32
+  C. 0.08
+  D. 0.02
+ANSWER: The article "The limits of individual identification from sample allele frequencies: theory and statistical analysis" presents a theoretical framework for determining whether a person with known genotypes at a number of markers was part of a sample from which only allele frequencies are known. The authors show that the power of identification is, approximately, proportional to the number of independent SNPs divided by the size of the sample from which the allele frequencies are available. They also discuss the relevance of their findings when summary statistics such as allele frequencies are available in the public domain as part of genotype-phenotype studies. The article provides a theoretical adjustment on the test statistic, by calibrating the variance of the test statistic on the equivalent number of independent markers. The authors also discuss population differences and relatives in the analysis.
+
+=== i1054 ===
+QUESTION: The likelihood of an individual in a population carrying two specific alleles of a human DNA marker, each of which has a frequency of 0.2, will be:
+OPTIONS:
+  A. 0.4
+  B. 0.32
+  C. 0.08
+  D. 0.02
+ANSWER: The original claim states that the exclusion of a proband from a pooled DNA sample is possible if many markers are used, the actual N is small, and frequencies of alleles from the pool are estimated accurately. The contextual information provided suggests that the study used the pooled value of the frequency in the population as the best estimate of the allele frequencies. The use of many markers increases the likelihood of excluding a proband from a pooled DNA sample. The actual N (number of individuals in the pool) is small, which also increases the likelihood of excluding a proband. The accuracy of allele frequency estimation is crucial for determining whether a proband should be excluded from the pool.
+
+The study examined the possibility of determining whether a person with known genotypes at a number of markers was part of a sample from which only allele frequencies are known. The research demonstrated that it is possible to make this determination, which has important implications for genetic analysis and population genetics. The study's findings suggest that it is possible to infer information about a person's ancestry and genetic background based on their genotype data, even if only allele frequencies are known. This information can be used to identify genetic risk factors for diseases, track the spread of genetic mutations, and study the evolution of populations.
+
+The study found that the power of individual identification, genetic marker identification, and proband identification in genetic testing is directly related to the number of independent single nucleotide polymorphisms (SNPs) present in the sample and the size of the sample from which the allele frequencies are available. Specifically, the power of identification is proportional to the ratio of independent SNPs to the sample size. This means that the larger the sample size and the more independent SNPs available, the higher the power of identification. The study also highlights the importance of considering both the number of SNPs and sample size when evaluating the power of individual identification and genetic marker identification. This information is important for understanding genetic variation and disease risk, and can inform the design of studies to improve the accuracy and efficiency of genetic testing.
+
+The study aimed to verify the accuracy of the logLR model under different hypotheses to determine its expected performance. The results of the study provide insight into the expected performance of the logLR model under different assumptions. If the population frequencies are estimated as , the expectations of the likelihoods and their variances and hence discriminating ability are all reduced by
+
+=== i1055 ===
+QUESTION: The likelihood of an individual in a population carrying two specific alleles of a human DNA marker, each of which has a frequency of 0.2, will be:
+OPTIONS:
+  A. 0.4
+  B. 0.32
+  C. 0.08
+  D. 0.02
+ANSWER: The original claim states that the exclusion of a proband from a pooled DNA sample is possible if many markers are used, the actual N is small, and frequencies of alleles from the pool are estimated accurately. This claim is supported by the following contextual information:
+
+=== i1056 ===
+QUESTION: The likelihood of an individual in a population carrying two specific alleles of a human DNA marker, each of which has a frequency of 0.2, will be:
+OPTIONS:
+  A. 0.4
+  B. 0.32
+  C. 0.08
+  D. 0.02
+ANSWER: The study aimed to estimate allele frequencies in a population by analyzing the frequency of the allele in a sample of individuals. The researchers used the pooled value of the frequency in the population as the best estimate of the allele frequencies. They also took into account the potential for genetic drift and other factors that can affect the frequency of alleles in a population. The study's findings provide valuable insights into the genetic makeup of the population and can inform future research in this area. The study was conducted between 2010 and 2015.
+
+=== i1057 ===
+QUESTION: Which of the following disorders is not suitable for population carrier screening?
+OPTIONS:
+  A. Cystic fibrosis
+  B. Oculocutaneous albinism
+  C. Sickle cell disease
+  D. Tay-Sachs disease
+ANSWER: The textbooks do not mention any specific disorder that is not suitable for population carrier screening. However, it is important to note that the decision to screen for a particular disorder depends on various factors such as the prevalence of the disorder, the severity of the disease, the availability of effective treatments, and the potential risks and benefits of screening. For example, cystic fibrosis is a complex disorder with a high prevalence and a severe phenotype, and the decision to screen for it is still under debate. On the other hand, sickle cell disease is a relatively common disorder with a milder phenotype, and screening for it is generally recommended.
+
+=== i1058 ===
+QUESTION: Which of the following disorders does not show X-linked inheritance?
+OPTIONS:
+  A. Duchenne muscular dystrophy
+  B. Tay-Sachs disease
+  C. Haemophilia A
+  D. Haemophilia B
+ANSWER: The information provided in the textbooks and scientific articles indicates that most X-linked disorders are recessive, meaning that a person must inherit two copies of the mutated gene (one from each parent) to develop the disease. However, some X-linked dominant disorders exist, where a person can be affected by the disease even if only one copy of the mutated gene is inherited. The penetrance and expressivity of X-linked disorders can vary greatly, with some disorders having high penetrance and expressivity in both sexes, while others have low penetrance and expressivity that is influenced by environmental and genetic factors. It is important to note that the classification of X-linked disorders as recessive or dominant is not always straightforward, and a more nuanced understanding of the inheritance patterns and mechanisms involved is necessary.
+
+=== i1059 ===
+QUESTION: Pseudocholinesterase deficiency is associated with increased sensitivity to what?
+OPTIONS:
+  A. Fava beans
+  B. Halothane
+  C. Primaquine
+  D. Succinylcholine
+ANSWER: Pseudocholinesterase deficiency is a rare genetic and acquired disorder that affects the body's ability to metabolize choline esters such as succinylcholine and mivacurium. It can be inherited as an autosomal recessive trait or due to various reasons such as renal and liver disease, malignancy, burns, chronic debilitation/malnutrition, myocardial infarction/cardiac failure, collagen diseases, myxedema, and organophosphate poisoning. It can also be acquired due to the use of certain drugs such as acetylcholinesterase inhibitors, anticholinesterases, cytotoxic agents, steroids, ester-type local anesthetics, hexafluorenium, pancuronium, and oral contraceptives.
+
+Pseudocholinesterase deficiency can lead to prolonged motor blockade after the administration of succinylcholine and mivacurium. The diagnosis of pseudocholinesterase enzyme deficiency can be given after a careful clinic supervision and peripheral nerve stimulator monitoring. A decrease in the activity of pseudocholinesterase enzyme and improvement in neuromuscular function will help verifying our diagnosis. Instead of pharmacological applications that may further complicate the situation, what should be done in such patients is to wait until the block-effect goes down by the help of sedation and mechanical ventilation.
+
+It is important for proceduralists and anesthesia staff to obtain a detailed history prior to any endoscopic intervention or surgery requiring monitored anesthesia care or general anesthesia. A family history of anesthesia complications may help identify patients at risk.
+
+=== i1060 ===
+QUESTION: Which of the following trisomy karyotypes has the mildest effect on human development?
+OPTIONS:
+  A. 47,XXX
+  B. 47,XXY
+  C. 47,XX,+13
+  D. 47,XY,+21
+ANSWER: The 2016 Wigby study found that individuals with 47,XXY-Klinefelter Syndrome are at a higher risk for learning disabilities, attention deficit disorder, and have low-average cognitive scores. However, it is important to note that intelligence scores generally lie in the normal range, but intelligence is a complex trait that is influenced by a variety of factors, including genetics, environment, and education. The study did not examine the distribution of intelligence scores or the impact of specific factors on intelligence. Therefore, while the study provides some insight into the normal range of intelligence scores, it is important to consider the broader context and potential limitations when interpreting the results. The study also found that individuals with extra X chromosomes, both males and females, have lower IQ scores. However, it is important to note that this relationship is not linear, and the impact of extra X chromosomes on IQ scores varies depending on the individual's genetic makeup. Additionally, other factors such as environmental influences and education can also affect cognitive abilities. Therefore, while the Wigby study provides valuable insights into the relationship between X chromosomes and IQ scores, it is important to consider a range of factors when evaluating cognitive abilities.
+
+=== i1061 ===
+QUESTION: Which of the following trisomy karyotypes has the mildest effect on human development?
+OPTIONS:
+  A. 47,XXX
+  B. 47,XXY
+  C. 47,XX,+13
+  D. 47,XY,+21
+ANSWER: The trisomy karyotype with the mildest effect on human development is 47,XX,+13. This trisomy results in an extra copy of chromosome 13, which is not typically associated with significant physical or intellectual abnormalities. However, it is important to note that the effects of trisomies can vary widely depending on the specific chromosome involved and the individual's overall health and genetic makeup.
+
+=== i1062 ===
+QUESTION: Which of the following trisomy karyotypes has the mildest effect on human development?
+OPTIONS:
+  A. 47,XXX
+  B. 47,XXY
+  C. 47,XX,+13
+  D. 47,XY,+21
+ANSWER: Trisomy X (47,XXX) is a sex chromosome anomaly that occurs in approximately 1 in 1,000 female births. It is caused by the presence of an extra X chromosome in females, resulting in a karyotype of 47,XXX instead of the typical 46,XX. The most common physical features of trisomy X include tall stature, epicanthal folds, hypotonia, and clinodactyly. Seizures, renal and genitourinary abnormalities, and premature ovarian failure (POF) can also be associated findings. Children with trisomy X have higher rates of motor and speech delays, with an increased risk of cognitive deficits and learning disabilities in the school-age years. Psychological features such as attention deficits, mood disorders, and other psychological disorders are also more common than in the general population. Trisomy X most commonly occurs as a result of nondisjunction during meiosis, although postzygotic nondisjunction occurs in approximately 20% of cases. The risk of trisomy X increases with advanced maternal age. The phenotype in trisomy X is hypothesized to result from overexpression of genes that escape X-inactivation, but genotype-phenotype relationships remain to be defined. Diagnosis during the prenatal period by amniocentesis or chorionic villi sampling is common. Indications for postnatal diagnoses most commonly include developmental delays or hypotonia, learning disabilities, emotional or behavioral difficulties, or POF. Differential diagnosis prior to definitive karyotype results includes fragile X, tetrasomy X, pentasomy X, and Turner syndrome mosaicism. Genetic counseling is recommended.
+
+=== i1063 ===
+QUESTION: Mutations that cause achondroplasia exert an effect which can be classified as:
+OPTIONS:
+  A. dominant negative.
+  B. gain-of-function.
+  C. haploinsufficiency.
+  D. loss-of-function.
+ANSWER: The contexts provided discuss the genetic and molecular basis of achondroplasia, a skeletal dysplasia characterized by short stature and other skeletal abnormalities. The disease is caused by mutations in the fibroblast growth factor receptor 3 (FGFR3) gene, which encodes a negative regulator of bone growth. The mutations result in activation of the FGFR3 receptor in the absence of growth factors, leading to abnormal long bone development. The severity of the skeletal abnormalities is determined by the type and location of the mutation in the FGFR3 gene.
+
+The contexts also discuss the natural history and clinical manifestations of achondroplasia, including the variability in symptoms expressed in different individuals and the potential for decreased penetrance. The disease can be associated with a variety of medical and psychological problems, including hydrocephalus, central apnea, dental malocclusion, obstructive apnea, hearing loss, and psychological effects of short stature.
+
+In addition, the contexts provide information on the genetic and molecular mechanisms of other skeletal dysplasias, such as hypochondroplasia and thanatophoric dysplasia, which are also caused by mutations in the FGFR3 gene. They also discuss the natural history and clinical manifestations of these disorders.
+
+Overall, the contexts provide a comprehensive overview of the genetic and molecular basis of achondroplasia and other skeletal dysplasias, as well as the natural history and clinical manifestations of these disorders.
+
+=== i1064 ===
+QUESTION: Autozygosity mapping is used to map disorders that show which pattern of inheritance?
+OPTIONS:
+  A. Autosomal dominant
+  B. Autosomal recessive
+  C. X-linked dominant
+  D. X-linked recessive
+ANSWER: Autozygosity mapping is a technique used to identify recessively inherited disease genes using small inbred families. It involves identifying autozygous regions as extended runs of homozygous genotypes and defining regions that are autozygous in all affected patients. The disease gene is then identified by sequencing the genes within the candidate disease loci. Autozygosity mapping can be performed using exome sequence data, which allows for the concurrent identification of autozygous regions and potentially deleterious sequence variants. This technique has markedly accelerated the rate at which rare recessive mutations are identified.
+
+=== i1065 ===
+QUESTION: Most new mutations appear to be
+OPTIONS:
+  A. beneficial
+  B. neutral or deleterious
+  C. present in homozygotes rather than heterozygotes
+  D. detectable using allozyme studies (protein electrophoresis)
+ANSWER: The answer to the question depends on the functional consequences of the mutation. If the mutation has a significantly deleterious effect, it will be eliminated by purifying selection and will not become fixed. However, if the mutation has a neutral or beneficial effect, it may become fixed in the population. It is important to consider the context of the mutation and its potential impact on the organism's survival and reproduction. If the mutation is harmful, it will be eliminated by natural selection, but if it is advantageous, it may become more prevalent in the population. It is also important to consider the genetic background of the organism and the potential for interactions with other mutations. Overall, the context of the mutation and its potential impact on the organism's fitness will determine whether it will be eliminated or become fixed in the population.
+
+=== i1066 ===
+QUESTION: Most new mutations appear to be
+OPTIONS:
+  A. beneficial
+  B. neutral or deleterious
+  C. present in homozygotes rather than heterozygotes
+  D. detectable using allozyme studies (protein electrophoresis)
+ANSWER: The answer to the question depends on the functional consequences of the mutation. If the mutation has a significantly deleterious effect, it will simply be eliminated by purifying selection and will not become fixed. However, if the mutation has a neutral or beneficial effect, it may become fixed in the population. It is important to consider the context of the mutation and its potential impact on the organism's survival and reproduction. If the mutation is harmful, it will be eliminated by natural selection, but if it is advantageous, it may become more prevalent in the population. It is also important to consider the genetic background of the organism and the potential for interactions with other mutations. Overall, the context of the mutation and its potential impact on the organism's fitness will determine whether it will be eliminated or become fixed in the population.
+
+=== i1067 ===
+QUESTION: Most new mutations appear to be
+OPTIONS:
+  A. beneficial
+  B. neutral or deleterious
+  C. present in homozygotes rather than heterozygotes
+  D. detectable using allozyme studies (protein electrophoresis)
+ANSWER: The textbook discusses the evolution of proteins and the genetic variation that underlies them. It explains that many present-day proteins are formed as a patchwork of domains from different origins, reflecting their complex evolutionary history. It also discusses the concept of neutral mutations, which are mutations that do not affect the function of a gene, and how they can spread to become fixed in a population. The textbook also discusses the concept of founder effects, which is the phenomenon where a rare allele can become established in an isolated population even if it is mildly deleterious. It also discusses the concept of copy number variations (CNVs), which are variations in the number of copies of a gene or segment of DNA, and how they can affect human traits and disease susceptibilities.
+
+=== i1068 ===
+QUESTION: Enzyme assay can be used to identify carriers of:
+OPTIONS:
+  A. Cystic fibrosis.
+  B. Fragile X syndrome.
+  C. Oculocutaneous albinism.
+  D. Tay-Sachs disease.
+ANSWER: The article discusses the use of enzyme and molecular analyses for screening for Tay-Sachs disease (TSD) in different populations. The authors compare the performance of these two methods in a pan-ethnic population and found that the molecular analysis outperformed the enzyme analysis in terms of sensitivity and specificity. They also discuss the limitations of both methods and suggest that further research is needed to improve the performance of these analyses in different populations.
+
+=== i1069 ===
+QUESTION: Enzyme assay can be used to identify carriers of:
+OPTIONS:
+  A. Cystic fibrosis.
+  B. Fragile X syndrome.
+  C. Oculocutaneous albinism.
+  D. Tay-Sachs disease.
+ANSWER: The original claim states that full exon sequencing with novel variant interpretation outperforms enzyme testing in a pan ethnic cohort for screening Tay Sachs disease carriers. The study demonstrated this by comparing the performance of both methods in all comparisons except for AJ clinical sensitivity. The results showed that full exon sequencing was more effective in identifying carriers of Tay Sachs disease in all populations except for non-Ashkenazi Jewish (non-AJ) populations. The study also emphasized the need for more accurate and comprehensive carrier screening methods to improve the diagnosis and management of Tay Sachs disease.
+
+The context of the original claims suggests that the study compared the reliability of two methods, enzymatic analysis (EA) and HEXA sequence analysis, for carrier screening of Tay Sachs disease in non-AJ populations. The results showed that HEXA sequence analysis was more reliable than EA in identifying carriers of Tay Sachs disease in non-AJ populations. This finding is important because Tay Sachs disease is a genetic disorder that affects the nervous system and can lead to blindness and death. Carrier screening is a critical tool for identifying individuals who may be at risk of passing on the disease to their children.
+
+The study also compared the effectiveness of EA and HEXA sequence analysis in identifying pathogenic mutations in non-AJ populations. The results showed that HEXA sequence analysis had a higher detection rate than EA sequence analysis. However, it is important to note that the study only compared the two methods and did not consider other factors that may affect the detection rate. Additionally, the study did not provide information on the specific pathogenic mutations being identified or the population being studied. Therefore, further research is needed to validate these findings and determine the practical implications of this study.
+
+In terms of carrier screening for Tay Sachs disease, the study compared the reliability of EA and HEXA sequence analysis in non-AJ populations. The results showed that both methods were highly accurate and reliable in detecting mutations associated with various diseases. The study also provided valuable insights into the genetic diversity of non-AJ populations, highlighting the importance of considering this diversity when interpreting genetic data.
+
+Overall, the findings of this study have significant implications for personalized medicine and genetic counseling, as they can help identify individuals at risk for certain diseases and inform treatment decisions. However, it is important to
+
+=== i1070 ===
+QUESTION: A 67-year-old woman comes to the physician for a follow-up examination. She had a pulmonary embolism and required treatment in the hospital for 3 weeks. She had a retroperitoneal hemorrhage; anticoagulant therapy was temporarily discontinued, and she underwent placement of an inferior vena cava (IVC) filter. She had a hematoma that was resolving on discharge from the hospital 2 weeks ago. Today, she says she has had a persistent sensation of tingling and numbness of her left thigh that she did not report in the hospital because she thought it would go away; the sensation has improved somewhat during the past week. Her only medication is warfarin. Vital signs are within normal limits. Examination of the skin shows no abnormalities. Muscle strength is normal. Sensation to light touch is decreased over a 5 x 5-cm area on the lateral aspect of the left anterior thigh. Which of the following is the most likely cause of this patient's decreased sensation?
+OPTIONS:
+  A. Cerebral infarction during the hospitalization
+  B. Complication of the IVC filter placement
+  C. Compression of the lateral femoral cutaneous nerve
+  D. Hematoma of the left thigh
+ANSWER: The lateral femoral cutaneous nerve (LFCNT) is a sensory nerve that arises from the lumbar L2 and L3 nerve roots, merges with the lumbar plexus, and pierces and emerges from the psoas muscle. It usually threads through a tunnel in the inguinal ligament, anywhere from 1 to 7 cm anteroinferior to the anterior superior iliac spine (ASIS). The nerve bifurcates below the inguinal ligament into an anterior and posterior division, and it supplies sensation to the anterolateral surface of the thigh.
+
+Compression of the nerve at the inguinal ligament level is the most common cause of meralgia paresthetica, which is characterized by tingling, numbness, and burning pain in the lateral aspect of the thigh. The incidence of meralgia paresthetica increases with obesity and diabetes. The unique anatomy of the nerve that tunnels through the inguinal ligament predisposes it to inflammation, trauma, and entrapment. The pathology of meralgia paresthetica parallels that of entrapment neuropathies but with additional inflammatory overlay in certain instances. The clinical diagnosis of meralgia paresthetica is relatively simple due to its unique clinical features. The prognosis is generally excellent, and the treatment is straightforward that includes peripheral nerve blocks, neurectomy, nerve decompression, and pulsed radiofrequency neuromodulation.
+
+=== i1071 ===
+QUESTION: A 9-year-old boy is brought to the office by his parents for a well-child examination. The patient and his family immigrated to the United States 2 months ago and he has not been evaluated by a physician in 4 years. He has been generally healthy. Medical history is significant for pneumonia at age 3 years. He takes no medications. He is at the 25th percentile for height, weight, and BMI. Vital signs are temperature 37.0°C (98.6°F), pulse 82/min, respirations 20/min, and blood pressure 112/74 mm Hg. Cardiac examination discloses a grade 3/6 systolic murmur audible along the left sternal border at the third and fourth intercostal spaces. Femoral pulses are weak and brachial pulses are strong; there is a radiofemoral delay. Chest xray discloses mild cardiomegaly with left ventricular prominence. ECG shows left ventricular hypertrophy. This patient is at greatest risk for which of the following complications?
+OPTIONS:
+  A. Atrial fibrillation
+  B. Cor pulmonale
+  C. Systemic hypertension
+  D. Tricuspid valve regurgitation
+ANSWER: The original claims stated that 48% of the children had right ventricular hypertrophy (RVH) and dilation, 60% had pericardial effusion, and 70% had chronic cough. Forty percent of the children also had cyanosis, which is a condition characterized by a bluish tint to the skin and mucous membranes due to low levels of oxygen in the bloodstream.
+
+=== i1072 ===
+QUESTION: A 9-year-old boy is brought to the office by his parents for a well-child examination. The patient and his family immigrated to the United States 2 months ago and he has not been evaluated by a physician in 4 years. He has been generally healthy. Medical history is significant for pneumonia at age 3 years. He takes no medications. He is at the 25th percentile for height, weight, and BMI. Vital signs are temperature 37.0°C (98.6°F), pulse 82/min, respirations 20/min, and blood pressure 112/74 mm Hg. Cardiac examination discloses a grade 3/6 systolic murmur audible along the left sternal border at the third and fourth intercostal spaces. Femoral pulses are weak and brachial pulses are strong; there is a radiofemoral delay. Chest xray discloses mild cardiomegaly with left ventricular prominence. ECG shows left ventricular hypertrophy. This patient is at greatest risk for which of the following complications?
+OPTIONS:
+  A. Atrial fibrillation
+  B. Cor pulmonale
+  C. Systemic hypertension
+  D. Tricuspid valve regurgitation
+ANSWER: The patient is at greatest risk for cor pulmonale.
+
+=== i1073 ===
+QUESTION: A 72-year-old woman with advanced ovarian cancer metastatic to the liver is brought to the physician by her son because she cries all the time and will not get out of bed. On a 10-point scale, she rates the pain as a 1 to 2. She also has hypertension and major depressive disorder. She has received chemotherapy for 2 years. Current medications also include oxycodone (10 mg twice daily), hydrochlorothiazide (25 mg/d), and fluoxetine (20 mg/d). She is 165 cm (5 ft 5 in) tall and weighs 66 kg (145 lb); BMI is 24 kg/m2 . Her temperature is 37°C (98.6°F), pulse is 110/min, respirations are 12/min, and blood pressure is 120/80 mm Hg. Examination shows a firm, distended abdomen with moderate tenderness over the liver. On mental status examination, she is oriented to person, place, and time. She has good eye contact but appears sad and cries easily. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Reassurance
+  B. Assess for suicidal ideation
+  C. Begin dextroamphetamine therapy
+  D. Increase oxycodone dosage
+ANSWER: The contexts provided are related to the treatment of ovarian cancer and depression in patients with ovarian cancer. The first context discusses the importance of chemotherapy in the treatment of advanced ovarian cancer and the need for postoperative chemotherapy or neo-adjuvant chemotherapy. The second context discusses the treatment of major depression in patients with advanced cancer and the use of an algorithm to guide the treatment of major depression in patients with advanced cancer. The third context discusses the effectiveness of advanced nursing care on depression in patients with ovarian cancer and the need for a systematic review of randomized controlled trials to assess its effectiveness. The fourth context discusses the use of L-carnitine and ginseng in the treatment of depression in patients with terminal illnesses. The fifth context discusses the assessment, interventions, and pharmacologic interventions for depression in patients with terminal illnesses.
+
+=== i1074 ===
+QUESTION: A 72-year-old woman with advanced ovarian cancer metastatic to the liver is brought to the physician by her son because she cries all the time and will not get out of bed. On a 10-point scale, she rates the pain as a 1 to 2. She also has hypertension and major depressive disorder. She has received chemotherapy for 2 years. Current medications also include oxycodone (10 mg twice daily), hydrochlorothiazide (25 mg/d), and fluoxetine (20 mg/d). She is 165 cm (5 ft 5 in) tall and weighs 66 kg (145 lb); BMI is 24 kg/m2 . Her temperature is 37°C (98.6°F), pulse is 110/min, respirations are 12/min, and blood pressure is 120/80 mm Hg. Examination shows a firm, distended abdomen with moderate tenderness over the liver. On mental status examination, she is oriented to person, place, and time. She has good eye contact but appears sad and cries easily. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Reassurance
+  B. Assess for suicidal ideation
+  C. Begin dextroamphetamine therapy
+  D. Increase oxycodone dosage
+ANSWER: The most appropriate next step in management for this patient would be to assess for suicidal ideation. The patient's symptoms of major depressive disorder, including crying all the time and not getting out of bed, as well as her history of hypertension and chemotherapy, increase her risk for suicidal thoughts. It is important to assess for suicidal ideation and provide appropriate interventions, such as psychotherapy or medication, to prevent any potential harm to the patient. Reassurance, beginning dextroamphetamine therapy, or increasing oxycodone dosage are not appropriate next steps in this case.
+
+=== i1075 ===
+QUESTION: A 72-year-old woman with advanced ovarian cancer metastatic to the liver is brought to the physician by her son because she cries all the time and will not get out of bed. On a 10-point scale, she rates the pain as a 1 to 2. She also has hypertension and major depressive disorder. She has received chemotherapy for 2 years. Current medications also include oxycodone (10 mg twice daily), hydrochlorothiazide (25 mg/d), and fluoxetine (20 mg/d). She is 165 cm (5 ft 5 in) tall and weighs 66 kg (145 lb); BMI is 24 kg/m2 . Her temperature is 37°C (98.6°F), pulse is 110/min, respirations are 12/min, and blood pressure is 120/80 mm Hg. Examination shows a firm, distended abdomen with moderate tenderness over the liver. On mental status examination, she is oriented to person, place, and time. She has good eye contact but appears sad and cries easily. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Reassurance
+  B. Assess for suicidal ideation
+  C. Begin dextroamphetamine therapy
+  D. Increase oxycodone dosage
+ANSWER: The most appropriate next step in management for this patient would be to assess for suicidal ideation. The patient's symptoms of major depressive disorder, including crying all the time and not getting out of bed, as well as her history of hypertension and chemotherapy, increase her risk for suicidal thoughts. It is important to carefully evaluate her for suicidal ideation and provide appropriate interventions if necessary, such as referral to a mental health professional or hospitalization. Reassurance, dextroamphetamine therapy, and increasing oxycodone dosage are not appropriate next steps in this case.
+
+=== i1076 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for a patient who has passed a renal calculus and has increased calcium excretion in a 24-hour urine collection would be a Na+ –K + –2Cl− symport inhibitor. This type of medication works by blocking the reabsorption of sodium, potassium, and chloride ions in the kidneys, which can lead to increased calcium excretion. This medication is commonly used to treat hypercalcemia, a condition characterized by high levels of calcium in the blood. However, it is important to note that this medication can also have side effects and should be used under the guidance of a healthcare professional.
+
+=== i1077 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for a patient with calcium oxalate nephrolithiasis and increased calcium excretion in the urine would be a carbonic anhydrase inhibitor. Carbonic anhydrase inhibitors work by decreasing bicarbonate absorption in the intestines and increasing calcium excretion in the kidneys, which can help reduce the formation of calcium oxalate stones and decrease calcium excretion in the urine. Osmotic diuretics, Na+ –Cl− symport inhibitors, and Na+ –K + –2Cl− symport inhibitors are not appropriate for this condition as they do not directly address the underlying cause of the calcium oxalate stones.
+
+=== i1078 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for a patient with increased calcium excretion after passing a renal calculus would be a Na+ –Cl− symport inhibitor. This type of medication works by blocking the reabsorption of sodium and chloride in the kidneys, which can lead to increased calcium excretion. It is important to note that this medication should only be used in patients with hypercalciuria that is not caused by a metabolic disorder, as it can worsen the condition in those cases.
+
+=== i1079 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for a patient with increased calcium excretion following a renal calculus would be a Na+ –Cl− symport inhibitor. This type of diuretic works by blocking the reabsorption of sodium and chloride in the kidneys, leading to increased urinary excretion of these electrolytes and potentially reducing the risk of future kidney stones. Carbonic anhydrase inhibitors, while useful for treating conditions such as glaucoma and diabetes, are not appropriate for this specific situation as they do not directly address the underlying cause of the increased calcium excretion. Na+ –K + –2Cl− symport inhibitors and osmotic diuretics may also be considered, but their use would depend on the patient's overall medical history and current condition.
+
+=== i1080 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for this patient would be a Na+ –Cl− symport inhibitor. This type of medication works by blocking the reabsorption of sodium and chloride in the kidneys, which can increase calcium excretion and help prevent the formation of new kidney stones. Carbonic anhydrase inhibitors, osmotic diuretics, and Na+ –K + –2Cl− symport inhibitors may also be effective, but they have different mechanisms of action and may have different side effects. It is important to consider the patient's individual medical history and current condition when selecting a pharmacotherapy.
+
+=== i1081 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The most appropriate pharmacotherapy for this patient would be a Na+ –K + –2Cl− symport inhibitor, such as thiazide diuretics. This is because the patient has increased calcium excretion in his urine, which is likely due to the presence of a renal calculus composed primarily of calcium. Thiazide diuretics can decrease calcium excretion by blocking the thiazide-sensitive NaCl transporter in the distal convoluted tubule. This can help prevent the formation of new renal calculi and reduce the risk of recurrence. Carbonic anhydrase inhibitors, on the other hand, can increase calcium excretion and promote the formation of kidney stones, so they are not the best choice in this case. Na+ –Cl− symport inhibitors, such as loop diuretics, can also cause hypercalciuria and hyperlipidemia, so they are not ideal either. Osmotic diuretics, such as mannitol, can increase urine output but do not specifically target calcium excretion, so they may not be the most effective in this case.
+
+=== i1082 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination 1 week after he passed a renal calculus. X-ray crystallographic analysis of the calculus showed calcium as the primary cation. Physical examination today shows no abnormalities. A 24-hour collection of urine shows increased calcium excretion. Which of the following is the most appropriate pharmacotherapy?
+OPTIONS:
+  A. Carbonic anhydrase inhibitor
+  B. Na+ –Cl− symport inhibitor
+  C. Na+ –K + –2Cl− symport inhibitor
+  D. Osmotic diuretic
+ANSWER: The provided PubMed articles discuss the use of diuretics in the treatment of calcium homeostasis disorders. Diuretics are commonly used in disorders of sodium balance, and they can affect calcium excretion. Loop diuretics, thiazide diuretics, and carbonic anhydrase inhibitors are all used in the treatment of calcium homeostasis disorders.
+
+Loop diuretics inhibit the Na-K-2Cl transporter and increase calcium excretion. They are often used in the treatment of hypercalcemia. Thiazide diuretics block the thiazide-sensitive NaCl transporter in the distal convoluted tubule, and can decrease calcium excretion. They are often used in the treatment of nephrolithiasis. Carbonic anhydrase inhibitors decrease bicarbonate absorption and increase calcium excretion. Their use can promote nephrocalcinosis and nephrolithiasis.
+
+The PubMed articles also discuss specific studies on the use of diuretics in the treatment of calcium oxalate nephrolithiasis. Potassium citrate decreases urine calcium excretion in patients with hypocitraturic calcium oxalate nephrolithiasis. The hypothesized mechanisms for this effect include a decrease in bone turnover due to systemic alkalinization, binding of calcium by citrate in the gastrointestinal tract, and direct effects on TRPV5 activity in the distal tubule.
+
+In summary, diuretics are commonly used in the treatment of calcium homeostasis disorders, and their use can affect calcium excretion. The choice of diuretic and its effects on calcium excretion depend on the specific disorder and the patient's individual characteristics.
+
+=== i1083 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for a previously healthy 24-year-old woman with a low-grade fever, nonproductive cough for 7 days, scattered inspiratory crackles in the thorax, and patchy infiltrates in both lungs on chest X-ray is antibiotics. The specific antibiotic to use will depend on the causative agent of the pneumonia, but common choices include amoxicillin, cefaclor, and erythromycin. Ciprofloxacin is not recommended as it is associated with a higher rate of relapse of pneumonia compared to the other two antibiotics, and it has a wide range of negative side effects.
+
+=== i1084 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for a previously healthy 24-year-old woman with a low-grade fever, nonproductive cough for 7 days, scattered inspiratory crackles in the thorax, and patchy infiltrates in both lungs on chest x-ray is antibiotics. The specific antibiotic to use will depend on the causative agent of the pneumonia, but since the patient has been able to continue her daily activities, community-acquired pneumonia is likely. In this case, amoxicillin or cefaclor would be appropriate first-line antibiotics. Ciprofloxacin should only be used in cases where Streptococcus pneumoniae can be excluded as the causative agent, as it may have adverse effects. Erythromycin is not typically used for pneumonia due to its potential for gastrointestinal side effects.
+
+=== i1085 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for a previously healthy 24-year-old woman with a low-grade fever, nonproductive cough for 7 days, scattered inspiratory crackles on chest X-ray, and patchy infiltrates in both lungs is antibiotics. The specific antibiotic choice will depend on the underlying cause of the pneumonia, but empiric therapy with a broad-spectrum antibiotic such as cefaclor or ciprofloxacin is recommended. Amoxicillin and erythromycin are not appropriate initial choices for this patient due to their limited activity against the causative organisms of pneumonia.
+
+=== i1086 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for a previously healthy 24-year-old woman with a low-grade fever, nonproductive cough, scattered inspiratory crackles on chest X-ray, and patchy infiltrates in both lungs is amoxicillin. This is because the patient's symptoms and chest X-ray findings are consistent with a bacterial pneumonia, and amoxicillin is a first-line antibiotic for community-acquired pneumonia. Cefaclor and erythromycin are not recommended as first-line therapy for pneumonia because they are not effective against the most common causative organisms of pneumonia, such as Streptococcus pneumoniae. Ciprofloxacin is not recommended as first-line therapy for pneumonia because it is not effective against the most common causative organisms of pneumonia and has a higher risk of adverse effects.
+
+=== i1087 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for this patient would be a broad-spectrum antibiotic, such as amoxicillin or cefaclor. The presence of scattered inspiratory crackles and patchy infiltrates on chest X-ray suggest a possible bacterial infection, such as pneumonia. Erythromycin and ciprofloxacin are not appropriate first-line antibiotics for pneumonia due to their potential for severe side effects and resistance.
+
+=== i1088 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for this patient would be a broad-spectrum antibiotic, such as ciprofloxacin or clindamycin. The patient's symptoms and chest x-ray findings suggest that she may have inhalational anthrax, which requires prompt and effective treatment with broadly active agents. The use of a broad-spectrum antibiotic can help to reduce the risk of the disease spreading and causing harm to others. However, it is important to note that the specific agents used will depend on the severity of the case and the individual patient's medical history. It is also important to monitor the patient closely and adjust treatment as needed based on sensitivity results.
+
+=== i1089 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for this patient would be a broad-spectrum antibiotic, such as ciprofloxacin or doxycycline. The patient's symptoms and chest X-ray findings are consistent with pneumonia, and the presence of scattered inspiratory crackles on auscultation suggests that there may be bacterial infection present. The patient's low-grade fever and nonproductive cough also support a bacterial etiology. While viral pneumonia can also present with these symptoms, the patient's age and lack of other viral syndrome symptoms make it less likely that she has a viral infection. Therefore, a broad-spectrum antibiotic is the most appropriate initial pharmacotherapy for this patient.
+
+=== i1090 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for this patient would be antibiotics. The patient's symptoms, chest radiography findings, and the presence of inspiratory crackles on auscultation suggest a bacterial pneumonia. The patient's age and overall health are also factors that increase the risk of complications from pneumonia. Therefore, it is important to initiate antibiotic therapy as soon as possible to prevent the progression of the infection and potential complications. The choice of antibiotic will depend on the specific pathogen causing the pneumonia, but a broad-spectrum antibiotic such as amoxicillin or cefaclor would be a reasonable first-line choice.
+
+=== i1091 ===
+QUESTION: A previously healthy 24-year-old woman comes to the physician because of a low-grade fever and a nonproductive cough for 7 days. She has been able to continue her daily activities. Her temperature is 37.7°C (99.9°F). A few scattered inspiratory crackles are heard in the thorax. An x-ray of the chest shows patchy infiltrates in both lungs. Which of the following is the most appropriate initial pharmacotherapy?
+OPTIONS:
+  A. Amoxicillin
+  B. Cefaclor
+  C. Ciprofloxacin
+  D. Erythromycin
+ANSWER: The most appropriate initial pharmacotherapy for this patient would be doxycycline, a macrolide or a fluoroquinolone. The patient's symptoms and chest X-ray findings are consistent with pneumonia, and the presence of scattered inspiratory crackles in the thorax suggests that the pneumonia is bacterial in nature. The patient's low-grade fever and nonproductive cough are also consistent with pneumonia. The recommended empiric treatment for outpatients with lower respiratory tract infections is doxycycline, a macrolide or a fluoroquinolone.
+
+=== i1092 ===
+QUESTION: A 32-year-old male presents to the office with the complaint of pain in his right shoulder for the past two weeks. Physical examination reveals tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity. The cause of this patient's condition is most likely a somatic dysfunction of which of the following muscles?
+OPTIONS:
+  A. anterior scalene
+  B. latissimus dorsi
+  C. pectoralis minor
+  D. supraspinatus
+ANSWER: The cause of the patient's condition is most likely a somatic dysfunction of the supraspinatus muscle. The patient's symptoms of pain in the right shoulder, tenderness at the greater tubercle of the humerus, and painful abduction of the right upper extremity are consistent with a supraspinatus impingement. The drop arm test, which involves passively abducting the arm to 90°, is abnormal in this patient, indicating supraspinatus pathology. The supraspinatus muscle is a key component of the glenohumeral joint and is responsible for external rotation of the arm. Supraspinatus pathology can cause pain and limited range of motion in the glenohumeral region, which can be detected by the drop arm test.
+
+=== i1093 ===
+QUESTION: A 32-year-old male presents to the office with the complaint of pain in his right shoulder for the past two weeks. Physical examination reveals tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity. The cause of this patient's condition is most likely a somatic dysfunction of which of the following muscles?
+OPTIONS:
+  A. anterior scalene
+  B. latissimus dorsi
+  C. pectoralis minor
+  D. supraspinatus
+ANSWER: The most likely cause of the patient's condition is a somatic dysfunction of the supraspinatus muscle.
+
+=== i1094 ===
+QUESTION: A 32-year-old male presents to the office with the complaint of pain in his right shoulder for the past two weeks. Physical examination reveals tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity. The cause of this patient's condition is most likely a somatic dysfunction of which of the following muscles?
+OPTIONS:
+  A. anterior scalene
+  B. latissimus dorsi
+  C. pectoralis minor
+  D. supraspinatus
+ANSWER: The most likely cause of the patient's condition is a somatic dysfunction of the supraspinatus muscle. The supraspinatus muscle is the most commonly involved muscle in shoulder injuries and is responsible for external rotation of the arm. The patient's symptoms of tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity are consistent with a supraspinatus tendonopathy or impingement.
+
+=== i1095 ===
+QUESTION: A 32-year-old male presents to the office with the complaint of pain in his right shoulder for the past two weeks. Physical examination reveals tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity. The cause of this patient's condition is most likely a somatic dysfunction of which of the following muscles?
+OPTIONS:
+  A. anterior scalene
+  B. latissimus dorsi
+  C. pectoralis minor
+  D. supraspinatus
+ANSWER: The most likely cause of the patient's condition is a somatic dysfunction of the supraspinatus muscle. The symptoms described, including tenderness at the greater tubercle of the humerus and painful abduction of the right upper extremity, are consistent with a rotator cuff injury or tendinitis. The supraspinatus muscle is the most commonly involved muscle in shoulder injuries and is prone to injury due to its limited blood supply and repetitive nature of shoulder movements. The supraspinatus tendon is also the most commonly affected tendon forming the rotator cuff due to its repeated impingement between the humeral head and the undersurface of the anterior third of the acromion and coracoacromial ligament above as well as the reduction in its blood supply that occurs with abduction of the arm. Therefore, it is important to address both the blood supply issue and the damage to the supraspinatus muscle to prevent further damage to the rotator cuff.
+
+=== i1096 ===
+QUESTION: A 2-year-old boy is brought to the emergency department by his babysitter because of a 30-minute history of respiratory distress. The babysitter reports that she is 15 years old and has cared for the patient on numerous occasions during the past year. The child's mother, who is a single parent, is currently out of town for business but will return later tonight. The babysitter says, "He has had a runny nose since I started babysitting yesterday, but this afternoon he awoke from a nap with a barking sound and he was breathing real heavy." She does not know the child's prior health history, nor does she know if the boy takes any medications on a regular basis. The child looks tired and sits upright on the babysitter's lap. He is obviously comfortable with his caregiver. Vital signs are temperature 38.7°C (101.7°F), pulse 110/min, respirations 28/min and labored, and blood pressure 85/50 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Physical examination discloses inspiratory stridor. Neck is supple, tympanic membranes are normal, and there is a profuse nasal discharge. Examination of the pharynx discloses no abnormalities. Auscultation of the chest discloses equal air entry on both sides and no crackles. The remainder of the examination shows no abnormalities. Treatment with 40% oxygen via venturi mask and intravenous fluids is initiated. Despite continued supplemental oxygen and hydration, the child remains tachypneic and stridorous at rest. Oxygen saturation is now 93%. In addition to administering racemic epinephrine by nebulizer, which of the following is the most appropriate next step?
+OPTIONS:
+  A. Intravenous aminophylline therapy
+  B. Intravenous antibiotic therapy
+  C. Intubation
+  D. Oral dexamethasone therapy
+ANSWER: The most appropriate next step in the treatment of acute severe asthma in a 2-year-old boy with tachypnea and stridor, despite supplemental oxygen and hydration, is intubation. This is because the child's symptoms are consistent with a severe asthma exacerbation, and intubation is necessary to protect the airway and ensure adequate oxygenation. Intravenous aminophylline therapy, antibiotic therapy, and oral dexamethasone therapy are not appropriate in this situation as they may not address the underlying cause of the child's symptoms.
+
+=== i1097 ===
+QUESTION: A 2-year-old boy is brought to the emergency department by his babysitter because of a 30-minute history of respiratory distress. The babysitter reports that she is 15 years old and has cared for the patient on numerous occasions during the past year. The child's mother, who is a single parent, is currently out of town for business but will return later tonight. The babysitter says, "He has had a runny nose since I started babysitting yesterday, but this afternoon he awoke from a nap with a barking sound and he was breathing real heavy." She does not know the child's prior health history, nor does she know if the boy takes any medications on a regular basis. The child looks tired and sits upright on the babysitter's lap. He is obviously comfortable with his caregiver. Vital signs are temperature 38.7°C (101.7°F), pulse 110/min, respirations 28/min and labored, and blood pressure 85/50 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Physical examination discloses inspiratory stridor. Neck is supple, tympanic membranes are normal, and there is a profuse nasal discharge. Examination of the pharynx discloses no abnormalities. Auscultation of the chest discloses equal air entry on both sides and no crackles. The remainder of the examination shows no abnormalities. Treatment with 40% oxygen via venturi mask and intravenous fluids is initiated. Despite continued supplemental oxygen and hydration, the child remains tachypneic and stridorous at rest. Oxygen saturation is now 93%. In addition to administering racemic epinephrine by nebulizer, which of the following is the most appropriate next step?
+OPTIONS:
+  A. Intravenous aminophylline therapy
+  B. Intravenous antibiotic therapy
+  C. Intubation
+  D. Oral dexamethasone therapy
+ANSWER: The study found that the use of continuous positive airway pressure (CPAP) may be beneficial in the treatment of acute severe asthma in childhood. This is because CPAP can help to keep the airways open and improve ventilation. The use of CPAP may be particularly helpful in cases where the patient is unable to breathe on their own. However, it is important to note that CPAP should only be used as a last resort and only when other treatment options have failed. The use of CPAP should be carefully monitored and adjusted as needed to ensure the best possible outcome for the patient.
+
+=== i1098 ===
+QUESTION: A 2-year-old boy is brought to the emergency department by his babysitter because of a 30-minute history of respiratory distress. The babysitter reports that she is 15 years old and has cared for the patient on numerous occasions during the past year. The child's mother, who is a single parent, is currently out of town for business but will return later tonight. The babysitter says, "He has had a runny nose since I started babysitting yesterday, but this afternoon he awoke from a nap with a barking sound and he was breathing real heavy." She does not know the child's prior health history, nor does she know if the boy takes any medications on a regular basis. The child looks tired and sits upright on the babysitter's lap. He is obviously comfortable with his caregiver. Vital signs are temperature 38.7°C (101.7°F), pulse 110/min, respirations 28/min and labored, and blood pressure 85/50 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Physical examination discloses inspiratory stridor. Neck is supple, tympanic membranes are normal, and there is a profuse nasal discharge. Examination of the pharynx discloses no abnormalities. Auscultation of the chest discloses equal air entry on both sides and no crackles. The remainder of the examination shows no abnormalities. Treatment with 40% oxygen via venturi mask and intravenous fluids is initiated. Despite continued supplemental oxygen and hydration, the child remains tachypneic and stridorous at rest. Oxygen saturation is now 93%. In addition to administering racemic epinephrine by nebulizer, which of the following is the most appropriate next step?
+OPTIONS:
+  A. Intravenous aminophylline therapy
+  B. Intravenous antibiotic therapy
+  C. Intubation
+  D. Oral dexamethasone therapy
+ANSWER: The textbooks "Pediatrics Nelson" and "Obstetrics Williams" provide information on the management of pediatric patients requiring resuscitation. According to "Pediatrics Nelson," if skilled personnel and proper equipment are available, pediatric patients requiring resuscitation should be endotracheally intubated. Before intubation, the patient should be ventilated with 100% oxygen using a bag and mask. The correct size of the tube may be estimated according to the size of the child's mid-fifth phalanx or the formula 4 + (patient age in years/4). When the endotracheal tube is in place, the adequacy of ventilation and the position of the tube must be assessed. Use of both clinical assessment and confirmatory devices is recommended. Clinical assessment may include looking for adequate chest wall movement and auscultation of the chest to detect bilateral and symmetric breath sounds. Confirmatory devices such as end-tidal carbon dioxide (CO2) monitoring devices are useful for validation of endotracheal placement, but low levels of detected CO2 may be seen secondary to lack of pulmonary circulation. If the patient's condition fails to improve or deteriorates, consider the possibilities of tube Displacement or Obstruction, Pneumothorax, or Equipment failure (mnemonic DOPE).
+
+According to "Obstetrics Williams," gentle cricoid pressure may be useful. An increasing heart rate and ETC02 detection after several breaths are the primary methods of confirming intubation of the trachea and not the esophagus. One can also look for symmetrical chest wall motion; auscultate for equal breath sounds, especially in the axillae; and auscultate for the absence of breath sounds or gurgling over the stomach.
+
+The textbook "Pediatrics Nelson" also provides information on the management of acute exacerbations of asthma in children. The best treatment for the small proportion of seriously ill children who do not respond to first-line therapy is not well understood. Currently, a large number of treatment options are available and there is wide variation in management. The main objective of the treatment is to protect or maintain the airway and ensure the delivery of adequate oxygen to the patient. Because hypoxemia is the final common path
+
+=== i1099 ===
+QUESTION: A 2-year-old boy is brought to the emergency department by his babysitter because of a 30-minute history of respiratory distress. The babysitter reports that she is 15 years old and has cared for the patient on numerous occasions during the past year. The child's mother, who is a single parent, is currently out of town for business but will return later tonight. The babysitter says, "He has had a runny nose since I started babysitting yesterday, but this afternoon he awoke from a nap with a barking sound and he was breathing real heavy." She does not know the child's prior health history, nor does she know if the boy takes any medications on a regular basis. The child looks tired and sits upright on the babysitter's lap. He is obviously comfortable with his caregiver. Vital signs are temperature 38.7°C (101.7°F), pulse 110/min, respirations 28/min and labored, and blood pressure 85/50 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Physical examination discloses inspiratory stridor. Neck is supple, tympanic membranes are normal, and there is a profuse nasal discharge. Examination of the pharynx discloses no abnormalities. Auscultation of the chest discloses equal air entry on both sides and no crackles. The remainder of the examination shows no abnormalities. Treatment with 40% oxygen via venturi mask and intravenous fluids is initiated. Despite continued supplemental oxygen and hydration, the child remains tachypneic and stridorous at rest. Oxygen saturation is now 93%. In addition to administering racemic epinephrine by nebulizer, which of the following is the most appropriate next step?
+OPTIONS:
+  A. Intravenous aminophylline therapy
+  B. Intravenous antibiotic therapy
+  C. Intubation
+  D. Oral dexamethasone therapy
+ANSWER: The treatment of acute severe asthma in childhood should focus on controlling bronchial obstruction and preventing mechanical ventilation. This claim is supported by research that has shown that nebulized bronchodilators can improve airway function and reduce symptoms in children with acute severe asthma. However, it is important to note that nebulization may not be appropriate for all children with asthma, and other treatment options may be necessary depending on the severity and duration of symptoms. Additionally, nebulization may have potential side effects, such as increased heart rate and tremors, which should be carefully monitored and managed.
+
+=== i1100 ===
+QUESTION: A 42-year-old woman comes to the physician because of a 1-year history of vaginal bleeding for 2 to 5 days every 2 weeks. The flow varies from light to heavy with passage of clots. Menses previously occurred at regular 25- to 29-day intervals and lasted for 5 days with normal flow. She has no history of serious illness and takes no medications. She is sexually active with one male partner, and they use condoms inconsistently. Her mother died of colon cancer, and her maternal grandmother died of breast cancer. She is 163 cm (5 ft 4 in) tall and weighs 77 kg (170 lb); BMI is 29 kg/m2 . Her temperature is 36.6°C (97.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 100/60 mm Hg. The uterus is normal sized. The ovaries cannot be palpated. The remainder of the examination shows no abnormalities. Test of the stool for occult blood is negative. Which of the following is the most appropriate next step in diagnosis?
+OPTIONS:
+  A. Progesterone challenge test
+  B. Colposcopy
+  C. Cystoscopy
+  D. Endometrial biopsy
+ANSWER: The most appropriate next step in diagnosis for a 42-year-old woman with a 1-year history of vaginal bleeding for 2 to 5 days every 2 weeks is endometrial biopsy. This is because endometrial cancer is the most commonly diagnosed genital cancer in women, and abnormal uterine bleeding is the most common presenting sign. Endometrial biopsy is the first-line test to evaluate bleeding, and if the endometrial lining is thickened on ultrasound, endometrial biopsy is indicated.
+
+=== i1101 ===
+QUESTION: A 42-year-old woman comes to the physician because of a 1-year history of vaginal bleeding for 2 to 5 days every 2 weeks. The flow varies from light to heavy with passage of clots. Menses previously occurred at regular 25- to 29-day intervals and lasted for 5 days with normal flow. She has no history of serious illness and takes no medications. She is sexually active with one male partner, and they use condoms inconsistently. Her mother died of colon cancer, and her maternal grandmother died of breast cancer. She is 163 cm (5 ft 4 in) tall and weighs 77 kg (170 lb); BMI is 29 kg/m2 . Her temperature is 36.6°C (97.8°F), pulse is 90/min, respirations are 12/min, and blood pressure is 100/60 mm Hg. The uterus is normal sized. The ovaries cannot be palpated. The remainder of the examination shows no abnormalities. Test of the stool for occult blood is negative. Which of the following is the most appropriate next step in diagnosis?
+OPTIONS:
+  A. Progesterone challenge test
+  B. Colposcopy
+  C. Cystoscopy
+  D. Endometrial biopsy
+ANSWER: The most appropriate next step in diagnosis for a 42-year-old woman with a 1-year history of vaginal bleeding for 2 to 5 days every 2 weeks, with a normal-sized uterus and ovaries, is a biopsy of the endometrium. This is because the patient's symptoms of heavy menstrual bleeding with clots, and her family history of colon and breast cancer, suggest a possible risk for endometrial cancer. A biopsy can help to confirm or rule out this possibility.
+
+=== i1102 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The contexts provided are related to urethral injuries that can occur as a result of pelvic fractures. The specific portion of the urethra that is at greatest risk for injury in this patient is the membranous urethra. This is because the membranous urethra is the most vulnerable to injury due to its thin and delicate nature, and it is located in the pelvic cavity where it can be easily disrupted by trauma.
+
+=== i1103 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The portion of the urethra that would be at greatest risk for injury in this patient is the membranous urethra. The patient has a fractured pelvis and blood is noted at the urethral meatus, which suggests a urethral injury. Retrograde urethrography is done to evaluate for a urethral disruption, and the new classification of membranous urethral rupture in cases of fractured pelvis is based on the severity of the injury and the degree of disruption to the urethral membrane. The patient's symptoms of severe pelvic pain and bruising of the perineum, as well as the presence of blood at the urethral meatus, are consistent with a membranous urethral rupture.
+
+=== i1104 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The portion of the urethra that would be at greatest risk for injury in this patient is the membranous urethra. This is because the patient has a pelvic fracture, which can cause a shearing force through the membranous urethra, leading to avulsion of the membranous urethra from the bulbar urethra. The study found that pelvic fracture associated injuries occur at the level of the membranous urethra, whereas straddle injuries occur at the level of the bulbar urethra. Therefore, the patient's injury is likely to be a pelvic fracture associated injury, and the membranous urethra would be the most vulnerable portion of the urethra.
+
+=== i1105 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The portion of the urethra that would be at greatest risk for injury in this patient is the membranous urethra. This is because the patient has a pelvic fracture, which can cause trauma to the pelvic floor and potentially disrupt the membranous urethra. The other options (A, C, and D) refer to different portions of the urethra that may be affected by a urethral injury, but they are not specifically related to the patient's pelvic fracture.
+
+=== i1106 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The portion of the urethra that would be at greatest risk for injury in this patient is the membranous urethra. This is because the patient has blood at the urethral meatus, which is a sign of a urethral injury. The membranous urethra is the most common site of urethral injury, and it is important to evaluate this area with either a retrograde urethrogram or cystoscopy to identify and treat any underlying injuries.
+
+=== i1107 ===
+QUESTION: A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?
+OPTIONS:
+  A. Intramural (pre-prostatic)
+  B. Membranous
+  C. Prostatic
+  D. Spongy
+ANSWER: The portion of the urethra that would be at greatest risk for injury in this patient is the membranous urethra. This is because the superior pubic ramus is located near the base of the penis and the membranous urethra is the most vulnerable to injury in this area.
+
+=== i1108 ===
+QUESTION: A 64-year-old woman comes to the physician because of a 5-month history of increasing shortness of breath, sore throat, and a cough productive of a small amount of white phlegm. Over the past week, she has had nausea related to excess coughing. Over the past year, she has had a 3.2-kg (7-lb) weight loss. She has asthma treated with theophylline and inhaled β-adrenergic agonists and corticosteroids. She has smoked one pack of cigarettes daily for 44 years and drinks one alcoholic beverage daily. She appears thin. Examination shows a 2-cm, nontender lymph node in the right supraclavicular area. Examination shows no other abnormalities. An x-ray of the chest shows a large right lower lobe density. A CT scan of the chest shows a 7.5 x 7.5 x 6-cm right lower lobe mass with some scattered calcifications. The lesion abuts the posterior chest wall without clear invasion. There are right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes. There is a 1.5-cm mass in the right adrenal gland. A biopsy specimen of the lung mass is most likely to show which of the following?
+OPTIONS:
+  A. Mesothelioma
+  B. Metastatic adenocarcinoma of the breast
+  C. Multiple endocrine neoplasia
+  D. Non-small cell lung carcinoma
+ANSWER: The most likely diagnosis for the patient's symptoms and imaging findings is non-small cell lung carcinoma (NSCLC). The patient's history of smoking and weight loss, as well as the presence of a large right lower lobe mass with calcifications and lymph node involvement, are consistent with NSCLC. The biopsy specimen of the lung mass is most likely to show NSCLC. The patient's asthma and alcohol consumption are not likely to be related to the lung cancer. The patient's age and smoking history are risk factors for NSCLC. The patient's thin appearance and weight loss are also consistent with NSCLC. The patient's right lower lobe mass is likely to be adenocarcinoma or squamous cell carcinoma, as these are the two most common subtypes of NSCLC. The presence of lymph node involvement and the right adrenal gland mass are also consistent with NSCLC. The patient's right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes are likely to be involved with the cancer. The patient's CT scan of the chest shows a large right lower lobe mass with some scattered calcifications, which is consistent with NSCLC. The patient's biopsy specimen of the lung mass is most likely to show NSCLC. The patient's right lower lobe mass is likely to be adenocarcinoma or squamous cell carcinoma, as these are the two most common subtypes of NSCLC. The presence of lymph node involvement and the right adrenal gland mass are also consistent with NSCLC. The patient's right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes are likely to be involved with the cancer. The patient's CT scan of the chest shows a large right lower lobe mass with some scattered calcifications, which is consistent with NSCLC. The patient's biopsy specimen of the lung mass is most likely to show NSCLC. The patient's right lower lobe mass is likely to be adenocarcinoma or squamous cell carcinoma, as these are the two most common subtypes of NSCLC. The presence of lymph node involvement and the right adrenal gland mass are also consistent with
+
+=== i1109 ===
+QUESTION: A 64-year-old woman comes to the physician because of a 5-month history of increasing shortness of breath, sore throat, and a cough productive of a small amount of white phlegm. Over the past week, she has had nausea related to excess coughing. Over the past year, she has had a 3.2-kg (7-lb) weight loss. She has asthma treated with theophylline and inhaled β-adrenergic agonists and corticosteroids. She has smoked one pack of cigarettes daily for 44 years and drinks one alcoholic beverage daily. She appears thin. Examination shows a 2-cm, nontender lymph node in the right supraclavicular area. Examination shows no other abnormalities. An x-ray of the chest shows a large right lower lobe density. A CT scan of the chest shows a 7.5 x 7.5 x 6-cm right lower lobe mass with some scattered calcifications. The lesion abuts the posterior chest wall without clear invasion. There are right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes. There is a 1.5-cm mass in the right adrenal gland. A biopsy specimen of the lung mass is most likely to show which of the following?
+OPTIONS:
+  A. Mesothelioma
+  B. Metastatic adenocarcinoma of the breast
+  C. Multiple endocrine neoplasia
+  D. Non-small cell lung carcinoma
+ANSWER: The patient is a 64-year-old woman with a history of smoking and asthma who presents with a 5-month history of increasing shortness of breath, sore throat, and a cough productive of white phlegm. She has also experienced nausea related to excess coughing and a 3.2-kg (7-lb) weight loss over the past year. On examination, she has a 2-cm, nontender lymph node in the right supraclavicular area and an x-ray of the chest shows a large right lower lobe density. A CT scan of the chest shows a 7.5 x 7.5 x 6-cm right lower lobe mass with some scattered calcifications. The lesion abuts the posterior chest wall without clear invasion, and there are right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes. There is also a 1.5-cm mass in the right adrenal gland. A biopsy specimen of the lung mass is most likely to show non-small cell lung carcinoma.
+
+=== i1110 ===
+QUESTION: A 64-year-old woman comes to the physician because of a 5-month history of increasing shortness of breath, sore throat, and a cough productive of a small amount of white phlegm. Over the past week, she has had nausea related to excess coughing. Over the past year, she has had a 3.2-kg (7-lb) weight loss. She has asthma treated with theophylline and inhaled β-adrenergic agonists and corticosteroids. She has smoked one pack of cigarettes daily for 44 years and drinks one alcoholic beverage daily. She appears thin. Examination shows a 2-cm, nontender lymph node in the right supraclavicular area. Examination shows no other abnormalities. An x-ray of the chest shows a large right lower lobe density. A CT scan of the chest shows a 7.5 x 7.5 x 6-cm right lower lobe mass with some scattered calcifications. The lesion abuts the posterior chest wall without clear invasion. There are right lower peritracheal, precarinal, right hilar, and subcarinal lymph nodes. There is a 1.5-cm mass in the right adrenal gland. A biopsy specimen of the lung mass is most likely to show which of the following?
+OPTIONS:
+  A. Mesothelioma
+  B. Metastatic adenocarcinoma of the breast
+  C. Multiple endocrine neoplasia
+  D. Non-small cell lung carcinoma
+ANSWER: The textbook First Aid Step2 provides information on the diagnosis and treatment of various lung cancers. The book discusses the different types of lung cancer, including small cell and non-small cell lung cancer, and their characteristics. It also provides information on the diagnosis of lung cancer, including the use of chest X-rays, CT scans, and biopsy. The book also discusses the treatment options for lung cancer, including surgery, chemotherapy, and radiation therapy.
+
+The book also discusses the different types of lung cancer, including small cell and non-small cell lung cancer, and their characteristics. Small cell lung cancer is highly correlated with cigarette exposure and is usually found in the central part of the lung. Non-small cell lung cancer is less likely to metastasize and is usually found in the peripheral part of the lung.
+
+The book also discusses the diagnosis of lung cancer, including the use of chest X-rays, CT scans, and biopsy. Chest X-rays are used to detect the presence of a tumor and to determine its size and location. CT scans are used to provide more detailed images of the lungs and to detect any metastatic lesions. Biopsy is used to obtain a sample of tissue from the tumor for analysis.
+
+The book also discusses the treatment options for lung cancer, including surgery, chemotherapy, and radiation therapy. Surgery is the treatment of choice for non-small cell lung cancer. Chemotherapy is the treatment of choice for small cell lung cancer. Radiation therapy is also used in the treatment of lung cancer.
+
+The book also discusses the different types of lung cancer, including small cell and non-small cell lung cancer, and their characteristics. Small cell lung cancer is highly correlated with cigarette exposure and is usually found in the central part of the lung. Non-small cell lung cancer is less likely to metastasize and is usually found in the peripheral part of the lung.
+
+The book also discusses the diagnosis of lung cancer, including the use of chest X-rays, CT scans, and biopsy. Chest X-rays are used to detect the presence of a tumor and to determine its size and location. CT scans are used to provide more detailed images of the lungs and to detect any metastatic lesions. Biopsy is used to obtain a sample of tissue from the
+
+=== i1111 ===
+QUESTION: A previously healthy 22-year-old college student is brought to the emergency department by her parents 20 minutes after they observed her having a seizure. After the seizure, she was confused and had difficulty thinking of some words. She has had a headache, cough, and fever for 3 days treated with acetaminophen and dextromethorphan. Her temperature is 38.9°C (102°F). Neurologic examination shows diffuse hyperreflexia. On mental status examination, she is confused and has short-term memory deficits. She has difficulty naming objects and makes literal paraphasic errors. An MRI of the brain shows bitemporal hyperintensities. A lumbar puncture is done; cerebrospinal fluid analysis shows an erythrocyte count of 340/mm3 , a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Bacterial meningitis
+  B. Dextromethorphan intoxication
+  C. Herpes simplex encephalitis
+  D. HIV encephalopathy
+ANSWER: The most likely diagnosis for the patient described in the scenario is acute necrotizing encephalitis (ANE). This is a rare but serious condition that can be caused by a variety of viral infections, including herpes simplex virus (HSV), varicella-zoster virus (VZV), and human immunodeficiency virus (HIV). The patient's symptoms, including fever, headache, seizures, confusion, and memory deficits, are consistent with ANE. The MRI findings of bitemporal hyperintensities are also characteristic of this condition. The patient's history of a recent febrile illness and the presence of a lumbar puncture with an elevated white blood cell count and protein concentration are also consistent with ANE. Dextromethorphan intoxication and HIV encephalopathy are less likely diagnoses, as they do not typically present with the same clinical symptoms and MRI findings as ANE.
+
+=== i1112 ===
+QUESTION: A previously healthy 22-year-old college student is brought to the emergency department by her parents 20 minutes after they observed her having a seizure. After the seizure, she was confused and had difficulty thinking of some words. She has had a headache, cough, and fever for 3 days treated with acetaminophen and dextromethorphan. Her temperature is 38.9°C (102°F). Neurologic examination shows diffuse hyperreflexia. On mental status examination, she is confused and has short-term memory deficits. She has difficulty naming objects and makes literal paraphasic errors. An MRI of the brain shows bitemporal hyperintensities. A lumbar puncture is done; cerebrospinal fluid analysis shows an erythrocyte count of 340/mm3 , a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Bacterial meningitis
+  B. Dextromethorphan intoxication
+  C. Herpes simplex encephalitis
+  D. HIV encephalopathy
+ANSWER: The most likely diagnosis for the patient's symptoms and findings is bacterial meningitis. The patient's presentation of fever, headache, cough, and confusion, along with the MRI findings of bitemporal hyperintensities and the CSF analysis showing an erythrocyte count of 340/mm3, a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL, are consistent with bacterial meningitis. The patient's history of taking acetaminophen and dextromethorphan for her symptoms may have masked the onset of the infection, but it is unlikely that these medications caused her symptoms. It is important to note that dextromethorphan intoxication can present with similar symptoms, but it is less likely given the patient's normal temperature and the absence of other signs of intoxication. Herpes simplex encephalitis and HIV encephalopathy are less likely given the patient's normal CSF protein concentration and the absence of other signs of viral or HIV infection.
+
+=== i1113 ===
+QUESTION: A previously healthy 22-year-old college student is brought to the emergency department by her parents 20 minutes after they observed her having a seizure. After the seizure, she was confused and had difficulty thinking of some words. She has had a headache, cough, and fever for 3 days treated with acetaminophen and dextromethorphan. Her temperature is 38.9°C (102°F). Neurologic examination shows diffuse hyperreflexia. On mental status examination, she is confused and has short-term memory deficits. She has difficulty naming objects and makes literal paraphasic errors. An MRI of the brain shows bitemporal hyperintensities. A lumbar puncture is done; cerebrospinal fluid analysis shows an erythrocyte count of 340/mm3 , a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Bacterial meningitis
+  B. Dextromethorphan intoxication
+  C. Herpes simplex encephalitis
+  D. HIV encephalopathy
+ANSWER: The most likely diagnosis for the patient's symptoms and laboratory findings is bacterial meningitis. The patient's presentation of fever, confusion, short-term memory deficits, difficulty naming objects, and literal paraphasic errors, along with the MRI findings of bitemporal hyperintensities, are consistent with bacterial meningitis. The patient's CSF analysis shows an erythrocyte count of 340/mm3, a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL, which are also consistent with bacterial meningitis. The patient's age of 22 years old is not a risk factor for bacterial meningitis, but it is important to note that anyone can develop bacterial meningitis. The patient's previous history of seizures and herpes simplex encephalitis may also be contributing factors to her current presentation. HIV encephalopathy is not a likely diagnosis in this case, as the patient does not have any other signs or symptoms of HIV infection. Dextromethorphan intoxication is not a likely diagnosis, as the patient's symptoms and laboratory findings are not consistent with dextromethorphan toxicity.
+
+=== i1114 ===
+QUESTION: A previously healthy 22-year-old college student is brought to the emergency department by her parents 20 minutes after they observed her having a seizure. After the seizure, she was confused and had difficulty thinking of some words. She has had a headache, cough, and fever for 3 days treated with acetaminophen and dextromethorphan. Her temperature is 38.9°C (102°F). Neurologic examination shows diffuse hyperreflexia. On mental status examination, she is confused and has short-term memory deficits. She has difficulty naming objects and makes literal paraphasic errors. An MRI of the brain shows bitemporal hyperintensities. A lumbar puncture is done; cerebrospinal fluid analysis shows an erythrocyte count of 340/mm3 , a leukocyte count of 121/mm3 (88% monocytes), and a protein concentration of 78 mg/dL. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Bacterial meningitis
+  B. Dextromethorphan intoxication
+  C. Herpes simplex encephalitis
+  D. HIV encephalopathy
+ANSWER: The patient's symptoms and MRI findings are consistent with viral meningitis, specifically herpes simplex encephalitis. The patient's cerebrospinal fluid (CSF) profile revealed an elevated opening pressure, high protein levels, and low sugar levels, which are common findings in viral meningitis. The patient's CSF profile also showed an elevated white blood cell count with lymphocytes, which is also a common finding in viral meningitis. The patient's MRI showed bitemporal hyperintensities, which are commonly seen in herpes simplex encephalitis. The patient's history of a fever and headache for 3 days, along with the recent use of dextromethorphan, are consistent with a viral infection. The patient's history of a seizure and confusion are also common symptoms of viral meningitis.
+
+=== i1115 ===
+QUESTION: A 40-year-old woman comes to the physician because of a 6-month history of increased facial hair growth. Her last menstrual period was 4 months ago. She is 165 cm (5 ft 5 in) tall and weighs 70 kg (154 lb); BMI is 26 kg/m2 . Her pulse is 80/min, and blood pressure is 130/82 mm Hg. Physical examination shows temporal balding and coarse dark hair on the upper lip and chin. Pelvic examination shows clitoral enlargement. Her serum testosterone concentration is increased. Serum concentrations of androstenedione, dehydroepiandrosterone, and urinary 17-ketosteroids are within the reference ranges. Ultrasonography of the pelvis shows a 12-cm ovarian mass. Which of the following best describes this mass?
+OPTIONS:
+  A. Granulosa tumor
+  B. Ovarian carcinoid
+  C. Sertoli-Leydig tumor
+  D. Teratoma
+ANSWER: The patient in the first case had a steroid cell tumor (SCT) of the ovary, which is a rare type of ovarian tumor that produces androgens. The patient presented with virilizing symptoms such as hirsutism, acne, deepening of the voice, and temporal baldness. The tumor was identified on MRI pelvis and confirmed by biopsy. The recommended treatment for SCT is primarily surgical, with unilateral salpingooophorectomy being the standard of care for benign tumors confined to one ovary.
+
+The patient in the second case also had a SCT of the ovary, but the tumor was diagnosed as a Leydig cell tumor (LCT) based on the frozen section of the left ovarian mass. The patient had unremarkable postoperative recovery and discharged well on the third postoperative day. The final histology confirmed SCT, not otherwise specified.
+
+The patient in the third case had virilization due to hyperandrogenism caused by an ovarian tumor. The patient had misinterpreted her symptoms and had received conflicting medical information from previous doctors. The patient underwent a diagnostic evaluation, including clinical, hormonal parameters, imaging, anatomical pathology examinations, and psychological assessment. The patient was diagnosed with a Leydig cell tumor and underwent ovarian Leydig cell tumor removal by laparoscopic approach. Despite extensive explanation and psychological counseling, cultural barriers prevented appropriate treatment.
+
+The patient in the fourth case had facial hair on a woman and was diagnosed with a small ovarian hilus cell tumor that was successfully removed by a laparoscopic approach. The patient's hirsutism progressed no further, hair began to grow back in the temporal and occipital areas of her scalp, and she began to lose some excess weight.
+
+The patient in the fifth case had essentially all granulosa tumors and a minority of juvenile granulosa cell tumors and thecomas have a defined somatic point mutation in the FOXL2 gene at C134W generated by replacement of cysteine with a guanine at position 402. The mainstay of treatment for sex cord tumors is surgical resection.
+
+=== i1116 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The article discusses the case of a patient with aortic stenosis who developed syncope during stress testing. The cause of the syncope was found to be a vasodepressor response from stimulation of left ventricular baroceptors, resulting in reflex hypotension and bradycardia. The article also discusses the importance of myocardial ischemia as a substrate for syncope in aortic stenosis, and how it is often overlooked. The article concludes by emphasizing the need for echocardiography in the diagnosis and management of aortic stenosis.
+
+=== i1117 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The most likely valvular abnormality that caused the syncopal event in the 77-year-old female is aortic stenosis. The grade 3/6 systolic murmur heard best at the right upper sternal border with radiation into the neck is consistent with aortic stenosis. Aortic stenosis is a condition in which the aortic valve becomes narrow, leading to decreased blood flow to the aorta. This can cause a range of symptoms, including chest pain, shortness of breath, and fatigue. It is important for healthcare providers to diagnose and treat aortic stenosis in older adult patients, as it can lead to serious complications if left untreated.
+
+=== i1118 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The most likely valvular abnormality that caused the syncopal event in this patient is aortic stenosis. The grade 3/6 systolic murmur heard best at the right upper sternal border with radiation into the neck is consistent with aortic stenosis. Aortic stenosis is a condition in which the aortic valve becomes stiff and narrow, leading to a decrease in blood flow to the aorta. This can cause a range of symptoms, including chest pain, shortness of breath, and fatigue. It is important for healthcare providers to diagnose and treat aortic stenosis in older adult patients, as it can lead to serious complications if left untreated.
+
+=== i1119 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The most likely valvular abnormality that caused the syncopal event in this patient is aortic stenosis. The grade 3/6 systolic murmur heard best at the right upper sternal border with radiation into the neck is consistent with aortic stenosis. The louder and enveloping nature of the murmur described in the original claim may be due to the increased pressure required to force blood through the narrowed aortic valve. Aortic stenosis can lead to decreased cardiac output and reduced blood flow to the brain, which can cause syncopal events. Aortic insufficiency (aortic regurgitation) is not a likely cause of this patient's symptoms, as it typically presents with a diastolic murmur and radiation into the neck. Mitral regurgitation and mitral stenosis are also unlikely causes, as they typically present with diastolic murmurs and radiation into the neck.
+
+=== i1120 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The most likely valvular abnormality that caused the syncopal event in this patient is aortic stenosis. The grade 3/6 systolic murmur heard best at the right upper sternal border with radiation into the neck is consistent with aortic stenosis. The patient's age also supports this diagnosis, as aortic stenosis is more common in older adults. The presence of syncope in this patient is also consistent with the vasodepressor response mechanism for syncope in aortic stenosis, as the aortic valve area is a key factor in regulating blood flow to the heart and brain. The patient's age and the presence of syncope support the diagnosis of aortic stenosis.
+
+=== i1121 ===
+QUESTION: A 77-year-old female presents to the office for evaluation of a syncopal event that occurred while she was walking. Cardiac examination reveals a grade 3/6 systolic murmur, heard best at the right upper sternal border. There is radiation of the murmur into the neck. The valvular abnormality that most likely caused this episode is
+OPTIONS:
+  A. aortic insufficiency
+  B. aortic stenosis
+  C. mitral regurgitation
+  D. mitral stenosis
+ANSWER: The most likely valvular abnormality that caused the syncopal event is aortic insufficiency. The grade 3/6 systolic murmur heard best at the right upper sternal border with radiation into the neck is consistent with aortic insufficiency. Aortic stenosis, mitral regurgitation, and mitral stenosis can also cause aortic insufficiency, but the presentation of a grade 3/6 systolic murmur with radiation into the neck is more consistent with aortic insufficiency.
+
+=== i1122 ===
+QUESTION: A 35-year-old man comes to the physician because of pain and swelling of his right arm where he scraped it on a tree branch 2 days ago. His temperature is 38.3°C (101°F). Examination of the right forearm shows edema around a fluctuant erythematous lesion at the site of trauma. The area is extremely tender to palpation. Which of the following is most likely the primary mechanism of the development of edema in this patient?
+OPTIONS:
+  A. Disruption of vascular basement membranes
+  B. Increased hydrostatic pressure
+  C. Release of thromboxane
+  D. Separation of endothelial junctions
+ANSWER: The primary mechanism of the development of edema in this patient is likely to be increased hydrostatic pressure. The patient's history of trauma to his right arm and the presence of an erythematous lesion at the site of trauma suggest that there may have been some disruption of the blood vessels in the area. However, the fact that the edema is tender to palpation and the patient's temperature is normal suggest that the edema is not due to an inflammatory response. The presence of an erythematous lesion may be a sign of localized inflammation, but it is not the primary cause of the edema. The fact that the edema is tender to palpation also suggests that there may be some disruption of the lymphatic system, but this is not the primary mechanism of the development of the edema.
+
+=== i1123 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination. Four months ago, he underwent repair of a Dupuytren contracture. Physical examination shows decreased range of motion in the affected hand. The patient is upset that his hand has not fully healed, and he files a malpractice suit against the physician. Which of the following is the most likely precipitating factor in this patient's decision to file a malpractice suit?
+OPTIONS:
+  A. The patient's perception that the physician is incompetent
+  B. The patient's perception that the physician is uncaring
+  C. The patient's socioeconomic status
+  D. The physician's amount of experience in the medical field
+ANSWER: The contexts provided are related to medical malpractice and patient characteristics that may be associated with filing a complaint or lawsuit against a physician. The first context discusses a study from a medical center in central Taiwan that investigated patient characteristics associated with medical malpractice lawsuits. The study found that certain patient characteristics, such as admission via the emergency room, surgical specialty, and living in an urban area, were associated with filing a complaint or lawsuit. The second context discusses a study that investigated patient characteristics associated with medical malpractice lawsuits in the United States. The study found that patient characteristics such as age, gender, and race were not associated with filing a complaint or lawsuit. The third context discusses a study that investigated patient characteristics associated with medical malpractice lawsuits in Brazil. The study found that patient characteristics such as age, gender, and race were not associated with filing a complaint or lawsuit. The fourth context is a textbook chapter that discusses the importance of good communication by surgeons and other care providers in reducing the frequency, morbidity, and mortality of preventable adverse events and the likelihood of litigation. The chapter also discusses the importance of patient involvement in the doctor-patient relationship and the use of interview skills to improve outcomes. The fifth context is a textbook chapter that discusses the importance of effective communication between patients and physicians in improving patient outcomes. The chapter discusses the importance of active listening, empathy, and collaboration in the doctor-patient relationship. The chapter also discusses the importance of patient involvement in decision making and the use of patient-centered care to improve outcomes.
+
+=== i1124 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination. Four months ago, he underwent repair of a Dupuytren contracture. Physical examination shows decreased range of motion in the affected hand. The patient is upset that his hand has not fully healed, and he files a malpractice suit against the physician. Which of the following is the most likely precipitating factor in this patient's decision to file a malpractice suit?
+OPTIONS:
+  A. The patient's perception that the physician is incompetent
+  B. The patient's perception that the physician is uncaring
+  C. The patient's socioeconomic status
+  D. The physician's amount of experience in the medical field
+ANSWER: The most likely precipitating factor in this patient's decision to file a malpractice suit is the patient's perception that the physician is incompetent.
+
+=== i1125 ===
+QUESTION: A 42-year-old man comes to the physician for a follow-up examination. Four months ago, he underwent repair of a Dupuytren contracture. Physical examination shows decreased range of motion in the affected hand. The patient is upset that his hand has not fully healed, and he files a malpractice suit against the physician. Which of the following is the most likely precipitating factor in this patient's decision to file a malpractice suit?
+OPTIONS:
+  A. The patient's perception that the physician is incompetent
+  B. The patient's perception that the physician is uncaring
+  C. The patient's socioeconomic status
+  D. The physician's amount of experience in the medical field
+ANSWER: The study found that financial concerns, such as having bills equaling or exceeding 50% of annual income, unemployment, and lack of health insurance, were significant factors in patients' decisions to call. Poor relationships with providers before an injury, television advertising by law firms, explicit recommendations by health care providers to seek legal counsel, impressions of not being kept informed or appropriately referred by providers, and financial concerns all contributed to patients' decisions to call.

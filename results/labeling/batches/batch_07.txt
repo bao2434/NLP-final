@@ -1,0 +1,881 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0451 to i0525). Example: i0001,B
+
+=== i0451 ===
+QUESTION: A 74-year-old man has been treated for prostate cancer for the past 6 months. He is on an experimental drug (drug X) that is used to reduce the action of testosterone by blocking the androgen receptor. Since the initiation of therapy, the growth of the cancerous tissue has slowed. This medication is known to be excreted by the kidneys at the current dose that he is taking. The patient has no significant complaints, except for excessive sweating at times. On physical examination, a small area of tissue around his nipples is enlarged bilaterally. No other abnormal findings are present. Which of the following drugs most likely belongs to be the same class as drug X?
+OPTIONS:
+  A. Leuprolide
+  B. Finasteride
+  C. Flutamide
+  D. Anastrozole
+ANSWER: The information provided in the contexts indicates that drug X is an androgen receptor blocker used in the treatment of prostate cancer. The most likely drug that belongs to the same class as drug X is flutamide. Flutamide is an antiandrogen that competes with testosterone for binding to the androgen receptor, leading to a reduction in the activity of testosterone in the prostate gland. Flutamide is also known to cause gynecomastia, which is the enlargement of breast tissue in men. The patient's symptoms of excessive sweating and enlarged nipples are consistent with gynecomastia, which is a known side effect of flutamide.
+
+=== i0452 ===
+QUESTION: A 74-year-old man was admitted to the hospital after falling down several stairs. He is a known alcoholic. He was started on IV fluids and received a head CT, which was negative. It was decided that he would be watched for one day before being discharged, after a negative work-up. Suddenly, he is unable to move his arms and legs in addition to experiencing difficulty chewing, swallowing, moving his face, and speaking. Which of the following electrolyte imbalances was most likely corrected too aggressively?
+OPTIONS:
+  A. Hyponatremia
+  B. Hypernatremia
+  C. Hypokalemia
+  D. Hypochloremia
+ANSWER: The study reports that chronic alcoholic patients with and without delirium tremens have electrolyte imbalances. Specifically, the study found that magnesium, sodium, and potassium levels were lower in patients with delirium tremens and chronic alcoholic patients compared to non-alcoholic patients. The study also found that chloride levels remained unchanged in all three groups.
+
+=== i0453 ===
+QUESTION: A previously healthy 67-year-old man comes to the physician for routine health maintenance evaluation. He works at a community center and volunteers at a local homeless shelter. A tuberculin skin test shows an induration of 14 mm. An x-ray of the chest is normal. Treatment with an antimycobacterial drug is initiated. Two months later, he has numbness and burning over both feet and an unsteady gait. Physical examination shows decreased sensation to light touch extending from the soles of the feet to the mid-shin bilaterally. Which of the following is the most likely cause of this patient’s current symptoms?
+OPTIONS:
+  A. Accumulation of S-adenosylmethionine
+  B. Intracellular accumulation of sorbitol
+  C. Segmental demyelination of peripheral axons
+  D. Impaired breakdown of glucose to ATP
+ANSWER: The most likely cause of the patient's current symptoms is peripheral neuropathy triggered by antituberculosis therapy. The patient's symptoms of numbness and burning over both feet, along with an unsteady gait, are consistent with a peripheral neuropathy affecting both lower limbs. The patient's history of working at a community center and volunteering at a local homeless shelter may have put him at risk for exposure to mycobacteria. The patient's tuberculin skin test and x-ray of the chest are consistent with a diagnosis of tuberculosis. The patient's treatment with an antimycobacterial drug may have triggered the development of peripheral neuropathy. The patient's symptoms of numbness and burning over both feet, along with an unsteady gait, are consistent with a peripheral neuropathy affecting both lower limbs. The patient's history of working at a community center and volunteering at a local homeless shelter may have put him at risk for exposure to mycobacteria. The patient's tuberculin skin test and x-ray of the chest are consistent with a diagnosis of tuberculosis. The patient's treatment with an antimycobacterial drug may have triggered the development of peripheral neuropathy.
+
+=== i0454 ===
+QUESTION: A previously healthy 67-year-old man comes to the physician for routine health maintenance evaluation. He works at a community center and volunteers at a local homeless shelter. A tuberculin skin test shows an induration of 14 mm. An x-ray of the chest is normal. Treatment with an antimycobacterial drug is initiated. Two months later, he has numbness and burning over both feet and an unsteady gait. Physical examination shows decreased sensation to light touch extending from the soles of the feet to the mid-shin bilaterally. Which of the following is the most likely cause of this patient’s current symptoms?
+OPTIONS:
+  A. Accumulation of S-adenosylmethionine
+  B. Intracellular accumulation of sorbitol
+  C. Segmental demyelination of peripheral axons
+  D. Impaired breakdown of glucose to ATP
+ANSWER: The most likely cause of the patient's current symptoms is segmental demyelination of peripheral axons (C). The patient's symptoms of numbness and burning over both feet, along with an unsteady gait, are consistent with peripheral neuropathy, which is a common side effect of anti-tubercular drugs. Segmental demyelination refers to the selective damage to the myelin sheath surrounding the axons of peripheral nerves, which can cause a range of symptoms including numbness, tingling, and weakness. The patient's history of working at a community center and volunteering at a local homeless shelter may have increased his risk of exposure to mycobacteria, which can cause peripheral neuropathy. It is important for the patient to continue his antimycobacterial treatment and to monitor his symptoms closely to ensure that they do not worsen.
+
+=== i0455 ===
+QUESTION: A 23-year-old woman presents to the emergency department with abdominal pain. The patient states she has pain in the right side of her abdomen which started yesterday and has been worsening. She has experienced a few episodes of vomiting and diarrhea during this time. The patient has a past medical history of constipation which is treated with fiber supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 110/68 mmHg, pulse is 110/min, respirations are 17/min, and oxygen saturation is 98% on room air. On physical exam, you note a young woman who appears to be in pain. Cardiopulmonary exam is within normal limits. Abdominal exam is notable for right lower quadrant pain that is reproducible when the left lower quadrant is palpated. The patient is given morphine. Which of the following is the next best step in management?
+OPTIONS:
+  A. Abdominal radiograph
+  B. ß-hCG
+  C. CT scan
+  D. Stool occult blood
+ANSWER: The next best step in management for this patient would be to order an abdominal radiograph. The patient's symptoms of right lower quadrant pain, vomiting, and diarrhea, along with the physical exam findings of reproducible pain in the right lower quadrant when the left lower quadrant is palpated, suggest the possibility of an ileus or other intestinal obstruction. An abdominal radiograph can help to confirm the presence of an obstruction and guide further management.
+
+=== i0456 ===
+QUESTION: A 23-year-old woman presents to the emergency department with abdominal pain. The patient states she has pain in the right side of her abdomen which started yesterday and has been worsening. She has experienced a few episodes of vomiting and diarrhea during this time. The patient has a past medical history of constipation which is treated with fiber supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 110/68 mmHg, pulse is 110/min, respirations are 17/min, and oxygen saturation is 98% on room air. On physical exam, you note a young woman who appears to be in pain. Cardiopulmonary exam is within normal limits. Abdominal exam is notable for right lower quadrant pain that is reproducible when the left lower quadrant is palpated. The patient is given morphine. Which of the following is the next best step in management?
+OPTIONS:
+  A. Abdominal radiograph
+  B. ß-hCG
+  C. CT scan
+  D. Stool occult blood
+ANSWER: The next best step in management would be to order an abdominal radiograph. The patient's symptoms of right lower quadrant pain, vomiting, and diarrhea, along with the physical exam findings of right lower quadrant tenderness and reproducible pain with left lower quadrant palpation, are consistent with appendicitis. An abdominal radiograph can help to confirm the diagnosis and determine the extent of the obstruction. If the radiograph shows a dilated appendix with no gas or fluid, it may indicate that the appendix is obstructed and requires surgical intervention. If the radiograph shows a dilated appendix with gas and fluid, it may indicate that the appendix is not obstructed and the patient can be managed conservatively with antibiotics and pain management.
+
+=== i0457 ===
+QUESTION: A 23-year-old woman presents to the emergency department with abdominal pain. The patient states she has pain in the right side of her abdomen which started yesterday and has been worsening. She has experienced a few episodes of vomiting and diarrhea during this time. The patient has a past medical history of constipation which is treated with fiber supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 110/68 mmHg, pulse is 110/min, respirations are 17/min, and oxygen saturation is 98% on room air. On physical exam, you note a young woman who appears to be in pain. Cardiopulmonary exam is within normal limits. Abdominal exam is notable for right lower quadrant pain that is reproducible when the left lower quadrant is palpated. The patient is given morphine. Which of the following is the next best step in management?
+OPTIONS:
+  A. Abdominal radiograph
+  B. ß-hCG
+  C. CT scan
+  D. Stool occult blood
+ANSWER: The next best step in management would be to order an abdominal radiograph. This would help to determine the cause of the patient's abdominal pain and whether there is any evidence of peritonitis or other complications.
+
+=== i0458 ===
+QUESTION: A 49-year-old man comes to the physician for a routine health maintenance examination. He feels well and has no history of serious illness. He has smoked one pack of cigarettes daily for the past 25 years and drinks two to three glasses of wine weekly. This patient should be counseled about increased risk for which of the following conditions?
+OPTIONS:
+  A. Pancreatic adenocarcinoma
+  B. Esophageal varices
+  C. Porcelain gallbladder
+  D. Hepatic steatosis
+ANSWER: The patient should be counseled about increased risk for hepatitis steatosis (D).
+
+=== i0459 ===
+QUESTION: A 49-year-old man comes to the physician for a routine health maintenance examination. He feels well and has no history of serious illness. He has smoked one pack of cigarettes daily for the past 25 years and drinks two to three glasses of wine weekly. This patient should be counseled about increased risk for which of the following conditions?
+OPTIONS:
+  A. Pancreatic adenocarcinoma
+  B. Esophageal varices
+  C. Porcelain gallbladder
+  D. Hepatic steatosis
+ANSWER: The patient should be counseled about increased risk for hepatocellular carcinoma (HCC). The patient's history of smoking and alcohol consumption puts him at risk for developing HCC, which is a complication of cirrhosis. The patient should be advised to quit smoking and limit his alcohol consumption to reduce his risk of developing HCC.
+
+=== i0460 ===
+QUESTION: A 49-year-old man comes to the physician because he has had multiple falls and multiple episodes of dizziness over the past 6 weeks. There is no personal or family history of serious illness. He drinks one pint of rum daily. He works as a foreman in a factory that produces industrial solvents. He is alert and oriented to time, place, and person. His temperature is 36.7°C (98.1°F), pulse is 88/min, and blood pressure is 108/70 mm Hg. Examination shows a wide-based gait. The patient is unable to stand with his feet together without support. There is a coarse tremor of the hands when he is asked to grab a pen. Muscle strength and tone are normal in all extremities. Sensation to pain, vibration, and position is intact bilaterally. Rapid alternating movements of the hands is impaired. Mental status examination shows no abnormalities. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Korsakoff syndrome
+  B. Methanol poisoning
+  C. Cerebellar degeneration
+  D. Wernicke's encephalopathy
+ANSWER: The most likely cause of this patient's condition is cerebellar degeneration. The patient's symptoms of wide-based gait, difficulty standing with feet together, and coarse tremor of the hands are consistent with cerebellar ataxia. The patient's history of excessive alcohol consumption and his occupation in a factory that produces industrial solvents, which may contain thiamine-binding compounds, also support this diagnosis. The patient's normal mental status examination and intact sensation to pain, vibration, and position further support this diagnosis. While Korsakoff syndrome and Wernicke's encephalopathy are also possible causes of cerebellar degeneration, they are less likely given the patient's normal mental status examination and intact sensation to pain, vibration, and position. Methanol poisoning is not a likely cause of this patient's condition given his normal mental status examination and intact sensation to pain, vibration, and position.
+
+=== i0461 ===
+QUESTION: A 49-year-old man comes to the physician because he has had multiple falls and multiple episodes of dizziness over the past 6 weeks. There is no personal or family history of serious illness. He drinks one pint of rum daily. He works as a foreman in a factory that produces industrial solvents. He is alert and oriented to time, place, and person. His temperature is 36.7°C (98.1°F), pulse is 88/min, and blood pressure is 108/70 mm Hg. Examination shows a wide-based gait. The patient is unable to stand with his feet together without support. There is a coarse tremor of the hands when he is asked to grab a pen. Muscle strength and tone are normal in all extremities. Sensation to pain, vibration, and position is intact bilaterally. Rapid alternating movements of the hands is impaired. Mental status examination shows no abnormalities. Which of the following is the most likely cause of this patient's condition?
+OPTIONS:
+  A. Korsakoff syndrome
+  B. Methanol poisoning
+  C. Cerebellar degeneration
+  D. Wernicke's encephalopathy
+ANSWER: The most likely cause of this patient's condition is cerebellar degeneration. The patient's wide-based gait, inability to stand with feet together without support, and coarse tremor of the hands are consistent with cerebellar dysfunction. The patient's history of falls and dizziness, as well as his use of alcohol, also support this diagnosis. Methanol poisoning and Wernicke's encephalopathy are less likely causes, as they do not typically present with cerebellar symptoms. Korsakoff syndrome is a complication of Wernicke's encephalopathy and is not the primary diagnosis in this case.
+
+=== i0462 ===
+QUESTION: A 36-year-old woman comes to the physician for intermittent stabbing face pain. The pain typically occurs in waves of several individual episodes lasting about one second. It is bilateral, but rarely occurs on both sides simultaneously. Touching her face or brushing her teeth can trigger an attack. Four months ago, she had an episode of weakness in her right arm that lasted for about a week. Family history is notable for migrainous headaches in her mother and brother. Vital signs are within normal limits. There is decreased sensation in the V2 and V3 distribution of her face bilaterally. Muscle strength is 3/5 in the left upper extremity and 5/5 in the right upper extremity. There is spasticity of the lower extremities with sustained clonus. Further evaluation is most likely going to reveal which of the following findings?
+OPTIONS:
+  A. Multiple periventricular sclerotic plaques
+  B. Erythematous papules in the V2/V3 nerve distribution
+  C. Photophobia and phonophobia
+  D. Rhinorrhea, lacrimination, and ptosis
+ANSWER: The article discusses the various types of facial pain and their causes. It highlights that trigeminal neuralgia, also known as tic douloureux, is a common condition characterized by paroxysms of pain in the lips, gums, cheek, or chin. The article also mentions that trigeminal neuralgia is often triggered by tactile stimuli and can be caused by compression of the trigeminal nerve root by a blood vessel. The article also discusses other types of facial pain such as cluster headache, glossopharyngeal neuralgia, and auriculotemporal neuralgia.
+
+=== i0463 ===
+QUESTION: A 36-year-old woman comes to the physician for intermittent stabbing face pain. The pain typically occurs in waves of several individual episodes lasting about one second. It is bilateral, but rarely occurs on both sides simultaneously. Touching her face or brushing her teeth can trigger an attack. Four months ago, she had an episode of weakness in her right arm that lasted for about a week. Family history is notable for migrainous headaches in her mother and brother. Vital signs are within normal limits. There is decreased sensation in the V2 and V3 distribution of her face bilaterally. Muscle strength is 3/5 in the left upper extremity and 5/5 in the right upper extremity. There is spasticity of the lower extremities with sustained clonus. Further evaluation is most likely going to reveal which of the following findings?
+OPTIONS:
+  A. Multiple periventricular sclerotic plaques
+  B. Erythematous papules in the V2/V3 nerve distribution
+  C. Photophobia and phonophobia
+  D. Rhinorrhea, lacrimination, and ptosis
+ANSWER: The most likely finding for this patient is A. Multiple periventricular sclerotic plaques. This is a common finding in individuals with trigeminal neuralgia, which is a chronic pain condition affecting the trigeminal nerve. The patient's symptoms of intermittent stabbing face pain, triggered by touch or brushing the teeth, and decreased sensation in the V2 and V3 distribution of her face are consistent with trigeminal neuralgia. The patient's history of weakness in her right arm four months ago is also consistent with trigeminal neuralgia, as it can affect both the facial and limb muscles. The patient's family history of migrainous headaches is also consistent with trigeminal neuralgia, as it can be a comorbid condition. The patient's decreased muscle strength in the left upper extremity and spasticity of the lower extremities with sustained clonus are also consistent with trigeminal neuralgia.
+
+B. Erythematous papules in the V2/V3 nerve distribution are not consistent with trigeminal neuralgia, as they are not a common finding in this condition. C. Photophobia and phonophobia are not consistent with trigeminal neuralgia, as they are not related to facial pain. D. Rhinorrhea, lacrimination, and ptosis are not consistent with trigeminal neuralgia, as they are not related to facial pain.
+
+=== i0464 ===
+QUESTION: A 36-year-old woman comes to the physician for intermittent stabbing face pain. The pain typically occurs in waves of several individual episodes lasting about one second. It is bilateral, but rarely occurs on both sides simultaneously. Touching her face or brushing her teeth can trigger an attack. Four months ago, she had an episode of weakness in her right arm that lasted for about a week. Family history is notable for migrainous headaches in her mother and brother. Vital signs are within normal limits. There is decreased sensation in the V2 and V3 distribution of her face bilaterally. Muscle strength is 3/5 in the left upper extremity and 5/5 in the right upper extremity. There is spasticity of the lower extremities with sustained clonus. Further evaluation is most likely going to reveal which of the following findings?
+OPTIONS:
+  A. Multiple periventricular sclerotic plaques
+  B. Erythematous papules in the V2/V3 nerve distribution
+  C. Photophobia and phonophobia
+  D. Rhinorrhea, lacrimination, and ptosis
+ANSWER: The patient's symptoms of intermittent stabbing face pain, triggered by touching the face or brushing the teeth, and decreased sensation in the V2 and V3 distribution of the face, suggest a diagnosis of trigeminal neuralgia. The patient's history of weakness in the right arm and spasticity of the lower extremities with sustained clonus are also consistent with this diagnosis. The patient's family history of migrainous headaches in her mother and brother may also be related to her trigeminal neuralgia. Further evaluation may reveal additional findings such as an MRI to assess for multiple sclerotic plaques or other structural abnormalities of the trigeminal nerve.
+
+=== i0465 ===
+QUESTION: A 61-year-old man presents to the clinic with complaints of excessive thirst, frequent urination, and partial visual loss in both eyes for 1 day. His family history is significant for type 2 diabetes mellitus in his mother and cousin. His weight is 112 kg ( 246.9 lb), height 187 cm (6 ft 1 in), blood pressure: 150/90 mm Hg, heart rate: 89/min, respiratory rate: 14/min, and temperature: 36.7℃ (98.4℉). The physical examination is significant for dry skin, a pustular rash over the patient’s shoulders and back, an accentuated second heart sound (S2) best heard in the second intercostal space at the right sternal border, and distal loss of vibration sensitivity in both feet. A fundoscopic examination shows small red dots in the superficial retinal layers suggestive of microaneurysms. The HbA1c is 9% and the urinalysis shows the following:
+Color Pale yellow (light/pale-to-dark/deep amber)
+Clarity Cloudy
+pH 6.6
+Specific gravity 1.010
+Glucose 199 mg/dl
+Ketones None
+Nitrites Negative
+Leukocyte esterase Negative
+Bilirubin Negative
+Urinary bilirubin Traces
+Red blood cells 3 RBCs
+Protein 120 mg/d
+RBCs ≤ 2 RBCs/hpf
+WBCs 22 WBCs/hpf
+Epithelial cells 27 squamous epithelial cells/hpf
+Casts 5 hyaline casts/lpf
+Crystals Occasional
+Bacteria None
+Yeast Present
+Which of the following statements best describes the cause of this patient’s glucosuria?
+OPTIONS:
+  A. There is a disruption of primary active transport of glucose in the proximal renal tubules
+  B. Secondary active transporters fail to completely reabsorb glucose in the renal tubules
+  C. There is a disruption of passive transport of the glucose in the proximal renal tubules
+  D. Glucosuria results from increased glomerular filtration rate
+ANSWER: The cause of this patient's glucosuria is likely due to a disruption of primary active transport of glucose in the proximal renal tubules (A). The patient's symptoms of excessive thirst, frequent urination, and partial visual loss are consistent with diabetic ketoacidosis (DKA), which is a complication of type 2 diabetes mellitus. The patient's physical examination findings of dry skin, pustular rash, accentuated S2, distal loss of vibration sensitivity, and fundoscopic examination findings of microaneurysms are also consistent with DKA. The patient's HbA1c of 9% and urinalysis findings of pale yellow color, cloudy clarity, pH of 6.6, specific gravity of 1.010, glucose of 199 mg/dL, and the presence of ketones and yeast are consistent with DKA. The patient's blood pressure, heart rate, respiratory rate, and temperature are also consistent with DKA.
+
+=== i0466 ===
+QUESTION: A 61-year-old man presents to the clinic with complaints of excessive thirst, frequent urination, and partial visual loss in both eyes for 1 day. His family history is significant for type 2 diabetes mellitus in his mother and cousin. His weight is 112 kg ( 246.9 lb), height 187 cm (6 ft 1 in), blood pressure: 150/90 mm Hg, heart rate: 89/min, respiratory rate: 14/min, and temperature: 36.7℃ (98.4℉). The physical examination is significant for dry skin, a pustular rash over the patient’s shoulders and back, an accentuated second heart sound (S2) best heard in the second intercostal space at the right sternal border, and distal loss of vibration sensitivity in both feet. A fundoscopic examination shows small red dots in the superficial retinal layers suggestive of microaneurysms. The HbA1c is 9% and the urinalysis shows the following:
+Color Pale yellow (light/pale-to-dark/deep amber)
+Clarity Cloudy
+pH 6.6
+Specific gravity 1.010
+Glucose 199 mg/dl
+Ketones None
+Nitrites Negative
+Leukocyte esterase Negative
+Bilirubin Negative
+Urinary bilirubin Traces
+Red blood cells 3 RBCs
+Protein 120 mg/d
+RBCs ≤ 2 RBCs/hpf
+WBCs 22 WBCs/hpf
+Epithelial cells 27 squamous epithelial cells/hpf
+Casts 5 hyaline casts/lpf
+Crystals Occasional
+Bacteria None
+Yeast Present
+Which of the following statements best describes the cause of this patient’s glucosuria?
+OPTIONS:
+  A. There is a disruption of primary active transport of glucose in the proximal renal tubules
+  B. Secondary active transporters fail to completely reabsorb glucose in the renal tubules
+  C. There is a disruption of passive transport of the glucose in the proximal renal tubules
+  D. Glucosuria results from increased glomerular filtration rate
+ANSWER: The most likely cause of this patient's glucosuria is a disruption of primary active transport of glucose in the proximal renal tubules (option A). The patient's symptoms, physical examination findings, and laboratory results are consistent with a diagnosis of diabetic ketoacidosis (DKA), which is a metabolic complication of type 1 diabetes. DKA is characterized by excessive excretion of glucose in the urine, which can lead to volume depletion and serum hypertonicity. The patient's family history of type 2 diabetes is not relevant to his current presentation. The patient's HbA1c is not provided, but it is typically elevated in individuals with type 1 diabetes. The patient's fundoscopic examination shows microaneurysms, which are a common complication of type 1 diabetes. The patient's urinalysis shows ketones, which are a hallmark of DKA. The patient's blood pressure and heart rate are within normal limits, but his respiratory rate is elevated, which is consistent with DKA. The patient's temperature is also elevated, which is consistent with DKA. The patient's dry skin and pustular rash are consistent with DKA. The patient's accentuated second heart sound (S2) is consistent with fluid overload, which is a complication of DKA. The patient's distal loss of vibration sensitivity in both feet is consistent with peripheral neuropathy, which is a common complication of type 1 diabetes.
+
+=== i0467 ===
+QUESTION: A 61-year-old man presents to the clinic with complaints of excessive thirst, frequent urination, and partial visual loss in both eyes for 1 day. His family history is significant for type 2 diabetes mellitus in his mother and cousin. His weight is 112 kg ( 246.9 lb), height 187 cm (6 ft 1 in), blood pressure: 150/90 mm Hg, heart rate: 89/min, respiratory rate: 14/min, and temperature: 36.7℃ (98.4℉). The physical examination is significant for dry skin, a pustular rash over the patient’s shoulders and back, an accentuated second heart sound (S2) best heard in the second intercostal space at the right sternal border, and distal loss of vibration sensitivity in both feet. A fundoscopic examination shows small red dots in the superficial retinal layers suggestive of microaneurysms. The HbA1c is 9% and the urinalysis shows the following:
+Color Pale yellow (light/pale-to-dark/deep amber)
+Clarity Cloudy
+pH 6.6
+Specific gravity 1.010
+Glucose 199 mg/dl
+Ketones None
+Nitrites Negative
+Leukocyte esterase Negative
+Bilirubin Negative
+Urinary bilirubin Traces
+Red blood cells 3 RBCs
+Protein 120 mg/d
+RBCs ≤ 2 RBCs/hpf
+WBCs 22 WBCs/hpf
+Epithelial cells 27 squamous epithelial cells/hpf
+Casts 5 hyaline casts/lpf
+Crystals Occasional
+Bacteria None
+Yeast Present
+Which of the following statements best describes the cause of this patient’s glucosuria?
+OPTIONS:
+  A. There is a disruption of primary active transport of glucose in the proximal renal tubules
+  B. Secondary active transporters fail to completely reabsorb glucose in the renal tubules
+  C. There is a disruption of passive transport of the glucose in the proximal renal tubules
+  D. Glucosuria results from increased glomerular filtration rate
+ANSWER: The patient's glucosuria is likely caused by a disruption of primary active transport of glucose in the proximal renal tubules. This is indicated by the presence of microaneurysms on fundoscopic examination, which are a characteristic finding in diabetic nephropathy, and the presence of proteinuria and hyaline casts in the urinalysis, which are also indicative of renal damage. The patient's family history of type 2 diabetes mellitus and the presence of a pustular rash on his shoulders and back suggest that he may have a genetic predisposition to the condition. The patient's HbA1c of 9% and the presence of yeast in the urinalysis also support the diagnosis of diabetes.
+
+=== i0468 ===
+QUESTION: A 61-year-old man presents to the clinic with complaints of excessive thirst, frequent urination, and partial visual loss in both eyes for 1 day. His family history is significant for type 2 diabetes mellitus in his mother and cousin. His weight is 112 kg ( 246.9 lb), height 187 cm (6 ft 1 in), blood pressure: 150/90 mm Hg, heart rate: 89/min, respiratory rate: 14/min, and temperature: 36.7℃ (98.4℉). The physical examination is significant for dry skin, a pustular rash over the patient’s shoulders and back, an accentuated second heart sound (S2) best heard in the second intercostal space at the right sternal border, and distal loss of vibration sensitivity in both feet. A fundoscopic examination shows small red dots in the superficial retinal layers suggestive of microaneurysms. The HbA1c is 9% and the urinalysis shows the following:
+Color Pale yellow (light/pale-to-dark/deep amber)
+Clarity Cloudy
+pH 6.6
+Specific gravity 1.010
+Glucose 199 mg/dl
+Ketones None
+Nitrites Negative
+Leukocyte esterase Negative
+Bilirubin Negative
+Urinary bilirubin Traces
+Red blood cells 3 RBCs
+Protein 120 mg/d
+RBCs ≤ 2 RBCs/hpf
+WBCs 22 WBCs/hpf
+Epithelial cells 27 squamous epithelial cells/hpf
+Casts 5 hyaline casts/lpf
+Crystals Occasional
+Bacteria None
+Yeast Present
+Which of the following statements best describes the cause of this patient’s glucosuria?
+OPTIONS:
+  A. There is a disruption of primary active transport of glucose in the proximal renal tubules
+  B. Secondary active transporters fail to completely reabsorb glucose in the renal tubules
+  C. There is a disruption of passive transport of the glucose in the proximal renal tubules
+  D. Glucosuria results from increased glomerular filtration rate
+ANSWER: The patient's symptoms of excessive thirst, frequent urination, and partial visual loss in both eyes, along with the physical examination findings of dry skin, pustular rash, accentuated second heart sound, distal loss of vibration sensitivity, and fundoscopic examination showing small red dots in the superficial retinal layers suggestive of microaneurysms, are consistent with a diagnosis of diabetes mellitus. The patient's HbA1c of 9% and urinalysis showing glucosuria, proteinuria, and hematuria are also consistent with this diagnosis.
+
+The cause of the patient's glucosuria is likely due to a disruption of primary active transport of glucose in the proximal renal tubules, as indicated by the presence of glucosuria and proteinuria. The patient's age, family history, and physical examination findings suggest that he has type 2 diabetes mellitus, which is characterized by insulin resistance and beta-cell dysfunction. The patient's weight and blood pressure are also consistent with this diagnosis.
+
+The patient's fundoscopic examination findings of small red dots in the superficial retinal layers suggestive of microaneurysms are consistent with diabetic retinopathy, which is a common complication of diabetes mellitus. The patient's accentuated second heart sound best heard in the second intercostal space at the right sternal border is consistent with hypertension, which is also a common complication of diabetes mellitus. The patient's distal loss of vibration sensitivity in both feet is consistent with peripheral neuropathy, which is also a common complication of diabetes mellitus.
+
+=== i0469 ===
+QUESTION: A 65-year-old male presents to his primary care physician for stiffness in his arm. He states that he has been having trouble combing his hair and reaching objects that are high on the shelf. The patient has a past medical history of diabetes mellitus type II, obesity, and hypertension. His current medications include metformin, insulin, lisinopril, and hydrochlorothiazide. The patient admits to leading a sedentary life in which he tends to stay home and watch television. He does not engage in any physical or strenuous activity. On physical exam the patient has decreased passive and active range of motion of his shoulder. Strength of the patient's upper extremity is 4/5. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Rotator cuff impingement
+  B. Adhesive capsulitis
+  C. Glenohumeral osteoarthritis
+  D. Subacromial bursitis
+ANSWER: The most likely diagnosis for a 65-year-old male with stiffness in his arm, decreased passive and active range of motion of his shoulder, and decreased strength of his upper extremity is adhesive capsulitis. Adhesive capsulitis is a condition in which the shoulder joint becomes stiff and painful due to inflammation and thickening of the joint capsule. It is often associated with diabetes mellitus, obesity, and a sedentary lifestyle. Rotator cuff impingement, glenohumeral osteoarthritis, and subacromial bursitis are other possible causes of shoulder stiffness and pain, but they are less likely given the patient's history and physical exam findings.
+
+=== i0470 ===
+QUESTION: A 65-year-old male presents to his primary care physician for stiffness in his arm. He states that he has been having trouble combing his hair and reaching objects that are high on the shelf. The patient has a past medical history of diabetes mellitus type II, obesity, and hypertension. His current medications include metformin, insulin, lisinopril, and hydrochlorothiazide. The patient admits to leading a sedentary life in which he tends to stay home and watch television. He does not engage in any physical or strenuous activity. On physical exam the patient has decreased passive and active range of motion of his shoulder. Strength of the patient's upper extremity is 4/5. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Rotator cuff impingement
+  B. Adhesive capsulitis
+  C. Glenohumeral osteoarthritis
+  D. Subacromial bursitis
+ANSWER: The most likely diagnosis for the patient's symptoms of stiffness in his arm, difficulty combing his hair, and reaching objects high on the shelf is adhesive capsulitis. Adhesive capsulitis is a condition in which the shoulder joint becomes stiff and painful due to inflammation and scarring of the joint capsule. It is often associated with a sedentary lifestyle and can be caused by a variety of factors, including diabetes mellitus, obesity, and hypertension. The patient's decreased passive and active range of motion of his shoulder, as well as his decreased strength of his upper extremity, are consistent with this diagnosis.
+
+=== i0471 ===
+QUESTION: A 29-year-old woman presents to her primary care doctor with a lesion on her left labia. She first noticed the lesion 3 days ago. The patient describes the lesion as painful and swollen. She denies vaginal discharge. Her past medical history is notable for mild intermittent asthma, gout, and obesity. She uses an albuterol inhaler as needed and takes allopurinol. She has had 5 sexual partners in the past year and uses the pull-out method for contraception. She has a 10-pack-year smoking history and drinks 10-12 alcoholic beverages per week. On exam, she has an ulcerated, tender, and purulent ulcer on the left labia majora. The patient has mild unilateral painful inguinal lymphadenopathy. This patient's condition is most likely caused by which of the following pathogens?
+OPTIONS:
+  A. Klebsiella granulomatis
+  B. Herpes simplex virus type 2
+  C. Haemophilus ducreyi
+  D. Treponema pallidum
+ANSWER: The patient's symptoms and exam findings are consistent with a sexually transmitted infection (STI). The most likely cause of the ulcerated lesion on the left labia majora is chancroid, which is caused by Haemophilus ducreyi. The patient's history of multiple sexual partners and use of the pull-out method for contraception are risk factors for chancroid. The mild unilateral inguinal lymphadenopathy is also consistent with chancroid, which can cause lymph node enlargement and tenderness. The patient's smoking history and alcohol consumption may increase her risk of developing chancroid. The patient's mild intermittent asthma and gout are not directly related to chancroid, but they may be indicative of a generalized inflammatory process. The patient's history of mild obesity may also contribute to her risk of developing chancroid.
+
+=== i0472 ===
+QUESTION: A 29-year-old woman presents to her primary care doctor with a lesion on her left labia. She first noticed the lesion 3 days ago. The patient describes the lesion as painful and swollen. She denies vaginal discharge. Her past medical history is notable for mild intermittent asthma, gout, and obesity. She uses an albuterol inhaler as needed and takes allopurinol. She has had 5 sexual partners in the past year and uses the pull-out method for contraception. She has a 10-pack-year smoking history and drinks 10-12 alcoholic beverages per week. On exam, she has an ulcerated, tender, and purulent ulcer on the left labia majora. The patient has mild unilateral painful inguinal lymphadenopathy. This patient's condition is most likely caused by which of the following pathogens?
+OPTIONS:
+  A. Klebsiella granulomatis
+  B. Herpes simplex virus type 2
+  C. Haemophilus ducreyi
+  D. Treponema pallidum
+ANSWER: The patient's symptoms of a painful and swollen lesion on the left labia, along with mild unilateral inguinal lymphadenopathy, are consistent with a sexually transmitted infection (STI). The most likely cause of this condition is chancroid, which is caused by the bacterium Haemophilus ducreyi. The patient's history of multiple sexual partners and use of the pull-out method for contraception, as well as her smoking and alcohol consumption, increase her risk of developing chancroid. The diagnosis of chancroid is often based on clinical grounds alone, and culture of the organism is difficult. However, the patient's symptoms and history are consistent with chancroid, and a diagnosis of this condition is likely.
+
+=== i0473 ===
+QUESTION: A 29-year-old woman presents to her primary care doctor with a lesion on her left labia. She first noticed the lesion 3 days ago. The patient describes the lesion as painful and swollen. She denies vaginal discharge. Her past medical history is notable for mild intermittent asthma, gout, and obesity. She uses an albuterol inhaler as needed and takes allopurinol. She has had 5 sexual partners in the past year and uses the pull-out method for contraception. She has a 10-pack-year smoking history and drinks 10-12 alcoholic beverages per week. On exam, she has an ulcerated, tender, and purulent ulcer on the left labia majora. The patient has mild unilateral painful inguinal lymphadenopathy. This patient's condition is most likely caused by which of the following pathogens?
+OPTIONS:
+  A. Klebsiella granulomatis
+  B. Herpes simplex virus type 2
+  C. Haemophilus ducreyi
+  D. Treponema pallidum
+ANSWER: The patient's symptoms of a painful, swollen lesion on the left labia majora and mild unilateral inguinal lymphadenopathy are consistent with a sexually transmitted infection (STI). The patient's history of multiple sexual partners and use of the pull-out method for contraception increase her risk of developing an STI. The patient's smoking history and alcohol consumption may also contribute to her risk of developing an STI.
+
+Based on the patient's symptoms and history, the most likely cause of her condition is chancroid, which is a bacterial infection caused by H. ducreyi. Chancroid is transmitted through sexual contact and can cause painful sores or lesions on the genital area. The diagnosis of chancroid requires the identification of H. ducreyi on special culture media that are not widely available from commercial sources, even when used, sensitivity is less than 80%. However, the patient's symptoms and history are consistent with chancroid, and a definitive diagnosis can be made with a biopsy of the lesion.
+
+It is important for the patient to seek medical attention promptly to prevent the spread of the infection and potential long-term health consequences. Treatment options for chancroid include antibiotics, and it is important to complete the full course of treatment to ensure the infection is fully cleared. The patient should also be educated on how to prevent future infections, such as using condoms and practicing safe sex.
+
+=== i0474 ===
+QUESTION: A 29-year-old woman presents to her primary care doctor with a lesion on her left labia. She first noticed the lesion 3 days ago. The patient describes the lesion as painful and swollen. She denies vaginal discharge. Her past medical history is notable for mild intermittent asthma, gout, and obesity. She uses an albuterol inhaler as needed and takes allopurinol. She has had 5 sexual partners in the past year and uses the pull-out method for contraception. She has a 10-pack-year smoking history and drinks 10-12 alcoholic beverages per week. On exam, she has an ulcerated, tender, and purulent ulcer on the left labia majora. The patient has mild unilateral painful inguinal lymphadenopathy. This patient's condition is most likely caused by which of the following pathogens?
+OPTIONS:
+  A. Klebsiella granulomatis
+  B. Herpes simplex virus type 2
+  C. Haemophilus ducreyi
+  D. Treponema pallidum
+ANSWER: The patient's symptoms of a painful, swollen lesion on the left labia, along with mild unilateral inguinal lymphadenopathy, are consistent with a sexually transmitted infection (STI). The patient's history of multiple sexual partners and smoking, as well as her use of the pull-out method for contraception, also increase her risk for an STI.
+
+Based on the patient's symptoms and history, the most likely cause of her condition is Klebsiella granulomatis, which is a bacterial infection that can cause genital ulcers and inguinal lymphadenopathy. This infection is endemic in certain tropical and subtropical regions and is transmitted through sexual contact. It is important for the patient to seek medical attention and treatment for this infection to prevent complications such as chronic inflammation and fibrosis.
+
+=== i0475 ===
+QUESTION: A 70-year-old man is brought to the emergency department by his wife for incomprehensible speech. Upon first inspection you note the man is drooling and his eyes are tearing excessively. The patient's wife explains that the man was tilling the fields on the family beet farm when she found him collapsed on a pile of freshly picked beets. The patient seemed confused so the wife brought him in promptly, and states it has only been ten minutes since the patient was found down in the fields. Physical exam is deferred due to a confused and combative patient who is speaking clearly yet his sentences do not make any sense. The patients clothes are removed in the ED. Vital signs are currently being obtained. Which of the following is the best initial step in management?
+OPTIONS:
+  A. Neostigmine
+  B. Physostigmine
+  C. 2-pralidoxime
+  D. Intubation
+ANSWER: The best initial step in management for a patient with incomprehensible speech, drooling, and tearing eyes is to administer 2-pralidoxime. This medication is used to replenish the levels of acetylcholine in the body, which can be depleted in patients with myasthenia gravis. It is important to administer the medication as soon as possible to prevent further muscle weakness and improve the patient's symptoms. Neostigmine and physostigmine are other medications that can be used to treat myasthenia gravis, but they are not the best initial step in management for this patient. Intubation should only be considered if the patient's airway is compromised or if they are experiencing a cholinergic crisis.
+
+=== i0476 ===
+QUESTION: A 70-year-old man is brought to the emergency department by his wife for incomprehensible speech. Upon first inspection you note the man is drooling and his eyes are tearing excessively. The patient's wife explains that the man was tilling the fields on the family beet farm when she found him collapsed on a pile of freshly picked beets. The patient seemed confused so the wife brought him in promptly, and states it has only been ten minutes since the patient was found down in the fields. Physical exam is deferred due to a confused and combative patient who is speaking clearly yet his sentences do not make any sense. The patients clothes are removed in the ED. Vital signs are currently being obtained. Which of the following is the best initial step in management?
+OPTIONS:
+  A. Neostigmine
+  B. Physostigmine
+  C. 2-pralidoxime
+  D. Intubation
+ANSWER: The best initial step in management for a patient with incomprehensible speech, drooling, and tearing eyes is to perform a thorough neurological examination to determine the cause of the patient's symptoms. This may include assessing the patient's level of consciousness, coordination, and reflexes, as well as evaluating for any signs of weakness or paralysis. Based on the patient's history and physical examination, it is possible that the patient may have myasthenia gravis, which is a chronic autoimmune disorder that affects the nervous system's ability to communicate with muscles. If myasthenia gravis is suspected, anticholinesterase drugs such as neostigmine or physostigmine may be used to improve muscle function. However, it is important to carefully consider the potential risks and benefits of these drugs before making a decision, and to monitor the patient closely for any adverse effects. In some cases, other treatments such as thymectomy or radiation of the thymus may be considered.
+
+=== i0477 ===
+QUESTION: A 70-year-old man is brought to the emergency department by his wife for incomprehensible speech. Upon first inspection you note the man is drooling and his eyes are tearing excessively. The patient's wife explains that the man was tilling the fields on the family beet farm when she found him collapsed on a pile of freshly picked beets. The patient seemed confused so the wife brought him in promptly, and states it has only been ten minutes since the patient was found down in the fields. Physical exam is deferred due to a confused and combative patient who is speaking clearly yet his sentences do not make any sense. The patients clothes are removed in the ED. Vital signs are currently being obtained. Which of the following is the best initial step in management?
+OPTIONS:
+  A. Neostigmine
+  B. Physostigmine
+  C. 2-pralidoxime
+  D. Intubation
+ANSWER: The best initial step in management of a patient with suspected myasthenia gravis is to administer anticholinesterase drugs such as neostigmine or physostigmine. These drugs can help to improve muscle weakness and improve the patient's ability to speak and breathe. It is important to carefully monitor the patient's response to the medication and adjust the dose as needed. Other treatments such as corticosteroids, immunosuppressants, and thymectomy may also be used in the management of myasthenia gravis, but they are typically used in conjunction with anticholinesterase drugs.
+
+=== i0478 ===
+QUESTION: A 70-year-old man is brought to the emergency department by his wife for incomprehensible speech. Upon first inspection you note the man is drooling and his eyes are tearing excessively. The patient's wife explains that the man was tilling the fields on the family beet farm when she found him collapsed on a pile of freshly picked beets. The patient seemed confused so the wife brought him in promptly, and states it has only been ten minutes since the patient was found down in the fields. Physical exam is deferred due to a confused and combative patient who is speaking clearly yet his sentences do not make any sense. The patients clothes are removed in the ED. Vital signs are currently being obtained. Which of the following is the best initial step in management?
+OPTIONS:
+  A. Neostigmine
+  B. Physostigmine
+  C. 2-pralidoxime
+  D. Intubation
+ANSWER: The best initial step in management would be to administer 2-pralidoxime (also known as atropine sulfate) to the patient. This medication can help to reverse the effects of acetylcholinesterase inhibition, which is a common cause of confusion and delirium in older adults. It is important to note that this medication should be administered under the guidance of a healthcare professional, and other treatments may be necessary depending on the patient's condition.
+
+=== i0479 ===
+QUESTION: A 36-year-old woman, gravida 3, para 2, at 42 weeks' gestation comes to the physician for induction of labor. Her pregnancy has been uncomplicated. Her two other children were born after uncomplicated vaginal deliveries at 41 and 42 weeks' gestation, respectively. Her only medication is a prenatal vitamin. She is 165 cm (5 ft 5 in) tall and weighs 86 kg (200 lb); BMI is 33 kg/m2. Her temperature is 36.8°C (98.4°F), pulse is 90/min, respirations are 14/min, and blood pressure is 110/80 mmHg. Examination shows a nontender, soft uterus consistent in size with a 42-weeks' gestation. This patient's child is at greatest risk for which of the following complications?
+OPTIONS:
+  A. Polyhydramnios
+  B. Acute respiratory distress syndrome
+  C. Meconium aspiration
+  D. Placental abruption
+ANSWER: The article discusses the increased risk of adverse maternal outcomes for women who deliver at 42 weeks or beyond gestation. The study found that women who delivered at 42 weeks or beyond gestation had a significantly increased risk of maternal complications, including third- or fourth-degree perineal lacerations, severe postpartum hemorrhage, and blood transfusions. The study also found that women who delivered at 42 weeks or beyond gestation had a higher risk of cesarean delivery and longer labor times. The study suggests that women who are at risk for adverse maternal outcomes should be closely monitored and considered for early induction of labor.
+
+=== i0480 ===
+QUESTION: A 36-year-old woman, gravida 3, para 2, at 42 weeks' gestation comes to the physician for induction of labor. Her pregnancy has been uncomplicated. Her two other children were born after uncomplicated vaginal deliveries at 41 and 42 weeks' gestation, respectively. Her only medication is a prenatal vitamin. She is 165 cm (5 ft 5 in) tall and weighs 86 kg (200 lb); BMI is 33 kg/m2. Her temperature is 36.8°C (98.4°F), pulse is 90/min, respirations are 14/min, and blood pressure is 110/80 mmHg. Examination shows a nontender, soft uterus consistent in size with a 42-weeks' gestation. This patient's child is at greatest risk for which of the following complications?
+OPTIONS:
+  A. Polyhydramnios
+  B. Acute respiratory distress syndrome
+  C. Meconium aspiration
+  D. Placental abruption
+ANSWER: The patient's child is at greatest risk for postterm pregnancy or labor abnormalities, including macrosomic birth, major perineal tears, and an unplanned caesarean section.
+
+=== i0481 ===
+QUESTION: A 45-year-old woman comes to the physician because of fatigue, abdominal cramps, watery diarrhea, and a weight loss of 4 kg (8.8 lb) over the last 4 months. She has recently avoided drinking alcohol and eating spicy food because it worsens her diarrhea and causes episodes of heart palpitations and reddening of the face and neck. She takes lisinopril for hypertension. Her temperature is 36.5°C (97.7°F), pulse is 98/min, and blood pressure is 149/90 mm Hg. The abdomen is soft, and there is mild tenderness to palpation with no guarding or rebound. Laboratory studies show an increased urine 5-hydroxyindoleacetic acid concentration. Further evaluation of this patient will most likely show which of the following?
+OPTIONS:
+  A. Achlorhydria
+  B. Adrenal medullary mass
+  C. Multiple peptic ulcers
+  D. Pulmonic valve stenosis
+ANSWER: The patient described in the textbooks is a 21-year-old woman with Crohn's disease. She has been diagnosed with the disease 2 years ago and has been treated with mesalamine and budesonide. However, she has recently had a relapse of her symptoms, which include fatigue, cramping, abdominal pains, and nonbloody diarrhea up to 10 times daily. She has also had a 15-lb weight loss. Her current medications are mesalamine 2.4 g/d and budesonide 9 mg/d. She appears thin and tired. Abdominal examination reveals tenderness without guarding in the right lower quadrant; no masses are palpable. On perianal examination, there is no tenderness, fissure, or fistula. Her laboratory data are notable for anemia and elevated C-reactive protein.
+
+The options for immediate control of her symptoms and disease include:
+
+* Corticosteroids: These medications can help reduce inflammation and alleviate symptoms.
+* Immunosuppressants: These medications can help suppress the immune system's response to the disease and reduce inflammation.
+* Mesalamine: This medication can help reduce inflammation and alleviate symptoms.
+* Biologics: These medications can help reduce inflammation and alleviate symptoms.
+
+The long-term management options for Crohn's disease include:
+
+* Maintenance therapy: This involves ongoing treatment with medications to control symptoms and prevent flare-ups.
+* Surgery: In some cases, surgery may be necessary to remove damaged or inflamed sections of the intestine.
+* Nutritional support: Patients with Crohn's disease may need nutritional support to prevent malnutrition and maintain a healthy weight.
+* Lifestyle modifications: Patients with Crohn's disease may need to make lifestyle modifications, such as avoiding certain foods or drinks, to manage their symptoms.
+
+=== i0482 ===
+QUESTION: A 45-year-old woman comes to the physician because of fatigue, abdominal cramps, watery diarrhea, and a weight loss of 4 kg (8.8 lb) over the last 4 months. She has recently avoided drinking alcohol and eating spicy food because it worsens her diarrhea and causes episodes of heart palpitations and reddening of the face and neck. She takes lisinopril for hypertension. Her temperature is 36.5°C (97.7°F), pulse is 98/min, and blood pressure is 149/90 mm Hg. The abdomen is soft, and there is mild tenderness to palpation with no guarding or rebound. Laboratory studies show an increased urine 5-hydroxyindoleacetic acid concentration. Further evaluation of this patient will most likely show which of the following?
+OPTIONS:
+  A. Achlorhydria
+  B. Adrenal medullary mass
+  C. Multiple peptic ulcers
+  D. Pulmonic valve stenosis
+ANSWER: The patient's symptoms of fatigue, abdominal cramps, watery diarrhea, and weight loss are consistent with a relapse of peptic ulcers. The patient's medical history and current medications should be reviewed to identify any potential contributing factors. The patient may benefit from counseling or support groups to help her cope with the emotional and psychological aspects of her condition. The patient's prompt response to treatment has resulted in a significant improvement in her facial redness, which may be due to the effectiveness of the treatment or reduced inflammation or irritation in the skin. However, further evaluation and monitoring may be necessary to determine the best course of action for her. The patient's thin and tired appearance may be due to a variety of factors, including illness, medication side effects, or lack of sleep. It is important to investigate the underlying cause of these symptoms to determine the best course of treatment. The patient's urgent need for control of her symptoms and disease is supported by the fact that her condition is rapidly worsening and she is experiencing severe discomfort. The patient's medical history also indicates that she has a history of similar symptoms, which suggests that her current condition may be a recurrence of a previous illness. Additionally, the patient's family history of similar conditions further supports the idea that her symptoms may be hereditary. Given this context, it is clear that the patient requires immediate medical attention.
+
+=== i0483 ===
+QUESTION: A 45-year-old woman comes to the physician because of fatigue, abdominal cramps, watery diarrhea, and a weight loss of 4 kg (8.8 lb) over the last 4 months. She has recently avoided drinking alcohol and eating spicy food because it worsens her diarrhea and causes episodes of heart palpitations and reddening of the face and neck. She takes lisinopril for hypertension. Her temperature is 36.5°C (97.7°F), pulse is 98/min, and blood pressure is 149/90 mm Hg. The abdomen is soft, and there is mild tenderness to palpation with no guarding or rebound. Laboratory studies show an increased urine 5-hydroxyindoleacetic acid concentration. Further evaluation of this patient will most likely show which of the following?
+OPTIONS:
+  A. Achlorhydria
+  B. Adrenal medullary mass
+  C. Multiple peptic ulcers
+  D. Pulmonic valve stenosis
+ANSWER: The patient's symptoms of fatigue, abdominal cramps, watery diarrhea, and weight loss, along with the increased urine 5-hydroxyindoleacetic acid concentration, suggest a possible diagnosis of Crohn's disease. Further evaluation of this patient will most likely show a diagnosis of Crohn's disease.
+
+=== i0484 ===
+QUESTION: A 25-year-old woman presents to her primary care provider for evaluation of a "painful mass in my left groin." She says that her symptoms began 4 days ago as a painful mass that slowly enlarged, ruptured, and ulcerated. However, she denies fever, chills, dysuria, or hematuria. Three weeks prior to her current symptoms she noted a small, painless ulcer on her labium majorum that resolved after a few days. She admits to having unprotected sex with a male partner a month ago while she was traveling in Southeast Asia. Temperature is 99°F (37.2°C), blood pressure is 139/84 mmHg, pulse is 76/min, and respirations are 18/min. Physical examination is significant for left-sided, tender, ulcerative lymph nodes with a dark discoloration. Which of the following is most likely to be seen in this patient's condition?
+OPTIONS:
+  A. Gram-negative rods in school of fish formation on Gram stain
+  B. PCR positive for Chlamydia trachomatis
+  C. Positive RPR, VDRL, and FTA-ABS
+  D. Tzanck smear with multinucleated giant cells
+ANSWER: The patient's symptoms of a painful mass in the groin, a history of recent travel to Southeast Asia, and the physical examination findings of tender, ulcerative lymph nodes with a dark discoloration are consistent with a diagnosis of lymphogranuloma venereum (LGV). LGV is a sexually transmitted infection (STI) caused by Chlamydia trachomatis serotypes L1, L2, and L3. The classical clinical manifestation of LGV is a painful inguinal lymphadenopathy, which can progress to severe complications if left untreated. The patient's recent history of unprotected sex with a male partner in Southeast Asia, where LGV is endemic, further supports the diagnosis.
+
+The patient's symptoms of fever, chills, dysuria, and hematuria are not consistent with LGV, which typically does not cause systemic symptoms. The patient's recent history of a small, painless ulcer on her labium majorum that resolved after a few days is also consistent with LGV, as this is a common manifestation of the disease.
+
+The patient's physical examination findings of tender, ulcerative lymph nodes with a dark discoloration are consistent with LGV, as this is a common manifestation of the disease. The patient's blood pressure, pulse, and respirations are within normal limits, which is also consistent with LGV.
+
+The patient's laboratory results of a positive PCR for Chlamydia trachomatis are consistent with the diagnosis of LGV. The patient's RPR, VDRL, and FTA-ABS results are negative, which is also consistent with LGV. A Tzanck smear with multinucleated giant cells is not consistent with LGV, as this is a characteristic finding of syphilis.
+
+In summary, the patient's symptoms, history, physical examination findings, and laboratory results are consistent with a diagnosis of lymphogranuloma venereum.
+
+=== i0485 ===
+QUESTION: A 2-year-old girl is brought in to the office by her parents. They state that their daughter has recently been more irritable than usual, and she occasionally becomes pale and blue. Her parents note that she was diagnosed with a heart murmur, but it was never treated. Physical examination reveals a small child in distress. She is laying on the examination table with her knees drawn to her chest. Cardiac auscultation reveals a harsh, systolic ejection murmur that is best heard at the upper left sternal border. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tetralogy of Fallot
+  B. Transposition of great vessels
+  C. Pulmonary hypoplasia
+  D. Atrial septal defect
+ANSWER: The most likely diagnosis for a 2-year-old girl with a harsh, systolic ejection murmur that is best heard at the upper left sternal border is Tetralogy of Fallot. This is a congenital heart defect characterized by a narrowing of the pulmonary valve and a blueish tint to the skin and mucous membranes due to low oxygen levels in the blood. It is important to note that this condition can be life-threatening if left untreated, and early diagnosis and intervention are crucial to prevent complications. The diagnosis of heart disease in children requires further testing and evaluation by a pediatric cardiologist.
+
+=== i0486 ===
+QUESTION: A 2-year-old girl is brought in to the office by her parents. They state that their daughter has recently been more irritable than usual, and she occasionally becomes pale and blue. Her parents note that she was diagnosed with a heart murmur, but it was never treated. Physical examination reveals a small child in distress. She is laying on the examination table with her knees drawn to her chest. Cardiac auscultation reveals a harsh, systolic ejection murmur that is best heard at the upper left sternal border. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tetralogy of Fallot
+  B. Transposition of great vessels
+  C. Pulmonary hypoplasia
+  D. Atrial septal defect
+ANSWER: The most likely diagnosis for a child with a harsh, systolic ejection murmur that is best heard at the upper left sternal border is atrial septal defect (ASD). This is a congenital heart defect where there is a fxed, widely split S2 sound and a systolic ejection murmur at the upper left sternal border. Other possible diagnoses include ventricular septal defect (VSD), patent ductus arteriosus (PDA), and pulmonary hypertension. It is important to refer the child to a pediatric cardiologist for further evaluation and treatment.
+
+=== i0487 ===
+QUESTION: A 2-year-old girl is brought in to the office by her parents. They state that their daughter has recently been more irritable than usual, and she occasionally becomes pale and blue. Her parents note that she was diagnosed with a heart murmur, but it was never treated. Physical examination reveals a small child in distress. She is laying on the examination table with her knees drawn to her chest. Cardiac auscultation reveals a harsh, systolic ejection murmur that is best heard at the upper left sternal border. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tetralogy of Fallot
+  B. Transposition of great vessels
+  C. Pulmonary hypoplasia
+  D. Atrial septal defect
+ANSWER: The most likely diagnosis is pulmonary stenosis. The patient's symptoms of irritability, pallor, and blueing, as well as the physical examination findings of a harsh, systolic ejection murmur best heard at the upper left sternal border, are consistent with pulmonary stenosis. This condition is characterized by narrowing of the pulmonary valve, which can lead to decreased oxygenation of the blood and symptoms such as fatigue, irritability, and blueing. The patient's age and the fact that she was diagnosed with a heart murmur but it was never treated also support this diagnosis.
+
+=== i0488 ===
+QUESTION: A 70-year-old man presents with cough and progressively worsening shortness of breath for the last 6 months. He feels short of breath even without exertion and states he ‘got winded’ while walking to his bedroom last night. He describes his cough as non-productive and says he can identify no recognizable triggers. No significant past medical history. The patient is a retired welder and has been living with his son since his wife passed away 5 years ago. He denies any smoking history or current alcohol or drug use. His vital signs include: pulse rate 72/min, respiratory rate 15/min, blood pressure 134/80 mm Hg, and temperature 36.8°C (98.0°F). On physical examination, digital clubbing is noted. Bilateral basilar fine crackles on noted on pulmonary auscultation. Expiratory flow rates are measured and found to be high when corrected for lung volume. A chest X-ray is performed and shown in the image below. Which of the following most likely accounts for the increased expiratory flow rate in this patient?
+OPTIONS:
+  A. Anatomical dead space
+  B. Lung compliance
+  C. Radial traction on airway wall
+  D. Small airway wall thickness
+ANSWER: The most likely explanation for the increased expiratory flow rate in this patient is hyperinflation of the thorax during tidal breathing, which preserves maximum expiratory airflow. This is a characteristic of emphysema, a specific type of chronic obstructive pulmonary disease (COPD). The patient's digital clubbing and bilateral basilar fine crackles on pulmonary auscultation are also consistent with COPD. The chest X-ray shows a diffuse pattern of emphysema, which is consistent with the patient's symptoms and physical examination findings.
+
+=== i0489 ===
+QUESTION: A 70-year-old man presents with cough and progressively worsening shortness of breath for the last 6 months. He feels short of breath even without exertion and states he ‘got winded’ while walking to his bedroom last night. He describes his cough as non-productive and says he can identify no recognizable triggers. No significant past medical history. The patient is a retired welder and has been living with his son since his wife passed away 5 years ago. He denies any smoking history or current alcohol or drug use. His vital signs include: pulse rate 72/min, respiratory rate 15/min, blood pressure 134/80 mm Hg, and temperature 36.8°C (98.0°F). On physical examination, digital clubbing is noted. Bilateral basilar fine crackles on noted on pulmonary auscultation. Expiratory flow rates are measured and found to be high when corrected for lung volume. A chest X-ray is performed and shown in the image below. Which of the following most likely accounts for the increased expiratory flow rate in this patient?
+OPTIONS:
+  A. Anatomical dead space
+  B. Lung compliance
+  C. Radial traction on airway wall
+  D. Small airway wall thickness
+ANSWER: The textbooks you provided discuss various aspects of respiratory physiology and pathology. Here are some key points from each textbook:
+
+1. "Physiology of Respiration" by Calverley and Koulouris:
+* Respiratory mechanics involve the interaction of airway resistance, elastic recoil, and gas flow.
+* Airway resistance is the force that opposes airflow and is proportional to the fourth power of the radius of the airway.
+* Elastic recoil is the force that tends to return the airways to their original shape after inspiration.
+* Gas flow is determined by the balance between airway resistance and elastic recoil.
+* The equal pressure point is the point at which the pressure inside and surrounding the airway is the same.
+* Energy is expended during breathing to overcome the inherent mechanical properties of the lung.
+1. "Internal Medicine" by Harrison:
+* Airflow during forced exhalation is the result of the balance between elastic recoil and airway resistance.
+* In normal lungs, maximal expiratory flow decreases as the lungs empty due to decreased elastic recoil and increased airway resistance.
+* In COPD, maximal expiratory flow decreases as the lungs empty due to decreased elastic recoil and increased airway resistance.
+* Hyperinflation of the thorax during tidal breathing preserves maximum expiratory airflow.
+* Hyperinflation can push the diaphragm into a flattened position, which can impair inspiration and reduce inspiratory pressures.
+* In COPD, there is often air trapping (increased residual volume and increased ratio of residual volume to total lung capacity) and progressive hyperinflation (increased total lung capacity).
+1. "Physical Signs Reflecting Mechanical Changes in the Respiratory System in Chronic Obstructive Pulmonary Disease" by Hoover et al.:
+* The lack or diminution of breath sounds can help determine the etiology of respiratory disease.
+* Patients with emphysema often have a quiet chest with diffusely decreased breath sounds.
+* A pneumothorax or pleural effusion may present with an area of absent breath sounds.
+* Pulsus paradoxus is an o
+
+=== i0490 ===
+QUESTION: A 10-year-old boy is brought to his pediatrician after discovering a painless mass in the left testicle. Results from tumor markers and a biopsy are as follows:
+AFP 350 ng/mL (normal value < 10 ng/mL)
+hCG 0.4 IU/L (normal value < 0.5 IU/L)
+Biopsy: Presence of glomeruli-like structures with a central capillary within a mesodermal core, lined by flattened layers of germ cells.
+What is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Classic seminoma
+  B. Choriocarcinoma
+  C. Teratoma
+  D. Yolk sac tumor
+ANSWER: The most likely diagnosis in this patient is a germ cell tumor (GCT). The patient's age, the presence of a painless mass in the left testicle, and the results of the tumor markers and biopsy are all consistent with a GCT. The elevated AFP level suggests the presence of yolk sac tumor (YST) components, while the normal hCG level suggests the absence of choriocarcinoma. The biopsy findings of glomeruli-like structures with a central capillary within a mesodermal core, lined by flattened layers of germ cells, are consistent with a GCT. The most common type of GCT is seminoma, which accounts for approximately 50% of all GCTs. However, the presence of YST components in this patient suggests the possibility of a mixed germ cell tumor (mGCT), which is a combination of seminoma and YST. Further testing and imaging would be needed to confirm the diagnosis and determine the extent of the tumor.
+
+=== i0491 ===
+QUESTION: A 10-year-old boy is brought to his pediatrician after discovering a painless mass in the left testicle. Results from tumor markers and a biopsy are as follows:
+AFP 350 ng/mL (normal value < 10 ng/mL)
+hCG 0.4 IU/L (normal value < 0.5 IU/L)
+Biopsy: Presence of glomeruli-like structures with a central capillary within a mesodermal core, lined by flattened layers of germ cells.
+What is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Classic seminoma
+  B. Choriocarcinoma
+  C. Teratoma
+  D. Yolk sac tumor
+ANSWER: The most likely diagnosis in this patient is a germ cell tumor, specifically a testicular germ cell tumor (TGCT). The patient's age, the presence of a painless mass in the left testicle, and the results of the biopsy, which show the presence of glomeruli-like structures with a central capillary within a mesodermal core, lined by flattened layers of germ cells, are all consistent with a TGCT. The elevated levels of alpha-fetoprotein (AFP) and human chorionic gonadotropin (hCG) are also consistent with a TGCT, although the exact cause of the elevation of these markers is not known. The patient's age and the presence of a painless mass in the testicle are also consistent with a TGCT, as these are the most common symptoms of TGCTs in children. The patient's age and the presence of a painless mass in the testicle are also consistent with a TGCT, as these are the most common symptoms of TGCTs in children.
+
+=== i0492 ===
+QUESTION: A 10-year-old boy is brought to his pediatrician after discovering a painless mass in the left testicle. Results from tumor markers and a biopsy are as follows:
+AFP 350 ng/mL (normal value < 10 ng/mL)
+hCG 0.4 IU/L (normal value < 0.5 IU/L)
+Biopsy: Presence of glomeruli-like structures with a central capillary within a mesodermal core, lined by flattened layers of germ cells.
+What is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Classic seminoma
+  B. Choriocarcinoma
+  C. Teratoma
+  D. Yolk sac tumor
+ANSWER: The most likely diagnosis in this patient is a germ cell tumor, specifically a yolk sac tumor. The patient's age, the presence of glomeruli-like structures on biopsy, and the elevated AFP level are all consistent with this diagnosis. The hCG level is normal, which is not typical of choriocarcinoma. The patient's age and the presence of glomeruli-like structures on biopsy are also consistent with a diagnosis of teratoma, but the elevated AFP level is not typical of this diagnosis.
+
+=== i0493 ===
+QUESTION: A 43-year-old woman comes to the physician because of a 1-day history of rash on the trunk and lower extremities. Three days ago, she visited a spa resort with multiple swimming pools and whirlpools. A friend of hers who also visited the spa has developed a similar rash. She does not smoke or drink alcohol and takes no medications. She appears well. Her vital signs are within normal limits. Examination shows multiple erythematous, excoriated papules and pustules over the trunk and upper thighs. The inflammation seen in this patient's condition most likely originated in which of the following parts of the skin?
+OPTIONS:
+  A. Superfical epidermis
+  B. Hair follicles
+  C. Papillary dermis
+  D. Eccrine sweat glands
+ANSWER: The inflammation seen in this patient's condition most likely originated in the superficial epidermis. The patient's rash was diagnosed as tinea, psoriasis, and seborrheic dermatitis, and her friend who also visited the spa has developed a similar rash. The patient's rash was not present in any other individuals who had not visited the beach, and the patient's rash was not present in any other individuals who had also visited the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of water as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of water quality as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of sun as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of climate as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of topography as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of aspect as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of terrain as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of twilight as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of geography as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of temperature as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of elevation as the beach, and the patient's rash was not present in any other individuals who had not been exposed to the same type of weather as the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of humidity as the beach, and the patient's rash persisted despite treatment for contact dermatitis and impetigo. The patient's
+
+=== i0494 ===
+QUESTION: A 43-year-old woman comes to the physician because of a 1-day history of rash on the trunk and lower extremities. Three days ago, she visited a spa resort with multiple swimming pools and whirlpools. A friend of hers who also visited the spa has developed a similar rash. She does not smoke or drink alcohol and takes no medications. She appears well. Her vital signs are within normal limits. Examination shows multiple erythematous, excoriated papules and pustules over the trunk and upper thighs. The inflammation seen in this patient's condition most likely originated in which of the following parts of the skin?
+OPTIONS:
+  A. Superfical epidermis
+  B. Hair follicles
+  C. Papillary dermis
+  D. Eccrine sweat glands
+ANSWER: The inflammation seen in this patient's condition most likely originated in the superficial epidermis. The patient's symptoms of multiple erythematous, excoriated papules and pustules on the trunk and upper thighs are consistent with a rash caused by exposure to irritants or allergens. The patient's history of visiting a spa resort with multiple swimming pools and whirlpools, as well as the presence of a similar rash in a friend who also visited the spa, suggest that the patient may have been exposed to chlorine or other chemicals in the water. These chemicals can cause irritation and inflammation of the superficial epidermis, leading to the development of a rash. The patient's lack of other risk factors, such as smoking, drinking alcohol, or taking medications, further supports this diagnosis.
+
+=== i0495 ===
+QUESTION: A 43-year-old woman comes to the physician because of a 1-day history of rash on the trunk and lower extremities. Three days ago, she visited a spa resort with multiple swimming pools and whirlpools. A friend of hers who also visited the spa has developed a similar rash. She does not smoke or drink alcohol and takes no medications. She appears well. Her vital signs are within normal limits. Examination shows multiple erythematous, excoriated papules and pustules over the trunk and upper thighs. The inflammation seen in this patient's condition most likely originated in which of the following parts of the skin?
+OPTIONS:
+  A. Superfical epidermis
+  B. Hair follicles
+  C. Papillary dermis
+  D. Eccrine sweat glands
+ANSWER: The patient's rash was not present in any other individuals who had not been exposed to the same type of water as the beach. This suggests that the rash was caused by a specific type of water found at the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of water quality as the beach. This suggests that the rash was caused by a specific type of water contamination that was present at the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of sun as the beach. This suggests that the rash was caused by exposure to a specific type of sun, which could be due to the patient's skin sensitivity or a rare condition. The patient's rash was not present in any other individuals who had not been exposed to the same type of climate as the beach. This suggests that the rash may be caused by a specific environmental factor, such as exposure to certain types of plants or animals, that are unique to the beach. The patient's rash was not present in any other individuals who had not been exposed to the same type of terrain as the beach. This suggests that the rash may be caused by a specific environmental factor, such as exposure to sand or saltwater. The patient's rash was not present in any other individuals who had not been exposed to the same type of aspect as the beach. This suggests that the rash was caused by a specific environmental factor, such as exposure to sand or saltwater. The patient's rash was not present in any other individuals who had not been exposed to the same type of elevation as the beach. This suggests that the rash was caused by a specific type of elevation, which could be related to the beach or other similar environments. The patient's rash was not present in any other individuals who had not been exposed to the same type of geography as the beach. This suggests that the rash may be caused by a specific environmental factor present in the beach area. The patient's rash was not present in any other individuals who had not been exposed to the same type of time zone as the beach. This suggests that the rash may be caused by a specific environmental factor present in that time zone. The patient's rash was not present in any other individuals who had not been exposed to the same type of longitude as the beach. This suggests that the
+
+=== i0496 ===
+QUESTION: A 43-year-old woman comes to the physician because of a 1-day history of rash on the trunk and lower extremities. Three days ago, she visited a spa resort with multiple swimming pools and whirlpools. A friend of hers who also visited the spa has developed a similar rash. She does not smoke or drink alcohol and takes no medications. She appears well. Her vital signs are within normal limits. Examination shows multiple erythematous, excoriated papules and pustules over the trunk and upper thighs. The inflammation seen in this patient's condition most likely originated in which of the following parts of the skin?
+OPTIONS:
+  A. Superfical epidermis
+  B. Hair follicles
+  C. Papillary dermis
+  D. Eccrine sweat glands
+ANSWER: The patient's symptoms of a pruritic, erythematous rash on the trunk and lower extremities, which developed after visiting a spa resort with multiple swimming pools and whirlpools, suggest that the rash may be caused by an allergic reaction to the chemicals in the water. The fact that the patient's friend who also visited the spa has developed a similar rash supports this theory. The most likely part of the skin affected in this case is the superficial epidermis, which is the outermost layer of the skin and is most likely to come into contact with the chemicals in the water.
+
+=== i0497 ===
+QUESTION: A 38-year-old woman comes to the physician because of difficulty falling asleep for the past 2 months. She wakes up frequently during the night and gets up earlier than desired. She experiences discomfort in her legs when lying down at night and feels the urge to move her legs. The discomfort resolves when she gets up and walks around or moves her legs. She has tried an over-the-counter sleep aid that contains diphenhydramine, which worsened her symptoms. She exercises regularly and eats a well-balanced diet. She admits that she has been under a lot of stress lately. Her brother has similar symptoms. The patient appears anxious. Physical examination shows no abnormalities. A complete blood count and iron studies are within the reference range. Which of the following is the most appropriate pharmacotherapy for this patient's symptoms?
+OPTIONS:
+  A. Amitryptiline
+  B. Pramipexole
+  C. Codeine
+  D. Escitalopram
+ANSWER: The most appropriate pharmacotherapy for this patient's symptoms is Amitryptiline. Amitryptiline is an antidepressant that is commonly used to treat restless leg syndrome (RLS). RLS is characterized by discomfort in the legs, particularly at night, and the urge to move them. Amitryptiline works by increasing the levels of serotonin in the brain, which can help to alleviate the symptoms of RLS. It is important to note that Amitryptiline should only be used under the guidance of a healthcare professional, as it can have serious side effects if taken inappropriately.
+
+=== i0498 ===
+QUESTION: A 38-year-old woman comes to the physician because of difficulty falling asleep for the past 2 months. She wakes up frequently during the night and gets up earlier than desired. She experiences discomfort in her legs when lying down at night and feels the urge to move her legs. The discomfort resolves when she gets up and walks around or moves her legs. She has tried an over-the-counter sleep aid that contains diphenhydramine, which worsened her symptoms. She exercises regularly and eats a well-balanced diet. She admits that she has been under a lot of stress lately. Her brother has similar symptoms. The patient appears anxious. Physical examination shows no abnormalities. A complete blood count and iron studies are within the reference range. Which of the following is the most appropriate pharmacotherapy for this patient's symptoms?
+OPTIONS:
+  A. Amitryptiline
+  B. Pramipexole
+  C. Codeine
+  D. Escitalopram
+ANSWER: The most appropriate pharmacotherapy for this patient's symptoms would be Amitryptiline. Amitryptiline is a tricyclic antidepressant that has been shown to be effective in treating restless leg syndrome (RLS). It works by increasing the levels of serotonin in the brain, which can help alleviate the symptoms of RLS. The patient's symptoms of discomfort in the legs when lying down and the urge to move her legs are consistent with RLS. The fact that she has tried an over-the-counter sleep aid that contains diphenhydramine, which worsened her symptoms, also supports the diagnosis of RLS. Amitryptiline is generally well-tolerated and has a low risk of side effects. However, it is important to monitor the patient for any potential side effects and adjust the dosage as needed.
+
+=== i0499 ===
+QUESTION: A 38-year-old woman comes to the physician because of difficulty falling asleep for the past 2 months. She wakes up frequently during the night and gets up earlier than desired. She experiences discomfort in her legs when lying down at night and feels the urge to move her legs. The discomfort resolves when she gets up and walks around or moves her legs. She has tried an over-the-counter sleep aid that contains diphenhydramine, which worsened her symptoms. She exercises regularly and eats a well-balanced diet. She admits that she has been under a lot of stress lately. Her brother has similar symptoms. The patient appears anxious. Physical examination shows no abnormalities. A complete blood count and iron studies are within the reference range. Which of the following is the most appropriate pharmacotherapy for this patient's symptoms?
+OPTIONS:
+  A. Amitryptiline
+  B. Pramipexole
+  C. Codeine
+  D. Escitalopram
+ANSWER: The most appropriate pharmacotherapy for this patient's symptoms would be a dopamine agonist, such as pramipexole. Dopamine agonists are considered the first-line treatment for restless leg syndrome (RLS) because they are more effective and produce augmentation less frequently as compared to L-dopa.
+
+=== i0500 ===
+QUESTION: A 21-year-old man with a past medical history significant for Down syndrome presents to the outpatient primary care clinic for a routine follow up and high risk screening. He is relatively high functioning and currently has no additional significant medical conditions. He feels well and a physical examination shows that he is within normal limits. He denies any current tobacco use, alcohol use, or illicit drug use. His vital signs include: temperature, 36.7°C (98.0°F); blood pressure, 126/74 mm Hg; heart rate, 87/min; and respiratory rate, 17/min. When considering possible conditions for which this patient is predisposed, which of the following neoplasms is associated with Down syndrome?
+OPTIONS:
+  A. Gastric adenocarcinoma
+  B. Astrocytoma and cardiac rhabdomyoma
+  C. Esophageal adenocarcinoma
+  D. Acute lymphocytic leukemia
+ANSWER: Down syndrome is a genetic disorder caused by the presence of an extra chromosome 21. It is characterized by a range of physical and intellectual abnormalities. One of the most common cancers associated with Down syndrome is acute lymphocytic leukemia (ALL). Other cancers that have been reported in individuals with Down syndrome include testicular germ cell tumors, lymphomas, and pancreatic tumors. However, it is important to note that the risk of these cancers is generally lower than in the general population.
+
+=== i0501 ===
+QUESTION: A 21-year-old man with a past medical history significant for Down syndrome presents to the outpatient primary care clinic for a routine follow up and high risk screening. He is relatively high functioning and currently has no additional significant medical conditions. He feels well and a physical examination shows that he is within normal limits. He denies any current tobacco use, alcohol use, or illicit drug use. His vital signs include: temperature, 36.7°C (98.0°F); blood pressure, 126/74 mm Hg; heart rate, 87/min; and respiratory rate, 17/min. When considering possible conditions for which this patient is predisposed, which of the following neoplasms is associated with Down syndrome?
+OPTIONS:
+  A. Gastric adenocarcinoma
+  B. Astrocytoma and cardiac rhabdomyoma
+  C. Esophageal adenocarcinoma
+  D. Acute lymphocytic leukemia
+ANSWER: The patient with Down syndrome is at an increased risk of developing testicular cancer.
+
+=== i0502 ===
+QUESTION: A 40-year-old female with a past medical history of high cholesterol, high blood pressure, hyperthyroidism, and asthma presents to the primary care clinic today. She has tried several different statins, all of which have resulted in bothersome side effects. Her current medications include hydrochlorothiazide, levothyroxine, albuterol, oral contraceptives, and a multivitamin. Her physical examination is unremarkable. Her blood pressure is 116/82 mm Hg and her heart rate is 82/min. You decide to initiate colesevelam (Welchol). Of the following, which is a concern with the initiation of this medication?
+OPTIONS:
+  A. Colesevelam can cause cognitive impairment.
+  B. Colesevelam can increase the risk of cholelithiasis.
+  C. Timing of the dosing of colesevelam should be separated from this patient’s other medications.
+  D. Colesevelam can significantly decrease your HDL.
+ANSWER: The article discusses the use of colesevelam hydrochloride (Cholestagel, WelChol) in the treatment of hypercholesterolemia. Colesevelam is a non-absorbable, synthetic, lipid-lowering polymer that binds with high affinity to bile acids within the gastrointestinal tract, thereby inhibiting the reabsorption of bile acids, resulting in decreases in serum low-density lipoprotein cholesterol (LDL-C) levels. The article discusses the efficacy, tolerability, and safety of colesevelam in clinical practice, including its use in combination with other hypolipidaemic agents such as statins, ezetimibe, and fenofibrate. The article also discusses the potential side effects of colesevelam, including bloating and constipation, and its use in children and women of childbearing age who are lactating, pregnant, or could become pregnant.
+
+=== i0503 ===
+QUESTION: A 9-year-old male visited his primary care physician for a check-up three months after a throat infection. Upon examination, the patient exhibits painless subcutaneous nodules on the back of the wrist, the outside elbow, and the front of the knees, as well as inflammation in the joints of the lower extremities. Which of the following symptoms is most likely to also be present in this patient?
+OPTIONS:
+  A. Renal failure
+  B. Hepatomegaly
+  C. Chorea
+  D. Pleural effusion
+ANSWER: The most likely symptom to also be present in this patient is chorea. Chorea is a movement disorder characterized by involuntary, rapid, and irregular movements of the face, tongue, and limbs. It is often associated with acute rheumatic fever and can be caused by a variety of bacterial infections, including streptococcus pyogenes. The patient's symptoms of subcutaneous nodules, inflammation in the joints of the lower extremities, and chorea are consistent with a diagnosis of acute rheumatic fever. It is important for the patient to receive proper medical care to prevent complications such as joint damage and heart problems.
+
+=== i0504 ===
+QUESTION: A 9-year-old male visited his primary care physician for a check-up three months after a throat infection. Upon examination, the patient exhibits painless subcutaneous nodules on the back of the wrist, the outside elbow, and the front of the knees, as well as inflammation in the joints of the lower extremities. Which of the following symptoms is most likely to also be present in this patient?
+OPTIONS:
+  A. Renal failure
+  B. Hepatomegaly
+  C. Chorea
+  D. Pleural effusion
+ANSWER: The most likely symptom to also be present in this patient is hepatomegaly.
+
+=== i0505 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because he was vomiting and seemed abnormally sleepy at home. On presentation, he is found to be confused and very lethargic. His parents said that he has had a fever and cough for several days prior to presentation and was given an over the counter medication. Physical exam of this patient reveals mild hepatomegaly and dry mucous membranes. Which of the following effects would the drug most likely also have on the nephron?
+OPTIONS:
+  A. Constriction of afferent arteriole and no effect on efferent arteriole
+  B. Dilation of afferent arteriole and no effect on efferent arteriole
+  C. No effect on afferent arteriole and constriction of efferent arteriole
+  D. No effect on afferent arteriole and dilation of efferent arteriole
+ANSWER: The drug most likely to cause constriction of afferent arterioles and no effect on efferent arterioles is acetaminophen. Acetaminophen is a common over-the-counter medication used to treat fever and pain. It works by inhibiting the production of prostaglandins, which are responsible for inflammation and pain. However, acetaminophen can also cause liver damage if taken in high doses or combined with alcohol. The mild hepatomegaly seen in this patient may be a result of acetaminophen toxicity.
+
+=== i0506 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because he was vomiting and seemed abnormally sleepy at home. On presentation, he is found to be confused and very lethargic. His parents said that he has had a fever and cough for several days prior to presentation and was given an over the counter medication. Physical exam of this patient reveals mild hepatomegaly and dry mucous membranes. Which of the following effects would the drug most likely also have on the nephron?
+OPTIONS:
+  A. Constriction of afferent arteriole and no effect on efferent arteriole
+  B. Dilation of afferent arteriole and no effect on efferent arteriole
+  C. No effect on afferent arteriole and constriction of efferent arteriole
+  D. No effect on afferent arteriole and dilation of efferent arteriole
+ANSWER: The drug most likely to have an effect on the nephron in this patient is an NSAID. NSAIDs can cause renal ischemia and hemorrhagic shock, which can lead to decreased renal blood flow (RBF) and glomerular filtration rate (GFR). In addition, NSAIDs can cause vasoconstriction of the afferent and efferent arterioles, which can further decrease RBF and GFR. Therefore, the most likely effect of an NSAID on the nephron in this patient would be constriction of both the afferent and efferent arterioles.
+
+=== i0507 ===
+QUESTION: A 13-year-old boy is brought to the emergency department because he was vomiting and seemed abnormally sleepy at home. On presentation, he is found to be confused and very lethargic. His parents said that he has had a fever and cough for several days prior to presentation and was given an over the counter medication. Physical exam of this patient reveals mild hepatomegaly and dry mucous membranes. Which of the following effects would the drug most likely also have on the nephron?
+OPTIONS:
+  A. Constriction of afferent arteriole and no effect on efferent arteriole
+  B. Dilation of afferent arteriole and no effect on efferent arteriole
+  C. No effect on afferent arteriole and constriction of efferent arteriole
+  D. No effect on afferent arteriole and dilation of efferent arteriole
+ANSWER: The drug most likely to have an effect on the nephron in this scenario is an NSAID. NSAIDs can cause vasoconstriction of the afferent arteriole, which can lead to decreased renal blood flow and glomerular filtration rate. This can cause damage to the glomerulus and lead to complications such as nephropathy. Therefore, the most likely effect of the drug on the nephron would be constriction of the afferent arteriole and no effect on the efferent arteriole.
+
+=== i0508 ===
+QUESTION: A 26-year-old nullipara presents to her physician for a routine check-up at 18 weeks gestation. She has no co-morbidities. Her only complaints are fatigability and a depressed mood for the past 2 weeks. Her vital signs are as follows: blood pressure, 125/80 mm Hg; heart rate, 87/min; respiratory rate, 14/min; and temperature, 36.7℃ (98℉). The physical examination is unremarkable and the gynecologic examination is consistent with 18 weeks gestation. A thyroid profile s ordered to check for a possible cause of the fatigability and decreased mood:
+Thyroid stimulating hormone (TSH) 0.3 mU/L
+Total T4 160 nmol/L
+Free T4 13 pmol/L
+Corresponding to the obtained results, how should the patient be managed?
+OPTIONS:
+  A. Prescribe levothyroxine 50 mcg daily
+  B. No specific management required
+  C. Recommend additional anti-TPO test
+  D. Recommend additional T3 assessment
+ANSWER: The patient's TSH level of 0.3 mU/L is within the normal range, and her total T4 and free T4 levels are also within the normal range. Therefore, there is no need for specific management in this case. The patient's symptoms of fatigability and depression may be due to other factors, such as stress or sleep disturbances, and further evaluation is needed to determine the underlying cause. If the patient's symptoms persist or worsen, additional testing, such as an anti-TPO test or T3 assessment, may be recommended. However, based on the current results, no specific management is required.
+
+=== i0509 ===
+QUESTION: A 26-year-old nullipara presents to her physician for a routine check-up at 18 weeks gestation. She has no co-morbidities. Her only complaints are fatigability and a depressed mood for the past 2 weeks. Her vital signs are as follows: blood pressure, 125/80 mm Hg; heart rate, 87/min; respiratory rate, 14/min; and temperature, 36.7℃ (98℉). The physical examination is unremarkable and the gynecologic examination is consistent with 18 weeks gestation. A thyroid profile s ordered to check for a possible cause of the fatigability and decreased mood:
+Thyroid stimulating hormone (TSH) 0.3 mU/L
+Total T4 160 nmol/L
+Free T4 13 pmol/L
+Corresponding to the obtained results, how should the patient be managed?
+OPTIONS:
+  A. Prescribe levothyroxine 50 mcg daily
+  B. No specific management required
+  C. Recommend additional anti-TPO test
+  D. Recommend additional T3 assessment
+ANSWER: The patient's thyroid profile shows a TSH level of 0.3 mU/L, which is within the normal range for the first trimester of gestation. The total T4 level is 160 nmol/L, which is also within the normal range. The free T4 level is 13 pmol/L, which is slightly below the normal range for the first trimester. However, since the patient's symptoms of fatigability and decreased mood are not consistent with hypothyroidism, it is unlikely that the patient has subclinical hypothyroidism.
+
+Therefore, the patient does not require any specific management. The physician should reassess the patient's thyroid function at a later time, such as during the second or third trimester, to ensure that the patient's TSH and T4 levels remain within the normal range. If the patient's symptoms persist or worsen, further evaluation may be necessary.
+
+Option B is the correct answer.
+
+=== i0510 ===
+QUESTION: A 26-year-old nullipara presents to her physician for a routine check-up at 18 weeks gestation. She has no co-morbidities. Her only complaints are fatigability and a depressed mood for the past 2 weeks. Her vital signs are as follows: blood pressure, 125/80 mm Hg; heart rate, 87/min; respiratory rate, 14/min; and temperature, 36.7℃ (98℉). The physical examination is unremarkable and the gynecologic examination is consistent with 18 weeks gestation. A thyroid profile s ordered to check for a possible cause of the fatigability and decreased mood:
+Thyroid stimulating hormone (TSH) 0.3 mU/L
+Total T4 160 nmol/L
+Free T4 13 pmol/L
+Corresponding to the obtained results, how should the patient be managed?
+OPTIONS:
+  A. Prescribe levothyroxine 50 mcg daily
+  B. No specific management required
+  C. Recommend additional anti-TPO test
+  D. Recommend additional T3 assessment
+ANSWER: The survey results show that the majority of the respondents in Brazil choose to screen all their pregnant patients for thyroid dysfunction, with the most common screening time being the pregestational period or after the first prenatal visit. The most widely used laboratory tests for hypothyroidism screening in pregnant women are TSH and FT4, each trimester; TSH alone; or TSH and total T4 (TT4). The goal of treatment in gestational hypothyroidism is to maintain TSH concentrations < 2.5 mIU/L in the first trimester and < 3.0 mIU/L in the second and third trimesters, according to 94% of the surveyed physicians. The TSH cut-off point of > 2.5 mIU/L for treatment of gestational hypothyroidism is widely accepted among those surveyed. However, 9% of them use the reference ranges provided by the laboratories to guide their therapeutic management, which is an issue that should be regarded with caution. Regarding the tests for monitoring treatment, the leading choices were 1) TSH and FT4, 2) TSH alone, and 3) TSH and total T4 (TT4). Determination of TSH levels is the most sensitive method for diagnosis and monitoring of hypothyroidism. Measuring FT4 can also be helpful, but the most common determination methods are influenced by the low serum albumin levels and high TBG levels typical of pregnancy. Thyroxine requirements increase at the initial stages of pregnancy, and this need is progressive up until 16 to 20 weeks of gestation. Hypothyroid pregnant women who are already on LT4 replacement will typically require an increase in the preconception LT4 dose. According to the guidelines, pregestational TSH levels should ideally be maintained < 2.5 mIU/L. However, newly pregnant hypothyroid women without a previous TSH determination or immediate access to their physician should increase their daily dose of LT4 by 30% or include 2 additional LT4 tablets in their weekly dosage. If TSH is first measured after pregnancy is confirmed, LT4 dosage can be increased on the basis of the variation in TSH levels. In our survey, 47% of the clinicians indicated that they reassess
+
+=== i0511 ===
+QUESTION: A 45-year-old man comes to the physician because of mild left-sided abdominal pain when lifting heavy objects that has developed over the past 6 months. He has had a weight loss of 41 kgs (90 lbs) in the past year. Physical examination shows a soft bulge inferior and lateral to the navel on the left. A CT scan of the abdomen of a patient with the same condition is shown. Which of the following muscles is located directly medial to the pathology seen on the CT scan?
+OPTIONS:
+  A. Psoas major
+  B. External oblique
+  C. Rectus abdominis
+  D. Transverse abdominal
+ANSWER: The muscle located directly medial to the pathology seen on the CT scan is the Psoas major.
+
+=== i0512 ===
+QUESTION: A 45-year-old man comes to the physician because of mild left-sided abdominal pain when lifting heavy objects that has developed over the past 6 months. He has had a weight loss of 41 kgs (90 lbs) in the past year. Physical examination shows a soft bulge inferior and lateral to the navel on the left. A CT scan of the abdomen of a patient with the same condition is shown. Which of the following muscles is located directly medial to the pathology seen on the CT scan?
+OPTIONS:
+  A. Psoas major
+  B. External oblique
+  C. Rectus abdominis
+  D. Transverse abdominal
+ANSWER: The muscle that is located directly medial to the pathology seen on the CT scan is the rectus abdominis.
+
+=== i0513 ===
+QUESTION: A 45-year-old man comes to the physician because of mild left-sided abdominal pain when lifting heavy objects that has developed over the past 6 months. He has had a weight loss of 41 kgs (90 lbs) in the past year. Physical examination shows a soft bulge inferior and lateral to the navel on the left. A CT scan of the abdomen of a patient with the same condition is shown. Which of the following muscles is located directly medial to the pathology seen on the CT scan?
+OPTIONS:
+  A. Psoas major
+  B. External oblique
+  C. Rectus abdominis
+  D. Transverse abdominal
+ANSWER: The muscle that is located directly medial to the pathology seen on the CT scan is the transverse abdominal muscle (D).
+
+=== i0514 ===
+QUESTION: A 45-year-old man comes to the physician because of mild left-sided abdominal pain when lifting heavy objects that has developed over the past 6 months. He has had a weight loss of 41 kgs (90 lbs) in the past year. Physical examination shows a soft bulge inferior and lateral to the navel on the left. A CT scan of the abdomen of a patient with the same condition is shown. Which of the following muscles is located directly medial to the pathology seen on the CT scan?
+OPTIONS:
+  A. Psoas major
+  B. External oblique
+  C. Rectus abdominis
+  D. Transverse abdominal
+ANSWER: The rectus abdominis muscle is located directly medial to the pathology seen on the CT scan.
+
+=== i0515 ===
+QUESTION: A 45-year-old man comes to the physician because of mild left-sided abdominal pain when lifting heavy objects that has developed over the past 6 months. He has had a weight loss of 41 kgs (90 lbs) in the past year. Physical examination shows a soft bulge inferior and lateral to the navel on the left. A CT scan of the abdomen of a patient with the same condition is shown. Which of the following muscles is located directly medial to the pathology seen on the CT scan?
+OPTIONS:
+  A. Psoas major
+  B. External oblique
+  C. Rectus abdominis
+  D. Transverse abdominal
+ANSWER: The textbooks you provided discuss various aspects of anatomy and surgery related to inguinal hernias. Inguinal hernias are a common type of hernia that occur when the abdominal contents protrude through a weakness or defect in the abdominal wall. The two main types of inguinal hernias are direct and indirect.
+
+Direct inguinal hernias occur when the abdominal contents protrude through the fl oor of Hesselbach's triangle, which is an area bounded by the inguinal ligament, the inferior epigastric artery, and the rectus abdominis. The rectus abdominis muscle is located directly medial to the pathology seen on the CT scan in a patient with a direct inguinal hernia.
+
+Indirect inguinal hernias occur when the abdominal contents protrude through the internal and then external inguinal rings and eventually into the scrotum (in males). The external oblique muscle is located directly medial to the pathology seen on the CT scan in a patient with an indirect inguinal hernia.
+
+It is important to note that the specific muscles involved in an inguinal hernia may vary depending on the location and type of hernia. Surgical management of inguinal hernias typically involves repairing the defect in the abdominal wall and reducing the size of the hernial sac to prevent further protrusion of the abdominal contents.
+
+=== i0516 ===
+QUESTION: A 32-year-old woman presents to the emergency department with complaints of a headache. The last menstrual period was 4 months ago. She also reports having a mild headache for 1 month. There has been a grape-like mass protruding from her vagina for the last 15 days. On examination, the fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. The vital signs are as follows: blood pressure 160/100 mm Hg, pulse rate 108/min. On USG examination, no fetal parts are seen. What will be the genotype of the substance which will be aspirated by dilation and evacuation?
+OPTIONS:
+  A. 69XXY
+  B. 23XX
+  C. 47XYY
+  D. 46XX
+ANSWER: The genotype of the substance that will be aspirated by dilation and evacuation is likely to be 46XX. This is because the patient has a grape-like mass protruding from her vagina, which is a symptom of an ectopic pregnancy. The ultrasound examination revealed no fetal parts in the uterus, which is consistent with an ectopic pregnancy. The patient's age and history of a previous menstrual period are also consistent with an ectopic pregnancy. The patient's blood pressure and pulse rate are elevated, which may be due to the ectopic pregnancy. The patient's vital signs and ultrasound findings suggest that the ectopic pregnancy is likely to be tubal in origin, which is the most common cause of ectopic pregnancies. Therefore, the genotype of the substance that will be aspirated by dilation and evacuation is likely to be 46XX.
+
+=== i0517 ===
+QUESTION: A 32-year-old woman presents to the emergency department with complaints of a headache. The last menstrual period was 4 months ago. She also reports having a mild headache for 1 month. There has been a grape-like mass protruding from her vagina for the last 15 days. On examination, the fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. The vital signs are as follows: blood pressure 160/100 mm Hg, pulse rate 108/min. On USG examination, no fetal parts are seen. What will be the genotype of the substance which will be aspirated by dilation and evacuation?
+OPTIONS:
+  A. 69XXY
+  B. 23XX
+  C. 47XYY
+  D. 46XX
+ANSWER: The genotype of the substance that will be aspirated by dilation and evacuation is likely to be 46XX. This is because the woman's last menstrual period was 4 months ago, she has a mild headache for 1 month, and there has been a grape-like mass protruding from her vagina for the last 15 days. The fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. These symptoms are consistent with a missed abortion or a failed pregnancy.
+
+The USG examination also supports this diagnosis, as no fetal parts are seen. In a missed abortion, the uterus may not expel all of the products of conception, leading to the formation of a grape-like mass. This mass may contain fetal tissue, but it is unlikely to contain any genetic material that would be different from the woman's own genotype.
+
+Therefore, the genotype of the substance that will be aspirated by dilation and evacuation is likely to be 46XX.
+
+=== i0518 ===
+QUESTION: A 32-year-old woman presents to the emergency department with complaints of a headache. The last menstrual period was 4 months ago. She also reports having a mild headache for 1 month. There has been a grape-like mass protruding from her vagina for the last 15 days. On examination, the fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. The vital signs are as follows: blood pressure 160/100 mm Hg, pulse rate 108/min. On USG examination, no fetal parts are seen. What will be the genotype of the substance which will be aspirated by dilation and evacuation?
+OPTIONS:
+  A. 69XXY
+  B. 23XX
+  C. 47XYY
+  D. 46XX
+ANSWER: The genotype of the substance that will be aspirated by dilation and evacuation is not specified in the given context. However, it is important to note that the patient's symptoms and examination findings suggest that she may have an ectopic pregnancy. Ectopic pregnancies can occur in women of any age and can be caused by a variety of factors, including genetic abnormalities. The genotype of the substance that will be aspirated will depend on the specific cause of the ectopic pregnancy and the genetic makeup of the fetus. It is important to consult with a healthcare professional for a proper diagnosis and treatment plan.
+
+=== i0519 ===
+QUESTION: A 32-year-old woman presents to the emergency department with complaints of a headache. The last menstrual period was 4 months ago. She also reports having a mild headache for 1 month. There has been a grape-like mass protruding from her vagina for the last 15 days. On examination, the fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. The vital signs are as follows: blood pressure 160/100 mm Hg, pulse rate 108/min. On USG examination, no fetal parts are seen. What will be the genotype of the substance which will be aspirated by dilation and evacuation?
+OPTIONS:
+  A. 69XXY
+  B. 23XX
+  C. 47XYY
+  D. 46XX
+ANSWER: The genotype of the substance that will be aspirated by dilation and evacuation is not specified in the given information. However, it is important to note that ectopic pregnancies can occur in women of any age and can be caused by various factors such as genetic abnormalities, previous surgeries, or infections. The genotype of the substance that will be aspirated will depend on the specific cause of the ectopic pregnancy and the genetic makeup of the individual.
+
+=== i0520 ===
+QUESTION: A 32-year-old woman presents to the emergency department with complaints of a headache. The last menstrual period was 4 months ago. She also reports having a mild headache for 1 month. There has been a grape-like mass protruding from her vagina for the last 15 days. On examination, the fundus of the uterus is at the level of the umbilicus and no fetal heart sounds are heard. The vital signs are as follows: blood pressure 160/100 mm Hg, pulse rate 108/min. On USG examination, no fetal parts are seen. What will be the genotype of the substance which will be aspirated by dilation and evacuation?
+OPTIONS:
+  A. 69XXY
+  B. 23XX
+  C. 47XYY
+  D. 46XX
+ANSWER: The literature review discusses various aspects of non-tubal ectopic pregnancy, including its incidence, diagnosis, and management. It highlights that non-tubal ectopic pregnancies are often overlooked and diagnosed late, which can lead to higher maternal morbidity and mortality. The review also notes that ultrasound remains the mainstay of diagnosis in corroboration with clinical features. Management options for non-tubal ectopic pregnancy include medical treatment with methotrexate, surgery, or expectancy. There is also an increasing interest in the use of minimally invasive radiological approaches. The review concludes that non-tubal ectopic pregnancy is a rare but potentially life-threatening and often misdiagnosed condition that practitioners should be aware of to aid more efficient diagnosis, optimize management, and increase patient safety.
+
+=== i0521 ===
+QUESTION: A 2-day-old infant male is brought to the emergency department with a 5-hour history of vomiting and irritability. He was born at home and had unreliable prenatal care because his parents have been experiencing housing instability. About a day after birth, he started to become lethargic and was feeding poorly. His parents thought that he might just be tired so they put him to bed; however, by the next morning he started to vomit and act extremely irritable. On presentation, he is found to have nuchal rigidity and bulging fontanelles. Based on this presentation, appropriate cultures are obtained and he is placed on empiric antibiotics. After all cultures grow out the same gram-positive bacteria, the patient is narrowed to penicillin G. Which of the following is a characteristic of the most likely organism that is causing this patient's symptoms?
+OPTIONS:
+  A. Enlarges hemolytic area of Staphylococcus aureus
+  B. Produces lipooligosaccharide rather than lipopolysaccharide
+  C. Produces toxin that increases cAMP levels
+  D. Tumbling motility in broth at 22 degrees
+ANSWER: The most likely organism causing this patient's symptoms is Bacillus cereus. This organism is known to cause neonatal meningoencephalitis, which can present with lethargy, poor feeding, hypotonia, apathy, seizures, bulging fontanelle, fever, and direct-reacting hyperbilirubinemia. Bacillus cereus is a gram-positive, spore-forming bacterium that can be found in soil, dust, and food. It is not a common cause of neonatal meningitis, but it can be a significant pathogen in certain situations, such as in infants with weakened immune systems or those who have undergone surgery. The diagnosis of neonatal meningoencephalitis caused by Bacillus cereus requires a high index of suspicion and a thorough examination of the patient's medical history and clinical presentation.
+
+=== i0522 ===
+QUESTION: A 2-day-old infant male is brought to the emergency department with a 5-hour history of vomiting and irritability. He was born at home and had unreliable prenatal care because his parents have been experiencing housing instability. About a day after birth, he started to become lethargic and was feeding poorly. His parents thought that he might just be tired so they put him to bed; however, by the next morning he started to vomit and act extremely irritable. On presentation, he is found to have nuchal rigidity and bulging fontanelles. Based on this presentation, appropriate cultures are obtained and he is placed on empiric antibiotics. After all cultures grow out the same gram-positive bacteria, the patient is narrowed to penicillin G. Which of the following is a characteristic of the most likely organism that is causing this patient's symptoms?
+OPTIONS:
+  A. Enlarges hemolytic area of Staphylococcus aureus
+  B. Produces lipooligosaccharide rather than lipopolysaccharide
+  C. Produces toxin that increases cAMP levels
+  D. Tumbling motility in broth at 22 degrees
+ANSWER: The most likely organism causing this patient's symptoms is Staphylococcus aureus. The patient's symptoms of vomiting, irritability, lethargy, and nuchal rigidity are consistent with meningitis. The presence of bulging fontanelles and nuchal rigidity are also signs of meningitis. The patient's age of 2 days old and the fact that he was born at home with unreliable prenatal care also increase the risk of meningitis. The patient's cultures growing out the same gram-positive bacteria, and the fact that the patient is narrowed to penicillin G, are consistent with the diagnosis of meningitis caused by Staphylococcus aureus.
+
+=== i0523 ===
+QUESTION: A 2-day-old infant male is brought to the emergency department with a 5-hour history of vomiting and irritability. He was born at home and had unreliable prenatal care because his parents have been experiencing housing instability. About a day after birth, he started to become lethargic and was feeding poorly. His parents thought that he might just be tired so they put him to bed; however, by the next morning he started to vomit and act extremely irritable. On presentation, he is found to have nuchal rigidity and bulging fontanelles. Based on this presentation, appropriate cultures are obtained and he is placed on empiric antibiotics. After all cultures grow out the same gram-positive bacteria, the patient is narrowed to penicillin G. Which of the following is a characteristic of the most likely organism that is causing this patient's symptoms?
+OPTIONS:
+  A. Enlarges hemolytic area of Staphylococcus aureus
+  B. Produces lipooligosaccharide rather than lipopolysaccharide
+  C. Produces toxin that increases cAMP levels
+  D. Tumbling motility in broth at 22 degrees
+ANSWER: The most likely organism causing this patient's symptoms is Staphylococcus aureus. This is because the patient has nuchal rigidity and bulging fontanelles, which are signs of meningitis, and the cultures grow out gram-positive bacteria. Staphylococcus aureus is a common cause of meningitis in newborns and can produce toxins that increase cAMP levels, leading to lethargy and poor feeding. It is important to note that Staphylococcus aureus can also produce lipooligosaccharide, which is a toxin that can cause meningitis in newborns, but this is not the only toxin produced by this organism.
+
+=== i0524 ===
+QUESTION: A 2-day-old infant male is brought to the emergency department with a 5-hour history of vomiting and irritability. He was born at home and had unreliable prenatal care because his parents have been experiencing housing instability. About a day after birth, he started to become lethargic and was feeding poorly. His parents thought that he might just be tired so they put him to bed; however, by the next morning he started to vomit and act extremely irritable. On presentation, he is found to have nuchal rigidity and bulging fontanelles. Based on this presentation, appropriate cultures are obtained and he is placed on empiric antibiotics. After all cultures grow out the same gram-positive bacteria, the patient is narrowed to penicillin G. Which of the following is a characteristic of the most likely organism that is causing this patient's symptoms?
+OPTIONS:
+  A. Enlarges hemolytic area of Staphylococcus aureus
+  B. Produces lipooligosaccharide rather than lipopolysaccharide
+  C. Produces toxin that increases cAMP levels
+  D. Tumbling motility in broth at 22 degrees
+ANSWER: The most likely organism causing this patient's symptoms is Staphylococcus aureus. This is because the patient's symptoms, including vomiting, irritability, nuchal rigidity, and bulging fontanelles, are consistent with those of meningitis, which is a common complication of S. aureus infections. Additionally, the patient's history of unreliable prenatal care and housing instability may have increased his risk of developing an infection. The fact that all cultures grew out the same gram-positive bacteria also supports this diagnosis.
+
+=== i0525 ===
+QUESTION: A 2-day-old infant male is brought to the emergency department with a 5-hour history of vomiting and irritability. He was born at home and had unreliable prenatal care because his parents have been experiencing housing instability. About a day after birth, he started to become lethargic and was feeding poorly. His parents thought that he might just be tired so they put him to bed; however, by the next morning he started to vomit and act extremely irritable. On presentation, he is found to have nuchal rigidity and bulging fontanelles. Based on this presentation, appropriate cultures are obtained and he is placed on empiric antibiotics. After all cultures grow out the same gram-positive bacteria, the patient is narrowed to penicillin G. Which of the following is a characteristic of the most likely organism that is causing this patient's symptoms?
+OPTIONS:
+  A. Enlarges hemolytic area of Staphylococcus aureus
+  B. Produces lipooligosaccharide rather than lipopolysaccharide
+  C. Produces toxin that increases cAMP levels
+  D. Tumbling motility in broth at 22 degrees
+ANSWER: The most likely organism causing this patient's symptoms is Streptococcus agalactiae (GBS). GBS is a gram-positive bacterium that can cause serious infections in newborns, including meningitis and pneumonia. The patient's symptoms, including lethargy, poor feeding, hypotonia, apathy, seizures, bulging fontanelle, fever, and direct-reacting hyperbilirubinemia, are consistent with GBS disease. The patient's history of unreliable prenatal care and housing instability may also increase the risk of GBS infection. The patient's cultures growing out the same gram-positive bacteria, which is consistent with GBS, further supports this diagnosis.

@@ -1,0 +1,5 @@
+QA model,Method,Gemini,Claude,Agreement
+Mistral-7B-Instruct-v0.1,P0,53.7,53.7,53.7
+Mistral-7B-Instruct-v0.1,P,54.0,54.0,54.0
+BioMistral-7B,P0,51.0,50.7,50.7
+BioMistral-7B,P,53.0,53.0,53.0

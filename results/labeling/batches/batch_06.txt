@@ -1,0 +1,956 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0376 to i0450). Example: i0001,B
+
+=== i0376 ===
+QUESTION: A gunshot victim is brought to the Emergency Department and appears to be in shock. You note a penetrating wound at the level of L3. Assuming the bullet remained at this level, which vascular structure might have been injured?
+OPTIONS:
+  A. Inferior vena cava
+  B. Internal iliac vein
+  C. Renal artery
+  D. Portal vein
+ANSWER: The inferior vena cava (IVC) is the most commonly injured abdominal vessel in blunt and penetrating abdominal traumas, and its injury carries a very high rate of mortality. The primary surgical intervention needed is the control of hemorrhage followed by the repair of IVC defect, which may be done by venorrhaphy, ligation, use of patch or grafts, and other complicated procedures. Each of these techniques carries its own merits and demerits.
+
+=== i0377 ===
+QUESTION: A gunshot victim is brought to the Emergency Department and appears to be in shock. You note a penetrating wound at the level of L3. Assuming the bullet remained at this level, which vascular structure might have been injured?
+OPTIONS:
+  A. Inferior vena cava
+  B. Internal iliac vein
+  C. Renal artery
+  D. Portal vein
+ANSWER: The patient's gunshot wound was located at the level of L3, which suggests that the inferior vena cava (IVC) might have been injured. The IVC is a major vein that carries blood from the lower body to the right atrium of the heart. It is formed when the two common iliac veins converge at the level of vertebra LV, just to the right of midline. The lumbar veins are unique in their connections and may empty into the ascending lumbar veins. The ascending lumbar veins are a network of long, anastomosing venous channels that connect the common iliac, iliolumbar, and lumbar veins with the azygos and hemi-azygos veins of the thorax. These veins play a crucial role in the circulation of blood and oxygen to the lower back and legs. If a bullet entry tear was found in the IVC, it could potentially lead to issues with the lumbar veins and the overall health of the body. The veins provide a pathway for the return of blood to the heart, which is essential for maintaining cardiovascular health. The veins also play a critical role in maintaining optimal blood flow and oxygenation to the muscles and tissues of the lower back and legs. The veins are particularly important for the removal of waste products and excess fluids from the body. The anastomosing nature of the veins allows for efficient circulation and helps to maintain optimal blood flow to the muscles and tissues of the lower back and legs.
+
+=== i0378 ===
+QUESTION: A clinical trial is conducted to test the efficacy of a new drug, A, to treat tinea versicolor. A total of 500 participants are recruited for the study and are randomized into 2 groups in equal numbers. Group 1, the study treatment group, is given drug A, while group 2, the control group, is given the current standard antifungal therapy. After the completion of therapy, 190 participants from the study treatment group and 165 participants from the control group are cured. Which calculation below represents the number needed to treat for the new drug?
+OPTIONS:
+  A. 25/250
+  B. 250/25
+  C. 190/250
+  D. 355/500
+ANSWER: The number needed to treat (NNT) is a useful metric for evaluating the effectiveness of a treatment. It is calculated by dividing the number of patients who receive the treatment by the number of additional patients who experience a positive outcome as a result of the treatment. In this case, the number of patients who received the new drug A is 190, and the number of additional patients who were cured as a result of the treatment is 190 - 165 = 25. Therefore, the NNT for the new drug A is 190/25 = 76.
+
+=== i0379 ===
+QUESTION: A 38-year-old woman is being evaluated by her primary care physician for chronic, widespread pain that started around 5 months ago. This pain has been accompanied by sleeping issues. Her friend recommended that she try yoga to relieve the pain, but she says this has not helped her at all. Se says the symptoms have begun to impact her daily functions and keep her from doing things she used to enjoy. Past medical history includes generalized anxiety disorder, for which she currently takes no medication. The patient had been previously medicated with paroxetine for 5 years. On physical examination, several areas of point tenderness are found on the occipital region, elbows, and medial surface of both knees. Laboratory work up is unremarkable. What is the best treatment option for the most likely diagnosis in this patient?
+OPTIONS:
+  A. Low-dose prednisolone
+  B. High-dose prednisolone
+  C. Paroxetine
+  D. Allopurinol
+ANSWER: The most likely diagnosis for this patient is fibromyalgia, given the presence of widespread pain, fatigue, and tenderness in specific areas of the body. The patient's history of generalized anxiety disorder and previous medication with paroxetine may also be relevant.
+
+The best treatment option for fibromyalgia is a multidisciplinary approach that includes medication, physical therapy, and lifestyle changes such as exercise and stress management. Low-dose prednisolone may be considered as a short-term treatment option to manage pain and inflammation, but it is not a long-term solution. High-dose prednisolone may be considered in severe cases, but it is associated with significant side effects and should be used with caution. Allopurinol is not a treatment option for fibromyalgia.
+
+It is important for the patient to work closely with her healthcare provider to develop a personalized treatment plan that addresses her unique needs and symptoms. This may involve a combination of medication, physical therapy, cognitive-behavioral therapy, and lifestyle changes such as exercise and diet.
+
+=== i0380 ===
+QUESTION: A 38-year-old woman is being evaluated by her primary care physician for chronic, widespread pain that started around 5 months ago. This pain has been accompanied by sleeping issues. Her friend recommended that she try yoga to relieve the pain, but she says this has not helped her at all. Se says the symptoms have begun to impact her daily functions and keep her from doing things she used to enjoy. Past medical history includes generalized anxiety disorder, for which she currently takes no medication. The patient had been previously medicated with paroxetine for 5 years. On physical examination, several areas of point tenderness are found on the occipital region, elbows, and medial surface of both knees. Laboratory work up is unremarkable. What is the best treatment option for the most likely diagnosis in this patient?
+OPTIONS:
+  A. Low-dose prednisolone
+  B. High-dose prednisolone
+  C. Paroxetine
+  D. Allopurinol
+ANSWER: The most likely diagnosis for this patient is fibromyalgia, given the presence of widespread pain, fatigue, and tenderness in specific areas of the body. The patient's history of generalized anxiety disorder and previous medication with paroxetine may also be relevant.
+
+The best treatment option for fibromyalgia is a multidisciplinary approach that includes medication, physical therapy, and lifestyle changes such as stress management and exercise. Antidepressants, such as paroxetine, may be used to manage symptoms of fibromyalgia, but they are not always effective and may exacerbate symptoms.
+
+In this case, a low-dose antidepressant, such as paroxetine, may be considered as a first-line treatment option. However, it is important to note that the patient's previous history of paroxetine use may affect the dosage and potential side effects.
+
+Other treatment options that may be considered include physical therapy, cognitive-behavioral therapy, mindfulness-based interventions, tai chi, and yoga. These interventions have been shown to improve pain perception and quality of life in patients with fibromyalgia.
+
+It is important for the patient to work closely with her healthcare provider to develop a personalized treatment plan that addresses her unique needs and symptoms.
+
+=== i0381 ===
+QUESTION: A 38-year-old woman is being evaluated by her primary care physician for chronic, widespread pain that started around 5 months ago. This pain has been accompanied by sleeping issues. Her friend recommended that she try yoga to relieve the pain, but she says this has not helped her at all. Se says the symptoms have begun to impact her daily functions and keep her from doing things she used to enjoy. Past medical history includes generalized anxiety disorder, for which she currently takes no medication. The patient had been previously medicated with paroxetine for 5 years. On physical examination, several areas of point tenderness are found on the occipital region, elbows, and medial surface of both knees. Laboratory work up is unremarkable. What is the best treatment option for the most likely diagnosis in this patient?
+OPTIONS:
+  A. Low-dose prednisolone
+  B. High-dose prednisolone
+  C. Paroxetine
+  D. Allopurinol
+ANSWER: The most likely diagnosis in this patient is fibromyalgia, given the chronic, widespread pain and the presence of tender points on physical examination. The patient's history of generalized anxiety disorder and previous medication with paroxetine also support this diagnosis.
+
+The best treatment option for fibromyalgia is a multidisciplinary approach that includes pain control, physical therapy, relaxation techniques, and education regarding sleep hygiene. Cognitive behavioral therapy may also be helpful in managing the patient's anxiety and improving her quality of life.
+
+Therefore, the best treatment option for this patient would be a combination of the following:
+
+A. Low-dose prednisolone: Prednisolone is a corticosteroid that can help reduce inflammation and pain in fibromyalgia. However, it should be used with caution, as long-term use can lead to side effects such as weight gain, mood changes, and osteoporosis.
+
+B. High-dose prednisolone: High-dose prednisolone is not recommended for fibromyalgia, as it can lead to severe side effects and is not effective in the long term.
+
+C. Paroxetine: While paroxetine may have helped manage the patient's anxiety in the past, it is not recommended for fibromyalgia pain.
+
+D. Allopurinol: Allopurinol is a medication used to treat gout, but it has not been shown to be effective in fibromyalgia.
+
+In summary, the best treatment option for this patient with fibromyalgia would be a combination of low-dose prednisolone, physical therapy, relaxation techniques, and cognitive behavioral therapy.
+
+=== i0382 ===
+QUESTION: A 38-year-old woman is being evaluated by her primary care physician for chronic, widespread pain that started around 5 months ago. This pain has been accompanied by sleeping issues. Her friend recommended that she try yoga to relieve the pain, but she says this has not helped her at all. Se says the symptoms have begun to impact her daily functions and keep her from doing things she used to enjoy. Past medical history includes generalized anxiety disorder, for which she currently takes no medication. The patient had been previously medicated with paroxetine for 5 years. On physical examination, several areas of point tenderness are found on the occipital region, elbows, and medial surface of both knees. Laboratory work up is unremarkable. What is the best treatment option for the most likely diagnosis in this patient?
+OPTIONS:
+  A. Low-dose prednisolone
+  B. High-dose prednisolone
+  C. Paroxetine
+  D. Allopurinol
+ANSWER: The most likely diagnosis in this patient is fibromyalgia. Fibromyalgia is a chronic pain disorder characterized by widespread pain, fatigue, and tenderness in specific areas of the body. The best treatment option for fibromyalgia is a combination of medication and lifestyle changes.
+
+Low-dose prednisolone may be helpful in reducing inflammation and pain in the short term, but it is not a long-term solution for fibromyalgia. High-dose prednisolone may be helpful in reducing pain and inflammation, but it can also have significant side effects and is not recommended for long-term use.
+
+Paroxetine may be helpful in reducing anxiety and depression, but it is not specifically indicated for fibromyalgia.
+
+Allopurinol may be helpful in reducing inflammation and pain in some patients with fibromyalgia, but it is not recommended as a first-line treatment and should only be used under the guidance of a healthcare provider.
+
+The best treatment for fibromyalgia includes a combination of medication and lifestyle changes, such as exercise, stress management, and a healthy diet. Low-dose prednisolone may be used in conjunction with these treatments, but it should not be the sole treatment.
+
+=== i0383 ===
+QUESTION: A 14-year-old teenager presents to his pediatrician complaining of frequent headaches and excessive fatigue during soccer practice. His mother notes that he seems to have gained a lot of weight despite the fact that he eats a healthy, well-balanced diet. His teachers have also become concerned because he leaves class to use the restroom frequently throughout the day. He has no medical problems and family history is insignificant. A physical exam is significant for a short, overweight child with nonpitting edema and decreased reflexes. His systolic blood pressure drops by 20 mm Hg when he stands. Fundoscopic exam is significant for papilledema and visual field exam is significant for bitemporal hemianopsia. Laboratory findings include:
+BUN 22 mg/dL N: 7–20 mg/dL
+pCO2 32 mm Hg N: 35–45 mm Hg
+Creatinine 0.8 mg/dL N: 0.8–1.4 mg/dL
+Glucose 50 mg/dL N: 64–128 mg/dL
+Serum chloride 95 mmol/L N: 101–111 mmol/L
+Serum potassium 3.3 mEq/L N: 3.7–5.2 mEq/L
+Serum sodium 120 mEq/L N: 136–144 mEq/L
+Bicarbonate (HCO3) 15 mmol/L N: 18–22 mmol/L
+Thyroid-stimulating hormone (TSH) 0.1 mIU/L N: 0.5–5 mIU/L
+Free T4 6 pmol/L N: 10–20 pmol/L
+What is the necessary treatment?
+OPTIONS:
+  A. Chemotherapy, surgical resection and radiation
+  B. Chemotherapy and radiation
+  C. Surgical resection
+  D. Hormone replacement therapy
+ANSWER: The necessary treatment for this patient is hormone replacement therapy. The patient's symptoms and laboratory findings are consistent with Addison's disease, which is a condition in which the adrenal glands do not produce enough of the hormones cortisol and aldosterone. Hormone replacement therapy involves taking medications that replace the missing hormones, which can help to alleviate the patient's symptoms and improve their overall health. It is important to note that hormone replacement therapy should only be prescribed by a qualified healthcare professional and should be closely monitored to ensure that the patient's hormone levels are within a healthy range.
+
+=== i0384 ===
+QUESTION: A 14-year-old teenager presents to his pediatrician complaining of frequent headaches and excessive fatigue during soccer practice. His mother notes that he seems to have gained a lot of weight despite the fact that he eats a healthy, well-balanced diet. His teachers have also become concerned because he leaves class to use the restroom frequently throughout the day. He has no medical problems and family history is insignificant. A physical exam is significant for a short, overweight child with nonpitting edema and decreased reflexes. His systolic blood pressure drops by 20 mm Hg when he stands. Fundoscopic exam is significant for papilledema and visual field exam is significant for bitemporal hemianopsia. Laboratory findings include:
+BUN 22 mg/dL N: 7–20 mg/dL
+pCO2 32 mm Hg N: 35–45 mm Hg
+Creatinine 0.8 mg/dL N: 0.8–1.4 mg/dL
+Glucose 50 mg/dL N: 64–128 mg/dL
+Serum chloride 95 mmol/L N: 101–111 mmol/L
+Serum potassium 3.3 mEq/L N: 3.7–5.2 mEq/L
+Serum sodium 120 mEq/L N: 136–144 mEq/L
+Bicarbonate (HCO3) 15 mmol/L N: 18–22 mmol/L
+Thyroid-stimulating hormone (TSH) 0.1 mIU/L N: 0.5–5 mIU/L
+Free T4 6 pmol/L N: 10–20 pmol/L
+What is the necessary treatment?
+OPTIONS:
+  A. Chemotherapy, surgical resection and radiation
+  B. Chemotherapy and radiation
+  C. Surgical resection
+  D. Hormone replacement therapy
+ANSWER: The patient's symptoms and laboratory findings suggest that he may have Cushing's syndrome (CS), which is characterized by the excessive production of cortisol. The patient's short stature, nonpitting edema, decreased reflexes, and hypertension are consistent with a redistributive subtype of hypokalemia, which is a common complication of CS. The patient's bitemporal hemianopsia and papilledema on fundoscopic exam are also consistent with CS.
+
+The overnight dexamethasone suppression test is the most commonly used screening test for CS, but the low-dose dexamethasone suppression test and late night salivary cortisol are also used in some cases. The patient's low-dose dexamethasone suppression test results are not provided, but it is important to consider this test as part of the diagnostic workup for CS.
+
+The patient's laboratory findings, including the low serum potassium and bicarbonate levels, are consistent with CS. The patient's thyroid function tests are also consistent with CS, as hyperthyroidism can cause CS.
+
+The necessary treatment for CS depends on the underlying cause of the condition. If the CS is caused by a tumor on the pituitary gland or adrenal gland, surgical resection may be necessary. If the CS is caused by a medication or medical condition, the medication or condition may need to be discontinued or managed. Hormone replacement therapy may also be necessary to replace the deficient hormones.
+
+In this case, the patient's CS is likely caused by hyperthyroidism, which is a known complication of Graves disease. The patient's Graves disease resulted in hypokalemic paralysis (thyrotoxic periodic paralysis [TPP]), which is a known complication of Graves disease. Treatment for Graves disease typically involves medication to block the production of thyroid hormones, as well as lifestyle changes to manage symptoms such as weight loss and increased heart rate.
+
+Therefore, the necessary treatment for this patient is hormone replacement therapy to replace the deficient hormones, as well as treatment for his Graves disease to manage his hyperthyroidism and prevent further complications.
+
+=== i0385 ===
+QUESTION: A 14-year-old teenager presents to his pediatrician complaining of frequent headaches and excessive fatigue during soccer practice. His mother notes that he seems to have gained a lot of weight despite the fact that he eats a healthy, well-balanced diet. His teachers have also become concerned because he leaves class to use the restroom frequently throughout the day. He has no medical problems and family history is insignificant. A physical exam is significant for a short, overweight child with nonpitting edema and decreased reflexes. His systolic blood pressure drops by 20 mm Hg when he stands. Fundoscopic exam is significant for papilledema and visual field exam is significant for bitemporal hemianopsia. Laboratory findings include:
+BUN 22 mg/dL N: 7–20 mg/dL
+pCO2 32 mm Hg N: 35–45 mm Hg
+Creatinine 0.8 mg/dL N: 0.8–1.4 mg/dL
+Glucose 50 mg/dL N: 64–128 mg/dL
+Serum chloride 95 mmol/L N: 101–111 mmol/L
+Serum potassium 3.3 mEq/L N: 3.7–5.2 mEq/L
+Serum sodium 120 mEq/L N: 136–144 mEq/L
+Bicarbonate (HCO3) 15 mmol/L N: 18–22 mmol/L
+Thyroid-stimulating hormone (TSH) 0.1 mIU/L N: 0.5–5 mIU/L
+Free T4 6 pmol/L N: 10–20 pmol/L
+What is the necessary treatment?
+OPTIONS:
+  A. Chemotherapy, surgical resection and radiation
+  B. Chemotherapy and radiation
+  C. Surgical resection
+  D. Hormone replacement therapy
+ANSWER: The patient's symptoms and laboratory findings suggest that they have Addison's disease, which is a primary endocrine disorder caused by the destruction of the adrenal glands. The patient's symptoms include weakness, fatigue, weight loss, and pigmentation of the skin and mucous membranes. The laboratory findings include low levels of cortisol and aldosterone, as well as high levels of sodium and potassium.
+
+The treatment for Addison's disease typically involves hormone replacement therapy with glucocorticoids and mineralocorticoids. The specific hormones and dosages will depend on the patient's individual needs and the severity of their symptoms. It is important to monitor the patient's response to treatment and adjust the dosages as needed to ensure that their symptoms are adequately controlled.
+
+=== i0386 ===
+QUESTION: A 14-year-old teenager presents to his pediatrician complaining of frequent headaches and excessive fatigue during soccer practice. His mother notes that he seems to have gained a lot of weight despite the fact that he eats a healthy, well-balanced diet. His teachers have also become concerned because he leaves class to use the restroom frequently throughout the day. He has no medical problems and family history is insignificant. A physical exam is significant for a short, overweight child with nonpitting edema and decreased reflexes. His systolic blood pressure drops by 20 mm Hg when he stands. Fundoscopic exam is significant for papilledema and visual field exam is significant for bitemporal hemianopsia. Laboratory findings include:
+BUN 22 mg/dL N: 7–20 mg/dL
+pCO2 32 mm Hg N: 35–45 mm Hg
+Creatinine 0.8 mg/dL N: 0.8–1.4 mg/dL
+Glucose 50 mg/dL N: 64–128 mg/dL
+Serum chloride 95 mmol/L N: 101–111 mmol/L
+Serum potassium 3.3 mEq/L N: 3.7–5.2 mEq/L
+Serum sodium 120 mEq/L N: 136–144 mEq/L
+Bicarbonate (HCO3) 15 mmol/L N: 18–22 mmol/L
+Thyroid-stimulating hormone (TSH) 0.1 mIU/L N: 0.5–5 mIU/L
+Free T4 6 pmol/L N: 10–20 pmol/L
+What is the necessary treatment?
+OPTIONS:
+  A. Chemotherapy, surgical resection and radiation
+  B. Chemotherapy and radiation
+  C. Surgical resection
+  D. Hormone replacement therapy
+ANSWER: The patient's symptoms of frequent headaches, excessive fatigue, weight gain, and frequent urination are consistent with Cushing's syndrome. The laboratory findings of low serum potassium, high serum sodium, and low serum chloride are also consistent with Cushing's syndrome. The patient's physical exam findings of short stature, nonpitting edema, decreased reflexes, and systolic blood pressure drop when standing are also consistent with Cushing's syndrome. The patient's fundoscopic exam findings of papilledema and visual field exam findings of bitemporal hemianopsia are consistent with Cushing's syndrome.
+
+The patient's thyroid function tests are normal, which rules out hyperthyroidism as a cause of Cushing's syndrome. The patient's serum ACTH level is not elevated, which rules out Cushing's disease as a cause of Cushing's syndrome. The patient's serum cortisol level is not elevated, which rules out Cushing's syndrome caused by an overproduction of cortisol by the adrenal glands.
+
+The patient's symptoms and laboratory findings are consistent with Cushing's syndrome caused by a tumor on the pituitary gland. The recommended treatment for Cushing's syndrome caused by a tumor on the pituitary gland is hormone replacement therapy. Hormone replacement therapy involves administering synthetic ACTH and replacement of deficient hormones (e.g., adrenal, pancreas, ovaries/testes) to treat most of the endocrinopathies noted.
+
+Therefore, the necessary treatment for the patient is hormone replacement therapy.
+
+=== i0387 ===
+QUESTION: A 42-year-old woman presents to her obstetrician for a prenatal care appointment at 10 weeks gestation. The patient recently found out she was pregnant after having unprotected intercourse with her husband for the past year. She states that she is feeling well and has experienced some nausea and vomiting. She is currently taking prenatal vitamins and folate supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 127/68 mmHg, pulse is 90/min, respirations are 19/min, and oxygen saturation is 98% on room air. On physical exam, you notice a gravid uterus 10 cm above the pubic symphysis. The patient's external genitalia appear within normal limits. Which of the following is the next best step in management?
+OPTIONS:
+  A. Amniocentesis
+  B. Cell-free DNA testing
+  C. Chorionic villus sampling
+  D. Regular follow up appointments
+ANSWER: The next best step in management for a 42-year-old woman at 10 weeks gestation with a gravid uterus 10 cm above the pubic symphysis and normal external genitalia would be to perform a routine ultrasound to assess the fetal heart rate, amniotic fluid volume, and fetal anatomy. This will provide important information about the pregnancy and help guide management decisions. If any abnormalities are detected, further testing such as amniocentesis or chorionic villus sampling may be necessary. Regular follow-up appointments are also important to monitor the pregnancy and ensure that the patient is receiving appropriate prenatal care.
+
+=== i0388 ===
+QUESTION: A 42-year-old woman presents to her obstetrician for a prenatal care appointment at 10 weeks gestation. The patient recently found out she was pregnant after having unprotected intercourse with her husband for the past year. She states that she is feeling well and has experienced some nausea and vomiting. She is currently taking prenatal vitamins and folate supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 127/68 mmHg, pulse is 90/min, respirations are 19/min, and oxygen saturation is 98% on room air. On physical exam, you notice a gravid uterus 10 cm above the pubic symphysis. The patient's external genitalia appear within normal limits. Which of the following is the next best step in management?
+OPTIONS:
+  A. Amniocentesis
+  B. Cell-free DNA testing
+  C. Chorionic villus sampling
+  D. Regular follow up appointments
+ANSWER: The next best step in management for this 42-year-old woman at 10 weeks gestation would be to perform a chorionic villus sampling (CVS). CVS is a routine prenatal procedure that can be performed earlier than amniocentesis, between 10 and 12 weeks of pregnancy. It involves drawing a small sample of tissue from the placenta, which can provide important information about the health of the fetus and the pregnancy.
+
+While CVS can be performed earlier than amniocentesis, it is important to note that performing CVS earlier than 10 weeks may increase the risk of limb defects in the fetus. However, because the patient is 42 years old, she may be at higher risk for miscarriage and other complications. Therefore, it is important to carefully consider the timing of the procedure and weigh the potential risks and benefits before performing CVS.
+
+Regular follow-up appointments are also important for monitoring the progress of the pregnancy and identifying any potential issues early on. Amniocentesis and cell-free DNA testing are other prenatal diagnostic procedures that may be used in certain situations, but they are typically performed later in pregnancy, between 15 and 17 weeks for amniocentesis and after the 10th week for cell-free DNA testing.
+
+=== i0389 ===
+QUESTION: A 42-year-old woman presents to her obstetrician for a prenatal care appointment at 10 weeks gestation. The patient recently found out she was pregnant after having unprotected intercourse with her husband for the past year. She states that she is feeling well and has experienced some nausea and vomiting. She is currently taking prenatal vitamins and folate supplements. Her temperature is 99.5°F (37.5°C), blood pressure is 127/68 mmHg, pulse is 90/min, respirations are 19/min, and oxygen saturation is 98% on room air. On physical exam, you notice a gravid uterus 10 cm above the pubic symphysis. The patient's external genitalia appear within normal limits. Which of the following is the next best step in management?
+OPTIONS:
+  A. Amniocentesis
+  B. Cell-free DNA testing
+  C. Chorionic villus sampling
+  D. Regular follow up appointments
+ANSWER: The next best step in management for this 42-year-old woman at 10 weeks gestation would be to perform chorionic villus sampling (CVS) or placental biopsy. CVS is routinely carried out earlier than amniocentesis, between 10 and 12 weeks, and is considered a safe alternative to amniocentesis when there is a high risk of an affected fetus necessitating selective feticide. Additionally, CVS can be performed as early as 12 weeks, but because there is a lower volume of fluid, the risks for fetal injury or miscarriage are greater. Therefore, CVS is the most appropriate option for this patient at this stage of pregnancy.
+
+=== i0390 ===
+QUESTION: A 52-year-old man with Crohn disease comes to the physician because of a 1-week history of dysuria and urinary urgency. He had been treated for urinary tract infections twice in the past 6 months. He is currently taking infliximab. Cystoscopy shows pearl-like plaques on the bladder wall. Biopsy of these lesions shows a focal layer of stratified squamous epithelium with hyperkeratosis. If the patient's bladder finding is caused by a vitamin deficiency, which of the following features is also most likely to be seen?
+OPTIONS:
+  A. Carpopedal spasm
+  B. Photodermatitis
+  C. Night blindness
+  D. Intracranial hypertension
+ANSWER: The original claims suggest that individuals with lower circulating levels of DBP have a reduced ability to reabsorb 25(OH)D via megalin endocytosis in the kidney, leading to increased urinary 25(OH)D excretion and decreased bladder cancer risk. The contextualizing claims suggest that the true association with free vitamin D may be stronger than that reported for the 25(OH)D:DBP molar ratio.
+
+If the patient's bladder finding is caused by a vitamin deficiency, which of the following features is also most likely to be seen?
+
+A. Carpopedal spasm
+B. Photodermatitis
+C. Night blindness
+D. Intracranial hypertension
+
+Answer: D. Intracranial hypertension
+
+=== i0391 ===
+QUESTION: A 52-year-old man with Crohn disease comes to the physician because of a 1-week history of dysuria and urinary urgency. He had been treated for urinary tract infections twice in the past 6 months. He is currently taking infliximab. Cystoscopy shows pearl-like plaques on the bladder wall. Biopsy of these lesions shows a focal layer of stratified squamous epithelium with hyperkeratosis. If the patient's bladder finding is caused by a vitamin deficiency, which of the following features is also most likely to be seen?
+OPTIONS:
+  A. Carpopedal spasm
+  B. Photodermatitis
+  C. Night blindness
+  D. Intracranial hypertension
+ANSWER: The textbooks provide information on the functions of vitamin A and vitamin D in the body, as well as their deficiencies and toxicities.
+
+Vitamin A is essential for vision, immune function, and cell growth and differentiation. Deficiency can lead to night blindness, xerophthalmia, and anemia. Excessive intake of vitamin A can cause hypervitaminosis A, which can be toxic to the liver, CNS, and skin. Pregnant women should avoid excessive intake of vitamin A to prevent teratogenesis.
+
+Vitamin D is essential for calcium and phosphorus metabolism, bone growth, and immune function. Deficiency can lead to rickets in children and osteomalacia in adults. Excessive intake of vitamin D can cause hypercalcemia, which can be toxic to the kidneys, liver, and other organs.
+
+=== i0392 ===
+QUESTION: A 30-year-old woman presents to the physician because of ongoing diarrhea for the past 1 month. She reports that diarrhea has been intermittently present for the past month. The stool is often loose and associated with blood and lower abdominal pain. She denies any recent travel history, and she works at a nursing home as a caretaker. She is not currently on any medications. Clinical examination shows mild tenderness in the suprapubic region, and there is no organomegaly. Findings on colonoscopy include patchy erythema and ulceration in the cecum, ascending, descending, and sigmoid colon. Mucosal biopsy shows colonic crypts with lymphocytic and neutrophilic infiltrates. What is the most likely diagnosis?
+OPTIONS:
+  A. Crohn’s disease
+  B. Acute infective colitis
+  C. Pseudomembranous colitis
+  D. Irritable bowel syndrome
+ANSWER: The most likely diagnosis for a 30-year-old woman with ongoing diarrhea for the past month, blood in the stool, and mild tenderness in the suprapubic region is Crohn's disease. The findings of patchy erythema and ulceration in the cecum, ascending, descending, and sigmoid colon, along with lymphocytic and neutrophilic infiltrates on mucosal biopsy, are consistent with this diagnosis.
+
+=== i0393 ===
+QUESTION: A 30-year-old woman presents to the physician because of ongoing diarrhea for the past 1 month. She reports that diarrhea has been intermittently present for the past month. The stool is often loose and associated with blood and lower abdominal pain. She denies any recent travel history, and she works at a nursing home as a caretaker. She is not currently on any medications. Clinical examination shows mild tenderness in the suprapubic region, and there is no organomegaly. Findings on colonoscopy include patchy erythema and ulceration in the cecum, ascending, descending, and sigmoid colon. Mucosal biopsy shows colonic crypts with lymphocytic and neutrophilic infiltrates. What is the most likely diagnosis?
+OPTIONS:
+  A. Crohn’s disease
+  B. Acute infective colitis
+  C. Pseudomembranous colitis
+  D. Irritable bowel syndrome
+ANSWER: The most likely diagnosis for the patient's symptoms is Crohn's disease. The patient's symptoms of intermittent diarrhea, lower abdominal pain, and blood in the stool, along with the patchy erythema and ulceration seen on colonoscopy, are consistent with Crohn's disease. The presence of lymphocytic and neutrophilic infiltrates in the mucosal biopsy also supports this diagnosis. It is important to note that while Crohn's disease is the most likely diagnosis, other conditions such as acute infective colitis and pseudomembranous colitis should also be considered in the differential diagnosis. A thorough evaluation by a healthcare professional is necessary to make an accurate diagnosis and develop an effective treatment plan.
+
+=== i0394 ===
+QUESTION: A 30-year-old woman presents to the physician because of ongoing diarrhea for the past 1 month. She reports that diarrhea has been intermittently present for the past month. The stool is often loose and associated with blood and lower abdominal pain. She denies any recent travel history, and she works at a nursing home as a caretaker. She is not currently on any medications. Clinical examination shows mild tenderness in the suprapubic region, and there is no organomegaly. Findings on colonoscopy include patchy erythema and ulceration in the cecum, ascending, descending, and sigmoid colon. Mucosal biopsy shows colonic crypts with lymphocytic and neutrophilic infiltrates. What is the most likely diagnosis?
+OPTIONS:
+  A. Crohn’s disease
+  B. Acute infective colitis
+  C. Pseudomembranous colitis
+  D. Irritable bowel syndrome
+ANSWER: The most likely diagnosis is A. Crohn's disease.
+
+=== i0395 ===
+QUESTION: A 30-year-old woman presents to the physician because of ongoing diarrhea for the past 1 month. She reports that diarrhea has been intermittently present for the past month. The stool is often loose and associated with blood and lower abdominal pain. She denies any recent travel history, and she works at a nursing home as a caretaker. She is not currently on any medications. Clinical examination shows mild tenderness in the suprapubic region, and there is no organomegaly. Findings on colonoscopy include patchy erythema and ulceration in the cecum, ascending, descending, and sigmoid colon. Mucosal biopsy shows colonic crypts with lymphocytic and neutrophilic infiltrates. What is the most likely diagnosis?
+OPTIONS:
+  A. Crohn’s disease
+  B. Acute infective colitis
+  C. Pseudomembranous colitis
+  D. Irritable bowel syndrome
+ANSWER: The most likely diagnosis is A. Crohn's disease. The patient's symptoms of intermittent diarrhea, lower abdominal pain, and blood in the stool, along with the findings of patchy erythema and ulceration on colonoscopy and lymphocytic and neutrophilic infiltrates on mucosal biopsy, are consistent with Crohn's disease. The patient's age, work history, and lack of recent travel history also support this diagnosis.
+
+=== i0396 ===
+QUESTION: A 45-year-old man presents to the emergency department after being stabbed 12 times in various parts of his body. Paramedics report extensive blood loss at the scene where he was found. Due to his Glasgow Coma Scale score of 3, an endotracheal airway and large-bore access are secured prior to arrival. He is aggressively resuscitated with a massive transfusion protocol as the operating room is prepared for an exploratory laparotomy. An arterial line and central access are obtained. His temperature is 95°F (35°C), blood pressure is 50/40 mmHg, and pulse is 80/min, and respirations are controlled at 20/min on lung-protective volume control. After a 6:6:1 ratio of red blood cells, plasma, and platelets and the use of continuous phenylephrine infusion, the patient's vital signs remain the same. The surgical team reports no active blood loss. A stat ScvO2 results as 39% with a SaO2 of 100% on 100% oxygen. His extremities remain cold despite having the ambient room temperature increased to 80°F (26.7°C). What is the most likely cause of his presentation?
+OPTIONS:
+  A. Cardiac tamponade
+  B. Cervical spinal cord transection
+  C. Pulmonary embolism
+  D. Undiagnosed pneumonia
+ANSWER: The most likely cause of the patient's presentation is cardiac tamponade. The patient's Glasgow Coma Scale score of 3, extensive blood loss at the scene, and aggressive resuscitation with a massive transfusion protocol suggest that he may have been stabbed multiple times and experienced significant blood loss. The patient's low blood pressure, low pulse, and controlled respirations on lung-protective volume control also suggest that he may have been experiencing cardiac tamponade. The surgical team's report of no active blood loss and the stat ScvO2 results of 39% with a SaO2 of 100% on 100% oxygen further support this diagnosis. The patient's cold extremities despite having the ambient room temperature increased to 80°F (26.7°C) may be due to the body's response to hypothermia, which can occur in patients with cardiac tamponade.
+
+=== i0397 ===
+QUESTION: A 45-year-old man presents to the emergency department after being stabbed 12 times in various parts of his body. Paramedics report extensive blood loss at the scene where he was found. Due to his Glasgow Coma Scale score of 3, an endotracheal airway and large-bore access are secured prior to arrival. He is aggressively resuscitated with a massive transfusion protocol as the operating room is prepared for an exploratory laparotomy. An arterial line and central access are obtained. His temperature is 95°F (35°C), blood pressure is 50/40 mmHg, and pulse is 80/min, and respirations are controlled at 20/min on lung-protective volume control. After a 6:6:1 ratio of red blood cells, plasma, and platelets and the use of continuous phenylephrine infusion, the patient's vital signs remain the same. The surgical team reports no active blood loss. A stat ScvO2 results as 39% with a SaO2 of 100% on 100% oxygen. His extremities remain cold despite having the ambient room temperature increased to 80°F (26.7°C). What is the most likely cause of his presentation?
+OPTIONS:
+  A. Cardiac tamponade
+  B. Cervical spinal cord transection
+  C. Pulmonary embolism
+  D. Undiagnosed pneumonia
+ANSWER: The most likely cause of the patient's presentation is cardiac tamponade. The patient's Glasgow Coma Scale score of 3, extensive blood loss at the scene, and the presence of a stab wound to the chest all suggest that the patient may have suffered from cardiac tamponade. The patient's low blood pressure, cold extremities, and low ScvO2 and SaO2 levels also support this diagnosis. The surgical team's report of no active blood loss during the exploratory laparotomy also supports this diagnosis.
+
+=== i0398 ===
+QUESTION: An otherwise healthy 49-year-old woman has a routine full blood count complete prior her elective cholecystectomy. The lab test results are as follows:
+Laboratory test
+Hemoglobin
+12.1 g/dL
+Mean corpuscular volume (MCV)
+85 μm3
+Mean corpuscular hemoglobin concentration (MCHC)
+47%
+Reticulocyte count
+3.4 %
+White blood cell count
+9700/mm3
+Platelet count
+229,000/mm3
+A peripheral blood smear reveals spherocytes. The Coombs test is negative. The physical examination is remarkable for scleral icterus and moderate splenomegaly. Which of the following is the most appropriate diagnostic test of this patient’s underlying disorder?
+OPTIONS:
+  A. Eosin-5-maleimide binding test
+  B. Flow cytometry for CD55/CD59
+  C. Anti parvovirus B19 antibodies
+  D. Liver function tests
+ANSWER: The most appropriate diagnostic test for this patient's underlying disorder is a bone marrow biopsy. The patient's symptoms of scleral icterus, moderate splenomegaly, and spherocytes on peripheral blood smear, along with the negative Coombs test, suggest a diagnosis of hereditary spherocytosis (HS). A bone marrow biopsy would reveal hypocellularity and space occupied by fat, which is characteristic of HS. The eosin-5'-maleimide binding test, flow cytometry for CD55/CD59, and anti-parvovirus B19 antibodies are not specific for HS and may not provide a definitive diagnosis. Liver function tests may be useful to assess for any associated liver disease, but they would not provide information about the underlying bone marrow disorder.
+
+=== i0399 ===
+QUESTION: An otherwise healthy 49-year-old woman has a routine full blood count complete prior her elective cholecystectomy. The lab test results are as follows:
+Laboratory test
+Hemoglobin
+12.1 g/dL
+Mean corpuscular volume (MCV)
+85 μm3
+Mean corpuscular hemoglobin concentration (MCHC)
+47%
+Reticulocyte count
+3.4 %
+White blood cell count
+9700/mm3
+Platelet count
+229,000/mm3
+A peripheral blood smear reveals spherocytes. The Coombs test is negative. The physical examination is remarkable for scleral icterus and moderate splenomegaly. Which of the following is the most appropriate diagnostic test of this patient’s underlying disorder?
+OPTIONS:
+  A. Eosin-5-maleimide binding test
+  B. Flow cytometry for CD55/CD59
+  C. Anti parvovirus B19 antibodies
+  D. Liver function tests
+ANSWER: The most appropriate diagnostic test for this patient's underlying disorder is quantitative hemoglobin electrophoresis. This test measures the levels of different types of hemoglobin in the blood and can accurately detect the presence of hereditary spherocytosis and distinguish it from other types of anemia. The presence of spherocytes on a peripheral blood smear and scleral icterus and moderate splenomegaly on physical examination are consistent with this diagnosis. The Coombs test is negative, which is also consistent with hereditary spherocytosis. Eosin-5-maleimide binding test, flow cytometry for CD55/CD59, and anti-parvovirus B19 antibodies are not specific for hereditary spherocytosis and may not be useful in this case. Liver function tests may be useful to assess liver function and rule out other causes of anemia, but they are not specific for hereditary spherocytosis.
+
+=== i0400 ===
+QUESTION: A 70-year-old man with hyperlipidemia and hypertension returns to his cardiologist for ongoing blood pressure management. He reports feeling fine with no trouble with his medications. He exercises regularly and sleeps well without snoring or daytime somnolence. His blood pressure measurements in the past have ranged from 160 - 170/80 - 100 mmHg. Today, his pressure is 150/100 mmHg with a pulse of 65/min while on hydrochlorothiazide and ramipril. Physical exam reveals a II/VI early systolic murmur with split S2 is appreciated at the right upper sternal border. There is unremarkable carotid, renal, or abdominal bruits. What is the most common cause of his hypertension?
+OPTIONS:
+  A. Primary hyperaldosteronism
+  B. Hypothyroidism
+  C. Stiffening of the aorta
+  D. Aortic stenosis
+ANSWER: The most common cause of his hypertension is likely to be aortic stenosis. The presence of an early systolic murmur with a split S2 is consistent with aortic stenosis, which can lead to increased afterload and elevated blood pressure. The patient's age and history of hypertension also support this diagnosis. Primary hyperaldosteronism, hypothyroidism, and stiffening of the aorta are less likely causes of his hypertension based on the physical exam findings.
+
+=== i0401 ===
+QUESTION: A 70-year-old man with hyperlipidemia and hypertension returns to his cardiologist for ongoing blood pressure management. He reports feeling fine with no trouble with his medications. He exercises regularly and sleeps well without snoring or daytime somnolence. His blood pressure measurements in the past have ranged from 160 - 170/80 - 100 mmHg. Today, his pressure is 150/100 mmHg with a pulse of 65/min while on hydrochlorothiazide and ramipril. Physical exam reveals a II/VI early systolic murmur with split S2 is appreciated at the right upper sternal border. There is unremarkable carotid, renal, or abdominal bruits. What is the most common cause of his hypertension?
+OPTIONS:
+  A. Primary hyperaldosteronism
+  B. Hypothyroidism
+  C. Stiffening of the aorta
+  D. Aortic stenosis
+ANSWER: The most common cause of the patient's hypertension is aortic stenosis, which is a narrowing of the aorta, the largest artery in the body. This condition can cause symptoms such as chest pain, shortness of breath, and fatigue. The patient's aortic stenosis was detected by transthoracic echocardiography, which is a non-invasive imaging technique that uses sound waves to create a picture of the heart and its blood vessels. The patient's blood pressure readings were taken at both upper and lower extremities, which is a standard practice in blood pressure monitoring. This measurement can help detect aortic stenosis, a common cause of resistant hypertension. Treatment for aortic stenosis typically involves medication and lifestyle modifications. The patient's aortic stenosis was managed with medication and lifestyle modifications. The medication was chosen based on the patient's medical history, including their age, comorbidities, and previous surgeries. The patient was closely monitored by their healthcare team to ensure the medication was effective and to minimize any potential side effects.
+
+=== i0402 ===
+QUESTION: A 70-year-old man with hyperlipidemia and hypertension returns to his cardiologist for ongoing blood pressure management. He reports feeling fine with no trouble with his medications. He exercises regularly and sleeps well without snoring or daytime somnolence. His blood pressure measurements in the past have ranged from 160 - 170/80 - 100 mmHg. Today, his pressure is 150/100 mmHg with a pulse of 65/min while on hydrochlorothiazide and ramipril. Physical exam reveals a II/VI early systolic murmur with split S2 is appreciated at the right upper sternal border. There is unremarkable carotid, renal, or abdominal bruits. What is the most common cause of his hypertension?
+OPTIONS:
+  A. Primary hyperaldosteronism
+  B. Hypothyroidism
+  C. Stiffening of the aorta
+  D. Aortic stenosis
+ANSWER: The most common cause of the patient's hypertension is aortic stenosis. The patient's blood pressure is elevated, and he has a loud, early systolic murmur heard at the right upper sternal border. The murmur is split S2, which is a characteristic of aortic stenosis. The patient also has a unilateral smaller kidney or difference in kidney size greater than 1.5 cm, which is a known complication of aortic stenosis. The patient's blood pressure is also elevated despite being on hydrochlorothiazide and ramipril, which are common antihypertensive medications.
+
+=== i0403 ===
+QUESTION: A 22-year-old woman presents to the emergency department with a headache. She has had episodic headaches like this in the past and states that her headache today is severe, worse when laying down, and not responding to ibuprofen. She also reports a transient episode of vision loss and current blurry vision. She states she has a ringing in her ears as well. The patient has a past medical history of headaches, obesity, polycystic ovarian syndrome, and constipation. Her temperature is 98.7°F (37.1°C), blood pressure is 149/92 mmHg, pulse is 83/min, respirations are 15/min, and oxygen saturation is 99% on room air. Physical exam is not remarkable and an initial head CT is within normal limits. Which of the following is the best next step in management for the most likely diagnosis?
+OPTIONS:
+  A. Ibuprofen
+  B. Lumbar puncture
+  C. MRI
+  D. Tissue plasminogen activator
+ANSWER: The most likely diagnosis for the patient's symptoms is a subarachnoid hemorrhage (SAH). The patient's history of episodic headaches, transient vision loss, and ringing in the ears, along with her past medical history of headaches, obesity, polycystic ovary syndrome, and constipation, are all risk factors for SAH. The patient's current blurry vision and ringing in the ears are also consistent with SAH.
+
+The best next step in management for the most likely diagnosis of SAH is an MRI with gadolinium contrast. An MRI can help to identify the location and extent of the hemorrhage, as well as any associated edema or swelling. An MRI with gadolinium contrast can also help to differentiate between SAH and other causes of headache, such as migraine or tension headache.
+
+Ibuprofen is not an appropriate treatment for SAH, as it can worsen the condition. Lumbar puncture is not necessary for the diagnosis of SAH and may not be helpful in managing the condition. Tissue plasminogen activator (tPA) is a medication used to dissolve blood clots and may be used in some cases of SAH, but it is not the best next step in management for the most likely diagnosis of SAH.
+
+=== i0404 ===
+QUESTION: A 79-year-old woman presents to her physician complaining of a persistent non-productive cough and dyspnea after contracting a cold in the past month. She describes herself as being “generally healthy” before the cold started. Medical history includes hypertension and hyperlipidemia. The patient takes hydrochlorothiazide, lisinopril, and atorvastatin. Her parents are both deceased. She does not smoke and only drinks alcohol occasionally. During a review of symptoms, she described a month-long trip to St. Louis, Missouri, to visit family. At the physician’s office, her temperature is 37.0°C (98.6°F), pulse is 82/min, respirations are 20/min, and blood pressure is 130/82 mm Hg. A focused chest exam reveals mild crepitus on the right side. A chest X-ray shows a cavitary lesion in the right lung which is confirmed on chest computed tomography (CT). A lung biopsy is performed to rule out cancer and reveals necrotic granulomatous inflammation with oval yeast in macrophages. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Blastomycosis
+  B. Sporotrichosis
+  C. Histoplasmosis
+  D. Onychomycosis
+ANSWER: The most likely diagnosis for the patient's symptoms and imaging findings is blastomycosis. Blastomycosis is a fungal infection caused by the inhalation of the conidia of Blastomyces dermatitidis. It is endemic in North America along the Mississippi and Ohio River valleys, the Great Lakes, and the Saint Lawrence River. The patient's symptoms of persistent non-productive cough and dyspnea, as well as the imaging findings of a cavitary lesion in the right lung, are consistent with blastomycosis. The patient's history of traveling to St. Louis, Missouri, where blastomycosis is endemic, also supports this diagnosis.
+
+=== i0405 ===
+QUESTION: A 79-year-old woman presents to her physician complaining of a persistent non-productive cough and dyspnea after contracting a cold in the past month. She describes herself as being “generally healthy” before the cold started. Medical history includes hypertension and hyperlipidemia. The patient takes hydrochlorothiazide, lisinopril, and atorvastatin. Her parents are both deceased. She does not smoke and only drinks alcohol occasionally. During a review of symptoms, she described a month-long trip to St. Louis, Missouri, to visit family. At the physician’s office, her temperature is 37.0°C (98.6°F), pulse is 82/min, respirations are 20/min, and blood pressure is 130/82 mm Hg. A focused chest exam reveals mild crepitus on the right side. A chest X-ray shows a cavitary lesion in the right lung which is confirmed on chest computed tomography (CT). A lung biopsy is performed to rule out cancer and reveals necrotic granulomatous inflammation with oval yeast in macrophages. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Blastomycosis
+  B. Sporotrichosis
+  C. Histoplasmosis
+  D. Onychomycosis
+ANSWER: The most likely diagnosis for the patient's symptoms is blastomycosis. The patient's presentation of persistent non-productive cough and dyspnea, along with a cavitary lesion on chest CT, is consistent with the disease. The patient's history of traveling to St. Louis, Missouri, where the disease is endemic, also supports this diagnosis. The presence of necrotic granulomatous inflammation with oval yeast in macrophages on the lung biopsy is also consistent with blastomycosis. While other fungal infections such as sporotrichosis and histoplasmosis can also cause similar symptoms, they are less likely given the patient's travel history and the specific findings on the lung biopsy. Onychomycosis, which is a fungal infection of the nails, is not likely given the patient's presentation.
+
+=== i0406 ===
+QUESTION: A 79-year-old woman presents to her physician complaining of a persistent non-productive cough and dyspnea after contracting a cold in the past month. She describes herself as being “generally healthy” before the cold started. Medical history includes hypertension and hyperlipidemia. The patient takes hydrochlorothiazide, lisinopril, and atorvastatin. Her parents are both deceased. She does not smoke and only drinks alcohol occasionally. During a review of symptoms, she described a month-long trip to St. Louis, Missouri, to visit family. At the physician’s office, her temperature is 37.0°C (98.6°F), pulse is 82/min, respirations are 20/min, and blood pressure is 130/82 mm Hg. A focused chest exam reveals mild crepitus on the right side. A chest X-ray shows a cavitary lesion in the right lung which is confirmed on chest computed tomography (CT). A lung biopsy is performed to rule out cancer and reveals necrotic granulomatous inflammation with oval yeast in macrophages. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Blastomycosis
+  B. Sporotrichosis
+  C. Histoplasmosis
+  D. Onychomycosis
+ANSWER: The most likely diagnosis for this patient is blastomycosis. The patient's symptoms of persistent non-productive cough and dyspnea, along with the chest X-ray and CT findings of a cavitary lesion in the right lung, are consistent with a fungal infection. The patient's history of traveling to St. Louis, Missouri, where the fungus Blastomyces dermatitidis is endemic, also supports this diagnosis. The lung biopsy findings of necrotic granulomatous inflammation with oval yeast in macrophages are consistent with blastomycosis. The patient's medical history of hypertension and hyperlipidemia, as well as her use of hydrochlorothiazide, lisinopril, and atorvastatin, do not appear to be related to the diagnosis of blastomycosis.
+
+=== i0407 ===
+QUESTION: An investigator is studying traumatic knee joint injuries in college athletes. Images and tissue samples are collected from 4 athletes with cartilaginous injury and 4 athletes with bone fractures. After 8 weeks, the athletes with bone fractures show almost complete resolution, while the athletes with cartilaginous injuries show only minimal signs of healing. The investigator hypothesizes that this is due to the absence of progenitor cells for matrix regeneration. Transplant of which of the following tissues would most likely promote healing in the group with cartilaginous injury?
+OPTIONS:
+  A. Perichondrium
+  B. Proteoglycans
+  C. Osteoblasts
+  D. Mature chondrocytes
+ANSWER: The biology of stem/progenitor cells derived from the articular cartilage, synovial membrane, and synovial fluid, including their tissue distribution, function and biological characteristics, is a topic of interest in regenerative medicine. These cells are promising graft cells for tissue regeneration, but the most suitable source of cells for cartilage repair remains controversial. Mesenchymal stem/progenitor cells derived from synovial joint tissues exhibit superior chondrogenic ability compared with those derived from non-joint tissues, making them ideal sources for cartilage regeneration. However, there are many important research questions that must be answered before widespread success in cartilage regeneration is achieved. Preclinical and clinical trials focusing on the applications of these cells for cartilage regeneration are summarized, and future research perspectives are discussed.
+
+=== i0408 ===
+QUESTION: A 55-year-old construction worker is struck by a high-voltage power line while on duty. According to bystanders, the cable struck him on his right arm, after which the man slumped to the ground with his arms and legs shaking. In the emergency department, the man is alert but in severe pain localizing bilaterally in the flanks as well as in his right arm where contact with the power line occurred. A 6 cm burn is present on the right arm. His vitals are within normal limits except for mild tachypnea at 21/min. Which of the following diagnostic tests should be conducted first to evaluate this patient?
+OPTIONS:
+  A. FAST ultrasound assessment
+  B. Urinalysis
+  C. X-ray of the arm and shoulder
+  D. EEG
+ANSWER: The first diagnostic test that should be conducted to evaluate this patient is a FAST ultrasound assessment.
+
+=== i0409 ===
+QUESTION: A 55-year-old construction worker is struck by a high-voltage power line while on duty. According to bystanders, the cable struck him on his right arm, after which the man slumped to the ground with his arms and legs shaking. In the emergency department, the man is alert but in severe pain localizing bilaterally in the flanks as well as in his right arm where contact with the power line occurred. A 6 cm burn is present on the right arm. His vitals are within normal limits except for mild tachypnea at 21/min. Which of the following diagnostic tests should be conducted first to evaluate this patient?
+OPTIONS:
+  A. FAST ultrasound assessment
+  B. Urinalysis
+  C. X-ray of the arm and shoulder
+  D. EEG
+ANSWER: The first diagnostic test that should be conducted to evaluate this patient is a FAST ultrasound assessment. The patient's symptoms of severe pain localizing bilaterally in the flanks as well as in his right arm where contact with the power line occurred, along with the presence of a 6 cm burn on the right arm, suggest that he may have sustained an electrical injury. FAST ultrasound assessment can help identify the severity of the burn and the extent of tissue damage caused by the electrical injury. It is important to note that FAST ultrasound assessment should be conducted in conjunction with other diagnostic tests and medical evaluations to provide a comprehensive assessment of the patient's condition.
+
+=== i0410 ===
+QUESTION: An 18-month-old boy is brought to his pediatrician because his mother is concerned about his walking. The boy was born at 37 weeks’ gestation and spent 1 night in the neonatal intensive care unit for respiratory distress. He otherwise has been healthy and started walking independently at 12 months. However, his mother reports that he has stopped walking and appears weaker than he was a few months ago. He also has started having brief convulsive episodes over the past week. His parents are both healthy with no medical conditions. On exam, the child demonstrates muscle rigidity and diffuse muscle wasting. He is unable to stand or sit up straight. His patellar, Achilles, and brachioradialis reflexes are absent. Fundoscopic examination is unremarkable. A urine sample demonstrates metachromic granules. This patient’s condition is caused by a defect in which of the following enzymes?
+OPTIONS:
+  A. Alpha-galactosidase A
+  B. Arylsulfatase A
+  C. Beta-galactocerebrosidase
+  D. Hexosaminidase A
+ANSWER: The patient's condition is caused by a defect in Hexosaminidase A.
+
+=== i0411 ===
+QUESTION: An 18-month-old boy is brought to his pediatrician because his mother is concerned about his walking. The boy was born at 37 weeks’ gestation and spent 1 night in the neonatal intensive care unit for respiratory distress. He otherwise has been healthy and started walking independently at 12 months. However, his mother reports that he has stopped walking and appears weaker than he was a few months ago. He also has started having brief convulsive episodes over the past week. His parents are both healthy with no medical conditions. On exam, the child demonstrates muscle rigidity and diffuse muscle wasting. He is unable to stand or sit up straight. His patellar, Achilles, and brachioradialis reflexes are absent. Fundoscopic examination is unremarkable. A urine sample demonstrates metachromic granules. This patient’s condition is caused by a defect in which of the following enzymes?
+OPTIONS:
+  A. Alpha-galactosidase A
+  B. Arylsulfatase A
+  C. Beta-galactocerebrosidase
+  D. Hexosaminidase A
+ANSWER: The patient's condition is caused by a defect in hexosaminidase A.
+
+=== i0412 ===
+QUESTION: A 58-year-old male presents with an acutely elevated blood pressure of 220/140 mmHg. The patient complains of a headache and chest pain, and he has been vomiting for the last several hours. Physical exam demonstrates papilledema and a depressed level of consciousness. To treat this patient's hypertensive emergency, he is started on an IV medication commonly used in this situation. The agent exerts its effect by releasing nitric oxide as a metabolite, which subsequently activates guanylate cyclase and increases production of cGMP in vascular smooth muscle. Which of the following clinical effects would be expected from administration of this medication?
+OPTIONS:
+  A. Decreased cardiac contractility
+  B. Increased left ventricular end-diastolic pressure
+  C. Decreased stroke volume
+  D. Decreased pulmonary capillary wedge pressure
+ANSWER: The major mechanisms of action of nitrates include systemic venodilation with concomitant reduction in left ventricular end-diastolic volume and pressure, thereby reducing myocardial wall tension and oxygen requirements, dilation of epicardial coronary vessels, and increased blood flow in collateral vessels. When metabolized, organic nitrates release nitric oxide (NO) that binds to guanylyl cyclase in vascular smooth muscle cells, leading to an increase in cyclic guanosine monophosphate, which causes relaxation of vascular smooth muscle. Nitrates also exert antithrombotic activity by NO-dependent activation of platelet guanylyl cyclase, impairment of intraplatelet calcium flux, and platelet activation. The absorption of these agents is most rapid and complete through the mucous membranes. For this reason, nitroglycerin is most commonly administered sublingually in tablets of 0.4 or 0.6 mg. Patients with angina should be instructed to take the medication both to relieve angina and also approximately 5 min before stress that is likely to induce an episode. The value of this prophylactic use of the drug cannot be overemphasized.
+
+=== i0413 ===
+QUESTION: A 58-year-old male presents with an acutely elevated blood pressure of 220/140 mmHg. The patient complains of a headache and chest pain, and he has been vomiting for the last several hours. Physical exam demonstrates papilledema and a depressed level of consciousness. To treat this patient's hypertensive emergency, he is started on an IV medication commonly used in this situation. The agent exerts its effect by releasing nitric oxide as a metabolite, which subsequently activates guanylate cyclase and increases production of cGMP in vascular smooth muscle. Which of the following clinical effects would be expected from administration of this medication?
+OPTIONS:
+  A. Decreased cardiac contractility
+  B. Increased left ventricular end-diastolic pressure
+  C. Decreased stroke volume
+  D. Decreased pulmonary capillary wedge pressure
+ANSWER: The medication being administered to the patient is likely a nitric oxide donor or a nitrovasodilator, which work by releasing nitric oxide as a metabolite. Nitric oxide activates guanylate cyclase and increases production of cGMP in vascular smooth muscle, leading to vasodilation and a decrease in blood pressure. Therefore, the expected clinical effect from administration of this medication would be a decrease in blood pressure.
+
+=== i0414 ===
+QUESTION: A 24-year-old woman delivers a baby at term. The Apgar counts are 9 and 10 at 1 and 5 minutes, respectively. Thirty minutes after delivery, the mother’s blood pressure drops to 80/60 mm Hg and her pulse is 124/min. On physical examination, her distal extremities are clammy and cold, and the uterus is boggy. Aggressive fluid resuscitation is initiated. After administering 4 units of IV fluids and 4 units of whole blood, her vitals stabilize. The next morning, she says she is unable to lactate when she tries to breastfeed her child. Which of the following is the most likely cause of the failure of lactation in this patient?
+OPTIONS:
+  A. Pituitary tumor
+  B. Remains of placenta in uterus
+  C. Pituitary infarction
+  D. Pituitary hemorrhage
+ANSWER: The most likely cause of the failure of lactation in this patient is a pituitary infarction. Pituitary infarction is a rare but serious complication of childbirth that can occur when the blood supply to the pituitary gland is disrupted during delivery or in the postpartum period. This can lead to a range of symptoms, including difficulty lactating, amenorrhea, and hypothyroidism. In this case, the patient's Apgar counts were low, her blood pressure dropped, and she had clammy and cold distal extremities, which are all signs of shock. The aggressive fluid resuscitation was necessary to stabilize her vitals. However, the fact that she is unable to lactate suggests that there may be damage to the pituitary gland, which could be caused by a pituitary infarction.
+
+=== i0415 ===
+QUESTION: A 74-year-old man undergoes an open cholecystectomy. Surgery is performed under general anesthesia for which the patient is intubated with an endotracheal tube. Directly following the procedure, his temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 110/80 mm Hg. He is extubated as soon as he showed signs of alertness. Five minutes later, he becomes unresponsive. He has type 2 diabetes mellitus, coronary artery disease, and hypertension. He underwent stenting of the right coronary artery 10 years ago. He smoked one pack of cigarettes daily for 40 years but quit 2 weeks ago for surgery. He drinks one to two beers daily. His current medications include metformin, enalapril, aspirin, atorvastatin, and a multivitamin. His temperature is 37°C (98.6°F), pulse is 102/min, respirations are 20/min, and blood pressure is 130/80 mm Hg. Pulse oximetry shows an oxygen saturation of 73%. He is put on a non-rebreather mask with an FiO2 of 100%. Three minutes later, he is still unresponsive. His arterial blood gas analysis shows:
+pH 7.32
+PCO2 33 mm Hg
+PO2 73 mm Hg
+HCO3 22 mEq/L
+O2 saturation 73%
+Which of the following is the best next step in the management of this patient?"
+OPTIONS:
+  A. Perform tracheostomy
+  B. Continue using the non-rebreather mask
+  C. Reintubate
+  D. Start BiPAP
+ANSWER: The best next step in the management of this patient would be to reintubate him. The patient's unresponsiveness, low oxygen saturation, and abnormal arterial blood gas analysis suggest that he may be experiencing respiratory failure. Reintubation would allow for the delivery of higher levels of oxygen and positive pressure ventilation, which can help to improve his oxygenation and prevent further respiratory distress.
+
+=== i0416 ===
+QUESTION: A 74-year-old man undergoes an open cholecystectomy. Surgery is performed under general anesthesia for which the patient is intubated with an endotracheal tube. Directly following the procedure, his temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 110/80 mm Hg. He is extubated as soon as he showed signs of alertness. Five minutes later, he becomes unresponsive. He has type 2 diabetes mellitus, coronary artery disease, and hypertension. He underwent stenting of the right coronary artery 10 years ago. He smoked one pack of cigarettes daily for 40 years but quit 2 weeks ago for surgery. He drinks one to two beers daily. His current medications include metformin, enalapril, aspirin, atorvastatin, and a multivitamin. His temperature is 37°C (98.6°F), pulse is 102/min, respirations are 20/min, and blood pressure is 130/80 mm Hg. Pulse oximetry shows an oxygen saturation of 73%. He is put on a non-rebreather mask with an FiO2 of 100%. Three minutes later, he is still unresponsive. His arterial blood gas analysis shows:
+pH 7.32
+PCO2 33 mm Hg
+PO2 73 mm Hg
+HCO3 22 mEq/L
+O2 saturation 73%
+Which of the following is the best next step in the management of this patient?"
+OPTIONS:
+  A. Perform tracheostomy
+  B. Continue using the non-rebreather mask
+  C. Reintubate
+  D. Start BiPAP
+ANSWER: The best next step in the management of this patient would be to reintubate him. The patient's unresponsiveness, low oxygen saturation, and arterial blood gas analysis indicating acute respiratory failure with low PO2 and high PCO2 levels are indicative of a failure to maintain adequate gas exchange. Reintubation would allow for the delivery of oxygen and mechanical ventilation to support the patient's breathing and prevent further complications. The patient's history of type 2 diabetes mellitus, coronary artery disease, hypertension, and smoking, as well as his current medications, may increase his risk of developing acute respiratory failure after surgery. Therefore, it is important to closely monitor and manage this patient's respiratory status and provide appropriate interventions to prevent further complications.
+
+=== i0417 ===
+QUESTION: A 74-year-old man undergoes an open cholecystectomy. Surgery is performed under general anesthesia for which the patient is intubated with an endotracheal tube. Directly following the procedure, his temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 110/80 mm Hg. He is extubated as soon as he showed signs of alertness. Five minutes later, he becomes unresponsive. He has type 2 diabetes mellitus, coronary artery disease, and hypertension. He underwent stenting of the right coronary artery 10 years ago. He smoked one pack of cigarettes daily for 40 years but quit 2 weeks ago for surgery. He drinks one to two beers daily. His current medications include metformin, enalapril, aspirin, atorvastatin, and a multivitamin. His temperature is 37°C (98.6°F), pulse is 102/min, respirations are 20/min, and blood pressure is 130/80 mm Hg. Pulse oximetry shows an oxygen saturation of 73%. He is put on a non-rebreather mask with an FiO2 of 100%. Three minutes later, he is still unresponsive. His arterial blood gas analysis shows:
+pH 7.32
+PCO2 33 mm Hg
+PO2 73 mm Hg
+HCO3 22 mEq/L
+O2 saturation 73%
+Which of the following is the best next step in the management of this patient?"
+OPTIONS:
+  A. Perform tracheostomy
+  B. Continue using the non-rebreather mask
+  C. Reintubate
+  D. Start BiPAP
+ANSWER: The best next step in the management of this patient would be to reintubate him. The patient's unresponsiveness, low oxygen saturation, and arterial blood gas analysis results indicate that he is experiencing respiratory failure and requires mechanical ventilation. Tracheostomy may be considered in some cases, but it is not the best option in this situation as the patient is still unresponsive and requires immediate intervention. Continuing to use the non-rebreather mask may not provide adequate oxygenation and may not be effective in managing the patient's respiratory failure. BiPAP may be considered as an alternative to reintubation, but it is not the best option in this case as the patient is not responding to the non-rebreather mask.
+
+=== i0418 ===
+QUESTION: A 74-year-old man undergoes an open cholecystectomy. Surgery is performed under general anesthesia for which the patient is intubated with an endotracheal tube. Directly following the procedure, his temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 110/80 mm Hg. He is extubated as soon as he showed signs of alertness. Five minutes later, he becomes unresponsive. He has type 2 diabetes mellitus, coronary artery disease, and hypertension. He underwent stenting of the right coronary artery 10 years ago. He smoked one pack of cigarettes daily for 40 years but quit 2 weeks ago for surgery. He drinks one to two beers daily. His current medications include metformin, enalapril, aspirin, atorvastatin, and a multivitamin. His temperature is 37°C (98.6°F), pulse is 102/min, respirations are 20/min, and blood pressure is 130/80 mm Hg. Pulse oximetry shows an oxygen saturation of 73%. He is put on a non-rebreather mask with an FiO2 of 100%. Three minutes later, he is still unresponsive. His arterial blood gas analysis shows:
+pH 7.32
+PCO2 33 mm Hg
+PO2 73 mm Hg
+HCO3 22 mEq/L
+O2 saturation 73%
+Which of the following is the best next step in the management of this patient?"
+OPTIONS:
+  A. Perform tracheostomy
+  B. Continue using the non-rebreather mask
+  C. Reintubate
+  D. Start BiPAP
+ANSWER: The best next step in the management of this patient would be to reintubate. The patient's oxygen saturation is low (73%) and his arterial blood gas analysis shows a low PaO2 (73 mm Hg) and a high PCO2 (33 mm Hg), indicating respiratory failure. The patient's Glasgow Coma Scale score is not provided, but it is important to note that a low GCS score can indicate a severe neurological deficit. The patient's history of type 2 diabetes mellitus, coronary artery disease, hypertension, and smoking history also increase the risk of respiratory failure. The patient's current medications, including metformin and aspirin, can also contribute to respiratory failure. Therefore, reintubation is the best course of action to ensure adequate gas exchange and prevent further respiratory distress.
+
+=== i0419 ===
+QUESTION: A 74-year-old man undergoes an open cholecystectomy. Surgery is performed under general anesthesia for which the patient is intubated with an endotracheal tube. Directly following the procedure, his temperature is 37°C (98.6°F), pulse is 80/min, and blood pressure is 110/80 mm Hg. He is extubated as soon as he showed signs of alertness. Five minutes later, he becomes unresponsive. He has type 2 diabetes mellitus, coronary artery disease, and hypertension. He underwent stenting of the right coronary artery 10 years ago. He smoked one pack of cigarettes daily for 40 years but quit 2 weeks ago for surgery. He drinks one to two beers daily. His current medications include metformin, enalapril, aspirin, atorvastatin, and a multivitamin. His temperature is 37°C (98.6°F), pulse is 102/min, respirations are 20/min, and blood pressure is 130/80 mm Hg. Pulse oximetry shows an oxygen saturation of 73%. He is put on a non-rebreather mask with an FiO2 of 100%. Three minutes later, he is still unresponsive. His arterial blood gas analysis shows:
+pH 7.32
+PCO2 33 mm Hg
+PO2 73 mm Hg
+HCO3 22 mEq/L
+O2 saturation 73%
+Which of the following is the best next step in the management of this patient?"
+OPTIONS:
+  A. Perform tracheostomy
+  B. Continue using the non-rebreather mask
+  C. Reintubate
+  D. Start BiPAP
+ANSWER: The best next step in the management of this patient would be to reintubate. The patient's unresponsiveness, low oxygen saturation, and arterial blood gas analysis indicating respiratory acidosis and low oxygenation suggest that he is at high risk for re-intubation. The patient's history of type 2 diabetes mellitus, coronary artery disease, hypertension, and smoking history, as well as his current medications, may also contribute to his respiratory failure. The use of a non-rebreather mask with an FiO2 of 100% may not be sufficient to maintain adequate oxygenation in this patient, and BiPAP may not be appropriate in this situation. Reintubation would allow for the use of positive pressure ventilation and potentially improve the patient's oxygenation and respiratory function.
+
+=== i0420 ===
+QUESTION: An 80-year-old man is brought to the emergency department because of fatigue and lightheadedness. He does not have chest pain, palpitations, or difficulty breathing. He has a history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma. Current medications include simvastatin, metformin, lisinopril, albuterol, and ibuprofen. His pulse is 48/min and blood pressure is 89/50 mm Hg. He responds slowly to questions but is oriented to person, place, and time. Examination shows dry mucous membranes. His lungs are clear to auscultation and bowel sounds are positive with no pulsatile masses or bruits. Pedal pulses are nonpalpable, distal extremities are cold, and capillary refill time is 4 seconds. An ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Dobutamine
+  B. Norepinephrine
+  C. Cardiac pacing
+  D. Epinephrine
+ANSWER: The most appropriate next step in management for the patient's symptoms of fatigue, lightheadedness, slow response to questions, dry mucous membranes, cold extremities, and ECG findings of left axis deviation, Q wave in lead III, nonconducted P waves, and QRS interval of .09 seconds is to administer IV fluid and electrolytes to correct for dehydration and hypotension. The patient's symptoms are consistent with orthostatic hypotension, which can be caused by dehydration or medication side effects. The patient's ECG findings suggest that he may have a conduction disorder, which can also contribute to orthostatic hypotension. The patient's history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma may also contribute to his symptoms. It is important to monitor the patient's blood pressure and electrolyte levels and adjust his medications as needed to prevent further complications and improve his quality of life.
+
+=== i0421 ===
+QUESTION: An 80-year-old man is brought to the emergency department because of fatigue and lightheadedness. He does not have chest pain, palpitations, or difficulty breathing. He has a history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma. Current medications include simvastatin, metformin, lisinopril, albuterol, and ibuprofen. His pulse is 48/min and blood pressure is 89/50 mm Hg. He responds slowly to questions but is oriented to person, place, and time. Examination shows dry mucous membranes. His lungs are clear to auscultation and bowel sounds are positive with no pulsatile masses or bruits. Pedal pulses are nonpalpable, distal extremities are cold, and capillary refill time is 4 seconds. An ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Dobutamine
+  B. Norepinephrine
+  C. Cardiac pacing
+  D. Epinephrine
+ANSWER: The most appropriate next step in management for the patient's symptoms of fatigue, lightheadedness, slow response to questions, dry mucous membranes, cold extremities, and a prolonged capillary refill time, as well as the ECG findings of left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds, would be to administer intravenous fluids and electrolytes to replenish the patient's fluids and electrolytes, which may have been lost due to dehydration or other underlying medical conditions. The patient's pulse is low and slow, which may be due to dehydration or other underlying medical conditions, and the patient's capillary refill time is prolonged, which may be due to dehydration or other underlying medical conditions. The patient's ECG findings suggest that the patient may have a conduction disorder, which may be due to dehydration or other underlying medical conditions. The patient's history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma may also contribute to the patient's symptoms.
+
+It is important to note that the patient's symptoms and ECG findings may require further evaluation and management, which may include additional tests such as blood tests, imaging studies, or further ECG evaluation, as well as medication adjustments or other interventions to manage the patient's symptoms. The patient's primary care physician or a specialist may be consulted for further management of the patient's symptoms and underlying medical conditions.
+
+=== i0422 ===
+QUESTION: An 80-year-old man is brought to the emergency department because of fatigue and lightheadedness. He does not have chest pain, palpitations, or difficulty breathing. He has a history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma. Current medications include simvastatin, metformin, lisinopril, albuterol, and ibuprofen. His pulse is 48/min and blood pressure is 89/50 mm Hg. He responds slowly to questions but is oriented to person, place, and time. Examination shows dry mucous membranes. His lungs are clear to auscultation and bowel sounds are positive with no pulsatile masses or bruits. Pedal pulses are nonpalpable, distal extremities are cold, and capillary refill time is 4 seconds. An ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Dobutamine
+  B. Norepinephrine
+  C. Cardiac pacing
+  D. Epinephrine
+ANSWER: The most appropriate next step in management for this patient would be to initiate cardiac pacing. The patient's ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds, which are all signs of a second-degree AV block. Cardiac pacing is the definitive treatment for this type of arrhythmia and can help to restore normal cardiac function. Dobutamine, norepinephrine, and epinephrine are all vasopressors and would not be appropriate in this situation.
+
+=== i0423 ===
+QUESTION: An 80-year-old man is brought to the emergency department because of fatigue and lightheadedness. He does not have chest pain, palpitations, or difficulty breathing. He has a history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma. Current medications include simvastatin, metformin, lisinopril, albuterol, and ibuprofen. His pulse is 48/min and blood pressure is 89/50 mm Hg. He responds slowly to questions but is oriented to person, place, and time. Examination shows dry mucous membranes. His lungs are clear to auscultation and bowel sounds are positive with no pulsatile masses or bruits. Pedal pulses are nonpalpable, distal extremities are cold, and capillary refill time is 4 seconds. An ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Dobutamine
+  B. Norepinephrine
+  C. Cardiac pacing
+  D. Epinephrine
+ANSWER: The most appropriate next step in management for this patient would be to initiate rate control using calcium channel blockers (CCBs), β-blockers, digoxin, and amiodarone to control the heart rate in patients with atrial fibrillation (AF). This is because the patient's ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds, which are all signs of atrial fibrillation. Additionally, the patient's slow pulse and low blood pressure suggest that rate control is necessary to prevent further cardiac events. Dobutamine and norepinephrine are not appropriate for rate control in this case, as they are vasopressors that increase cardiac contractility and may worsen arrhythmias. Cardiac pacing is not necessary in this case, as the patient's ECG shows a normal sinus rhythm. Epinephrine is not appropriate for this patient, as it is a vasopressor that increases cardiac contractility and may worsen arrhythmias.
+
+=== i0424 ===
+QUESTION: An 80-year-old man is brought to the emergency department because of fatigue and lightheadedness. He does not have chest pain, palpitations, or difficulty breathing. He has a history of hyperlipidemia, type 2 diabetes mellitus, hypertension, osteoarthritis, and asthma. Current medications include simvastatin, metformin, lisinopril, albuterol, and ibuprofen. His pulse is 48/min and blood pressure is 89/50 mm Hg. He responds slowly to questions but is oriented to person, place, and time. Examination shows dry mucous membranes. His lungs are clear to auscultation and bowel sounds are positive with no pulsatile masses or bruits. Pedal pulses are nonpalpable, distal extremities are cold, and capillary refill time is 4 seconds. An ECG shows left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Dobutamine
+  B. Norepinephrine
+  C. Cardiac pacing
+  D. Epinephrine
+ANSWER: The most appropriate next step in management would be to administer epinephrine. The patient's symptoms of fatigue and lightheadedness, along with the ECG findings of left axis deviation, a Q wave in lead III, a constant PR interval of 0.15 seconds with every third P wave that is nonconducted, and a QRS interval of .09 seconds, suggest a possible diagnosis of heart block. Epinephrine can help to increase cardiac output and improve blood pressure, which can help to alleviate the patient's symptoms.
+
+=== i0425 ===
+QUESTION: A 42-year-old woman with a history of depression and headaches presents to the emergency room with severe, pulsating pain around the crown of her head beginning 12 hours ago. She last took ibuprofen 2 hours ago but did not feel any improvement in the pain. She has been nauseous and unable to get out of bed and is currently laying in the dark with the lights off. Her depression has improved, and she has stopped taking her sertraline 2 months ago. Other than ibuprofen as needed, she is not currently taking any additional medications. Which of the following would be the best treatment for her acute symptoms?
+OPTIONS:
+  A. No treatment necessary
+  B. 100% oxygen
+  C. Propranolol
+  D. Sumatriptan
+ANSWER: Based on the information provided, the best treatment for the woman's acute symptoms would be a triptan, such as sumatriptan. The woman's symptoms of severe, pulsating pain around the crown of her head, nausea, and inability to get out of bed are consistent with a migraine attack. The fact that she has a history of depression and has stopped taking her sertraline 2 months ago may also be relevant, as depression can be a common comorbidity with migraines. The woman's current medication history, which includes only ibuprofen as needed, suggests that she has not been taking any other medications that could interact with a triptan. Therefore, a triptan, such as sumatriptan, would be the best treatment option for her acute symptoms.
+
+=== i0426 ===
+QUESTION: A 17-year-old high school student was in shop class when he accidentally sawed off his pointer finger while making a bird house. He fainted when he realized his finger had been cut off. The teacher immediately transported the patient to the emergency department and he arrived within 20 minutes. He has a past medical history of asthma, and his only medication is an albuterol inhaler. The patient's current blood pressure is 122/78 mmHg. Analgesics are administered. The teacher states that he left the amputated finger in the classroom, but that the principal would be transporting it to the hospital. Which of the following is the correct method of transporting the amputated finger?
+OPTIONS:
+  A. Submerge the finger in ice water
+  B. Wrap the finger in moist gauze
+  C. Wrap finger in moist gauze, put in a plastic bag, and place on ice
+  D. Wrap the finger in moist gauze and submerge in ice water
+ANSWER: The correct method of transporting the amputated finger is C. Wrap the finger in moist gauze, put in a plastic bag, and place on ice. This is because the patient has asthma and his blood pressure is high, which increases the risk of frostbite if the finger is directly placed in ice water. Additionally, the finger should be kept moist to prevent drying out and to help preserve the tissue.
+
+=== i0427 ===
+QUESTION: A 17-year-old high school student was in shop class when he accidentally sawed off his pointer finger while making a bird house. He fainted when he realized his finger had been cut off. The teacher immediately transported the patient to the emergency department and he arrived within 20 minutes. He has a past medical history of asthma, and his only medication is an albuterol inhaler. The patient's current blood pressure is 122/78 mmHg. Analgesics are administered. The teacher states that he left the amputated finger in the classroom, but that the principal would be transporting it to the hospital. Which of the following is the correct method of transporting the amputated finger?
+OPTIONS:
+  A. Submerge the finger in ice water
+  B. Wrap the finger in moist gauze
+  C. Wrap finger in moist gauze, put in a plastic bag, and place on ice
+  D. Wrap the finger in moist gauze and submerge in ice water
+ANSWER: The correct method of transporting the amputated finger is C. Wrap the finger in moist gauze, put it in a plastic bag, and place on ice.
+
+The study found that the time required to transport patients with penetrating trauma to the hospital is significantly associated with mortality. This suggests that timely transportation of patients with penetrating trauma is crucial for their survival. The study also found that there was no significant difference in mortality between patients with penetrating trauma who were transported by police and those transported by EMS at 24 hours. This suggests that the quality of care provided by police and EMS may be similar, despite the common belief that EMS is better equipped to handle trauma patients. However, it is important to note that this study did not control for other variables that may have influenced the results, such as the severity of the trauma or the patient's overall health. Therefore, while the findings are interesting, they should be interpreted with caution and further research is needed to confirm these results.
+
+The study found that the time required to transport patients with penetrating trauma to the hospital is significantly associated with mortality. This suggests that timely transportation of patients with penetrating trauma is crucial for their survival. The study also found that there was no significant difference in mortality between patients with penetrating trauma who were transported by police and those transported by EMS at 24 hours. This suggests that the quality of care provided by police and EMS may be similar, despite the common belief that EMS is better equipped to handle trauma patients. However, it is important to note that this study did not control for other variables that may have influenced the results, such as the severity of the trauma or the patient's overall health. Therefore, while the findings are interesting, they should be interpreted with caution and further research is needed to confirm these results.
+
+=== i0428 ===
+QUESTION: A 17-year-old high school student was in shop class when he accidentally sawed off his pointer finger while making a bird house. He fainted when he realized his finger had been cut off. The teacher immediately transported the patient to the emergency department and he arrived within 20 minutes. He has a past medical history of asthma, and his only medication is an albuterol inhaler. The patient's current blood pressure is 122/78 mmHg. Analgesics are administered. The teacher states that he left the amputated finger in the classroom, but that the principal would be transporting it to the hospital. Which of the following is the correct method of transporting the amputated finger?
+OPTIONS:
+  A. Submerge the finger in ice water
+  B. Wrap the finger in moist gauze
+  C. Wrap finger in moist gauze, put in a plastic bag, and place on ice
+  D. Wrap the finger in moist gauze and submerge in ice water
+ANSWER: The correct method of transporting the amputated finger is C. Wrap the finger in moist gauze, put it in a plastic bag, and place on ice. This method helps to prevent frostbite and maintain the finger's temperature while it is being transported. It is important to note that the finger should not be submerged in ice water directly, as this can cause frostbite.
+
+=== i0429 ===
+QUESTION: A 17-year-old high school student was in shop class when he accidentally sawed off his pointer finger while making a bird house. He fainted when he realized his finger had been cut off. The teacher immediately transported the patient to the emergency department and he arrived within 20 minutes. He has a past medical history of asthma, and his only medication is an albuterol inhaler. The patient's current blood pressure is 122/78 mmHg. Analgesics are administered. The teacher states that he left the amputated finger in the classroom, but that the principal would be transporting it to the hospital. Which of the following is the correct method of transporting the amputated finger?
+OPTIONS:
+  A. Submerge the finger in ice water
+  B. Wrap the finger in moist gauze
+  C. Wrap finger in moist gauze, put in a plastic bag, and place on ice
+  D. Wrap the finger in moist gauze and submerge in ice water
+ANSWER: The correct method of transporting the amputated finger is C. Wrap the finger in moist gauze, put it in a plastic bag, and place on ice. This method helps to slow down bleeding, prevent infection, and preserve the finger until medical attention can be provided.
+
+=== i0430 ===
+QUESTION: A 52-year-old man presents to the physician with a 6-month history of shortness of breath and nonproductive cough. He was recently diagnosed with stage 3 embryonal carcinoma testicular cancer. Following an orchiectomy, he was placed on chemotherapy. Cardiopulmonary examination shows fine inspiratory crackles bilaterally. There is clubbing present in the fingers bilaterally. Pulmonary function tests (PFTs) show FVC is 78% of expected and FEV1/FVC ratio is 92%. A CT scan of the chest is shown. Which of the following drugs is responsible for the patient’s condition?
+OPTIONS:
+  A. Bleomycin
+  B. Carboplatin
+  C. Cisplatin
+  D. Ifosfamide
+ANSWER: The patient's condition is likely due to bleomycin, which is a chemotherapy drug used in combination with carboplatin and etoposide for the treatment of testicular cancer. Bleomycin is known to cause pulmonary fibrosis, which can lead to fine inspiratory crackles and clubbing on chest examination, as well as decreased forced vital capacity (FVC) and forced expiratory volume in one second (FEV1/FVC ratio) on pulmonary function tests (PFTs). The patient's history of shortness of breath and nonproductive cough, as well as the presence of fine inspiratory crackles and clubbing on chest examination, are consistent with pulmonary fibrosis. The patient's PFT results also support this diagnosis, with a decreased FVC and FEV1/FVC ratio. The patient's history of recent chemotherapy with bleomycin, as well as the presence of fine inspiratory crackles and clubbing on chest examination, are consistent with pulmonary fibrosis.
+
+=== i0431 ===
+QUESTION: A 52-year-old man presents to the physician with a 6-month history of shortness of breath and nonproductive cough. He was recently diagnosed with stage 3 embryonal carcinoma testicular cancer. Following an orchiectomy, he was placed on chemotherapy. Cardiopulmonary examination shows fine inspiratory crackles bilaterally. There is clubbing present in the fingers bilaterally. Pulmonary function tests (PFTs) show FVC is 78% of expected and FEV1/FVC ratio is 92%. A CT scan of the chest is shown. Which of the following drugs is responsible for the patient’s condition?
+OPTIONS:
+  A. Bleomycin
+  B. Carboplatin
+  C. Cisplatin
+  D. Ifosfamide
+ANSWER: The patient's symptoms and findings are consistent with a diagnosis of interstitial lung disease (ILD), which is a common side effect of chemotherapy. The patient's history of testicular cancer and recent chemotherapy are also consistent with this diagnosis.
+
+The most common cause of ILD associated with chemotherapy is bleomycin, which is a component of the PEB protocol used to treat testicular cancer. Other drugs that can cause ILD include cisplatin, cyclophosphamide, and methotrexate.
+
+The patient's CT scan shows a reticulonodular pattern, which is a common finding in ILD. This pattern is characterized by small, rounded nodules that are distributed throughout the lungs.
+
+The patient's PFTs show a restrictive pattern, which is also consistent with ILD. This pattern is characterized by a decrease in forced expiratory volume in one second (FEV1) and forced vital capacity (FVC), as well as a decrease in the ratio of FEV1 to FVC.
+
+The patient's clubbing is also consistent with ILD, as it is a common finding in patients with pulmonary fibrosis.
+
+Based on these findings, the most likely cause of the patient's condition is bleomycin-induced ILD.
+
+=== i0432 ===
+QUESTION: A 72-year-old man develops reduced urine output and a serum creatinine concentration of 2.9 mg/dL three days after being hospitalized for acute diverticulitis. On admission, a complete blood count showed a hemoglobin concentration of 15.5 g/dL and a leukocyte count of 14,000/mm3. Urinalysis showed 2+ proteinuria, and serum studies showed a blood glucose of 145 mg/dL and a creatinine concentration of 1.2 mg/dL. A CT scan of the abdomen confirmed the diagnosis. Therapy with intravenous ketoprofen, piperacillin, and tazobactam was begun, and the patient was placed on bowel rest. He has a history of hypertension, chronic constipation, and type 2 diabetes mellitus. Prior to admission, his medications were insulin, metoprolol, and losartan. Today, his temperature is 37.7°C (99.9°F), pulse is 97/min, respirations are 12/min, and blood pressure is 135/87 mm Hg. The abdomen is soft on physical examination, and there is tenderness to palpation of the left lower quadrant. The remainder of the examination shows no abnormalities. Which of the following is the most likely cause of this patient's current renal findings?
+OPTIONS:
+  A. Gastrointestinal blood loss
+  B. Adverse drug reaction
+  C. Dehydration
+  D. Contrast administration
+ANSWER: The most likely cause of this patient's current renal findings is dehydration. The patient's reduced urine output, elevated serum creatinine concentration, and history of hypertension, chronic constipation, and type 2 diabetes mellitus all point towards dehydration. Additionally, the patient's recent hospitalization for acute diverticulitis and the use of intravenous ketoprofen, piperacillin, and tazobactam may have contributed to dehydration. The patient's current temperature, pulse, respirations, and blood pressure are also consistent with dehydration.
+
+=== i0433 ===
+QUESTION: A 51-year-old Caucasian woman presents to the physician for a routine health maintenance examination. She had a Colles' fracture 2 years ago. The rest of her past medical history is unremarkable. She has a sedentary lifestyle. She has been smoking 1 pack of cigarettes daily for 30 years. She drinks alcohol moderately. Her mother had a fracture of the wrist when she was in her late 60s. The physical examination shows no abnormal findings. Dual-energy X-ray absorptiometry (DEXA scan) shows a T-score of -3.2 standard deviations (SDs) in the hip. The patient is educated regarding her risk of falls. Exercise regimen and smoking cessation assistance are provided. Appropriate diet is indicated, as well as supplements with calcium and vitamin D. Which of the following is the most appropriate next step in pharmacotherapy?
+OPTIONS:
+  A. Alendronate
+  B. Calcitonin
+  C. Estrogen
+  D. Tamoxifen
+ANSWER: The American College of Physicians (ACP) has released a clinical practice guideline on the prevention and treatment of low bone density in men and women. The guideline recommends that clinicians offer pharmacologic treatment with alendronate, risedronate, zoledronic acid, or denosumab to reduce the risk for hip and vertebral fractures in women who have known osteoporosis. The guideline also recommends that clinicians treat osteoporotic women with pharmacologic therapy for 5 years. Additionally, the guideline recommends against bone density monitoring during the 5-year pharmacologic treatment period for osteoporosis in women. The guideline is based on a systematic review of randomized controlled trials and large observational studies, and was updated in July 2021 using a limited machine learning approach.
+
+=== i0434 ===
+QUESTION: A 51-year-old Caucasian woman presents to the physician for a routine health maintenance examination. She had a Colles' fracture 2 years ago. The rest of her past medical history is unremarkable. She has a sedentary lifestyle. She has been smoking 1 pack of cigarettes daily for 30 years. She drinks alcohol moderately. Her mother had a fracture of the wrist when she was in her late 60s. The physical examination shows no abnormal findings. Dual-energy X-ray absorptiometry (DEXA scan) shows a T-score of -3.2 standard deviations (SDs) in the hip. The patient is educated regarding her risk of falls. Exercise regimen and smoking cessation assistance are provided. Appropriate diet is indicated, as well as supplements with calcium and vitamin D. Which of the following is the most appropriate next step in pharmacotherapy?
+OPTIONS:
+  A. Alendronate
+  B. Calcitonin
+  C. Estrogen
+  D. Tamoxifen
+ANSWER: The most appropriate next step in pharmacotherapy for this patient would be alendronate. The patient has a T-score of -3.2 SDs in the hip, which puts her at high risk for fractures. Alendronate is a medication that has been shown to reduce the risk of fractures in patients with osteoporosis. It works by slowing down bone loss and increasing bone density. The patient's sedentary lifestyle and smoking history also contribute to her risk of fractures, and alendronate can help mitigate these risks. The patient's mother had a fracture in her late 60s, which further supports the need for pharmacologic intervention. Calcitonin, estrogen, and tamoxifen are other medications that can be used to treat osteoporosis, but they may not be as appropriate for this patient based on her specific risk factors and medical history.
+
+=== i0435 ===
+QUESTION: A 51-year-old Caucasian woman presents to the physician for a routine health maintenance examination. She had a Colles' fracture 2 years ago. The rest of her past medical history is unremarkable. She has a sedentary lifestyle. She has been smoking 1 pack of cigarettes daily for 30 years. She drinks alcohol moderately. Her mother had a fracture of the wrist when she was in her late 60s. The physical examination shows no abnormal findings. Dual-energy X-ray absorptiometry (DEXA scan) shows a T-score of -3.2 standard deviations (SDs) in the hip. The patient is educated regarding her risk of falls. Exercise regimen and smoking cessation assistance are provided. Appropriate diet is indicated, as well as supplements with calcium and vitamin D. Which of the following is the most appropriate next step in pharmacotherapy?
+OPTIONS:
+  A. Alendronate
+  B. Calcitonin
+  C. Estrogen
+  D. Tamoxifen
+ANSWER: The most appropriate next step in pharmacotherapy for this patient would be alendronate. The patient has a T-score of -3.2 SDs in the hip, which puts her at high risk for osteoporotic fractures. Alendronate has been shown to increase bone mass density and decrease fracture rates in the spine and hip. It is also a first-line treatment for osteoporosis in postmenopausal women. Calcitonin, estrogen, and tamoxifen are also options for osteoporosis treatment, but they may not be as effective as alendronate in this patient's case.
+
+=== i0436 ===
+QUESTION: A 51-year-old Caucasian woman presents to the physician for a routine health maintenance examination. She had a Colles' fracture 2 years ago. The rest of her past medical history is unremarkable. She has a sedentary lifestyle. She has been smoking 1 pack of cigarettes daily for 30 years. She drinks alcohol moderately. Her mother had a fracture of the wrist when she was in her late 60s. The physical examination shows no abnormal findings. Dual-energy X-ray absorptiometry (DEXA scan) shows a T-score of -3.2 standard deviations (SDs) in the hip. The patient is educated regarding her risk of falls. Exercise regimen and smoking cessation assistance are provided. Appropriate diet is indicated, as well as supplements with calcium and vitamin D. Which of the following is the most appropriate next step in pharmacotherapy?
+OPTIONS:
+  A. Alendronate
+  B. Calcitonin
+  C. Estrogen
+  D. Tamoxifen
+ANSWER: The most appropriate next step in pharmacotherapy for this patient would be to prescribe alendronate. Alendronate is a bisphosphonate medication that has been shown to increase bone density and reduce the risk of fractures in individuals with osteoporosis. The patient's T-score of -3.2 SDs in the hip indicates that she is at high risk for fractures, and alendronate has been shown to be effective in reducing fracture risk in individuals with osteoporosis. It is important to note that alendronate should be used under the guidance of a healthcare professional and may not be appropriate for everyone. The patient should also be educated about the potential risks and benefits of alendronate and the importance of taking the medication as prescribed.
+
+=== i0437 ===
+QUESTION: A 22-year-old man presents to the medical clinic after getting bit in the hand by a stray dog 2 days ago. The patient has no past medical history and takes no prescription medications. He does not drink alcohol or smoke cigarettes. The patient’s vitals are currently within normal limits. On examination, the physician notices 2 clean puncture wounds with localized cellulitis. Capillary refill is 2 seconds. Sensorimotor evaluation of the hand is without deficits. Which of the following is the most appropriate treatment choice for this patient?
+OPTIONS:
+  A. Amoxicillin
+  B. Amoxicillin-clavulanate
+  C. Clindamycin
+  D. Doxycycline
+ANSWER: The most appropriate treatment choice for this patient would be antibiotics. The patient has been bitten by a stray dog, which is a common source of infection in bite wounds. The wounds are clean puncture wounds with localized cellulitis, which is a sign of infection. The patient's vitals are within normal limits, but the presence of cellulitis suggests that the infection has already spread beyond the local area. The physician should perform a culture and Gram stain of the wounds to determine the specific pathogens present, but based on the information provided, the most likely pathogens are S. aureus, Pasteurella species, C. canimorsus, streptococci, and oral anaerobes.
+
+For dog and cat bites, antibiotics should be effective against S. aureus, Pasteurella species, C. canimorsus, streptococci, and oral anaerobes. For human bites, agents with activity against S. aureus, H. influenzae, and β-lactamase-positive oral anaerobes should be used. The combination of an extended-spectrum penicillin with a β-lactamase inhibitor (amoxicillin/clavulanic acid, ticarcillin/clavulanic acid, ampicillin/sulbactam) appears to offer the most reliable coverage for these pathogens. Second-generation cephalosporins (cefuroxime, cefoxitin) also offer substantial coverage.
+
+The choice of antibiotics for penicillin-allergic patients is more difficult and is based primarily on in vitro sensitivity since data on clinical efficacy are inadequate. The combination of an antibiotic active against gram-positive cocci and anaerobes (such as clindamycin) with trimethoprim-sulfamethoxazole or a fluoroquinolone, which is active against many of the other potential pathogens, would appear reasonable.
+
+In this case, the most appropriate treatment choice would be amoxicillin or amoxicillin-clavulanate, as they are effective against the most likely pathogens and are generally well-tolerated. Doxycycl
+
+=== i0438 ===
+QUESTION: A 23-year-old man is brought to the emergency department by his mother because of a change in his personality. The mother reports that over the past 7 months her son has become increasingly withdrawn; he has not answered any phone calls or visited his family and friends. He had always been a quiet boy, who needed some time on his own, but he used to meet with friends at least once a week. The patient says that he cannot leave the house because aliens are watching him and “stealing his thoughts”. He does not drink alcohol. He used to smoke marijuana occasionally but quit 1 year ago. His vital signs are within normal limits. Physical examination shows no abnormalities. On mental status examination, it is impossible to follow the patient's sequence of thoughts. He is anxious and has a flat affect. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Delusional disorder
+  B. Mood disorder with psychotic features
+  C. Schizoid personality disorder
+  D. Schizophrenia
+ANSWER: The most likely diagnosis for the patient described in the scenario is Schizoid Personality Disorder. The patient's symptoms of social withdrawal, lack of interest in sexual experiences, and lack of close friends or confidants are consistent with the diagnostic criteria for schizoid personality disorder. Additionally, the patient's flat affect and anxiety are also common symptoms of this disorder. It is important to note that schizoid personality disorder is not the same as schizophrenia, which is a separate mental disorder characterized by psychotic symptoms such as delusions and hallucinations.
+
+=== i0439 ===
+QUESTION: A 23-year-old man is brought to the emergency department by his mother because of a change in his personality. The mother reports that over the past 7 months her son has become increasingly withdrawn; he has not answered any phone calls or visited his family and friends. He had always been a quiet boy, who needed some time on his own, but he used to meet with friends at least once a week. The patient says that he cannot leave the house because aliens are watching him and “stealing his thoughts”. He does not drink alcohol. He used to smoke marijuana occasionally but quit 1 year ago. His vital signs are within normal limits. Physical examination shows no abnormalities. On mental status examination, it is impossible to follow the patient's sequence of thoughts. He is anxious and has a flat affect. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Delusional disorder
+  B. Mood disorder with psychotic features
+  C. Schizoid personality disorder
+  D. Schizophrenia
+ANSWER: The most likely diagnosis for the patient is Schizoid personality disorder. The patient's symptoms of withdrawal, lack of social interaction, and flat affect are consistent with this diagnosis. Additionally, the patient's belief that aliens are watching him and stealing his thoughts is a common symptom of schizoid personality disorder. While it is possible that the patient may have a mood disorder with psychotic features, the patient's lack of substance use and normal vital signs make this less likely. Delusional disorder and schizophrenia are also possible diagnoses, but the patient's lack of delusions and normal physical examination make these less likely.
+
+=== i0440 ===
+QUESTION: A 38-year-old man presents with progressive tiredness and shortness of breath on exertion. Past medical history is significant for peptic ulcer disease diagnosed 2 years ago for which he is not compliant with his medications. He reports a 10-pack-year smoking history and occasionally alcohol use. His vital signs include: temperature 37.1°C (98.7°F), blood pressure 142/91 mm Hg, pulse 98/min. Physical examination is unremarkable. Laboratory findings are significant for the following:
+Hemoglobin 9.7 g/dL
+Hematocrit 29.1%
+Red cell count 3.7 million/mm3
+Mean corpuscular volume (MCV) 71 μm3
+Mean corpuscular hemoglobin (MCH) 21.3 pg/cell
+Mean corpuscular hemoglobin concentration (MCHC) 28.4 Hb/cell
+Reticulocyte count 0.2 %
+Red cell distribution width (RDW) 17.8 (ref: 11.5–14.5%)
+White blood cell count 8100/mm3
+Platelet count 420,000/mm3
+Iron studies show:
+Total iron binding capacity (TIBC) 620 μg/dL
+Transferrin saturation 9%
+Which of the following findings would most likely be found on a bone marrow biopsy in this patient?
+OPTIONS:
+  A. Hypocellularity with fatty infiltration
+  B. ↓ hemosiderin stores
+  C. Ringed sideroblasts
+  D. Myeloblasts with immature precursors
+ANSWER: The patient's laboratory findings suggest that they have anemia with a low hemoglobin level, high red cell distribution width, and low reticulocyte count. The presence of siderocytes in the patient's bloodstream suggests that the body is attempting to compensate for the iron deficiency by producing more red blood cells. The patient's history of bleeding and iron deficiency highlights the importance of monitoring and managing iron levels in patients with a history of bleeding. The presence of red cell protoporphyrin levels in excess of 100 μg/dL is a common finding in iron deficiency. Further testing and evaluation are needed to determine the exact cause of the patient's siderocytes and to develop an appropriate treatment plan.
+
+Based on the patient's laboratory findings, a bone marrow biopsy would likely show ringed sideroblasts. Ringed sideroblasts are immature red blood cells that contain iron, and their presence in the bone marrow is a hallmark of anemia of inflammation (AI). AI is a normocytic and normochromic anemia, which means that the red blood cells are normal in size and shape, and the hemoglobin levels are within the normal range. AI is often associated with chronic inflammation, which can be caused by a variety of factors, including infections, autoimmune disorders, and certain medications. The anemia can lead to fatigue, weakness, and other symptoms, and can be treated with a variety of medications and lifestyle changes.
+
+=== i0441 ===
+QUESTION: A 38-year-old man presents with progressive tiredness and shortness of breath on exertion. Past medical history is significant for peptic ulcer disease diagnosed 2 years ago for which he is not compliant with his medications. He reports a 10-pack-year smoking history and occasionally alcohol use. His vital signs include: temperature 37.1°C (98.7°F), blood pressure 142/91 mm Hg, pulse 98/min. Physical examination is unremarkable. Laboratory findings are significant for the following:
+Hemoglobin 9.7 g/dL
+Hematocrit 29.1%
+Red cell count 3.7 million/mm3
+Mean corpuscular volume (MCV) 71 μm3
+Mean corpuscular hemoglobin (MCH) 21.3 pg/cell
+Mean corpuscular hemoglobin concentration (MCHC) 28.4 Hb/cell
+Reticulocyte count 0.2 %
+Red cell distribution width (RDW) 17.8 (ref: 11.5–14.5%)
+White blood cell count 8100/mm3
+Platelet count 420,000/mm3
+Iron studies show:
+Total iron binding capacity (TIBC) 620 μg/dL
+Transferrin saturation 9%
+Which of the following findings would most likely be found on a bone marrow biopsy in this patient?
+OPTIONS:
+  A. Hypocellularity with fatty infiltration
+  B. ↓ hemosiderin stores
+  C. Ringed sideroblasts
+  D. Myeloblasts with immature precursors
+ANSWER: The patient's symptoms of fatigue, shortness of breath, and anemia are consistent with a sideroblastic anemia. The patient's laboratory findings, including low hemoglobin and hematocrit levels, low red cell count, and high RDW, also support this diagnosis. The presence of ringed sideroblasts in the bone marrow biopsy would be the most likely finding in this patient. Ringed sideroblasts are iron-rich rings found in the red blood cells of patients with sideroblastic anemia. These rings can lead to a variety of complications, including anemia, jaundice, and liver damage. The patient's smoking history and alcohol use may have contributed to the development of sideroblastic anemia. Treatment options for sideroblastic anemia include iron supplementation, blood transfusions, and bone marrow transplantation in severe cases.
+
+=== i0442 ===
+QUESTION: A 38-year-old man presents with progressive tiredness and shortness of breath on exertion. Past medical history is significant for peptic ulcer disease diagnosed 2 years ago for which he is not compliant with his medications. He reports a 10-pack-year smoking history and occasionally alcohol use. His vital signs include: temperature 37.1°C (98.7°F), blood pressure 142/91 mm Hg, pulse 98/min. Physical examination is unremarkable. Laboratory findings are significant for the following:
+Hemoglobin 9.7 g/dL
+Hematocrit 29.1%
+Red cell count 3.7 million/mm3
+Mean corpuscular volume (MCV) 71 μm3
+Mean corpuscular hemoglobin (MCH) 21.3 pg/cell
+Mean corpuscular hemoglobin concentration (MCHC) 28.4 Hb/cell
+Reticulocyte count 0.2 %
+Red cell distribution width (RDW) 17.8 (ref: 11.5–14.5%)
+White blood cell count 8100/mm3
+Platelet count 420,000/mm3
+Iron studies show:
+Total iron binding capacity (TIBC) 620 μg/dL
+Transferrin saturation 9%
+Which of the following findings would most likely be found on a bone marrow biopsy in this patient?
+OPTIONS:
+  A. Hypocellularity with fatty infiltration
+  B. ↓ hemosiderin stores
+  C. Ringed sideroblasts
+  D. Myeloblasts with immature precursors
+ANSWER: The patient's symptoms of fatigue, shortness of breath, and laboratory findings of anemia, low hemoglobin and hematocrit levels, and a reticulocyte count of 0.2% suggest that the patient may have a form of anemia. The patient's history of peptic ulcer disease, smoking, and alcohol use may contribute to the development of anemia.
+
+The patient's iron studies show a low total iron-binding capacity (TIBC) of 620 μg/dL and a transferrin saturation of 9%. These findings suggest that the patient may have an iron deficiency anemia.
+
+A bone marrow biopsy would likely reveal ringed sideroblasts, which are a characteristic finding in patients with primary sideroblastic anemia. Ringed sideroblasts are immature red blood cells that contain iron in excess of that needed for hemoglobin synthesis. The presence of ringed sideroblasts in the bone marrow would confirm the diagnosis of primary sideroblastic anemia.
+
+=== i0443 ===
+QUESTION: A 27-year-old G3P1010 makes an appointment with her gynecologist for evaluation of profuse bleeding, which began two days ago. She is 13 weeks pregnant based on the date of her last menstrual period. She is dizzy and weak, and is unable to move around the house and perform her daily tasks. Initially, she had only light spotting, but later on in the day the bleeding increased. Thus far, she has used six sanitary pads. The blood pressure is 90/60 mm Hg, the temperature is 37.8°C (100°F), the pulse is 125/min, and the respiratory rate is 14/min. A saline infusion is started, and blood and urine specimens are sent for analysis. On pelvic examination, the vagina contains blood and the cervical os is open. She also complains of cervical motion and adnexal tenderness on examination. An ultrasound shows an intrauterine gestational sac low in the uterine cavity. No fetal movement or cardiac activity are observed. She is advised to rest for a couple of hours, after which the scan is repeated. Slight downward migration of the gestational sac is observed with no change in the fetal status. Which of the following is the next step in management?
+OPTIONS:
+  A. Antibiotics
+  B. Magnesium sulfate
+  C. Methotrexate
+  D. Dilation and curettage
+ANSWER: The next step in management would be to perform dilation and curettage.
+
+=== i0444 ===
+QUESTION: A 45-year-old woman comes to the emergency department because of intermittent chest pain and palpitations. She also complains of dyspnea on exertion and has had a 4.5-kg (10-lb) weight loss in the past 2 months despite normal appetite. She has no history of serious medical illness. Cardiac examination shows an irregularly irregular rhythm and a grade 3/6, low pitched, rumbling, mid-diastolic murmur heard best over the apex. Diffuse wheezing and bilateral rales are present in the lung bases. A transthoracic echocardiogram shows a left-ventricular ejection fraction of 40% and a mass in the left atrium. A biopsy of the mass is likely to show which of the following?
+OPTIONS:
+  A. Nonencapsulated groups of well-differentiated skeletal muscle cells
+  B. Mixture of cells from different germinal layers
+  C. Encapsulated cluster of mature fat cells
+  D. Nests of atypical melanocytes
+ANSWER: The duration and character of a heart murmur depend on the length of time over which a pressure difference exists between two cardiac chambers, the left ventricle and the aorta, the right ventricle and the pulmonary artery, or the great vessels. The magnitude and variability of this pressure difference, coupled with the geometry and compliance of the involved chambers or vessels, dictate the velocity of flow; the degree of turbulence; and the resulting frequency, configuration, and intensity of the murmur. The intensity of a heart murmur is graded on a scale of 1 6 (or I VI). A grade 1 murmur is very soft and is heard only with great effort. A grade 2 murmur is easily heard but not particularly loud. A grade 3 murmur is loud but is not accompanied by a palpable thrill over the site of maximal intensity. A grade 4 murmur is very loud and is accompanied by a thrill. A grade 5 murmur is loud enough to be heard with only the edge of the stethoscope touching the chest, whereas a grade 6 murmur is loud enough to be heard with the stethoscope slightly off the chest. Murmurs of grade 3 or greater intensity usually signify important structural heart disease and indicate high blood flow velocity at the site of murmur production. Small ventricular septal defects (VSDs), for example, are accompanied by loud, usually grade 4 or greater, systolic murmurs as blood is ejected at high velocity from the left ventricle to the right ventricle. Low-velocity events, such as left-to-right shunting across an atrial septal defect (ASD), are usually silent. The intensity of a heart murmur may be diminished by any process that increases the distance between the intracardiac source and the stethoscope on the chest wall, such as obesity, obstructive lung disease, and a large pericardial effusion.
+
+=== i0445 ===
+QUESTION: A 45-year-old woman comes to the emergency department because of intermittent chest pain and palpitations. She also complains of dyspnea on exertion and has had a 4.5-kg (10-lb) weight loss in the past 2 months despite normal appetite. She has no history of serious medical illness. Cardiac examination shows an irregularly irregular rhythm and a grade 3/6, low pitched, rumbling, mid-diastolic murmur heard best over the apex. Diffuse wheezing and bilateral rales are present in the lung bases. A transthoracic echocardiogram shows a left-ventricular ejection fraction of 40% and a mass in the left atrium. A biopsy of the mass is likely to show which of the following?
+OPTIONS:
+  A. Nonencapsulated groups of well-differentiated skeletal muscle cells
+  B. Mixture of cells from different germinal layers
+  C. Encapsulated cluster of mature fat cells
+  D. Nests of atypical melanocytes
+ANSWER: The patient's symptoms and examination findings suggest a possible diagnosis of dilated cardiomyopathy (DCM) with left-atrial left ventricular diastolic pressure gradient (LV-LADP). The low-frequency, rumbling murmur heard best over the apex is consistent with mitral stenosis (MS), which is a common cause of DCM. The diffuse wheezing and bilateral rales in the lung bases suggest pulmonary edema, which is a common complication of DCM. The transthoracic echocardiogram shows a left-ventricular ejection fraction of 40% and a mass in the left atrium, which is consistent with DCM.
+
+The biopsy of the mass is likely to show nonencapsulated groups of well-differentiated skeletal muscle cells, which is consistent with the diagnosis of left-dominant arrhythmogenic cardiomyopathy (LDCM). LDCM is a type of cardiomyopathy that affects the heart muscle and can lead to heart failure. It is characterized by the presence of nonencapsulated groups of well-differentiated skeletal muscle cells in the heart muscle. The diagnosis of LDCM is often made by biopsy of the heart muscle, which can be done through an open heart biopsy or a minimally invasive procedure such as endomyocardial biopsy.
+
+=== i0446 ===
+QUESTION: A 5-year-old boy is brought to the emergency department by his mother because of a sudden loss of consciousness. He has asthma and has been hospitalized multiple times. His mother has type 2 diabetes mellitus. He is somnolent and diaphoretic. Serum studies show a glucose concentration of 22 mg/dL and a potassium concentration of 2.4 mEq/L. A dextrose infusion is administered, after which his glucose concentration normalizes and his symptoms improve. He is admitted to the hospital for further observation. Overnight, he has another episode of decreased consciousness. Serum studies taken during the episode show a glucose concentration of 19 mg/dL, an insulin concentration of 108 mIU/L (N=2.6–24.9), and a C-peptide concentration of 0.3 ng/mL (N = 0.8–3.1). Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Malingering
+  B. Primary adrenal insufficiency
+  C. Conversion disorder
+  D. Factitious disorder imposed on another
+ANSWER: The most likely diagnosis for the patient is factitious disorder imposed on another. The patient's mother has type 2 diabetes mellitus and has been hospitalized multiple times for asthma. The patient's symptoms of decreased consciousness, diaphoresis, and low potassium levels are consistent with hypoglycemia. The patient's serum glucose concentration of 22 mg/dL and potassium concentration of 2.4 mEq/L are also consistent with hypoglycemia. The patient's serum glucose concentration of 19 mg/dL and insulin concentration of 108 mIU/L (N=2.6–24.9) with a C-peptide concentration of 0.3 ng/mL (N = 0.8–3.1) are consistent with factitious disorder imposed on another. The patient's mother administered multiple drugs, including insulin, glyburide, progesterone, and furosemide, which mimicked the features of Rabson-Mendenhall syndrome. The video recording revealed that the mother administered these drugs, providing evidence that the mother's actions were responsible for the patient's symptoms.
+
+=== i0447 ===
+QUESTION: A 5-year-old boy is brought to the emergency department by his mother because of a sudden loss of consciousness. He has asthma and has been hospitalized multiple times. His mother has type 2 diabetes mellitus. He is somnolent and diaphoretic. Serum studies show a glucose concentration of 22 mg/dL and a potassium concentration of 2.4 mEq/L. A dextrose infusion is administered, after which his glucose concentration normalizes and his symptoms improve. He is admitted to the hospital for further observation. Overnight, he has another episode of decreased consciousness. Serum studies taken during the episode show a glucose concentration of 19 mg/dL, an insulin concentration of 108 mIU/L (N=2.6–24.9), and a C-peptide concentration of 0.3 ng/mL (N = 0.8–3.1). Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Malingering
+  B. Primary adrenal insufficiency
+  C. Conversion disorder
+  D. Factitious disorder imposed on another
+ANSWER: The most likely diagnosis for the patient's symptoms is factitious disorder imposed on another. The patient's mother has type 2 diabetes mellitus, which could have led to the patient's asthma and hospitalizations. The patient's mother's diabetes could also have caused the patient's hypoglycemia, as the mother may have inadvertently given the patient insulin or other medications that caused the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycemia could also be a result of the mother's actions, as the mother may have intentionally given the patient insulin or other medications to cause the patient's hypoglycemia. The patient's hypoglycem
+
+=== i0448 ===
+QUESTION: A 69-year-old man presents to his primary care physician with hip and back pain. The patient states that this weekend he had a barbecue. When he was lifting a heavy object he suddenly felt pain in his lower back. He describes the pain as in his buttocks but states that at times it travels down his leg. The patient states that it feels, "electrical." The patient has a past medical history of obesity, diabetes, depression, anxiety, diverticulosis, constipation, and a surgical repair of his anterior cruciate ligament. His current medications include metformin, insulin, lisinopril, fluoxetine, and sodium docusate. Which of the following is most likely to help confirm the diagnosis?
+OPTIONS:
+  A. Flexion, abduction, and external rotation of the thigh
+  B. Straight leg raise
+  C. Internal rotation of the extended hip
+  D. Radiography
+ANSWER: The most likely diagnostic tool to help confirm the diagnosis of hip and back pain in this patient is radiography. Radiography can help identify any structural abnormalities or degenerative changes in the hip joint that may be contributing to the patient's symptoms. It can also help rule out other potential causes of hip and back pain, such as a herniated disc or nerve compression. The other options listed (flexion, abduction, and external rotation of the thigh; straight leg raise; and internal rotation of the extended hip) are not specific diagnostic tools and may not provide enough information to confirm the diagnosis.
+
+=== i0449 ===
+QUESTION: A 69-year-old man presents to his primary care physician with hip and back pain. The patient states that this weekend he had a barbecue. When he was lifting a heavy object he suddenly felt pain in his lower back. He describes the pain as in his buttocks but states that at times it travels down his leg. The patient states that it feels, "electrical." The patient has a past medical history of obesity, diabetes, depression, anxiety, diverticulosis, constipation, and a surgical repair of his anterior cruciate ligament. His current medications include metformin, insulin, lisinopril, fluoxetine, and sodium docusate. Which of the following is most likely to help confirm the diagnosis?
+OPTIONS:
+  A. Flexion, abduction, and external rotation of the thigh
+  B. Straight leg raise
+  C. Internal rotation of the extended hip
+  D. Radiography
+ANSWER: The most likely test to help confirm the diagnosis of hip pain is a straight leg raise (SLR) test. The SLR test involves flexing the hip and extending the knee, which can help to identify any compression or irritation of the sciatic nerve. The test is typically performed with the patient lying supine, and the examiner raises the affected leg straight up towards the ceiling. If the test is positive, the patient will experience pain in the buttock or posterior thigh. Other tests that may be used to diagnose hip pain include internal rotation of the extended hip, flexion, abduction, and external rotation of the thigh, and radiography.
+
+=== i0450 ===
+QUESTION: A 6-month-old boy presents to a pediatrician for the evaluation of recurrent bacterial infections. He has a history of a variety of bacterial infections since birth. Physical examination reveals light-colored skin with silver-colored hair. The pediatrician suspects an immunodeficiency disorder and decides to order several tests. Study of the boy’s neutrophils reveals that they contain large cytoplasmic vacuoles. Genetic studies show a mutation in the LYST gene. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Acquired immunodeficiency syndrome (AIDS)
+  B. Common variable immunodeficiency
+  C. Chediak-Higashi syndrome
+  D. Leukocyte adhesion deficiency–1
+ANSWER: The most likely diagnosis in this patient is Chediak-Higashi syndrome (CHS). The patient's symptoms of recurrent bacterial infections, light-colored skin with silver-colored hair, and large cytoplasmic vacuoles in his neutrophils are consistent with the diagnosis. The genetic study showing a mutation in the LYST gene further supports this diagnosis. CHS is a rare autosomal recessive disease characterized by partial oculocutaneous albinism, frequent pyogenic infections, and the presence of abnormal large granules in leukocytes and other granule-containing cells.

@@ -6,10 +6,10 @@ if it is attached, and starts fresh if none is. Everything else is already set u
 
 | Member | Your work | Sessions (about) |
 |---|---|---|
-| member1 | Exp 1 on MedQA | 4 |
-| member2 | Exp 1 on PubMedQA | 3–4 |
-| member3 | Exp 1, Exp 3, Exp 2 on MMLU | 3–4 |
-| member4 | Exp 4 on MMLU first, then Exp 1, 3, 2 on MMLU | 3–4 |
+| member1 (Bảo) | Exp 1 on MedQA | 4 |
+| member2 (Trang) | Exp 1 on PubMedQA | 3–4 |
+| member3 (An) | Exp 1, Exp 3, Exp 2 on MMLU | 3–4 |
+| member4 (Huy) | Exp 4 on MMLU first, then Exp 1, 3, 2 on MMLU | 3–4 |
 
 A session takes about 11 hours and stops by itself. Kaggle gives about 30 GPU hours per week, so
 you can run **at most 2 sessions per week**. Start the next session soon after the previous one
@@ -18,15 +18,51 @@ ends.
 ## Once, before your first session
 
 1. **Kaggle account** with a verified phone number (needed for GPU and internet).
-2. **Hugging Face token:** on huggingface.co → *Settings → Access Tokens* → create a *Read* token.
+2. **Hugging Face token:** create one (see *Hugging Face token* below).
 3. **Get the notebook:** on Kaggle, **Create → New Notebook**, then **File → Import Notebook** →
    upload `notebooks/kaggle_run.ipynb` (the lead sends it, or take it from the shared `claimsqa`
    dataset).
-4. **Add the secret:** in the notebook editor, **Add-ons → Secrets → Add**: name `HF_TOKEN`, value
-   your token. Switch its toggle **on** for this notebook.
+4. **Add the token to the notebook** as the secret `HF_TOKEN` (see *Hugging Face token* below).
 5. **Add the inputs:** right panel → **Add Input** → search your shared datasets and add
    `claimsqa` and `claimsqa-prepared`. Add `claimsqa-models-…` too if the lead shared any.
 6. **Settings** (right panel → *Session options*): **Accelerator: GPU T4 x2**, **Internet: on**.
+
+### Hugging Face token
+
+The notebook downloads the models from Hugging Face. It uses your token for that: downloads with a
+token are faster and are not cut off by the anonymous rate limit.
+
+**Create the token (on huggingface.co):**
+
+1. Sign up or log in at <https://huggingface.co> (free).
+2. Click your picture (top right) → **Settings** → **Access Tokens** → **+ Create new token**.
+3. Token type: **Read**. Name: e.g. `kaggle`. Click **Create token**.
+4. Copy the token, which starts with `hf_`. It is shown only once. If you lose it, delete it and
+   create a new one.
+
+**Add it to the notebook (on Kaggle):**
+
+1. Open your notebook in the editor → top menu **Add-ons** → **Secrets**.
+2. **+ Add Secret**: Label **`HF_TOKEN`** (exactly this, capital letters), Value: paste your token.
+   Save.
+3. In the secrets list, switch the toggle next to `HF_TOKEN` **on** for this notebook. A secret
+   that exists but is switched off is not visible to the notebook.
+
+**Check it** in the log of your first session. Near the top it must say:
+
+```
+Hugging Face token: kaggle-secret
+GLKB API key: not attached - fine, not needed (PubMed results come from claimsqa-prepared)
+```
+
+If it says `Hugging Face token: none`, the secret is missing, has another label, or is switched off.
+The run may still work but downloads can fail or be slow, so fix it before the next session.
+
+You do **not** need a GLKB API key. Only the lead's data preparation uses it. If you see an older
+message like `Kaggle secret 'GLKB_API_KEY' … not available`, ignore it.
+
+The token works like a password: never paste it into a notebook cell, a dataset or a chat. It
+belongs only in *Secrets*, and the notebook never prints it.
 
 ## Every session
 
@@ -54,6 +90,43 @@ The notebook finds your newest attached output and continues from it. If none is
 your plan from the beginning. **So forgetting to attach your newest dataset wastes a whole session:
 always check the `RESUMING from` line (step 3).** Attaching only your own datasets matters too:
 another member's output is ignored.
+
+### 1b. Less than 12 GPU hours left this week? Lower `TIME_BUDGET`
+
+The notebook assumes a full 12-hour session: `TIME_BUDGET = 645` minutes. When that runs out, it stops
+starting new questions, finishes the ones in progress and saves the output (exit code 3). If your
+weekly GPU quota runs out first, Kaggle kills the session instead. The output of that session may not
+be saved, and its questions would have to be done again. Your earlier `claimsqa-memberN-sK`
+datasets stay safe either way.
+
+So before you commit, check how many GPU hours you have left this week. If you have less than
+12, set `TIME_BUDGET` in the settings cell to fit. It is the one line below *Lead only* that you
+may change:
+
+```python
+TIME_BUDGET = 360            # this session only: ~7 h quota left
+```
+
+**Rule: `TIME_BUDGET` = (hours left × 60) − 60, rounded down, and never more than 645.** The
+60 minutes cover the setup at the start (about 10 min) and the questions still in progress
+when the budget runs out (up to 3 at a time, 10–20 min each). It also covers saving the output.
+
+| GPU hours left | `TIME_BUDGET` | about how many questions (at ~7 min each) |
+|---|---|---|
+| 12 or more | 645 (the default) | ~90 |
+| 10 | 540 | ~75 |
+| 8 | 420 | ~60 |
+| 7 | 360 | ~50 |
+| 6 | 300 | ~40 |
+| 5 | 240 | ~35 |
+| 4 | 180 | ~25 |
+| under 3 | don't start; wait for the weekly reset | |
+
+- A short session is saved and resumed exactly like a full one. Use the name it prints,
+  `claimsqa-memberN-sK`.
+- **Set it back to `645`** for the first session after your quota resets.
+- In the first progress line, `budget left` should match what you set, minus a few minutes.
+- member4 during Exp 4: questions run one at a time and take up to 20 min. Use the same rule.
 
 ### 2. Start it
 
@@ -194,9 +267,10 @@ Some lines look alarming but are normal: `WARNING … preempted … KV cache`, `
 | `RESUMING from` an older session | an old dataset is attached instead of the newest: remove it, add the newest |
 | `note: ignoring other members' outputs` | someone else's dataset is attached: remove it (it is not used) |
 | `exit code 2` and "hardware" | the accelerator is not *GPU T4 x2* |
-| `exit code 2` when loading a model | Internet is off, or the `HF_TOKEN` secret is not switched on |
+| `exit code 2` when loading a model | Internet is off, or the `HF_TOKEN` secret is missing or switched off (see *Hugging Face token*) |
+| `Hugging Face token: none` | add the `HF_TOKEN` secret and switch it on (see *Hugging Face token*) |
 | **Output → New Dataset** fails or never finishes | make the dataset by hand (*If Output → New Dataset does not work*, in step 4) |
-| GPU quota used up | wait for the weekly reset, then continue as usual (newest dataset attached) |
+| GPU quota used up | wait for the weekly reset, then continue as usual (newest dataset attached). Next time, with less than 12 h left, lower `TIME_BUDGET` first (step 1b) |
 
 ## member4 only
 

@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 760" width="1560" height="760">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel-dotted { fill: #ffffff; stroke: #222844; stroke-width: 3.4; stroke-dasharray: 2 6; stroke-linecap: round; }
+      .panel-dashed { fill: #ffffff; stroke: #222844; stroke-width: 3.4; stroke-dasharray: 10 6; stroke-linecap: round; }
+      .header-navy-blue { fill: #252f63; }
+      .header-navy-dark { fill: #191f30; }
+      .header-text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 22.5px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .sub-title { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 21px; font-weight: 600; fill: #111111; text-anchor: middle; }
+      .label-mid { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 19.5px; font-weight: 600; fill: #111111; text-anchor: middle; }
+      .label-small { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 600; fill: #111111; text-anchor: middle; }
+      .edge-line { stroke: #111111; stroke-width: 3.2; fill: none; }
+      .node-gray { fill: #c6c6c6; stroke: #111111; stroke-width: 3; }
+      .node-dark { fill: #9c9c9c; stroke: #111111; stroke-width: 3.2; }
+      .node-light { fill: #d8d8d8; stroke: #111111; stroke-width: 3; }
+      .node-dashed { fill: #ffffff; stroke: #111111; stroke-width: 3; stroke-dasharray: 6 4; }
+      .peach-pill { fill: #f7c59f; }
+      .star-orange { fill: #f5a66c; }
+      .arrow-stroke { fill: none; stroke: #111111; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+
+    <g id="star">
+      <polygon class="star-orange" points="0,-14 4,-4.5 14,-4.5 6,2 9,12 0,6 -9,12 -6,2 -14,-4.5 -4,-4.5" />
+    </g>
+
+    <g id="cross-x">
+      <path d="M -11 -13 L 0 -3 L 11 -13 L 14 -10 L 3 0 L 14 10 L 11 13 L 0 3 L -11 13 L -14 10 L -3 0 L -14 -10 Z" fill="#b3b3b3" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  <rect class="bg" width="1560" height="760" />
+
+  
+  <g id="stage-1">
+    <rect class="panel-dotted" x="24" y="84" width="326" height="638" rx="34" />
+    <rect class="header-navy-blue" x="20" y="42" width="334" height="84" rx="40" />
+    <text class="header-text" x="187" y="79">1. Entity Deduplication &amp;</text>
+    <text class="header-text" x="187" y="108">Multigraph Construction</text>
+
+    
+    <ellipse cx="108" cy="184" rx="52" ry="36" fill="#c7c7c7" />
+    <text class="label-mid" x="108" y="181">Type IIx</text>
+    <text class="label-mid" x="108" y="205">fibers</text>
+
+    <ellipse cx="108" cy="268" rx="52" ry="36" fill="#c7c7c7" />
+    <text class="label-mid" x="108" y="265">fast IIx</text>
+    <text class="label-mid" x="108" y="289">fibers</text>
+
+    
+    <path d="M 164 184 C 204 184, 200 224, 244 226" fill="none" stroke="#111111" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 164 268 C 204 268, 200 228, 244 226" fill="none" stroke="#111111" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M 232 217 L 246 226 L 232 235" fill="none" stroke="#111111" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle class="node-gray" cx="278" cy="222" r="17" />
+    <text class="label-mid" x="278" y="265">Type IIx</text>
+    <text class="label-mid" x="278" y="289">fibers</text>
+
+    <text class="sub-title" x="187" y="338">UPGMA Clustering</text>
+    <text class="sub-title" x="187" y="365">(0.8 Similarity Threshold)</text>
+
+    
+    <line x1="46" y1="390" x2="328" y2="390" stroke="#111111" stroke-width="2.6" />
+
+    
+    <g id="multigraph">
+      <path class="edge-line" d="M 102 471 Q 186 396 281 475" />
+      <path class="edge-line" d="M 102 471 Q 192 494 281 475" />
+      <path class="edge-line" d="M 102 471 L 110 579" />
+      <path class="edge-line" d="M 102 471 L 237 581" />
+      <path class="edge-line" d="M 110 579 Q 174 604 237 581" />
+      <path class="edge-line" d="M 110 579 L 281 475" />
+      <path class="edge-line" d="M 237 581 L 281 475" />
+      <path class="edge-line" d="M 110 579 Q 140 508 190 455" />
+      <path class="edge-line" d="M 190 455 Q 218 510 237 581" />
+
+      <text class="label-small" x="140" y="432">0.85</text>
+      <text class="label-small" x="248" y="436">0.91</text>
+      <text class="label-small" x="78" y="532">0.85</text>
+      <text class="label-small" x="183" y="520">0.91</text>
+      <text class="label-small" x="292" y="548">0.74</text>
+      <text class="label-small" x="172" y="618">0.74</text>
+
+      <circle class="node-gray" cx="102" cy="471" r="17" />
+      <circle class="node-light" cx="190" cy="455" r="17" />
+      <circle class="node-light" cx="281" cy="475" r="17" />
+      <circle class="node-light" cx="110" cy="579" r="17" />
+      <circle class="node-light" cx="237" cy="581" r="17" />
+    </g>
+
+    <text class="sub-title" x="187" y="648">Multiple Undirected</text>
+    <text class="sub-title" x="187" y="676">Claim Edges with</text>
+    <text class="sub-title" x="187" y="704">Relevance Scores</text>
+  </g>
+
+  
+  <g id="arrow-1-2">
+    <text class="label-small" x="417" y="346">Selection &amp;</text>
+    <text class="label-small" x="417" y="370">Neighbors</text>
+    <line class="arrow-stroke" x1="378" y1="403" x2="452" y2="403" />
+    <path class="arrow-stroke" d="M 434 390 L 456 403 L 434 416" />
+  </g>
+
+  
+  <g id="stage-2">
+    <rect class="header-navy-dark" x="504" y="42" width="602" height="84" rx="42" />
+    <text class="header-text" x="805" y="92" font-size="24">2. Candidate Root Selection &amp; Reranking</text>
+
+    
+    <rect class="panel-dashed" x="484" y="151" width="254" height="571" rx="34" />
+    <text class="sub-title" x="611" y="219" font-size="22">Top 10 claims</text>
+
+    
+    <use href="#star" x="533" y="249" />
+    <use href="#star" x="569" y="249" />
+    <use href="#star" x="605" y="249" />
+    <use href="#star" x="641" y="249" />
+    <use href="#star" x="677" y="249" />
+
+    <use href="#star" x="547" y="281" />
+    <use href="#star" x="583" y="281" />
+    <use href="#star" x="619" y="281" />
+    <use href="#star" x="655" y="281" />
+    <use href="#star" x="691" y="281" />
+
+    <line x1="508" y1="349" x2="714" y2="349" stroke="#111111" stroke-width="2.6" />
+
+    
+    <circle cx="611" cy="513" r="90" fill="none" stroke="#111111" stroke-width="3.2" stroke-dasharray="11 6" />
+    <line x1="611" y1="513" x2="564" y2="480" stroke="#111111" stroke-width="3.8" />
+    <line x1="611" y1="513" x2="653" y2="474" stroke="#111111" stroke-width="3.8" />
+    <line x1="611" y1="513" x2="573" y2="558" stroke="#111111" stroke-width="3.8" />
+    <line x1="611" y1="513" x2="652" y2="558" stroke="#111111" stroke-width="3.8" />
+    <circle class="node-dark" cx="611" cy="513" r="16" />
+    <circle class="node-dashed" cx="564" cy="480" r="16" />
+    <circle class="node-dashed" cx="653" cy="474" r="16" />
+    <circle class="node-dashed" cx="573" cy="558" r="16" />
+    <circle class="node-dashed" cx="652" cy="558" r="16" />
+
+    <text class="label-mid" x="611" y="661">1-Hop Neighborhood</text>
+    <text class="label-mid" x="611" y="689">Candidate Summaries</text>
+
+    
+    <text class="label-small" x="805" y="346">Scoring &amp;</text>
+    <text class="label-small" x="805" y="370">Reranking</text>
+    <line class="arrow-stroke" x1="766" y1="403" x2="840" y2="403" />
+    <path class="arrow-stroke" d="M 822 390 L 844 403 L 822 416" />
+
+    
+    <rect class="panel-dashed" x="872" y="151" width="254" height="571" rx="34" />
+
+    
+    <rect x="889" y="182" width="220" height="426" rx="16" fill="#ffffff" stroke="#111111" stroke-width="3" />
+    <rect x="884" y="179" width="230" height="74" rx="16" fill="#ffffff" stroke="#111111" stroke-width="3" />
+    <text class="label-mid" x="999" y="213">Scored &amp; Reordered</text>
+    <text class="label-mid" x="999" y="239">by Reranker</text>
+
+    
+    <rect class="peach-pill" x="905" y="261" width="188" height="66" rx="14" />
+    <text class="sub-title" x="999" y="288">Root 1</text>
+    <text class="sub-title" x="999" y="315">(score 0.95)</text>
+
+    
+    <rect class="peach-pill" x="905" y="333" width="188" height="66" rx="14" />
+    <text class="sub-title" x="999" y="360">Root 2</text>
+    <text class="sub-title" x="999" y="388">(score 0.88)</text>
+
+    
+    <text class="sub-title" x="999" y="431">Root 3</text>
+    <text class="sub-title" x="999" y="458">(score 0.74)</text>
+
+    <text class="sub-title" x="999" y="494">...</text>
+
+    <text class="sub-title" x="999" y="544">Root 9</text>
+    <text class="sub-title" x="999" y="586">Root 10</text>
+
+    <text class="sub-title" x="999" y="661">Ranked by</text>
+    <text class="sub-title" x="999" y="690">Reranker Score</text>
+  </g>
+
+  
+  <g id="arrow-2-3">
+    <text class="label-small" x="1183" y="370">Prune</text>
+    <line class="arrow-stroke" x1="1148" y1="403" x2="1214" y2="403" />
+    <path class="arrow-stroke" d="M 1196 390 L 1218 403 L 1196 416" />
+  </g>
+
+  
+  <g id="stage-3">
+    <rect class="panel-dotted" x="1240" y="84" width="296" height="638" rx="34" />
+    <rect class="header-navy-blue" x="1236" y="42" width="304" height="84" rx="40" />
+    <text class="header-text" x="1388" y="93" font-size="23">3. Redundancy Pruning</text>
+
+    <text class="sub-title" x="1388" y="173" font-size="21.5">Non-Maximum</text>
+    <text class="sub-title" x="1388" y="202" font-size="21.5">Suppression (NMS)</text>
+
+    
+    <g>
+      
+      <line x1="1312" y1="258" x2="1289" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1287 289 L 1288 300 L 1298 295" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="1320" y1="258" x2="1324" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1317 290 L 1324 300 L 1329 290" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <circle class="node-dark" cx="1318" cy="242" r="17" />
+
+      
+      <line x1="1383" y1="258" x2="1370" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1367 289 L 1370 300 L 1378 293" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="1394" y1="258" x2="1407" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1399 293 L 1407 300 L 1410 289" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <circle class="node-dark" cx="1388" cy="242" r="17" />
+
+      
+      <line x1="1454" y1="258" x2="1452" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1446 290 L 1452 300 L 1458 290" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="1464" y1="258" x2="1487" y2="298" stroke="#111111" stroke-width="3" />
+      <path d="M 1478 295 L 1488 300 L 1489 289" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
+      <circle class="node-dark" cx="1458" cy="242" r="17" />
+
+      
+      <use href="#cross-x" x="1283" y="320" />
+      <use href="#cross-x" x="1325" y="320" />
+      <use href="#cross-x" x="1367" y="320" />
+      <use href="#cross-x" x="1409" y="320" />
+      <use href="#cross-x" x="1451" y="320" />
+      <use href="#cross-x" x="1493" y="320" />
+    </g>
+
+    <text class="sub-title" x="1388" y="378">1-hop neighbors of</text>
+    <text class="sub-title" x="1388" y="407">higher-ranked roots</text>
+    <text class="sub-title" x="1388" y="436">pruned away</text>
+
+    
+    <line class="arrow-stroke" x1="1388" y1="452" x2="1388" y2="496" stroke-width="5.5" />
+    <path class="arrow-stroke" d="M 1378 483 L 1388 500 L 1398 483" stroke-width="5.5" />
+
+    
+    <rect x="1274" y="512" width="228" height="112" rx="18" fill="#f7c59f" stroke="#d8a27c" stroke-width="2.5" />
+    <circle class="node-gray" cx="1312" cy="544" r="16.5" />
+    <circle class="node-dark" cx="1388" cy="544" r="16.5" />
+    <circle class="node-gray" cx="1464" cy="544" r="16.5" />
+    <circle class="node-gray" cx="1350" cy="591" r="16.5" />
+    <circle class="node-light" cx="1426" cy="591" r="16.5" />
+
+    <text class="sub-title" x="1388" y="667">Clean Set of Distinct</text>
+    <text class="sub-title" x="1388" y="696">Claims of Interest</text>
+  </g>
+</svg>

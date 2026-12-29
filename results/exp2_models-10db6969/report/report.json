@@ -1,0 +1,610 @@
+{
+  "provenance": {
+    "run_id": "exp2_models-10db6969",
+    "experiment": "exp2_models",
+    "config_hash": "3cc23cbf40e0552018b92ac4a4dc48e47537c06e52a411143fd324bcba99d7b3",
+    "config_hash_no_shard": "10db696977162a39bb3589fe4e6965f448fac8b7a78ce1be728c9bacf9980625",
+    "models": {
+      "mistral-7b-instruct-v0.1": {
+        "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+        "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+        "precision": "awq4"
+      },
+      "bge-reranker-v2-gemma": {
+        "repo": "BAAI/bge-reranker-v2-gemma",
+        "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+        "precision": "fp16"
+      },
+      "bge-large-en-v1.5": {
+        "repo": "BAAI/bge-large-en-v1.5",
+        "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+        "precision": "fp16"
+      },
+      "en_core_sci_scibert": {
+        "repo": "en_core_sci_scibert",
+        "revision": "package:0.5.4",
+        "precision": "fp32"
+      },
+      "biomistral-7b": {
+        "repo": "BioMistral/BioMistral-7B-AWQ-QGS128-W4-GEMM",
+        "revision": "6739b645fb6a30dd9029c06b0bb477a47736648d",
+        "precision": "awq4"
+      }
+    },
+    "corpus_versions": {
+      "statpearls": {
+        "content_hash": "8f62f363309268bd31f1ca50c554c7e8e4d92f0534b1768d702390b08c86d264",
+        "n_chunks": 391845
+      },
+      "textbooks": {
+        "content_hash": "c66c6ed65ec5e65f273d336f45b2ca9f34bf45ad269757a92da358e9de9955f5",
+        "n_chunks": 25797
+      },
+      "wiki_simple": {
+        "content_hash": "1254d0ecd4a9cca6ad80e5994f2cf4c50e23af7650fcf7d328979d0ab2eaafb3",
+        "n_chunks": 267523
+      }
+    },
+    "index_backends": {
+      "statpearls": {
+        "bm25": "bm25s",
+        "dense": "faiss"
+      },
+      "textbooks": {
+        "bm25": "bm25s",
+        "dense": "faiss"
+      },
+      "wiki_simple": {
+        "bm25": "bm25s",
+        "dense": null
+      }
+    },
+    "seed": 42,
+    "orderings": {
+      "count": 1,
+      "seed": 42
+    },
+    "question_list": "merged",
+    "question_list_hash": "cd527658214b698e9e67d3a8abf9e6211e5b20eca5d3a6b407c9f91ebc097c00",
+    "question_count": 300,
+    "dataset_files": {
+      "mmlu": "6f7f08c64cd2efe02a5d0c247229813c90db345d9dd6e3a451b5d24146d0f8fa"
+    },
+    "deviations": [
+      "Corpus: MedQA textbooks + PubMed only (Simple Wikipedia and StatPearls not used, for compute)",
+      "4-bit AWQ quantization of all generative 7-8B models (vLLM)",
+      "Qwen3-8B run with thinking mode disabled (enable_thinking=false)",
+      "Datasets loaded from the MIRAGE benchmark release",
+      "Authored prompts (not in paper): question rewrite, triple repair, entity pair, relation",
+      "Outermost-layer claims keep their original text (summarization starts at the second-outermost layer)"
+    ],
+    "code_version": "0.1.0",
+    "hardware": {
+      "gpu_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "gpu_count": 2,
+      "cuda_version": "12.1",
+      "backend": "vllm"
+    },
+    "members": [
+      {
+        "member": "member3",
+        "shard_items": [
+          {
+            "item": 2,
+            "experiment": "configs/experiments/exp2.yaml",
+            "dataset": "mmlu",
+            "range": [
+              100,
+              300
+            ],
+            "n": 200
+          }
+        ],
+        "qid_list_hash": "83c40c5e28bf00f849548765e4a5d2ba013e44917dc31c7b2240f7c660dfa2d1",
+        "n_qids": 200,
+        "models": {
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "biomistral-7b": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "BioMistral/BioMistral-7B-AWQ-QGS128-W4-GEMM",
+            "revision": "6739b645fb6a30dd9029c06b0bb477a47736648d",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 2
+      },
+      {
+        "member": "member4",
+        "shard_items": [
+          {
+            "item": 3,
+            "experiment": "configs/experiments/exp2.yaml",
+            "dataset": "mmlu",
+            "range": [
+              0,
+              100
+            ],
+            "n": 100
+          }
+        ],
+        "qid_list_hash": "cd853202fc9dd88f28d6412390c4bb9f4fc5c5bc1a74b292ff5d9f956487dcf2",
+        "n_qids": 100,
+        "models": {
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "biomistral-7b": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "BioMistral/BioMistral-7B-AWQ-QGS128-W4-GEMM",
+            "revision": "6739b645fb6a30dd9029c06b0bb477a47736648d",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 1
+      }
+    ]
+  },
+  "coverage": "complete",
+  "data_source": "subset merged",
+  "orderings_averaged": 1,
+  "shared_retrieval_check": {
+    "passed": true,
+    "violations": [],
+    "n_violations": 0
+  },
+  "warnings": [],
+  "accuracy": [
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.5133333333333333,
+      "acc_ord0": 0.5133333333333333,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.5066666666666667,
+      "acc_ord0": 0.5066666666666667,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.5266666666666666,
+      "acc_ord0": 0.5266666666666666,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.52,
+      "acc_ord0": 0.52,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    }
+  ],
+  "accuracy_topics": [
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "anatomy",
+      "accuracy_avg": 0.35135135135135137
+    },
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4931506849315068
+    },
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "college_biology",
+      "accuracy_avg": 0.55
+    },
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.574468085106383
+    },
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.6428571428571429
+    },
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.5066666666666667
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "anatomy",
+      "accuracy_avg": 0.43243243243243246
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4931506849315068
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "college_biology",
+      "accuracy_avg": 0.6
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.5531914893617021
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.6785714285714286
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.41333333333333333
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "anatomy",
+      "accuracy_avg": 0.35135135135135137
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4931506849315068
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "college_biology",
+      "accuracy_avg": 0.55
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.574468085106383
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.7142857142857143
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.5333333333333333
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "anatomy",
+      "accuracy_avg": 0.43243243243243246
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4383561643835616
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "college_biology",
+      "accuracy_avg": 0.625
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.6170212765957447
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.7142857142857143
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.4533333333333333
+    }
+  ],
+  "latency": [
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "mean_end_to_end": 707.27913278,
+      "median_end_to_end": 621.446306,
+      "lat_query_prep": 3.636333333333333e-05,
+      "lat_retrieval": 0.00018619333333333332,
+      "lat_claim_extraction": 93.89279584666667,
+      "lat_relevance": 5.702390336666666,
+      "lat_triple_extraction": 66.92707673,
+      "lat_graph": 0.37579713333333337,
+      "lat_root_selection": 32.131045926666665,
+      "lat_summarization": 502.9816680266666,
+      "lat_final_compression": 0.013643723333333335,
+      "lat_attribution": 1.84661545,
+      "lat_qa": 2.9389036133333333,
+      "lat_answer_extraction": 0.4652624666666667,
+      "lat_context_build": 703.87474417
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "mean_end_to_end": 710.05312041,
+      "median_end_to_end": 625.211393,
+      "lat_query_prep": 3.636333333333333e-05,
+      "lat_retrieval": 0.00018619333333333332,
+      "lat_claim_extraction": 93.89279584666667,
+      "lat_relevance": 5.702390336666666,
+      "lat_triple_extraction": 66.92707673,
+      "lat_graph": 0.37579713333333337,
+      "lat_root_selection": 32.131045926666665,
+      "lat_summarization": 502.9816680266666,
+      "lat_final_compression": 0.013643723333333335,
+      "lat_attribution": 1.84661545,
+      "lat_qa": 3.9468971166666664,
+      "lat_answer_extraction": 2.2312565933333333,
+      "lat_context_build": 703.87474417
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "mean_end_to_end": 311.51386680999997,
+      "median_end_to_end": 285.277239,
+      "lat_query_prep": 3.636333333333333e-05,
+      "lat_retrieval": 0.00018619333333333332,
+      "lat_claim_extraction": 93.89279584666667,
+      "lat_relevance": 5.702390336666666,
+      "lat_triple_extraction": 66.92707673,
+      "lat_graph": 0.006580816666666667,
+      "lat_root_selection": 0.00012523666666666667,
+      "lat_summarization": 139.51082317666666,
+      "lat_final_compression": 0.013117446666666666,
+      "lat_attribution": 1.8533215166666666,
+      "lat_qa": 2.9389036133333333,
+      "lat_answer_extraction": 0.6648734533333334,
+      "lat_context_build": 307.90986721333337
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "mean_end_to_end": 314.2903658866666,
+      "median_end_to_end": 289.6120145,
+      "lat_query_prep": 3.636333333333333e-05,
+      "lat_retrieval": 0.00018619333333333332,
+      "lat_claim_extraction": 93.89279584666667,
+      "lat_relevance": 5.702390336666666,
+      "lat_triple_extraction": 66.92707673,
+      "lat_graph": 0.006580816666666667,
+      "lat_root_selection": 0.00012523666666666667,
+      "lat_summarization": 139.51082317666666,
+      "lat_final_compression": 0.013117446666666666,
+      "lat_attribution": 1.8533215166666666,
+      "lat_qa": 4.157875996666666,
+      "lat_answer_extraction": 2.2224001466666667,
+      "lat_context_build": 307.90986721333337
+    }
+  ],
+  "winloss": {
+    "P0[qa=biomistral-7b]_vs_P0[qa=mistral-7b-instruct-v0.1]": {
+      "pairs": 300,
+      "P0[qa=biomistral-7b]_wins": 42,
+      "P0[qa=mistral-7b-instruct-v0.1]_wins": 40,
+      "both_correct": 112,
+      "both_wrong": 106
+    },
+    "P0[qa=biomistral-7b]_vs_P[qa=biomistral-7b]": {
+      "pairs": 300,
+      "P0[qa=biomistral-7b]_wins": 24,
+      "P[qa=biomistral-7b]_wins": 28,
+      "both_correct": 130,
+      "both_wrong": 118
+    },
+    "P0[qa=biomistral-7b]_vs_P[qa=mistral-7b-instruct-v0.1]": {
+      "pairs": 300,
+      "P0[qa=biomistral-7b]_wins": 40,
+      "P[qa=mistral-7b-instruct-v0.1]_wins": 42,
+      "both_correct": 114,
+      "both_wrong": 104
+    },
+    "P0[qa=mistral-7b-instruct-v0.1]_vs_P[qa=biomistral-7b]": {
+      "pairs": 300,
+      "P0[qa=mistral-7b-instruct-v0.1]_wins": 41,
+      "P[qa=biomistral-7b]_wins": 47,
+      "both_correct": 111,
+      "both_wrong": 101
+    },
+    "P0[qa=mistral-7b-instruct-v0.1]_vs_P[qa=mistral-7b-instruct-v0.1]": {
+      "pairs": 300,
+      "P0[qa=mistral-7b-instruct-v0.1]_wins": 25,
+      "P[qa=mistral-7b-instruct-v0.1]_wins": 29,
+      "both_correct": 127,
+      "both_wrong": 119
+    },
+    "P[qa=biomistral-7b]_vs_P[qa=mistral-7b-instruct-v0.1]": {
+      "pairs": 300,
+      "P[qa=biomistral-7b]_wins": 37,
+      "P[qa=mistral-7b-instruct-v0.1]_wins": 35,
+      "both_correct": 121,
+      "both_wrong": 107
+    }
+  },
+  "latency_comparable": false,
+  "latency_stages": [],
+  "p0_vs_p": [],
+  "accuracy_vs_latency": [
+    {
+      "label": "P0[qa=biomistral-7b]",
+      "accuracy": 0.5133333333333333,
+      "n": 300,
+      "mean_end_to_end": 707.27913278
+    },
+    {
+      "label": "P0[qa=mistral-7b-instruct-v0.1]",
+      "accuracy": 0.5066666666666667,
+      "n": 300,
+      "mean_end_to_end": 710.05312041
+    },
+    {
+      "label": "P[qa=biomistral-7b]",
+      "accuracy": 0.5266666666666666,
+      "n": 300,
+      "mean_end_to_end": 311.51386680999997
+    },
+    {
+      "label": "P[qa=mistral-7b-instruct-v0.1]",
+      "accuracy": 0.52,
+      "n": 300,
+      "mean_end_to_end": 314.2903658866666
+    }
+  ],
+  "graph_stats": {
+    "P0[qa=biomistral-7b]": {
+      "component_claims_mean": 35.07228174603174,
+      "component_claims_max": 142.0,
+      "layers_max": 17.0,
+      "prompt5_calls_per_unit": 147.90666666666667
+    },
+    "P0[qa=mistral-7b-instruct-v0.1]": {
+      "component_claims_mean": 35.07228174603174,
+      "component_claims_max": 142.0,
+      "layers_max": 17.0,
+      "prompt5_calls_per_unit": 147.90666666666667
+    },
+    "P[qa=biomistral-7b]": {
+      "component_claims_mean": 6.759666666666665,
+      "component_claims_max": 74.0,
+      "layers_max": 10.0,
+      "prompt5_calls_per_unit": 37.84
+    },
+    "P[qa=mistral-7b-instruct-v0.1]": {
+      "component_claims_mean": 6.759666666666666,
+      "component_claims_max": 74.0,
+      "layers_max": 10.0,
+      "prompt5_calls_per_unit": 37.84
+    },
+    "projection": {
+      "mean_seconds_per_unit": 2043.1364858866666,
+      "remaining_units": 0.0,
+      "projected_gpu_hours_remaining": 0.0,
+      "projected_gpu_hours_total": 170.26137382388887
+    }
+  },
+  "exp2_models": [
+    {
+      "variant": "qa=biomistral-7b",
+      "P": 0.5266666666666666,
+      "P0": 0.5133333333333333,
+      "P_minus_P0": 0.013333333333333308
+    },
+    {
+      "variant": "qa=mistral-7b-instruct-v0.1",
+      "P": 0.52,
+      "P0": 0.5066666666666667,
+      "P_minus_P0": 0.013333333333333308
+    }
+  ]
+}

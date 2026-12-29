@@ -1,0 +1,4 @@
+dataset,questions,best_constant_letter,best_constant_baseline,share_of_correct_letters
+medqa,300,A,0.303,A:0.303 B:0.253 C:0.257 D:0.180
+pubmedqa,300,A,0.583,A:0.583 B:0.320 C:0.097
+mmlu,300,D,0.32,A:0.193 B:0.257 C:0.230 D:0.320

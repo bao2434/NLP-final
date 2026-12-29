@@ -1,0 +1,3763 @@
+{
+ "method_output": {
+  "method": "claims",
+  "settings_hash": "b46606918e2ae467",
+  "context": "A 45-year-old man was involved in a serious car accident and sustained a severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation.\n\nIf the legs are paralyzed and the arms can still be abducted and flexed, the lesion is likely to be at the fifth to sixth cervical vertebrae. This is because a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion. This means that if the legs are paralyzed, the lesion must be located at a higher level than the sensory level, which is likely to be at the fifth to sixth cervical vertebrae. Additionally, if the arms can still be abducted and flexed, it suggests that the lesion is not affecting the motor pathways, which would further support the idea that the lesion is at the fifth to sixth cervical vertebrae.\n\nThe phrenic nerve supplies the diaphragm and breathing may not cease immediately if the lesion is just below C5, but does so as the cord becomes edematous and damage progresses superiorly.\n\nParalysis of the legs and only the hands but not the proximal arms indicates a lesion at the sixth to seventh cervical level.\n\nThe level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings.\n\nDiaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injury. The diaphragm is a muscle that separates the chest cavity from the abdominal cavity and is responsible for breathing. When it is paralyzed, it cannot move properly, which can cause difficulty breathing. The upper three cervical segments are responsible for controlling the movement of the diaphragm, so damage to these segments can lead to paralysis. In severe head injury, the trauma can cause lesions in these segments, leading to diaphragmatic paralysis. It is important to note that this condition is rare and typically only occurs in severe cases of head injury.\n\nThe site of the spinal cord injury is at or above the C5 level.\n\nVertebral column lesions below this point give rise predominantly to cauda equina syndromes; these carry a better prognosis than injuries to the lower thoracic vertebrae, which involve both cord and multiple roots.\n\nDiaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injuries. The context suggests that this condition is caused by lesions in the upper three cervical segments, which can be a result of trauma or other forms of injury. The context also highlights the fact that this condition can be life-threatening and requires immediate medical attention.\n\nVertebral fracture and dislocation are common causes of spinal injury, with most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae.",
+  "context_tokens": 775,
+  "qa_prompt": "qa",
+  "artifacts": {
+   "claims": [
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c1",
+     "text": "A 45-year-old man was involved in a serious car accident and sustained a severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "45-year-old man",
+      "predicate": "sustained",
+      "object": "severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 45-year-old man\nPREDICATE: sustained\nOBJECT: severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.4296875
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c2",
+     "text": "The patient had paralysis of the upper and lower limbs and was therefore quadriplegic.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "patient",
+      "predicate": "had",
+      "object": "paralysis of upper and lower limbs",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: patient\nPREDICATE: had\nOBJECT: paralysis of upper and lower limbs\nTherefore, the single most important relationship is that the patient had paralysis of the upper and lower limbs."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.06640625
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c3",
+     "text": "The nerve supply to the upper limbs is via the brachial plexus, which begins at the C5 level.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "brachial plexus",
+      "predicate": "nerve supply",
+      "object": "upper limbs",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: brachial plexus\nPREDICATE: nerve supply\nOBJECT: upper limbs"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.32421875
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c4",
+     "text": "The site of the spinal cord injury is at or above the C5 level.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "spinal cord injury",
+      "predicate": "location",
+      "object": "C5 level",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: spinal cord injury\nPREDICATE: location\nOBJECT: C5 level"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.41796875
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c5",
+     "text": "Reflex activity may occur below the injury, but communication with the brain is lost.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "reflex activity",
+      "predicate": "may occur",
+      "object": "below the injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: reflex activity\nPREDICATE: may occur\nOBJECT: below the injury\nSUBJECT: communication with the brain\nPREDICATE: is lost"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.86328125
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c6",
+     "text": "A 25-year-old woman complained of increasing lumbar back pain and was later diagnosed with a cavitating apical lung mass due to a tuberculous infection that had spread to the vertebral column.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "25-year-old woman",
+      "predicate": "complained",
+      "object": "increasing lumbar back pain",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 25-year-old woman\nPREDICATE: complained\nOBJECT: increasing lumbar back pain\nSUBJECT: 25-year-old woman\nPREDICATE: diagnosed\nOBJECT: cavitating apical lung mass due to a tuberculous infection that had spread to the vertebral column"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.11962890625
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c7",
+     "text": "The patient underwent a radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "patient",
+      "predicate": "underwent",
+      "object": "radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: patient\nPREDICATE: underwent\nOBJECT: radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": -0.9296875
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c8",
+     "text": "The patient made an excellent recovery with no further symptoms, although the cavities within the lungs remain.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "patient",
+      "predicate": "made an excellent recovery",
+      "object": "no further symptoms",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: patient\nPREDICATE: made an excellent recovery\nOBJECT: no further symptoms"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.330078125
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c9",
+     "text": "A 72-year-old fit and healthy man was brought to the emergency department with severe back pain beginning at the level of the shoulder blades and extending to the midlumbar region, resulting in inability to use both legs.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "72-year-old fit and healthy man",
+      "predicate": "brought to emergency department",
+      "object": "severe back pain",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: 72-year-old fit and healthy man\nPREDICATE: brought to emergency department\nOBJECT: severe back pain"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.6552734375
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c10",
+     "text": "The cauda equina syndrome is a surgical emergency to prevent permanent and irreversible damage to the compressed nerve roots.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "cauda equina syndrome",
+      "predicate": "surgical emergency",
+      "object": "permanent and irreversible damage to the compressed nerve roots",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: cauda equina syndrome\nPREDICATE: surgical emergency\nOBJECT: permanent and irreversible damage to the compressed nerve roots"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.931640625
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c11",
+     "text": "The phrenic nerve supplies the diaphragm and breathing may not cease immediately if the lesion is just below C5, but does so as the cord becomes edematous and damage progresses superiorly.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "phrenic nerve",
+      "predicate": "supplies",
+      "object": "diaphragm",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: phrenic nerve\nPREDICATE: supplies\nOBJECT: diaphragm\nSUBJECT: breathing\nPREDICATE: may not cease immediately\nOBJECT: lesion\nPREDICATE: just below C5\nSUBJECT: cord\nPREDICATE: becomes edematous\nPREDICATE: damage progresses superiorly"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.1953125
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c12",
+     "text": "The cauda equina syndrome is caused by compression of the cauda equina, which may be caused by a herniating disc, fracture fragments following traumatic injury, tumor, abscess, or severe degenerative stenosis of the central canal.",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "cauda equina syndrome",
+      "predicate": "caused by",
+      "object": "compression of the cauda equina",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: cauda equina syndrome\nPREDICATE: caused by\nOBJECT: compression of the cauda equina"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.44921875
+    },
+    {
+     "claim_id": "textbooks:Anatomy_Gray:56#c13",
+     "text": "The cauda equina syndrome",
+     "source_document_id": "Anatomy_Gray",
+     "retrieved_chunk_id": "textbooks:Anatomy_Gray:56",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "cauda equina syndrome",
+      "predicate": "is a condition",
+      "object": "that affects the nerves in the lower back",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: cauda equina syndrome\nPREDICATE: is a condition\nOBJECT: that affects the nerves in the lower back"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.64453125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c1",
+     "text": "The majority of fatal cases of cervical spine injury are from fracture dislocations of the upper cervical spine (C1 to C3 vertebrae, thus encompassing atlanto-occipital and atlanto-axis dislocations with sudden respiratory paralysis).",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "fatal cases of cervical spine injury",
+      "predicate": "majority",
+      "object": "fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: fatal cases of cervical spine injury\nPREDICATE: majority\nOBJECT: fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.94140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c2",
+     "text": "The level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "level of spinal cord damage",
+      "predicate": "determined",
+      "object": "clinical findings",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: level of spinal cord damage\nPREDICATE: determined\nOBJECT: clinical findings"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.7265625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c3",
+     "text": "Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in severe head injury).",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "diaphragmatic paralysis",
+      "predicate": "occurs with lesions of the upper three cervical segments",
+      "object": "transient arrest of breathing from brainstem paralysis is common in severe head injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: diaphragmatic paralysis\nPREDICATE: occurs with lesions of the upper three cervical segments\nOBJECT: transient arrest of breathing from brainstem paralysis is common in severe head injury"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.4921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c4",
+     "text": "Complete paralysis of the arms and legs usually indicates a fracture or dislocation at the fourth to fifth cervical vertebrae.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "complete paralysis of the arms and legs",
+      "predicate": "usually indicates",
+      "object": "fracture or dislocation at the fourth to fifth cervical vertebrae",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: complete paralysis of the arms and legs\nPREDICATE: usually indicates\nOBJECT: fracture or dislocation at the fourth to fifth cervical vertebrae"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.55859375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c5",
+     "text": "If the legs are paralyzed and the arms can still be abducted and flexed, the lesion is likely to be at the fifth to sixth cervical vertebrae.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "paralyzed legs",
+      "predicate": "likely to be at the fifth to sixth cervical vertebrae",
+      "object": "lesion",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: paralyzed legs\nPREDICATE: likely to be at the fifth to sixth cervical vertebrae\nOBJECT: lesion"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 6.265625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c6",
+     "text": "Paralysis of the legs and only the hands but not the proximal arms indicates a lesion at the sixth to seventh cervical level.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "paralysis of the legs and only the hands but not the proximal arms",
+      "predicate": "indicates",
+      "object": "a lesion at the sixth to seventh cervical level",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: paralysis of the legs and only the hands but not the proximal arms\nPREDICATE: indicates\nOBJECT: a lesion at the sixth to seventh cervical level"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.74609375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c7",
+     "text": "Below the cervical region, the spinal cord segments and roots are not directly opposite their similarly numbered vertebrae.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "spinal cord segments and roots",
+      "predicate": "not directly opposite",
+      "object": "similarly numbered vertebrae",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: spinal cord segments and roots\nPREDICATE: not directly opposite\nOBJECT: similarly numbered vertebrae"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.58203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c8",
+     "text": "The spinal cord ends at the first lumbar vertebra, usually at its rostral border.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "spinal cord",
+      "predicate": "ends",
+      "object": "first lumbar vertebra",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: spinal cord\nPREDICATE: ends\nOBJECT: first lumbar vertebra"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c9",
+     "text": "Vertebral column lesions below this point give rise predominantly to cauda equina syndromes; these carry a better prognosis than injuries to the lower thoracic vertebrae, which involve both cord and multiple roots.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "vertebral column lesions below this point",
+      "predicate": "give rise predominantly to cauda equina syndromes",
+      "object": "cauda equina syndromes",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: vertebral column lesions below this point\nPREDICATE: give rise predominantly to cauda equina syndromes\nOBJECT: cauda equina syndromes"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c10",
+     "text": "Lesions of the lower cervical cord, even if complete, may spare sensation down to the nipple line because of the contribution of the C3 and C4 cutaneous branches of the cervical plexus, which variably innervate skin below the clavicle.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "lesions of the lower cervical cord",
+      "predicate": "may spare sensation down to the nipple line",
+      "object": "contribution of the C3 and C4 cutaneous branches of the cervical plexus",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: lesions of the lower cervical cord\nPREDICATE: may spare sensation down to the nipple line\nOBJECT: contribution of the C3 and C4 cutaneous branches of the cervical plexus"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.626953125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c11",
+     "text": "A lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "lesion",
+      "predicate": "results in",
+      "object": "sensory level",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: lesion\nPREDICATE: results in\nOBJECT: sensory level"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.685546875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c12",
+     "text": "In all cases of spinal cord and cauda equina injury, the prognosis for recovery is more favorable if any movement or sensation is elicitable during the first 48 to 72 h.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "spinal cord and cauda equina injury",
+      "predicate": "prognosis",
+      "object": "recovery",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: spinal cord and cauda equina injury\nPREDICATE: prognosis\nOBJECT: recovery"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.6484375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c13",
+     "text": "If the spinal column can be examined safely, it should be inspected and palpated for angulations or irregularities and gently percussed to detect underlying bony injury.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "spinal column",
+      "predicate": "should be examined",
+      "object": "for angulations or irregularities and gently percussed to detect underlying bony injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: spinal column\nPREDICATE: should be examined\nOBJECT: for angulations or irregularities and gently percussed to detect underlying bony injury"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.357421875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c14",
+     "text": "Collateral injury of the thorax, abdomen, and long bones should be sought and cranial injury is a concern if the mechanism of direct spinal impact is not known from the history.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "collateral injury",
+      "predicate": "should be sought",
+      "object": "thorax, abdomen, and long bones",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: collateral injury\nPREDICATE: should be sought\nOBJECT: thorax, abdomen, and long bones\nSUBJECT: mechanism of direct spinal impact\nPREDICATE: should be known\nOBJECT: history"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.791015625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c15",
+     "text": "A neurologic examination with recording of motor, sensory, and sphincter function is necessary to follow the clinical progress of spinal cord injury.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "neurologic examination",
+      "predicate": "necessary",
+      "object": "follow clinical progress of spinal cord injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: neurologic examination\nPREDICATE: necessary\nOBJECT: follow clinical progress of spinal cord injury"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.515625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c16",
+     "text": "A common practice is to define the injury according to the standards of the American Spinal Injury Association and to assign the injury to a point on the ASIA Impairment, or AIS (a derivative of the formerly used Frankel scale).",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "American Spinal Injury Association",
+      "predicate": "define",
+      "object": "injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: American Spinal Injury Association\nPREDICATE: define\nOBJECT: injury\nSUBJECT: American Spinal Injury Association\nPREDICATE: assign\nOBJECT: injury to a point on the ASIA Impairment, or AIS"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.21875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c17",
+     "text": "The level of the cord injury is appended to the classification of injuries graded as severity of A through E.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "level of cord injury",
+      "predicate": "appended",
+      "object": "classification of injuries graded as severity of A through E.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: level of cord injury\nPREDICATE: appended\nOBJECT: classification of injuries graded as severity of A through E."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.9140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c18",
+     "text": "A paraphrased version that we have found useful is presented here with comments regarding functional ability from the Frankel scale.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "paraphrased version",
+      "predicate": "presented",
+      "object": "comments regarding functional ability from the Frankel scale",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: paraphrased version\nPREDICATE: presented\nOBJECT: comments regarding functional ability from the Frankel scale"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.869140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c19",
+     "text": "A. Complete: No sensory or motor function below the level of the lesion including in the sacral segments.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "sensory or motor function",
+      "predicate": "below the level of the lesion including in the sacral segments",
+      "object": "No",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: sensory or motor function\nPREDICATE: below the level of the lesion including in the sacral segments\nOBJECT: No"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.28515625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c20",
+     "text": "B. Sensory incomplete: Sensory function is preserved but motor function is lost below the zone of injury.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "B. Sensory incomplete",
+      "predicate": "sensory function is preserved",
+      "object": "motor function is lost below the zone of injury",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: B. Sensory incomplete\nPREDICATE: sensory function is preserved\nOBJECT: motor function is lost below the zone of injury"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.5859375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c21",
+     "text": "C. Motor incomplete (first grade): Motor function is reduced in more than half of key muscles below the level of the lesion; this usually renders the patient unable to walk.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "C. Motor incomplete (first grade)",
+      "predicate": "reduced motor function",
+      "object": "key muscles below the level of the lesion",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: C. Motor incomplete (first grade)\nPREDICATE: reduced motor function\nOBJECT: key muscles below the level of the lesion"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.4921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c22",
+     "text": "D. Motor incomplete (second grade): Motor function is reduced in fewer than half of key muscles below the level of the lesion; this usually allows standing and walking.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "D. Motor incomplete (second grade)",
+      "predicate": "reduced motor function",
+      "object": "key muscles below the level of the lesion",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: D. Motor incomplete (second grade)\nPREDICATE: reduced motor function\nOBJECT: key muscles below the level of the lesion"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.712890625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c23",
+     "text": "E. Normal: Reflexes may be abnormal.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "reflexes",
+      "predicate": "may be abnormal",
+      "object": "E. Normal",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: reflexes\nPREDICATE: may be abnormal\nOBJECT: E. Normal"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.796875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c24",
+     "text": "Groups C, D, and E have a more favorable prognosis for recovery of ambulation than does groups A and B.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "Groups C, D, and E",
+      "predicate": "have a more favorable prognosis for recovery of ambulation",
+      "object": "groups A and B",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: Groups C, D, and E\nPREDICATE: have a more favorable prognosis for recovery of ambulation\nOBJECT: groups A and B"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.15234375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c25",
+     "text": "Even minimal preserved of sensation at the outset of injury (grade B), which is usually in the perineum, is associated with a better outcome than AIS grade A.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "minimal preserved of sensation at the outset of injury (grade B)",
+      "predicate": "associated with",
+      "object": "better outcome than AIS grade A",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: minimal preserved of sensation at the outset of injury (grade B)\nPREDICATE: associated with\nOBJECT: better outcome than AIS grade A"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.90625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c26",
+     "text": "The level of sensory loss on the trunk, as determined by perception of pinprick, is an accurate guide to the level of the lesion, with a few qualifications.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "level of sensory loss on the trunk",
+      "predicate": "guide",
+      "object": "level of the lesion",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: level of sensory loss on the trunk\nPREDICATE: guide\nOBJECT: level of the lesion"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.259765625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1866#c27",
+     "text": "Or a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1866",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "lesion",
+      "predicate": "results in",
+      "object": "sensory level",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: lesion\nPREDICATE: results in\nOBJECT: sensory level"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.783203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c1",
+     "text": "The study found that all manner of neurologic symptoms have been uncritically attributed to whiplash, often with implications for medicolegal and disability determinations.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "study",
+      "predicate": "found",
+      "object": "all manner of neurologic symptoms have been uncritically attributed to whiplash",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: study\nPREDICATE: found\nOBJECT: all manner of neurologic symptoms have been uncritically attributed to whiplash"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 1.3134765625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c2",
+     "text": "The presence of a congenitally narrow cervical spinal canal or of acquired spinal diseases such as cervical spondylosis, rheumatoid arthritis, or ankylosing spondylitis adds greatly to the hazard of damage to the cord or roots.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "presence of congenitally narrow cervical spinal canal or acquired spinal diseases",
+      "predicate": "adds greatly to the hazard of damage to the cord or roots.",
+      "object": "None",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: presence of congenitally narrow cervical spinal canal or acquired spinal diseases\nPREDICATE: adds greatly to the hazard of damage to the cord or roots.\nOBJECT: None"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.5625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c3",
+     "text": "Neck trauma of almost any configuration may aggravate preexisting spondylotic symptoms.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "neck trauma",
+      "predicate": "aggravate",
+      "object": "preexisting spondylotic symptoms",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: neck trauma\nPREDICATE: aggravate\nOBJECT: preexisting spondylotic symptoms"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.845703125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c4",
+     "text": "Examples of spinal cord compression that result from prolonged static hyperextension of the cervical spine during a protracted period of stupor have been reported.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "prolonged static hyperextension of the cervical spine",
+      "predicate": "result in",
+      "object": "spinal cord compression",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: prolonged static hyperextension of the cervical spine\nPREDICATE: result in\nOBJECT: spinal cord compression"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.65625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c5",
+     "text": "Some cases of quadriplegia following a period of sustained unresponsiveness due to opiate or sedative drug overdose have been attributed to spinal cord compression.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "quadriplegia",
+      "predicate": "attributed",
+      "object": "spinal cord compression",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: quadriplegia\nPREDICATE: attributed\nOBJECT: spinal cord compression"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.814453125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c6",
+     "text": "Arterial hypotension may be an added factor in some instances.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "arterial hypotension",
+      "predicate": "may be an added factor",
+      "object": "some instances",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: arterial hypotension\nPREDICATE: may be an added factor\nOBJECT: some instances"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.873046875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c7",
+     "text": "A special type of spinal cord injury, occurring most often in wartime, is one in which a high-velocity missile penetrates the vertebral canal and damages the spinal cord directly.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "special type of spinal cord injury",
+      "predicate": "occurs",
+      "object": "most often in wartime",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: special type of spinal cord injury\nPREDICATE: occurs\nOBJECT: most often in wartime\nSUBJECT: high-velocity missile\nPREDICATE: penetrates\nOBJECT: vertebral canal\nSUBJECT: high-velocity missile\nPREDICATE: damages\nOBJECT: spinal cord directly"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.845703125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c8",
+     "text": "In some cases, a missile strikes the vertebral column without entering the spinal canal but due to the shock wave, disrupts and virtually shatters the intradural contents or produces lesser degrees of spinal cord dysfunction.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "missile strikes",
+      "predicate": "disrupts",
+      "object": "intradural contents",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: missile strikes\nPREDICATE: disrupts\nOBJECT: intradural contents"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.44140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c9",
+     "text": "Or, the transmitted shock wave from a bullet passing nearby the vertebral column causes paralysis of spinal cord function that is largely reversible in a day or two (spinal cord concussion).",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "transmitted shock wave",
+      "predicate": "causes",
+      "object": "paralysis of spinal cord function",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: transmitted shock wave\nPREDICATE: causes\nOBJECT: paralysis of spinal cord function"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.455078125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c10",
+     "text": "Acute traumatic paralysis may also be the indirect consequence of a vascular mechanism, mainly through infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "acute traumatic paralysis",
+      "predicate": "indirect consequence",
+      "object": "infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: acute traumatic paralysis\nPREDICATE: indirect consequence\nOBJECT: infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.927734375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c11",
+     "text": "Or a traumatic dissecting aneurysm of the aorta may occlude the segmental arteries of the spinal cord, as in the cases reported by Weisman and Adams and by Kneisley.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "traumatic dissecting aneurysm of the aorta",
+      "predicate": "occlude",
+      "object": "segmental arteries of the spinal cord",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: traumatic dissecting aneurysm of the aorta\nPREDICATE: occlude\nOBJECT: segmental arteries of the spinal cord"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.130859375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c12",
+     "text": "One striking variant of this type of vascular injury is infarction of the upper cervical cord, resulting in hemi-, tri-, or tetraplegia, from dissection of one or both vertebral arteries and occlusion of their tributary anterior spinal arteries at the cervicomedullary junction.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "infarction of the upper cervical cord",
+      "predicate": "results in",
+      "object": "hemi-, tri-, or tetraplegia",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: infarction of the upper cervical cord\nPREDICATE: results in\nOBJECT: hemi-, tri-, or tetraplegia"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.322265625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c13",
+     "text": "Vertebral fracture and dislocation are common causes of spinal injury, with most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "vertebral fracture and dislocation",
+      "predicate": "common causes of spinal injury",
+      "object": "most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: vertebral fracture and dislocation\nPREDICATE: common causes of spinal injury\nOBJECT: most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.03515625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c14",
+     "text": "Industrial accidents most often involved the thoracolumbar vertebrae.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "industrial accidents",
+      "predicate": "involved",
+      "object": "thoracolumbar vertebrae",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: industrial accidents\nPREDICATE: involved\nOBJECT: thoracolumbar vertebrae"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c15",
+     "text": "Impact to the head with the neck flexed or sharply retroflexed is the main cause of injuries to the cervical region.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "impact to the head with the neck flexed or sharply retroflexed",
+      "predicate": "main cause",
+      "object": "injuries to the cervical region",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: impact to the head with the neck flexed or sharply retroflexed\nPREDICATE: main cause\nOBJECT: injuries to the cervical region"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.802734375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c16",
+     "text": "Several configurations of vertebral fractures are common enough that they are designated by eponyms or descriptive terms, such as the Jefferson fracture, hangman s fracture, the Chance fracture, atlanto-axial (C1-C2) and the more common atlanto-occipital fracture dislocation, including fracture of the dens of C2.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "vertebral fractures",
+      "predicate": "designated by eponyms or descriptive terms",
+      "object": "Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: vertebral fractures\nPREDICATE: designated by eponyms or descriptive terms\nOBJECT: Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 3.2109375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c17",
+     "text": "Regarding hangman s fracture, contrary to the popular notion, most penal hangings do not cause vertebral bony disruption and death is instead by strangulation; a more common mechanism for hangman s fracture is an elderly person who falls and strikes the chin, causing hyperextension of the neck.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "hangman's fracture",
+      "predicate": "contrary to popular notion",
+      "object": "most penal hangings do not cause vertebral bony disruption and death is instead by strangulation.",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: hangman's fracture\nPREDICATE: contrary to popular notion\nOBJECT: most penal hangings do not cause vertebral bony disruption and death is instead by strangulation."
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 2.078125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c18",
+     "text": "Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 1,
+     "triple": {
+      "subject": "diaphragmatic paralysis",
+      "predicate": "occurs with lesions of the upper three cervical segments",
+      "object": "transient arrest of breathing from brainstem paralysis is common in",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: diaphragmatic paralysis\nPREDICATE: occurs with lesions of the upper three cervical segments\nOBJECT: transient arrest of breathing from brainstem paralysis is common in"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 5.171875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1865#c19",
+     "text": "The presence of a congenitally narrow cervical spinal canal or of acquired spinal diseases such as cervical spondylosis, rheumatoid arthritis, or ankylosing spondylitis increases the hazard of damage to the cord or roots.",
+     "source_document_id": "Neurology_Adams",
+     "retrieved_chunk_id": "textbooks:Neurology_Adams:1865",
+     "extraction_pass": 2,
+     "triple": {
+      "subject": "presence of a congenitally narrow cervical spinal canal or acquired spinal diseases",
+      "predicate": "increases",
+      "object": "hazard of damage to the cord or roots",
+      "method": "direct",
+      "raw_outputs": [
+       " SUBJECT: presence of a congenitally narrow cervical spinal canal or acquired spinal diseases\nPREDICATE: increases\nOBJECT: hazard of damage to the cord or roots"
+      ]
+     },
+     "triple_flags": [],
+     "relevance": 4.37890625
+    }
+   ],
+   "entities": [
+    {
+     "entity_id": "e00000",
+     "canonical": "25-year-old woman",
+     "surface_forms": [
+      "25-year-old woman"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00001",
+     "canonical": "45-year-old man",
+     "surface_forms": [
+      "45-year-old man"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00002",
+     "canonical": "72-year-old fit and healthy man",
+     "surface_forms": [
+      "72-year-old fit and healthy man"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00003",
+     "canonical": "American Spinal Injury Association",
+     "surface_forms": [
+      "American Spinal Injury Association"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00004",
+     "canonical": "B. Sensory incomplete",
+     "surface_forms": [
+      "B. Sensory incomplete"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00005",
+     "canonical": "C. Motor incomplete (first grade)",
+     "surface_forms": [
+      "C. Motor incomplete (first grade)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00006",
+     "canonical": "C5 level",
+     "surface_forms": [
+      "C5 level"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00007",
+     "canonical": "D. Motor incomplete (second grade)",
+     "surface_forms": [
+      "D. Motor incomplete (second grade)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00008",
+     "canonical": "E. Normal",
+     "surface_forms": [
+      "E. Normal"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00009",
+     "canonical": "Groups C, D, and E",
+     "surface_forms": [
+      "Groups C, D, and E"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00010",
+     "canonical": "Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2.",
+     "surface_forms": [
+      "Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00011",
+     "canonical": "No",
+     "surface_forms": [
+      "No"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00012",
+     "canonical": "None",
+     "surface_forms": [
+      "None"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00013",
+     "canonical": "a lesion at the sixth to seventh cervical level",
+     "surface_forms": [
+      "a lesion at the sixth to seventh cervical level"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00014",
+     "canonical": "acute traumatic paralysis",
+     "surface_forms": [
+      "acute traumatic paralysis"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00015",
+     "canonical": "all manner of neurologic symptoms have been uncritically attributed to whiplash",
+     "surface_forms": [
+      "all manner of neurologic symptoms have been uncritically attributed to whiplash"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00016",
+     "canonical": "arterial hypotension",
+     "surface_forms": [
+      "arterial hypotension"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00017",
+     "canonical": "below the injury",
+     "surface_forms": [
+      "below the injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00018",
+     "canonical": "better outcome than AIS grade A",
+     "surface_forms": [
+      "better outcome than AIS grade A"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00019",
+     "canonical": "brachial plexus",
+     "surface_forms": [
+      "brachial plexus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00020",
+     "canonical": "cauda equina syndrome",
+     "surface_forms": [
+      "cauda equina syndrome"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00021",
+     "canonical": "cauda equina syndromes",
+     "surface_forms": [
+      "cauda equina syndromes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00022",
+     "canonical": "classification of injuries graded as severity of A through E.",
+     "surface_forms": [
+      "classification of injuries graded as severity of A through E."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00023",
+     "canonical": "clinical findings",
+     "surface_forms": [
+      "clinical findings"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00024",
+     "canonical": "collateral injury",
+     "surface_forms": [
+      "collateral injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00025",
+     "canonical": "comments regarding functional ability from the Frankel scale",
+     "surface_forms": [
+      "comments regarding functional ability from the Frankel scale"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00026",
+     "canonical": "complete paralysis of the arms and legs",
+     "surface_forms": [
+      "complete paralysis of the arms and legs"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00027",
+     "canonical": "compression of the cauda equina",
+     "surface_forms": [
+      "compression of the cauda equina"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00028",
+     "canonical": "contribution of the C3 and C4 cutaneous branches of the cervical plexus",
+     "surface_forms": [
+      "contribution of the C3 and C4 cutaneous branches of the cervical plexus"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00029",
+     "canonical": "diaphragm",
+     "surface_forms": [
+      "diaphragm"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00030",
+     "canonical": "diaphragmatic paralysis",
+     "surface_forms": [
+      "diaphragmatic paralysis"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00031",
+     "canonical": "fatal cases of cervical spine injury",
+     "surface_forms": [
+      "fatal cases of cervical spine injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00032",
+     "canonical": "first lumbar vertebra",
+     "surface_forms": [
+      "first lumbar vertebra"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00033",
+     "canonical": "follow clinical progress of spinal cord injury",
+     "surface_forms": [
+      "follow clinical progress of spinal cord injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00034",
+     "canonical": "for angulations or irregularities and gently percussed to detect underlying bony injury",
+     "surface_forms": [
+      "for angulations or irregularities and gently percussed to detect underlying bony injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00035",
+     "canonical": "fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)",
+     "surface_forms": [
+      "fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00036",
+     "canonical": "fracture or dislocation at the fourth to fifth cervical vertebrae",
+     "surface_forms": [
+      "fracture or dislocation at the fourth to fifth cervical vertebrae"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00037",
+     "canonical": "groups A and B",
+     "surface_forms": [
+      "groups A and B"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00038",
+     "canonical": "hangman's fracture",
+     "surface_forms": [
+      "hangman's fracture"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00039",
+     "canonical": "hazard of damage to the cord or roots",
+     "surface_forms": [
+      "hazard of damage to the cord or roots"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00040",
+     "canonical": "hemi-, tri-, or tetraplegia",
+     "surface_forms": [
+      "hemi-, tri-, or tetraplegia"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00041",
+     "canonical": "impact to the head with the neck flexed or sharply retroflexed",
+     "surface_forms": [
+      "impact to the head with the neck flexed or sharply retroflexed"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00042",
+     "canonical": "increasing lumbar back pain",
+     "surface_forms": [
+      "increasing lumbar back pain"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00043",
+     "canonical": "industrial accidents",
+     "surface_forms": [
+      "industrial accidents"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00044",
+     "canonical": "infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord.",
+     "surface_forms": [
+      "infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00045",
+     "canonical": "infarction of the upper cervical cord",
+     "surface_forms": [
+      "infarction of the upper cervical cord"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00046",
+     "canonical": "injuries to the cervical region",
+     "surface_forms": [
+      "injuries to the cervical region"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00047",
+     "canonical": "injury",
+     "surface_forms": [
+      "injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00048",
+     "canonical": "intradural contents",
+     "surface_forms": [
+      "intradural contents"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00049",
+     "canonical": "key muscles below the level of the lesion",
+     "surface_forms": [
+      "key muscles below the level of the lesion"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00050",
+     "canonical": "lesion",
+     "surface_forms": [
+      "lesion"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00051",
+     "canonical": "lesions of the lower cervical cord",
+     "surface_forms": [
+      "lesions of the lower cervical cord"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00052",
+     "canonical": "level of cord injury",
+     "surface_forms": [
+      "level of cord injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00053",
+     "canonical": "level of sensory loss on the trunk",
+     "surface_forms": [
+      "level of sensory loss on the trunk"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00054",
+     "canonical": "level of spinal cord damage",
+     "surface_forms": [
+      "level of spinal cord damage"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00055",
+     "canonical": "level of the lesion",
+     "surface_forms": [
+      "level of the lesion"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00056",
+     "canonical": "minimal preserved of sensation at the outset of injury (grade B)",
+     "surface_forms": [
+      "minimal preserved of sensation at the outset of injury (grade B)"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00057",
+     "canonical": "missile strikes",
+     "surface_forms": [
+      "missile strikes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00058",
+     "canonical": "most often in wartime",
+     "surface_forms": [
+      "most often in wartime"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00059",
+     "canonical": "most penal hangings do not cause vertebral bony disruption and death is instead by strangulation.",
+     "surface_forms": [
+      "most penal hangings do not cause vertebral bony disruption and death is instead by strangulation."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00060",
+     "canonical": "most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae.",
+     "surface_forms": [
+      "most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00061",
+     "canonical": "motor function is lost below the zone of injury",
+     "surface_forms": [
+      "motor function is lost below the zone of injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00062",
+     "canonical": "neck trauma",
+     "surface_forms": [
+      "neck trauma"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00063",
+     "canonical": "neurologic examination",
+     "surface_forms": [
+      "neurologic examination"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00064",
+     "canonical": "no further symptoms",
+     "surface_forms": [
+      "no further symptoms"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00065",
+     "canonical": "paralysis of spinal cord function",
+     "surface_forms": [
+      "paralysis of spinal cord function"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00066",
+     "canonical": "paralysis of the legs and only the hands but not the proximal arms",
+     "surface_forms": [
+      "paralysis of the legs and only the hands but not the proximal arms"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00067",
+     "canonical": "paralysis of upper and lower limbs",
+     "surface_forms": [
+      "paralysis of upper and lower limbs"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00068",
+     "canonical": "paralyzed legs",
+     "surface_forms": [
+      "paralyzed legs"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00069",
+     "canonical": "paraphrased version",
+     "surface_forms": [
+      "paraphrased version"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00070",
+     "canonical": "patient",
+     "surface_forms": [
+      "patient"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00071",
+     "canonical": "permanent and irreversible damage to the compressed nerve roots",
+     "surface_forms": [
+      "permanent and irreversible damage to the compressed nerve roots"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00072",
+     "canonical": "phrenic nerve",
+     "surface_forms": [
+      "phrenic nerve"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00073",
+     "canonical": "preexisting spondylotic symptoms",
+     "surface_forms": [
+      "preexisting spondylotic symptoms"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00074",
+     "canonical": "presence of a congenitally narrow cervical spinal canal or acquired spinal diseases",
+     "surface_forms": [
+      "presence of a congenitally narrow cervical spinal canal or acquired spinal diseases"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00075",
+     "canonical": "presence of congenitally narrow cervical spinal canal or acquired spinal diseases",
+     "surface_forms": [
+      "presence of congenitally narrow cervical spinal canal or acquired spinal diseases"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00076",
+     "canonical": "prolonged static hyperextension of the cervical spine",
+     "surface_forms": [
+      "prolonged static hyperextension of the cervical spine"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00077",
+     "canonical": "quadriplegia",
+     "surface_forms": [
+      "quadriplegia"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00078",
+     "canonical": "radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen.",
+     "surface_forms": [
+      "radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00079",
+     "canonical": "recovery",
+     "surface_forms": [
+      "recovery"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00080",
+     "canonical": "reflex activity",
+     "surface_forms": [
+      "reflex activity"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00081",
+     "canonical": "reflexes",
+     "surface_forms": [
+      "reflexes"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00082",
+     "canonical": "segmental arteries of the spinal cord",
+     "surface_forms": [
+      "segmental arteries of the spinal cord"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00083",
+     "canonical": "sensory level",
+     "surface_forms": [
+      "sensory level"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00084",
+     "canonical": "sensory or motor function",
+     "surface_forms": [
+      "sensory or motor function"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00085",
+     "canonical": "severe back pain",
+     "surface_forms": [
+      "severe back pain"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00086",
+     "canonical": "severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation.",
+     "surface_forms": [
+      "severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation."
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00087",
+     "canonical": "similarly numbered vertebrae",
+     "surface_forms": [
+      "similarly numbered vertebrae"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00088",
+     "canonical": "some instances",
+     "surface_forms": [
+      "some instances"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00089",
+     "canonical": "special type of spinal cord injury",
+     "surface_forms": [
+      "special type of spinal cord injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00090",
+     "canonical": "spinal column",
+     "surface_forms": [
+      "spinal column"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00091",
+     "canonical": "spinal cord",
+     "surface_forms": [
+      "spinal cord"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00092",
+     "canonical": "spinal cord and cauda equina injury",
+     "surface_forms": [
+      "spinal cord and cauda equina injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00093",
+     "canonical": "spinal cord compression",
+     "surface_forms": [
+      "spinal cord compression"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00094",
+     "canonical": "spinal cord injury",
+     "surface_forms": [
+      "spinal cord injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00095",
+     "canonical": "spinal cord segments and roots",
+     "surface_forms": [
+      "spinal cord segments and roots"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00096",
+     "canonical": "study",
+     "surface_forms": [
+      "study"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00097",
+     "canonical": "that affects the nerves in the lower back",
+     "surface_forms": [
+      "that affects the nerves in the lower back"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00098",
+     "canonical": "thoracolumbar vertebrae",
+     "surface_forms": [
+      "thoracolumbar vertebrae"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00099",
+     "canonical": "thorax, abdomen, and long bones",
+     "surface_forms": [
+      "thorax, abdomen, and long bones"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00100",
+     "canonical": "transient arrest of breathing from brainstem paralysis is common in",
+     "surface_forms": [
+      "transient arrest of breathing from brainstem paralysis is common in"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00101",
+     "canonical": "transient arrest of breathing from brainstem paralysis is common in severe head injury",
+     "surface_forms": [
+      "transient arrest of breathing from brainstem paralysis is common in severe head injury"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00102",
+     "canonical": "transmitted shock wave",
+     "surface_forms": [
+      "transmitted shock wave"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00103",
+     "canonical": "traumatic dissecting aneurysm of the aorta",
+     "surface_forms": [
+      "traumatic dissecting aneurysm of the aorta"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00104",
+     "canonical": "upper limbs",
+     "surface_forms": [
+      "upper limbs"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00105",
+     "canonical": "vertebral column lesions below this point",
+     "surface_forms": [
+      "vertebral column lesions below this point"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00106",
+     "canonical": "vertebral fracture and dislocation",
+     "surface_forms": [
+      "vertebral fracture and dislocation"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    },
+    {
+     "entity_id": "e00107",
+     "canonical": "vertebral fractures",
+     "surface_forms": [
+      "vertebral fractures"
+     ],
+     "matcher": "exact_norm",
+     "is_numeric": false
+    }
+   ],
+   "graph": {
+    "nodes": [
+     {
+      "entity_id": "e00000",
+      "canonical": "25-year-old woman",
+      "surface_forms": [
+       "25-year-old woman"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00001",
+      "canonical": "45-year-old man",
+      "surface_forms": [
+       "45-year-old man"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00002",
+      "canonical": "72-year-old fit and healthy man",
+      "surface_forms": [
+       "72-year-old fit and healthy man"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00003",
+      "canonical": "American Spinal Injury Association",
+      "surface_forms": [
+       "American Spinal Injury Association"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00004",
+      "canonical": "B. Sensory incomplete",
+      "surface_forms": [
+       "B. Sensory incomplete"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00005",
+      "canonical": "C. Motor incomplete (first grade)",
+      "surface_forms": [
+       "C. Motor incomplete (first grade)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00006",
+      "canonical": "C5 level",
+      "surface_forms": [
+       "C5 level"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00007",
+      "canonical": "D. Motor incomplete (second grade)",
+      "surface_forms": [
+       "D. Motor incomplete (second grade)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00008",
+      "canonical": "E. Normal",
+      "surface_forms": [
+       "E. Normal"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00009",
+      "canonical": "Groups C, D, and E",
+      "surface_forms": [
+       "Groups C, D, and E"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00010",
+      "canonical": "Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2.",
+      "surface_forms": [
+       "Jefferson fracture, hangman s fracture, Chance fracture, atlanto-axial (C1-C2) and atlanto-occipital fracture dislocation, including fracture of the dens of C2."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00011",
+      "canonical": "No",
+      "surface_forms": [
+       "No"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00012",
+      "canonical": "None",
+      "surface_forms": [
+       "None"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00013",
+      "canonical": "a lesion at the sixth to seventh cervical level",
+      "surface_forms": [
+       "a lesion at the sixth to seventh cervical level"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00014",
+      "canonical": "acute traumatic paralysis",
+      "surface_forms": [
+       "acute traumatic paralysis"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00015",
+      "canonical": "all manner of neurologic symptoms have been uncritically attributed to whiplash",
+      "surface_forms": [
+       "all manner of neurologic symptoms have been uncritically attributed to whiplash"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00016",
+      "canonical": "arterial hypotension",
+      "surface_forms": [
+       "arterial hypotension"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00017",
+      "canonical": "below the injury",
+      "surface_forms": [
+       "below the injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00018",
+      "canonical": "better outcome than AIS grade A",
+      "surface_forms": [
+       "better outcome than AIS grade A"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00019",
+      "canonical": "brachial plexus",
+      "surface_forms": [
+       "brachial plexus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00020",
+      "canonical": "cauda equina syndrome",
+      "surface_forms": [
+       "cauda equina syndrome"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00021",
+      "canonical": "cauda equina syndromes",
+      "surface_forms": [
+       "cauda equina syndromes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00022",
+      "canonical": "classification of injuries graded as severity of A through E.",
+      "surface_forms": [
+       "classification of injuries graded as severity of A through E."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00023",
+      "canonical": "clinical findings",
+      "surface_forms": [
+       "clinical findings"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00024",
+      "canonical": "collateral injury",
+      "surface_forms": [
+       "collateral injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00025",
+      "canonical": "comments regarding functional ability from the Frankel scale",
+      "surface_forms": [
+       "comments regarding functional ability from the Frankel scale"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00026",
+      "canonical": "complete paralysis of the arms and legs",
+      "surface_forms": [
+       "complete paralysis of the arms and legs"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00027",
+      "canonical": "compression of the cauda equina",
+      "surface_forms": [
+       "compression of the cauda equina"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00028",
+      "canonical": "contribution of the C3 and C4 cutaneous branches of the cervical plexus",
+      "surface_forms": [
+       "contribution of the C3 and C4 cutaneous branches of the cervical plexus"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00029",
+      "canonical": "diaphragm",
+      "surface_forms": [
+       "diaphragm"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00030",
+      "canonical": "diaphragmatic paralysis",
+      "surface_forms": [
+       "diaphragmatic paralysis"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00031",
+      "canonical": "fatal cases of cervical spine injury",
+      "surface_forms": [
+       "fatal cases of cervical spine injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00032",
+      "canonical": "first lumbar vertebra",
+      "surface_forms": [
+       "first lumbar vertebra"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00033",
+      "canonical": "follow clinical progress of spinal cord injury",
+      "surface_forms": [
+       "follow clinical progress of spinal cord injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00034",
+      "canonical": "for angulations or irregularities and gently percussed to detect underlying bony injury",
+      "surface_forms": [
+       "for angulations or irregularities and gently percussed to detect underlying bony injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00035",
+      "canonical": "fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)",
+      "surface_forms": [
+       "fracture dislocations of the upper cervical spine (C1 to C3 vertebrae)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00036",
+      "canonical": "fracture or dislocation at the fourth to fifth cervical vertebrae",
+      "surface_forms": [
+       "fracture or dislocation at the fourth to fifth cervical vertebrae"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00037",
+      "canonical": "groups A and B",
+      "surface_forms": [
+       "groups A and B"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00038",
+      "canonical": "hangman's fracture",
+      "surface_forms": [
+       "hangman's fracture"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00039",
+      "canonical": "hazard of damage to the cord or roots",
+      "surface_forms": [
+       "hazard of damage to the cord or roots"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00040",
+      "canonical": "hemi-, tri-, or tetraplegia",
+      "surface_forms": [
+       "hemi-, tri-, or tetraplegia"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00041",
+      "canonical": "impact to the head with the neck flexed or sharply retroflexed",
+      "surface_forms": [
+       "impact to the head with the neck flexed or sharply retroflexed"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00042",
+      "canonical": "increasing lumbar back pain",
+      "surface_forms": [
+       "increasing lumbar back pain"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00043",
+      "canonical": "industrial accidents",
+      "surface_forms": [
+       "industrial accidents"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00044",
+      "canonical": "infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord.",
+      "surface_forms": [
+       "infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00045",
+      "canonical": "infarction of the upper cervical cord",
+      "surface_forms": [
+       "infarction of the upper cervical cord"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00046",
+      "canonical": "injuries to the cervical region",
+      "surface_forms": [
+       "injuries to the cervical region"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00047",
+      "canonical": "injury",
+      "surface_forms": [
+       "injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00048",
+      "canonical": "intradural contents",
+      "surface_forms": [
+       "intradural contents"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00049",
+      "canonical": "key muscles below the level of the lesion",
+      "surface_forms": [
+       "key muscles below the level of the lesion"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00050",
+      "canonical": "lesion",
+      "surface_forms": [
+       "lesion"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00051",
+      "canonical": "lesions of the lower cervical cord",
+      "surface_forms": [
+       "lesions of the lower cervical cord"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00052",
+      "canonical": "level of cord injury",
+      "surface_forms": [
+       "level of cord injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00053",
+      "canonical": "level of sensory loss on the trunk",
+      "surface_forms": [
+       "level of sensory loss on the trunk"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00054",
+      "canonical": "level of spinal cord damage",
+      "surface_forms": [
+       "level of spinal cord damage"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00055",
+      "canonical": "level of the lesion",
+      "surface_forms": [
+       "level of the lesion"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00056",
+      "canonical": "minimal preserved of sensation at the outset of injury (grade B)",
+      "surface_forms": [
+       "minimal preserved of sensation at the outset of injury (grade B)"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00057",
+      "canonical": "missile strikes",
+      "surface_forms": [
+       "missile strikes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00058",
+      "canonical": "most often in wartime",
+      "surface_forms": [
+       "most often in wartime"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00059",
+      "canonical": "most penal hangings do not cause vertebral bony disruption and death is instead by strangulation.",
+      "surface_forms": [
+       "most penal hangings do not cause vertebral bony disruption and death is instead by strangulation."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00060",
+      "canonical": "most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae.",
+      "surface_forms": [
+       "most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00061",
+      "canonical": "motor function is lost below the zone of injury",
+      "surface_forms": [
+       "motor function is lost below the zone of injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00062",
+      "canonical": "neck trauma",
+      "surface_forms": [
+       "neck trauma"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00063",
+      "canonical": "neurologic examination",
+      "surface_forms": [
+       "neurologic examination"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00064",
+      "canonical": "no further symptoms",
+      "surface_forms": [
+       "no further symptoms"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00065",
+      "canonical": "paralysis of spinal cord function",
+      "surface_forms": [
+       "paralysis of spinal cord function"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00066",
+      "canonical": "paralysis of the legs and only the hands but not the proximal arms",
+      "surface_forms": [
+       "paralysis of the legs and only the hands but not the proximal arms"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00067",
+      "canonical": "paralysis of upper and lower limbs",
+      "surface_forms": [
+       "paralysis of upper and lower limbs"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00068",
+      "canonical": "paralyzed legs",
+      "surface_forms": [
+       "paralyzed legs"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00069",
+      "canonical": "paraphrased version",
+      "surface_forms": [
+       "paraphrased version"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00070",
+      "canonical": "patient",
+      "surface_forms": [
+       "patient"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00071",
+      "canonical": "permanent and irreversible damage to the compressed nerve roots",
+      "surface_forms": [
+       "permanent and irreversible damage to the compressed nerve roots"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00072",
+      "canonical": "phrenic nerve",
+      "surface_forms": [
+       "phrenic nerve"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00073",
+      "canonical": "preexisting spondylotic symptoms",
+      "surface_forms": [
+       "preexisting spondylotic symptoms"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00074",
+      "canonical": "presence of a congenitally narrow cervical spinal canal or acquired spinal diseases",
+      "surface_forms": [
+       "presence of a congenitally narrow cervical spinal canal or acquired spinal diseases"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00075",
+      "canonical": "presence of congenitally narrow cervical spinal canal or acquired spinal diseases",
+      "surface_forms": [
+       "presence of congenitally narrow cervical spinal canal or acquired spinal diseases"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00076",
+      "canonical": "prolonged static hyperextension of the cervical spine",
+      "surface_forms": [
+       "prolonged static hyperextension of the cervical spine"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00077",
+      "canonical": "quadriplegia",
+      "surface_forms": [
+       "quadriplegia"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00078",
+      "canonical": "radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen.",
+      "surface_forms": [
+       "radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00079",
+      "canonical": "recovery",
+      "surface_forms": [
+       "recovery"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00080",
+      "canonical": "reflex activity",
+      "surface_forms": [
+       "reflex activity"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00081",
+      "canonical": "reflexes",
+      "surface_forms": [
+       "reflexes"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00082",
+      "canonical": "segmental arteries of the spinal cord",
+      "surface_forms": [
+       "segmental arteries of the spinal cord"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00083",
+      "canonical": "sensory level",
+      "surface_forms": [
+       "sensory level"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00084",
+      "canonical": "sensory or motor function",
+      "surface_forms": [
+       "sensory or motor function"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00085",
+      "canonical": "severe back pain",
+      "surface_forms": [
+       "severe back pain"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00086",
+      "canonical": "severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation.",
+      "surface_forms": [
+       "severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation."
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00087",
+      "canonical": "similarly numbered vertebrae",
+      "surface_forms": [
+       "similarly numbered vertebrae"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00088",
+      "canonical": "some instances",
+      "surface_forms": [
+       "some instances"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00089",
+      "canonical": "special type of spinal cord injury",
+      "surface_forms": [
+       "special type of spinal cord injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00090",
+      "canonical": "spinal column",
+      "surface_forms": [
+       "spinal column"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00091",
+      "canonical": "spinal cord",
+      "surface_forms": [
+       "spinal cord"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00092",
+      "canonical": "spinal cord and cauda equina injury",
+      "surface_forms": [
+       "spinal cord and cauda equina injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00093",
+      "canonical": "spinal cord compression",
+      "surface_forms": [
+       "spinal cord compression"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00094",
+      "canonical": "spinal cord injury",
+      "surface_forms": [
+       "spinal cord injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00095",
+      "canonical": "spinal cord segments and roots",
+      "surface_forms": [
+       "spinal cord segments and roots"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00096",
+      "canonical": "study",
+      "surface_forms": [
+       "study"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00097",
+      "canonical": "that affects the nerves in the lower back",
+      "surface_forms": [
+       "that affects the nerves in the lower back"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00098",
+      "canonical": "thoracolumbar vertebrae",
+      "surface_forms": [
+       "thoracolumbar vertebrae"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00099",
+      "canonical": "thorax, abdomen, and long bones",
+      "surface_forms": [
+       "thorax, abdomen, and long bones"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00100",
+      "canonical": "transient arrest of breathing from brainstem paralysis is common in",
+      "surface_forms": [
+       "transient arrest of breathing from brainstem paralysis is common in"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00101",
+      "canonical": "transient arrest of breathing from brainstem paralysis is common in severe head injury",
+      "surface_forms": [
+       "transient arrest of breathing from brainstem paralysis is common in severe head injury"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00102",
+      "canonical": "transmitted shock wave",
+      "surface_forms": [
+       "transmitted shock wave"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00103",
+      "canonical": "traumatic dissecting aneurysm of the aorta",
+      "surface_forms": [
+       "traumatic dissecting aneurysm of the aorta"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00104",
+      "canonical": "upper limbs",
+      "surface_forms": [
+       "upper limbs"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00105",
+      "canonical": "vertebral column lesions below this point",
+      "surface_forms": [
+       "vertebral column lesions below this point"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00106",
+      "canonical": "vertebral fracture and dislocation",
+      "surface_forms": [
+       "vertebral fracture and dislocation"
+      ],
+      "is_numeric": false
+     },
+     {
+      "entity_id": "e00107",
+      "canonical": "vertebral fractures",
+      "surface_forms": [
+       "vertebral fractures"
+      ],
+      "is_numeric": false
+     }
+    ],
+    "edges": [
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c1",
+      "u": "e00001",
+      "v": "e00086",
+      "relevance": 6.4296875,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c10",
+      "u": "e00020",
+      "v": "e00071",
+      "relevance": 3.931640625,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c11",
+      "u": "e00072",
+      "v": "e00029",
+      "relevance": 6.1953125,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c12",
+      "u": "e00020",
+      "v": "e00027",
+      "relevance": 3.44921875,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c13",
+      "u": "e00020",
+      "v": "e00097",
+      "relevance": 4.64453125,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c2",
+      "u": "e00070",
+      "v": "e00067",
+      "relevance": 4.06640625,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c3",
+      "u": "e00019",
+      "v": "e00104",
+      "relevance": 3.32421875,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c4",
+      "u": "e00094",
+      "v": "e00006",
+      "relevance": 5.41796875,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c5",
+      "u": "e00080",
+      "v": "e00017",
+      "relevance": 4.86328125,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c6",
+      "u": "e00000",
+      "v": "e00042",
+      "relevance": -0.11962890625,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c7",
+      "u": "e00070",
+      "v": "e00078",
+      "relevance": -0.9296875,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c8",
+      "u": "e00070",
+      "v": "e00064",
+      "relevance": 2.330078125,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c9",
+      "u": "e00002",
+      "v": "e00085",
+      "relevance": 1.6552734375,
+      "doc_id": "Anatomy_Gray"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c1",
+      "u": "e00096",
+      "v": "e00015",
+      "relevance": 1.3134765625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c10",
+      "u": "e00014",
+      "v": "e00044",
+      "relevance": 3.927734375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c11",
+      "u": "e00103",
+      "v": "e00082",
+      "relevance": 3.130859375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c12",
+      "u": "e00045",
+      "v": "e00040",
+      "relevance": 3.322265625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c13",
+      "u": "e00106",
+      "v": "e00060",
+      "relevance": 5.03515625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c14",
+      "u": "e00043",
+      "v": "e00098",
+      "relevance": 2.921875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c15",
+      "u": "e00041",
+      "v": "e00046",
+      "relevance": 3.802734375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c16",
+      "u": "e00107",
+      "v": "e00010",
+      "relevance": 3.2109375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c17",
+      "u": "e00038",
+      "v": "e00059",
+      "relevance": 2.078125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c18",
+      "u": "e00030",
+      "v": "e00100",
+      "relevance": 5.171875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c19",
+      "u": "e00074",
+      "v": "e00039",
+      "relevance": 4.37890625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c2",
+      "u": "e00075",
+      "v": "e00012",
+      "relevance": 4.5625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c3",
+      "u": "e00062",
+      "v": "e00073",
+      "relevance": 2.845703125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c4",
+      "u": "e00076",
+      "v": "e00093",
+      "relevance": 3.65625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c5",
+      "u": "e00077",
+      "v": "e00093",
+      "relevance": 2.814453125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c6",
+      "u": "e00016",
+      "v": "e00088",
+      "relevance": 2.873046875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c7",
+      "u": "e00089",
+      "v": "e00058",
+      "relevance": 3.845703125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c8",
+      "u": "e00057",
+      "v": "e00048",
+      "relevance": 3.44140625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c9",
+      "u": "e00102",
+      "v": "e00065",
+      "relevance": 3.455078125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c1",
+      "u": "e00031",
+      "v": "e00035",
+      "relevance": 4.94140625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c10",
+      "u": "e00051",
+      "v": "e00028",
+      "relevance": 3.626953125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c11",
+      "u": "e00050",
+      "v": "e00083",
+      "relevance": 2.685546875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c12",
+      "u": "e00092",
+      "v": "e00079",
+      "relevance": 4.6484375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c13",
+      "u": "e00090",
+      "v": "e00034",
+      "relevance": 3.357421875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c14",
+      "u": "e00024",
+      "v": "e00099",
+      "relevance": 3.791015625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c15",
+      "u": "e00063",
+      "v": "e00033",
+      "relevance": 4.515625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c16",
+      "u": "e00003",
+      "v": "e00047",
+      "relevance": 4.21875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c17",
+      "u": "e00052",
+      "v": "e00022",
+      "relevance": 4.9140625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c18",
+      "u": "e00069",
+      "v": "e00025",
+      "relevance": 2.869140625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c19",
+      "u": "e00084",
+      "v": "e00011",
+      "relevance": 4.28515625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c2",
+      "u": "e00054",
+      "v": "e00023",
+      "relevance": 5.7265625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c20",
+      "u": "e00004",
+      "v": "e00061",
+      "relevance": 4.5859375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c21",
+      "u": "e00005",
+      "v": "e00049",
+      "relevance": 4.4921875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c22",
+      "u": "e00007",
+      "v": "e00049",
+      "relevance": 3.712890625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c23",
+      "u": "e00081",
+      "v": "e00008",
+      "relevance": 3.796875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c24",
+      "u": "e00009",
+      "v": "e00037",
+      "relevance": 4.15234375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c25",
+      "u": "e00056",
+      "v": "e00018",
+      "relevance": 2.90625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c26",
+      "u": "e00053",
+      "v": "e00055",
+      "relevance": 3.259765625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c27",
+      "u": "e00050",
+      "v": "e00083",
+      "relevance": 2.783203125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c3",
+      "u": "e00030",
+      "v": "e00101",
+      "relevance": 5.4921875,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c4",
+      "u": "e00026",
+      "v": "e00036",
+      "relevance": 4.55859375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c5",
+      "u": "e00068",
+      "v": "e00050",
+      "relevance": 6.265625,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c6",
+      "u": "e00066",
+      "v": "e00013",
+      "relevance": 5.74609375,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c7",
+      "u": "e00095",
+      "v": "e00087",
+      "relevance": 4.58203125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c8",
+      "u": "e00091",
+      "v": "e00032",
+      "relevance": 4.203125,
+      "doc_id": "Neurology_Adams"
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c9",
+      "u": "e00105",
+      "v": "e00021",
+      "relevance": 5.375,
+      "doc_id": "Neurology_Adams"
+     }
+    ]
+   },
+   "root_selection": {
+    "strategy": "topk",
+    "k": 10,
+    "candidates": [
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c1",
+      "relevance": 6.4296875
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c5",
+      "relevance": 6.265625
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c11",
+      "relevance": 6.1953125
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c6",
+      "relevance": 5.74609375
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c2",
+      "relevance": 5.7265625
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c3",
+      "relevance": 5.4921875
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c4",
+      "relevance": 5.41796875
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c9",
+      "relevance": 5.375
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c18",
+      "relevance": 5.171875
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c13",
+      "relevance": 5.03515625
+     }
+    ],
+    "test_summaries": [],
+    "pruned": [],
+    "roots": [
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c1",
+      "score": 6.4296875,
+      "rank": 1
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c5",
+      "score": 6.265625,
+      "rank": 2
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c11",
+      "score": 6.1953125,
+      "rank": 3
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c6",
+      "score": 5.74609375,
+      "rank": 4
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c2",
+      "score": 5.7265625,
+      "rank": 5
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c3",
+      "score": 5.4921875,
+      "rank": 6
+     },
+     {
+      "claim_id": "textbooks:Anatomy_Gray:56#c4",
+      "score": 5.41796875,
+      "rank": 7
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1866#c9",
+      "score": 5.375,
+      "rank": 8
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c18",
+      "score": 5.171875,
+      "rank": 9
+     },
+     {
+      "claim_id": "textbooks:Neurology_Adams:1865#c13",
+      "score": 5.03515625,
+      "rank": 10
+     }
+    ],
+    "flags": []
+   },
+   "root_summaries": [
+    {
+     "root_claim_id": "textbooks:Anatomy_Gray:56#c1",
+     "layers": [
+      [
+       "textbooks:Anatomy_Gray:56#c1"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Anatomy_Gray:56#c1": "A 45-year-old man was involved in a serious car accident and sustained a severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "A 45-year-old man was involved in a serious car accident and sustained a severe injury to the cervical region of his vertebral column with damage to the spinal cord, resulting in erratic breathing and eventual cessation."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1866#c5",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1866#c5"
+      ],
+      [
+       "textbooks:Neurology_Adams:1866#c27",
+       "textbooks:Neurology_Adams:1866#c11"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1866#c27": "Or a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion.",
+      "textbooks:Neurology_Adams:1866#c11": "A lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion.",
+      "textbooks:Neurology_Adams:1866#c5": "If the legs are paralyzed and the arms can still be abducted and flexed, the lesion is likely to be at the fifth to sixth cervical vertebrae. This is because a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion. This means that if the legs are paralyzed, the lesion must be located at a higher level than the sensory level, which is likely to be at the fifth to sixth cervical vertebrae. Additionally, if the arms can still be abducted and flexed, it suggests that the lesion is not affecting the motor pathways, which would further support the idea that the lesion is at the fifth to sixth cervical vertebrae."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 3,
+      "n_layers": 2,
+      "prompt5_calls": 1,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "If the legs are paralyzed and the arms can still be abducted and flexed, the lesion is likely to be at the fifth to sixth cervical vertebrae. This is because a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion. This means that if the legs are paralyzed, the lesion must be located at a higher level than the sensory level, which is likely to be at the fifth to sixth cervical vertebrae. Additionally, if the arms can still be abducted and flexed, it suggests that the lesion is not affecting the motor pathways, which would further support the idea that the lesion is at the fifth to sixth cervical vertebrae."
+    },
+    {
+     "root_claim_id": "textbooks:Anatomy_Gray:56#c11",
+     "layers": [
+      [
+       "textbooks:Anatomy_Gray:56#c11"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Anatomy_Gray:56#c11": "The phrenic nerve supplies the diaphragm and breathing may not cease immediately if the lesion is just below C5, but does so as the cord becomes edematous and damage progresses superiorly."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "The phrenic nerve supplies the diaphragm and breathing may not cease immediately if the lesion is just below C5, but does so as the cord becomes edematous and damage progresses superiorly."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1866#c6",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1866#c6"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1866#c6": "Paralysis of the legs and only the hands but not the proximal arms indicates a lesion at the sixth to seventh cervical level."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "Paralysis of the legs and only the hands but not the proximal arms indicates a lesion at the sixth to seventh cervical level."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1866#c2",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1866#c2"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1866#c2": "The level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "The level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1866#c3",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1866#c3"
+      ],
+      [
+       "textbooks:Neurology_Adams:1865#c18"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1865#c18": "Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in",
+      "textbooks:Neurology_Adams:1866#c3": "Diaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injury. The diaphragm is a muscle that separates the chest cavity from the abdominal cavity and is responsible for breathing. When it is paralyzed, it cannot move properly, which can cause difficulty breathing. The upper three cervical segments are responsible for controlling the movement of the diaphragm, so damage to these segments can lead to paralysis. In severe head injury, the trauma can cause lesions in these segments, leading to diaphragmatic paralysis. It is important to note that this condition is rare and typically only occurs in severe cases of head injury."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 2,
+      "n_layers": 2,
+      "prompt5_calls": 1,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "Diaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injury. The diaphragm is a muscle that separates the chest cavity from the abdominal cavity and is responsible for breathing. When it is paralyzed, it cannot move properly, which can cause difficulty breathing. The upper three cervical segments are responsible for controlling the movement of the diaphragm, so damage to these segments can lead to paralysis. In severe head injury, the trauma can cause lesions in these segments, leading to diaphragmatic paralysis. It is important to note that this condition is rare and typically only occurs in severe cases of head injury."
+    },
+    {
+     "root_claim_id": "textbooks:Anatomy_Gray:56#c4",
+     "layers": [
+      [
+       "textbooks:Anatomy_Gray:56#c4"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Anatomy_Gray:56#c4": "The site of the spinal cord injury is at or above the C5 level."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "The site of the spinal cord injury is at or above the C5 level."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1866#c9",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1866#c9"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1866#c9": "Vertebral column lesions below this point give rise predominantly to cauda equina syndromes; these carry a better prognosis than injuries to the lower thoracic vertebrae, which involve both cord and multiple roots."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "Vertebral column lesions below this point give rise predominantly to cauda equina syndromes; these carry a better prognosis than injuries to the lower thoracic vertebrae, which involve both cord and multiple roots."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1865#c18",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1865#c18"
+      ],
+      [
+       "textbooks:Neurology_Adams:1866#c3"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1866#c3": "Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in severe head injury).",
+      "textbooks:Neurology_Adams:1865#c18": "Diaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injuries. The context suggests that this condition is caused by lesions in the upper three cervical segments, which can be a result of trauma or other forms of injury. The context also highlights the fact that this condition can be life-threatening and requires immediate medical attention."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 2,
+      "n_layers": 2,
+      "prompt5_calls": 1,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "Diaphragmatic paralysis is a condition that occurs when there is damage to the upper three cervical segments of the spinal cord. This can lead to a transient arrest of breathing, which is common in severe head injuries. The context suggests that this condition is caused by lesions in the upper three cervical segments, which can be a result of trauma or other forms of injury. The context also highlights the fact that this condition can be life-threatening and requires immediate medical attention."
+    },
+    {
+     "root_claim_id": "textbooks:Neurology_Adams:1865#c13",
+     "layers": [
+      [
+       "textbooks:Neurology_Adams:1865#c13"
+      ]
+     ],
+     "node_summaries": {
+      "textbooks:Neurology_Adams:1865#c13": "Vertebral fracture and dislocation are common causes of spinal injury, with most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae."
+     },
+     "compression_events": [],
+     "stats": {
+      "component_claims": 1,
+      "n_layers": 1,
+      "prompt5_calls": 0,
+      "compression_calls": 0,
+      "seconds": 1.9215,
+      "batched_roots": 10
+     },
+     "summary": "Vertebral fracture and dislocation are common causes of spinal injury, with most vertebral injuries occurring at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae."
+    }
+   ],
+   "final_compression": [],
+   "attribution": [
+    {
+     "doc_id": "Neurology_Adams",
+     "score": 9.828125
+    },
+    {
+     "doc_id": "Anatomy_Gray",
+     "score": 4.16796875
+    }
+   ]
+  },
+  "attribution": [
+   "Neurology_Adams",
+   "Anatomy_Gray"
+  ],
+  "flags": [],
+  "stats": {
+   "n_claims": 59,
+   "n_entities": 108,
+   "n_claim_edges": 59,
+   "n_components": 50,
+   "max_component_claims": 3,
+   "n_triple_failed": 0,
+   "triple_methods": {
+    "direct": 59,
+    "repair": 0,
+    "entity_relation": 0,
+    "scispacy": 0
+   },
+   "n_roots": 10,
+   "component_claims_mean": 1.4,
+   "component_claims_max": 3,
+   "n_layers_max": 2,
+   "prompt5_calls": 3,
+   "compression_calls": 0
+  },
+  "stage_timings": {
+   "context": 0.003275,
+   "claim_extraction": 42.010483,
+   "relevance": 2.236009,
+   "triple_extraction": 40.148163,
+   "graph": 0.002922,
+   "root_selection": 9.9e-05,
+   "summarization": 23.882524,
+   "final_compression": 0.004737,
+   "attribution": 0.615942
+  },
+  "cache_hits": [
+   "claim_extraction",
+   "relevance",
+   "summarization",
+   "triple_extraction"
+  ]
+ },
+ "retrieval": {
+  "query_hash": "70a972a1ab952174a980088f373d4b973237ab632aaca0d27be5ba7f6c69b00e",
+  "corpus_level": "T",
+  "hits": [
+   {
+    "chunk_id": "textbooks:Anatomy_Gray:56",
+    "doc_id": "Anatomy_Gray",
+    "source": "textbooks",
+    "title": "Anatomy Gray",
+    "rank": 1,
+    "score": 0.03229166666666666,
+    "fused_rank": 1,
+    "text": "A diagnosis of cauda equina syndrome was made, and the patient was transferred for an urgent MRI scan, which confirmed the presence of a severely herniating L2-3 disc compressing the cauda equina, giving rise to the cauda equina syndrome (Fig. 2.70). The patient underwent surgical decompression of the cauda equina and made a full recovery.\nThe collection of lumbar and sacral nerve roots beyond the conus medullaris has a horsetail-like appearance, from which it derives its name cauda equina. Compression of the cauda equina may be caused by a herniating disc (as in this case), fracture fragments following traumatic injury, tumor, abscess, or severe degenerative stenosis of the central canal.\nCauda equina syndrome is classed as a surgical emergency to prevent permanent and irreversible damage to the compressed nerve roots.\nA 45-year-old man was involved in a serious car accident. On examination he had a severe injury to the cervical region of his vertebral column with damage to the spinal cord. In fact, his breathing became erratic and stopped.\nIf the cervical spinal cord injury is above the level of C5, breathing is likely to stop. The phrenic nerve takes origin from C3, C4, and C5 and supplies the diaphragm. Breathing may not cease immediately if the lesion is just below C5, but does so as the cord becomes edematous and damage progresses superiorly. In addition, some respiratory and ventilatory exchange may occur by using neck muscles plus the sternocleidomastoid and trapezius muscles, which are innervated by the accessory nerve [XI].\nThe patient was unable to sense or move his upper and lower limbs.\nThe patient has paralysis of the upper and lower limbs and is therefore quadriplegic. If breathing is unaffected, the lesion is below the level of C5 or at the level of C5. The nerve supply to the upper limbs is via the brachial plexus, which begins at the C5 level. The site of the spinal cord injury is at or above the C5 level.\nIt is important to remember that although the cord has been transected in the cervical region, the cord below this level is intact. Reflex activity may therefore occur below the injury, but communication with the brain is lost.\nA 25-year-old woman complained of increasing lumbar back pain. Over the ensuing weeks she was noted to have an enlarging lump in the right groin, which was mildly tender to touch. On direct questioning, the patient also complained of a productive cough with sputum containing mucus and blood, and she had a mild temperature.\nThe chest radiograph revealed a cavitating apical lung mass, which explains the pulmonary history.\nGiven the age of the patient a primary lung cancer is unlikely. The hemoptysis (coughing up blood in the sputum) and the rest of the history suggest the patient has a lung infection. Given the chest radiographic findings of a cavity in the apex of the lung, a diagnosis of tuberculosis (TB) was made. This was confirmed by bronchoscopy and aspiration of pus, which was cultured.\nDuring the patient s pulmonary infection, the tuberculous bacillus had spread via the blood to vertebra LI. The bone destruction began in the cancellous bone of the vertebral body close to the intervertebral discs. This disease progressed and eroded into the intervertebral disc, which became infected. The disc was destroyed, and the infected disc material extruded around the disc anteriorly and passed into the psoas muscle sheath. This is not an uncommon finding for a tuberculous infection of the lumbar portion of the vertebral column.\nAs the infection progressed, the pus spread within the psoas muscle sheath beneath the inguinal ligament to produce a hard mass in the groin. This is a typical finding for a psoas abscess.\nFortunately for the patient, there was no evidence of any damage within the vertebral canal.\nThe patient underwent a radiologically guided drainage of the psoas abscess and was treated for over 6 months with a long-term antibiotic regimen. She made an excellent recovery with no further symptoms, although the cavities within the lungs remain. It healed with sclerosis.\nA 72-year-old fit and healthy man was brought to the emergency department with severe back pain beginning at the level of the shoulder blades and extending to the midlumbar region. The pain was of relatively acute onset and was continuous. The patient was able to walk to the gurney as he entered the ambulance; however, at the emergency department the patient complained of inability to use both legs."
+   },
+   {
+    "chunk_id": "textbooks:Neurology_Adams:1866",
+    "doc_id": "Neurology_Adams",
+    "source": "textbooks",
+    "title": "Neurology Adams",
+    "rank": 2,
+    "score": 0.0315136476426799,
+    "fused_rank": 2,
+    "text": "The majority of fatal cases of cervical spine injury are from fracture dislocations of the upper cervical spine (C1 to C3 vertebrae, thus encompassing atlanto-occipital and atlanto-axis dislocations with sudden respiratory paralysis).\nAcute Evaluation of the Spine-Injured Patient\nThe level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings. Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in severe head injury). Complete paralysis of the arms and legs usually indicates a fracture or dislocation at the fourth to fifth cervical vertebrae. If the legs are paralyzed and the arms can still be abducted and flexed, the lesion is likely to be at the fifth to sixth cervical vertebrae. Paralysis of the legs and only the hands but not the proximal arms indicates a lesion at the sixth to seventh cervical level. Below the cervical region, the spinal cord segments and roots are not directly opposite their similarly numbered vertebrae (Fig. 42-1). The spinal cord ends at the first lumbar vertebra, usually at its rostral border. Vertebral column lesions below this point give rise predominantly to cauda equina syndromes; these carry a better prognosis than injuries to the lower thoracic vertebrae, which involve both cord and multiple roots.\nThe level of sensory loss on the trunk, as determined by perception of pinprick, is an accurate guide to the level of the lesion, with a few qualifications. (See Figs. 8-1, 8-3, and 8-4 for maps of the sensory dermatomes.) Lesions of the lower cervical cord, even if complete, may spare sensation down to the nipple line because of the contribution of the C3 and C4 cutaneous branches of the cervical plexus, which variably innervate skin below the clavicle. Or a lesion that involves only the outermost fibers of the spinothalamic pathways results in a sensory level (to pain and temperature) well below the level of the lesion. In all cases of spinal cord and cauda equina injury, the prognosis for recovery is more favorable if any movement or sensation is elicitable during the first 48 to 72 h.\nIf the spinal column can be examined safely, it should be inspected and palpated for angulations or irregularities and gently percussed to detect underlying bony injury. Collateral injury of the thorax, abdomen, and long bones should be sought and cranial injury is a concern if the mechanism of direct spinal impact is not known from the history.\nA neurologic examination with recording of motor, sensory, and sphincter function is necessary to follow the clinical progress of spinal cord injury. A common practice is to define the injury according to the standards of the American Spinal Injury Association and to assign the injury to a point on the ASIA Impairment, or AIS (a derivative of the formerly used Frankel scale). The level of the cord injury is appended to the classification of injuries graded as severity of A through E. A paraphrased version that we have found useful is presented here with comments regarding functional ability from the Frankel scale:\nA. Complete: No sensory or motor function below the level of the lesion including in the sacral segments.\nB. Sensory incomplete: Sensory function is preserved but motor function is lost below the zone of injury.\nC. Motor incomplete (first grade): Motor function is reduced in more than half of key muscles below the level of the lesion; this usually renders the patient unable to walk. (Reduced motor function is defined as active movement in a full range of motion only if gravity is eliminated.)\nD. Motor incomplete (second grade): Motor function is reduced in fewer than half of key muscles below the level of the lesion; this usually allows standing and walking.\nE. Normal: Reflexes may be abnormal.\nObviously, groups C, D, and E have a more favorable prognosis for recovery of ambulation than does groups A and B. Even minimal preserved of sensation at the outset of injury (grade B), which is usually in the perineum, is associated with a better outcome than AIS grade A.\nIn cases of suspected spinal injury, the immediate concern is that movement (especially flexion) of the cervical spine be avoided. The patient should ideally be placed supine on a firm, flat surface (with one person assigned, if possible, to keeping the head and neck immobile) and should be transported by a vehicle that can accept the litter. The board may be placed under the patient, gently rolling him to one side with the head, neck, and body held in alignment."
+   },
+   {
+    "chunk_id": "textbooks:Neurology_Adams:1865",
+    "doc_id": "Neurology_Adams",
+    "source": "textbooks",
+    "title": "Neurology Adams",
+    "rank": 3,
+    "score": 0.03028233151183971,
+    "fused_rank": 3,
+    "text": "10. However, the main comment to be made regarding whiplash is that all manner of neurologic symptoms have been uncritically attributed to it, often with implications for medicolegal and disability determinations.\nAs mentioned, the presence of a congenitally narrow cervical spinal canal or of acquired spinal diseases such as cervical spondylosis, rheumatoid arthritis, or ankylosing spondylitis adds greatly to the hazard of damage to the cord or roots. Neck trauma of almost any configuration may aggravate preexisting spondylotic symptoms. There are in addition examples of spinal cord compression that result from prolonged static hyperextension of the cervical spine during a protracted period of stupor. This accounts for some cases of quadriplegia following a period of sustained unresponsiveness due to opiate or sedative drug overdose (Ell et al). Arterial hypotension may be an added factor in some instances.\nA special type of spinal cord injury, occurring most often in wartime, is one in which a high-velocity missile penetrates the vertebral canal and damages the spinal cord directly. In some cases the missile strikes the vertebral column without entering the spinal canal but due to the shock wave, disrupts and virtually shatters the intradural contents or produces lesser degrees of spinal cord dysfunction. Or, the transmitted shock wave from a bullet passing nearby the vertebral column causes paralysis of spinal cord function that is largely reversible in a day or two (spinal cord concussion, which is described further on).\nAcute traumatic paralysis may also be the indirect consequence of a vascular mechanism, mainly through infarction from fibrocartilaginous emboli arising in an intervertebral disc that has ruptured into a radicular artery or vein of the cord. Or a traumatic dissecting aneurysm of the aorta may occlude the segmental arteries of the spinal cord, as in the cases reported by Weisman and Adams and by Kneisley. One striking variant of this type of vascular injury is infarction of the upper cervical cord, resulting in hemi-, tri-, or tetraplegia, from dissection of one or both vertebral arteries and occlusion of their tributary anterior spinal arteries at the cervicomedullary junction.\nVertebral fracture and dislocation An analysis from a long-past but still instructive era, by jefferson of 2,000 cases of spinal injury collected from the medical literature up to 1927 showed that most vertebral injuries occurred at the levels of the first and second cervical, fourth to sixth cervical, and eleventh thoracic to second lumbar vertebrae. Industrial accidents most often involved the thoracolumbar vertebrae. Impact to the head with the neck flexed or sharply retroflexed, as mentioned earlier, was the main cause of injuries to the cervical region. These are not only the most mobile portions of the vertebral column but also the regions in which the cervical and lumbar enlargements of the cord greatly reduce the space between neural and bony structures. The thoracic cord is relatively small and its spinal canal is capacious; additional protection is provided by the high and overlapping articular facets, making dislocation difficult, and by limitations in anterior displacement of vertebral bodies imposed by the thoracic cage.\nSeveral configurations of vertebral fractures are common enough that they are designated by eponyms or descriptive terms. The knowledgeable clinician has some familiarity with them. They are summarized in Table 42-1. They include the Jefferson fracture, hangman s fracture, the Chance fracture, atlanto-axial (C1-C2) and the more common atlanto-occipital fracture dislocation, including fracture of the dens of C2. Regarding hangman s fracture, contrary to the popular notion, most penal hangings do not cause vertebral bony disruption and death is instead by strangulation; a more common mechanism for hangman s fracture is an elderly person who falls and strikes the chin, causing hyperextension of the neck. The majority of fatal cases of cervical spine injury are from fracture dislocations of the upper cervical spine (C1 to C3 vertebrae, thus encompassing atlanto-occipital and atlanto-axis dislocations with sudden respiratory paralysis).\nAcute Evaluation of the Spine-Injured Patient\nThe level of the spinal cord damage and, by implication, the level of disruption of the spinal column, can be determined from clinical findings. Diaphragmatic paralysis occurs with lesions of the upper three cervical segments (transient arrest of breathing from brainstem paralysis is common in severe head injury). Complete paralysis of the arms and legs usually indicates a fracture or dislocation at the fourth to fifth cervical vertebrae."
+   }
+  ],
+  "pubmed_status": "not_in_level"
+ },
+ "prepared_query": {
+  "rewritten_question": "\"broken neck\" AND \"spinal cord damage\" AND \"sixth cervical vertebra\" AND \"breathing\" AND \"life support\"",
+  "hyde_choice": "A",
+  "hyde_explanation": "The correct answer is A. They will be unable to breathe without life support.\n\nA broken neck with damage to the spinal cord at the level of the sixth cervical vertebra can cause a condition known as tetraplegia, which is paralysis of all four limbs and often includes difficulty or inability to breathe. This is because the diaphragm, a muscle that is responsible for breathing, is controlled by the spinal cord and any damage to it can result in impaired breathing. In severe cases, the patient may require life support, such as a ventilator, to assist with breathing. Therefore, the correct answer is A.",
+  "query_text": "\"broken neck\" AND \"spinal cord damage\" AND \"sixth cervical vertebra\" AND \"breathing\" AND \"life support\"\nA. They will be unable to breathe without life support.\nB. They will only be able to breathe quietly.\nC. It is impossible to predict an effect on breathing.\nD. Breathing will be unaffected.\nThe correct answer is A. They will be unable to breathe without life support.\n\nA broken neck with damage to the spinal cord at the level of the sixth cervical vertebra can cause a condition known as tetraplegia, which is paralysis of all four limbs and often includes difficulty or inability to breathe. This is because the diaphragm, a muscle that is responsible for breathing, is controlled by the spinal cord and any damage to it can result in impaired breathing. In severe cases, the patient may require life support, such as a ventilator, to assist with breathing. Therefore, the correct answer is A.",
+  "query_hash": "70a972a1ab952174a980088f373d4b973237ab632aaca0d27be5ba7f6c69b00e"
+ },
+ "options": {
+  "A": "They will be unable to breathe without life support.",
+  "B": "They will only be able to breathe quietly.",
+  "C": "It is impossible to predict an effect on breathing.",
+  "D": "Breathing will be unaffected."
+ },
+ "variant": "T"
+}

@@ -1,0 +1,1193 @@
+{
+ "method_output": {
+  "method": "claim_rag",
+  "settings_hash": "7bc856d096f027d4",
+  "context": "- Alcohol intoxication causes varying degrees of exhilaration and excitement, loss of restraint, irregularity of behavior, loquacity and slurred speech, incoordination of movement and gait, irritability, drowsiness, and, in advanced cases, sleepiness, stupor, and coma.\n- The tendon reflexes are usually, but not invariably, absent.\n- Pupillary light responses appear unaffected at BAC levels up to 0.065%.\n- Alcohol acts on nerve cells in a manner akin to general anesthetics and can cause coma.\n- Saccade dynamics start to become sluggish at as low as 0.035% BAC.\n- There are few conditions other than barbiturate intoxication that cause a flaccid coma with small reactive pupils, hypothermia, and hypotension.\n- The study found that signs and symptoms of intoxication are likely to be more intense when the blood alcohol level is rising than when it is falling.\n- Traumatic brain injury complicated by intoxication is prone to misinterpretation due to uncertainty as to the main cause of stupor or coma.\n- The study found that the dynamics of saccades become sluggish at BAC levels as low as 0.035%, with lower peak velocities observed.\n- Ordinarily the pupillary light reflex is retained in severe intoxication and is lost only if the patient is asphyxiated; but in advanced cases, the pupils become miotic and poorly reactive, simulating opiate intoxication.\n- Alcohol has an exclusively excitatory effect on rare occasions, causing pathologic intoxication or acute alcoholic paranoid state.\n- The study found that higher blood alcohol levels (e.g., in excess of 300-400 mg/dL) can cause inhibition of respiration and pulse and even death in nontolerant individuals.\n- The study found that small effects in eccentric gaze holding were observed at BAC levels below 0.07%, while no effect in pupillary response dynamics was found at these levels.\n- The study found that alcohol intoxication can result in a life-threatening coma if intoxication is intense and not attributable to another medical condition.\n- Furthermore, although saccades are more frequent, their dynamics are more sluggish (i.e. show lower peak velocities) starting at BAC levels as low as 0.035%.\n- The study found that evidence of alcohol use can be obtained by smelling alcohol on the individual's breath, eliciting a history from the individual or another observer, and, when needed, having the individual provide breath, blood, or urine samples for toxicology analyses.\n- The study found that during even mild alcohol intoxication, different symptoms are likely to be observed at different time points.\n- A patient who has also ingested alcohol may be comatose with relatively low blood barbiturate concentrations.\n- The study found that pupil size showed no significant trend with BAC (P > 0.15 for both the binned and unbinned regressions).\n- Ethanol co-ingestion was associated with a lower frequency of bradycardia (23.5%/15.7%, p = 0.027) and more frequent arrival at the ED by ambulance (68.3/86.6% ; p < 0.001), reduction in consciousness (58.9%/49.1% ; p = 0.031), need for treatment in the ED (49.2%/60.4% ; p = 0.011), use of sedatives (20.1%/12.8% ; p = 0.034), admission to critical care units (22.4%/55.3% ; p < 0.001), and longer hospital stay (stay longer than 6 h: 16.9%/28.4% ; p = 0.003).\n- Temporal lobe seizures and sociopathy may be distinguished from pathologic intoxication.\n- The study found that evidence of alcohol use can be obtained by observing an individual's behavior and smelling alcohol on the breath.\n- The study found that pursuit and saccadic behaviour, as well as the underlying visual motion processing, were significantly altered at BAC levels as low as 0.015%.\n- Contrariwise, the barbiturate addict may show only mild signs of intoxication with very high blood barbiturate concentrations.\n- The study found that ethanol co-ingestion was associated with a lower frequency of bradycardia in patients presenting to the ED with acute toxicity related to GHB/GBL use.\n- The study found that alcohol intoxication is sometimes associated with amnesia for the events that occurred during the course of the intoxication (blackouts).\n- The study found that the degree of intoxication increases with an individual's blood or breath alcohol level and with the ingestion of other substances, especially those with sedating effects.\n- The study also found that ethanol co-ingestion was associated with a more frequent arrival at the ED by ambulance, reduction in consciousness, need for treatment in the ED, use of sedatives, admission to critical care units, and a longer hospital stay in patients presenting to the ED with acute toxicity related to GHB/GBL use.\n- A pontine hemorrhage may do so, but a hysterical trance or catatonic stupor does not present a problem in differential diagnosis.\n- The study found that the PLR showed little or no effect of BAC in the range tested.",
+  "context_tokens": 1314,
+  "qa_prompt": "qa",
+  "artifacts": {
+   "claims": [
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c1",
+     "text": "The study found that alcohol intoxication can result in a life-threatening coma if intoxication is intense and not attributable to another medical condition.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.7578125
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c2",
+     "text": "The study found that alcohol intoxication can cause impaired functioning and judgment, and can interfere with driving abilities and performance of usual activities to the point of causing accidents.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.859375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c3",
+     "text": "The study found that evidence of alcohol use can be obtained by smelling alcohol on the individual's breath, eliciting a history from the individual or another observer, and, when needed, having the individual provide breath, blood, or urine samples for toxicology analyses.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.7421875
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c4",
+     "text": "The study found that alcohol intoxication can cause amnesia for the events that occurred during the course of the intoxication (blackouts).",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.77734375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c5",
+     "text": "The study found that during even mild alcohol intoxication, different symptoms are likely to be observed at different time points, including talkativeness, a sensation of well-being, and a bright, expansive mood.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.1171875
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c6",
+     "text": "The study found that at very high blood alcohol levels (e.g., 200-300 mg/dL), an individual who has not developed tolerance for alcohol is likely to fall asleep and enter a first stage of anesthesia.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.76953125
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c7",
+     "text": "The study found that higher blood alcohol levels (e.g., in excess of 300-400 mg/dL) can cause inhibition of respiration and pulse and even death in nontolerant individuals.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.76171875
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c8",
+     "text": "The study found that the duration of intoxication depends on how much alcohol was consumed over what period of time, and that the body is able to metabolize approximately one drink per hour.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.658203125
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c9",
+     "text": "The study found that signs and symptoms of intoxication are likely to be more intense when the blood alcohol level is rising than when it is falling.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 5.1015625
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c10",
+     "text": "The study found that alcohol intoxication is an important contributor to suicidal behavior, with an increased rate of suicidal behavior and completed suicide among persons intoxicated by alcohol.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.384765625
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c11",
+     "text": "The study found that the large majority of alcohol consumers are likely to have been intoxicated to some degree at some point in their lives.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.015625
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c12",
+     "text": "The study found that intoxication usually occurs as an episode developing over minutes to hours and typically lasting several hours.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.865234375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c13",
+     "text": "The study found that the average age at first intoxication is approximately 15 years, with the highest prevalence at approximately 18-25 years.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 2.078125
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c14",
+     "text": "The study found that frequency and intensity usually decrease with further advancing age.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 1.4287109375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c15",
+     "text": "The study found that the earlier the onset of regular intoxication, the greater the likelihood the individual will go on to develop alcohol use disorder.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 3.615234375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c16",
+     "text": "The study found that temperamental characteristics of sensation seeking and impulsivity increase the likelihood of episodes of alcohol intoxication.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 2.677734375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c17",
+     "text": "The study found that a heavy drinking environment increases the likelihood of episodes of alcohol intoxication.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.0703125
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c18",
+     "text": "The study found that cultural differences regarding the use of alcohol overall can influence the prevalence of alcohol intoxication.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 2.56640625
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c19",
+     "text": "The study found that college fraternities and sororities may encourage alcohol intoxication.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 1.375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c20",
+     "text": "The study found that acceptance of drinking and drunkenness is more tolerated for males in many Western societies, but such gender differences may be less prominent in recent years.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 1.685546875
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c21",
+     "text": "The study found that evidence of alcohol use can be obtained by observing an individual's behavior and smelling alcohol on the breath.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.5859375
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c22",
+     "text": "The study found that the degree of intoxication increases with an individual's blood or breath alcohol level and with the ingestion of other substances, especially those with sedating effects.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.22265625
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c23",
+     "text": "The study found that alcohol intoxication is sometimes associated with amnesia for the events that occurred during the course of the intoxication (blackouts).",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.25
+    },
+    {
+     "claim_id": "textbooks:Psichiatry_DSM-5:445#c24",
+     "text": "The study found that during even mild alcohol intoxication, different symptoms are likely to be observed at different time points.",
+     "doc_id": "Psichiatry_DSM-5",
+     "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+     "relevance": 4.7109375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c1",
+     "text": "Severe intoxication occurs with the ingestion of 10 to 20 times the oral hypnotic dose.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.33203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c2",
+     "text": "The patient cannot be roused by any means, that is, the patient is comatose.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 4.09765625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c3",
+     "text": "Respiration is slow and shallow or irregular, and pulmonary edema and cyanosis may be present.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.255859375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c4",
+     "text": "The tendon reflexes are usually, but not invariably, absent.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 5.42578125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c5",
+     "text": "Most patients show no response to plantar stimulation, but in those who do, the responses are extensor.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.40625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c6",
+     "text": "With deep coma, the corneal and gag reflexes may also be abolished.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.669921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c7",
+     "text": "Ordinarily the pupillary light reflex is retained in severe intoxication and is lost only if the patient is asphyxiated; but in advanced cases, the pupils become miotic and poorly reactive, simulating opiate intoxication.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 4.85546875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c8",
+     "text": "At this point respiration is greatly depressed and oculocephalic and oculovestibular reflex responses are usually abolished.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.767578125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c9",
+     "text": "In the early hours of coma, there may be a phase of flexor or extensor posturing or rigidity of the limbs, hyperactive reflexes, ankle clonus, and extensor plantar signs; persistence of these signs indicates that anoxic damage has been added.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.2734375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c10",
+     "text": "The temperature may be subnormal, the pulse is faint and rapid, and the blood pressure is greatly reduced.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.08203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c11",
+     "text": "Failure of respiration to quicken on painful stimulation is an ominous sign.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.853515625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c12",
+     "text": "There are few conditions other than barbiturate intoxication that cause a flaccid coma with small reactive pupils, hypothermia, and hypotension.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 5.20703125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c13",
+     "text": "A pontine hemorrhage may do so, but a hysterical trance or catatonic stupor does not present a problem in differential diagnosis.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 4.14453125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c14",
+     "text": "Serum toxicology studies provide a reliable means of identifying the type and amount of barbiturate in the blood.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.87109375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c15",
+     "text": "A patient who has also ingested alcohol may be comatose with relatively low blood barbiturate concentrations.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 4.6640625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c16",
+     "text": "Contrariwise, the barbiturate addict may show only mild signs of intoxication with very high blood barbiturate concentrations.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 4.29296875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c17",
+     "text": "In mild or moderate intoxication, recovery is the rule and special treatment is not required except to prevent aspiration.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.787109375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c18",
+     "text": "If the patient is unresponsive, special measures must be taken to maintain respiration and prevent infection.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.94921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c19",
+     "text": "An endotracheal tube should be inserted, with suctioning as necessary.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.23046875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c20",
+     "text": "Any risk of respiratory depression or underventilation requires the use of a mechanical ventilator.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.48046875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c21",
+     "text": "Hemodialysis or hemofiltration with charcoal may be used in comatose patients who have ingested long-acting barbiturates and these treatments are particularly advisable if anuria or uremia has developed.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.2890625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c22",
+     "text": "Occasionally, in the case of a barbiturate addict who has taken an overdose of the drug, recovery from coma is followed by the development of abstinence symptoms, as described later.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.44140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c23",
+     "text": "Barbiturate Abstinence, or Withdrawal, Syndrome immediately following withdrawal, the patient seemingly improves over a period of 8 to 12 h, as the symptoms of intoxication diminish.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.4609375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c24",
+     "text": "Then a new group of symptoms develops, consisting of nervousness, tremor, insomnia, postural hypotension, and weakness.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.939453125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c25",
+     "text": "With chronic phenobarbital or barbital intoxication, withdrawal symptoms may not become apparent until 48 to 72 h after the final dose or it does not occur at all because of the slow metabolism and long half-life of these drugs.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.921875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c26",
+     "text": "Generalized seizures with loss of consciousness may occur, usually between the second and fourth days of abstinence, but occasionally as long as 6 or 7 days after withdrawal.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.51171875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c27",
+     "text": "Characteristically, in the withdrawal period, there is a greatly heightened sensitivity to photic stimulation, to which the patient responds with myoclonus or a seizure accompanied by paroxysmal changes in the EEG.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 2.244140625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c28",
+     "text": "The convulsive phase may",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.076171875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c29",
+     "text": "The patient's coma may be accompanied by a flaccid coma with small reactive pupils, hypothermia, and hypotension.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.908203125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1814#c30",
+     "text": "The patient's coma may be accompanied by a flaccid coma with small reactive pupils, hypothermia, and hypotension",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1814",
+     "relevance": 3.962890625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c1",
+     "text": "Alcohol intoxication causes varying degrees of exhilaration and excitement, loss of restraint, irregularity of behavior, loquacity and slurred speech, incoordination of movement and gait, irritability, drowsiness, and, in advanced cases, sleepiness, stupor, and coma.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 6.734375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c2",
+     "text": "Alcohol acts on nerve cells in a manner akin to general anesthetics and can cause coma.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 5.3046875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c3",
+     "text": "The margin between the dose of alcohol that produces surgical anesthesia and that which dangerously depresses respiration is a narrow one.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 2.5234375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c4",
+     "text": "Other sedative-hypnotic drugs may potentiate the depressant effects of alcohol.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 4.0234375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c5",
+     "text": "Traumatic brain injury complicated by intoxication is prone to misinterpretation due to uncertainty as to the main cause of stupor or coma.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 5.02734375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c6",
+     "text": "Alcohol has an exclusively excitatory effect on rare occasions, causing pathologic intoxication or acute alcoholic paranoid state.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 4.796875
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c7",
+     "text": "Pathologic intoxication is characterized by an outburst of blind fury with assaultive and destructive behavior, often requiring the use of restraints and parenteral sedation.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 2.814453125
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c8",
+     "text": "Pathologic intoxication may be difficult to diagnose and depends on arbitrary criteria.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 4.12109375
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c9",
+     "text": "Temporal lobe seizures and sociopathy may be distinguished from pathologic intoxication.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 4.6015625
+    },
+    {
+     "claim_id": "textbooks:Neurology_Adams:1791#c10",
+     "text": "Blackout refers to an interval of time during severe intoxication for which the patient later has no memory, with short-term memory impairment and subsequent amnesia for the episode.",
+     "doc_id": "Neurology_Adams",
+     "chunk_id": "textbooks:Neurology_Adams:1791",
+     "relevance": 3.1328125
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c1",
+     "text": "The Euro-DEN Plus Registry study included 17,371 consecutive patients presenting to the Emergency Department (ED) with acute recreational drug toxicity over 39 consecutive months (October 2013 - December 2016).",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 3.439453125
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c2",
+     "text": "The study compared the epidemiological and clinical characteristics and ED management of patients identified as presenting with acute toxicity related to lone GHB/GBL (Group A) or GHB/GBL combined with ethanol (Group B) without other concomitant drugs.",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 3.68359375
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c3",
+     "text": "A total of 609 patients were included in the study, with an average age of 32 (8) years and 116 women (19%).",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 0.853515625
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c4",
+     "text": "The most common features in the patients were reduction in consciousness (defined as Glasgow Coma Score <13 points: 56.1%) and agitation/aggressiveness (33.6%).",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 4.02734375
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c5",
+     "text": "Ethanol co-ingestion was associated with a lower frequency of bradycardia (23.5%/15.7%, p = 0.027) and more frequent arrival at the ED by ambulance (68.3/86.6% ; p < 0.001), reduction in consciousness (58.9%/49.1% ; p = 0.031), need for treatment in the ED (49.2%/60.4% ; p = 0.011), use of sedatives (20.1%/12.8% ; p = 0.034), admission to critical care units (22.4%/55.3% ; p < 0.001), and longer hospital stay (stay longer than 6 h: 16.9%/28.4% ; p = 0.003).",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 4.6328125
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c6",
+     "text": "Co-ingestion of ethanol increases the adverse effects of patients intoxicated by GHB/GBL, leading to greater depression of consciousness, need for treatment, admission to the ICU and longer hospital stay.",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 3.478515625
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c7",
+     "text": "The study found that ethanol co-ingestion was associated with a lower frequency of bradycardia in patients presenting to the ED with acute toxicity related to GHB/GBL use.",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 4.28125
+    },
+    {
+     "claim_id": "pubmed:31301370:0#c8",
+     "text": "The study also found that ethanol co-ingestion was associated with a more frequent arrival at the ED by ambulance, reduction in consciousness, need for treatment in the ED, use of sedatives, admission to critical care units, and a longer hospital stay in patients presenting to the ED with acute toxicity related to GHB/GBL use.",
+     "doc_id": "31301370",
+     "chunk_id": "pubmed:31301370:0",
+     "relevance": 4.19921875
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c1",
+     "text": "The study found a weak increasing trend in speed noise that reached significance across the full, unbinned data set (F 1,143 = 6.22, r 2 = 0.042, P = 0.0137).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": -0.1683349609375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c2",
+     "text": "The study found that gaze holding was impaired by alcohol consumption, with eccentric gaze showing a dose dependent increase in centripetal drift (F 1,5 = 18.29, r 2 = 0.79, P = 0.0079) (Fig. 9 A), but there was no systematic effect on lateral drift (P = 0.20), even for a regression across the full, unbinned data set (P = 0.095) (Fig. 9 B).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 2.3828125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c3",
+     "text": "The study found that the pupillary light reflex (PLR) showed no consistent effect of low dose alcohol in either the constriction or dilatation time constants (P > 0.11 for both the binned and unbinned regressions) as well as in either the constriction or dilatation response latencies (P > 0.11 for both the binned and unbinned regressions).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.30078125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c4",
+     "text": "The study found that pupil size showed no significant trend with BAC (P > 0.15 for both the binned and unbinned regressions).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 4.66015625
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c5",
+     "text": "The study found that most of the parameters of visual motion processing and oculomotor control that were measured showed significant linear trends with increasing BAC.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.73828125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c6",
+     "text": "The study found that pursuit and saccades showed systematic changes across the range tested with decreasing pursuit performance and increased reliance on saccades at BAC levels as low as 0.015%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.943359375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c7",
+     "text": "The study found that visual motion processing was impaired, with direction uncertainty particularly sensitive.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 1.271484375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c8",
+     "text": "The study found that the PLR showed little or no effect of BAC in the range tested.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 4.1328125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c9",
+     "text": "The study found that none of the measures for which there were significant effects of BAC showed significant residual hangover effects once BAC returned to 0%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.068359375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c10",
+     "text": "The study found that speed noise was borderline significant (P = 0.0833) for those measures for which there were significant effects of BAC.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.013671875
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c11",
+     "text": "The study found that pursuit and saccadic behaviour, as well as the underlying visual motion processing, were significantly altered at BAC levels as low as 0.015%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 4.5546875
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c12",
+     "text": "The study found that the precision of both direction and speed discrimination was reduced (i.e. noise increased) and that accuracy of speed processing was impaired, consistent with a systematic underestimation of target speed.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 0.67236328125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c13",
+     "text": "The study found that the pursuit response was slightly delayed (by 15 ms at 0.065%) with pursuit gain (both open and closed loop) significantly reduced starting at 0.015% BAC, reaching reductions of 25% or more by 0.065% BAC.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 4.01953125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c14",
+     "text": "The study found that saccadic amplitude increases dramatically to compensate, accompanied by a modest increase in saccadic rate, such that overall tracking effectively covers the same target displacement at least up to 0.055% BAC, albeit less smoothly.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 3.48828125
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c15",
+     "text": "The study found that the 22% reduction in closed loop gain at 0.055% BAC resulted in a 91% increase in lost ground of the eye with respect to the moving target compared to baseline performance, but the lost eye displacement was fully recouped by saccadic compensation (94% increase in ground gained).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 2.74609375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c16",
+     "text": "The study found that while the saccadic compensation places the image of the target at or near the fovea, it does not actually stabilize the target image on the retina as healthy pursuit does.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 0.4833984375
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c17",
+     "text": "The study found that despite the fact that the combined pursuit and saccadic tracking keeps up with the target, low dose alcohol probably results in a significant reduction in dynamic visual acuity due to the uncorrected residual retinal slip, i.e. the repeatedly re foveated target is not actually fully stabilized, so legibility or other perceptual judgments requiring good dynamic acuity may be impaired when residual slip exceeds about 3 deg/s (Westheimer & McKee, 1975).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 2.775390625
+    },
+    {
+     "claim_id": "pubmed:33332605:16#c18",
+     "text": "The study found that the PLR showed no consistent effect of low dose alcohol in either the constriction or dilatation time constants (P > 0.11 for both the binned and unbinned regressions) as well as in either the constriction or dilatation response latencies (P > 0.11 for both the binned and unbinned regressions).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:16",
+     "relevance": 2.09375
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c1",
+     "text": "The current study demonstrates the dose dependent impairment in oculomotor and ocular behaviors across a range of ultra low BACs (<0.035%).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.02734375
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c2",
+     "text": "Processing of target speed and direction, as well as pursuit eye movements, are significantly impaired at 0.015% BAC, suggesting impaired neural activity within brain regions associated with the visual processing of motion.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 3.91796875
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c3",
+     "text": "Catch up saccades during steady visual tracking of the moving target compensate for the reduced vigor of smooth eye movements that occurs with the ingestion of low dose alcohol.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 3.74609375
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c4",
+     "text": "Saccade dynamics start to become sluggish at as low as 0.035% BAC.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 5.25
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c5",
+     "text": "Pupillary light responses appear unaffected at BAC levels up to 0.065%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 5.40625
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c6",
+     "text": "The study took repeated measures of oculomotor and ocular performance from sixteen participants, both pre and post EtOH administration.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 3.482421875
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c7",
+     "text": "The protocol measured 21 largely independent performance metrics extracted from a range of behavioral responses ranging from ocular tracking of radial step ramp stimuli, to eccentric gaze holding, to pupillary responses evoked by light flashes.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 1.6455078125
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c8",
+     "text": "The results show significant impairment of pursuit and visual motion processing at 0.015% BAC, reflecting degraded neural processing within extrastriate cortical pathways.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.05078125
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c9",
+     "text": "However, catch up saccades largely compensate for the tracking displacement shortfall caused by low pursuit gain, although there still is significant residual retinal slip and thus degraded dynamic acuity.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 1.748046875
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c10",
+     "text": "Furthermore, although saccades are more frequent, their dynamics are more sluggish (i.e. show lower peak velocities) starting at BAC levels as low as 0.035%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.75390625
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c11",
+     "text": "Small effects in eccentric gaze holding and no effect in pupillary response dynamics were observed at levels below 0.07%, showing the higher sensitivity of the pursuit response to very low levels of blood alcohol, under the conditions of the study.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.03515625
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c12",
+     "text": "The study found that the impairment in oculomotor and ocular behaviors caused by low dose alcohol administration is dose dependent, with significant impairment observed at BAC levels as low as 0.015%.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.12890625
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c13",
+     "text": "The results of the study suggest that the reduced vigor of smooth eye movements caused by low dose alcohol administration is compensated for by an increase in the frequency of catch up saccades during steady visual tracking of the moving target.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 2.70703125
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c14",
+     "text": "The study found that the dynamics of saccades become sluggish at BAC levels as low as 0.035%, with lower peak velocities observed.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.90625
+    },
+    {
+     "claim_id": "pubmed:33332605:0#c15",
+     "text": "The study found that small effects in eccentric gaze holding were observed at BAC levels below 0.07%, while no effect in pupillary response dynamics was found at these levels.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:0",
+     "relevance": 4.7578125
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c1",
+     "text": "The pharmacopsychological investigation of possible interactions between alcohol and dipotassium chlorazepate (Tranxilium) involved 14 subjects.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 1.07421875
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c2",
+     "text": "Mnemic disturbances occurred in 8 of the 14 subjects during the investigation.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 1.380859375
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c3",
+     "text": "The blood alcohol concentrations of the subjects were between 0.87% and 1.32%.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 3.55859375
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c4",
+     "text": "The serum concentrations of the active metabolite nordiazepam were in the therapeutic range between 145 ng/ml and 345 ng/ml.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 1.5361328125
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c5",
+     "text": "The constitutional, dispositional, and situative conditions of the subjects are presented.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 2.20703125
+    },
+    {
+     "claim_id": "pubmed:6108026:0#c6",
+     "text": "The forensic medical interpretation of such mnemic disturbances must be made critically and with reservation when evaluating a psychopathological state.",
+     "doc_id": "6108026",
+     "chunk_id": "pubmed:6108026:0",
+     "relevance": 2.306640625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c1",
+     "text": "The study used a within-subject baseline for each participant, which was computed by averaging their three pre-dose baseline runs.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": -0.06646728515625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c2",
+     "text": "Post-dose measurements were converted to percentage change from baseline by subtracting the baseline from all the post-dose measurements, dividing the resulting difference by the baseline, and multiplying by 100.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 1.095703125
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c3",
+     "text": "The within-subject data were then binned into 0.01% BAC intervals and medians across participants for each of the seven bins covering the intervals centred from 0.005 to 0.065% BAC (n from lowest to highest BAC bin: 14, 15, 16, 14, 15, 10 and 11 subjects).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 2.95703125
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c4",
+     "text": "A putative bin centred at 0.075% BAC was excluded from the regression analysis because it would only have included data from four participants who overshot their target BAC.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 3.623046875
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c5",
+     "text": "Simple linear regression was used across the binned values (occasionally across the full set of unbinned values for greater statistical power) to estimate the dose-dependent effects of BAC separately on each of the oculometric parameters measured.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 2.931640625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c6",
+     "text": "Non-parametric Bonferroni Holm corrected post hoc tests of the significance of their expected signed change (Wilcoxon signed rank test, one tailed, P < 0.05) were performed for each of the individual binned values.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 1.33984375
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c7",
+     "text": "To assess the potential psychological effects of anticipation and subjective sense of intoxication with perceived alcohol consumption, participants reported their level of subjective drunkenness using a slider scale.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 2.509765625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c8",
+     "text": "A simple linear regression model was fitted across all data points of reported drunkenness for each dose condition.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 2.625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c9",
+     "text": "The estimated slope and intercept regressors for the two dose conditions were fitted then compared using an ANCOVA to quantify any psychological (i.e. non-BAC related) effect of dose condition.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 2.884765625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c10",
+     "text": "The same analysis was performed on each of the objective oculometrics.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 1.16015625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c11",
+     "text": "On two consecutive days, participants were given a higher (BACtarget = 0.06% BAC) or lower initial dose (BACtarget = 0.02% BAC) in random order using individually tailored dosing, which elicited significantly (t 15 = 25.03, P < 0.01) different actual peak BACs in the two conditions (0.067 ± 0.010% BACactual and 0.015 ± 0.007% BACactual, respectively).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 3.357421875
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c12",
+     "text": "In the BAC region of overlap across the two dosage levels (0 0.025%), as expected, linear regression revealed a large and highly significant elevation in the y intercept estimate for the lower dose condition (Δ = +15.6%, F 1,23 = 12.67, P = 0.0017).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 1.814453125
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c13",
+     "text": "Only three of the 21 objective oculometric measures showed significant y intercept offsets.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 0.66650390625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c14",
+     "text": "Only one of these (saccadic peak velocity slope) showed a small offset in the correct direction for a placebo effect (Δ = +4.3%, F 1,69 = 7.17, P = 0.0092, uncorrected for 21 multiple tests).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 0.86181640625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c15",
+     "text": "A fourth metric (latency) showed no significant regression slope for either dosing condition, yet nonetheless showed a small, but significant, positive simple offset between the two dosing conditions (Δ = +2.5%, t 70 = 4.06, P = 0.0001).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 0.00592803955078125
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c16",
+     "text": "For pursuit behaviour during the initiation (open loop) phase of ocular tracking, the average (± SD across subjects) baseline latency and acceleration were 149 ± 12 ms and 123 ± 32 deg/s2, respectively, consistent with our previous studies using high directional uncertainty (159 ms and 104 deg/s2, respectively, in Stone et al. 2019; 159 ms latency for Expt 5 in Krukowski & Stone, 2005).",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": -0.59619140625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c17",
+     "text": "For pursuit behaviour during the steady state (closed loop) phase of ocular tracking, the average gain and proportion smooth were 0.8",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 0.87109375
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c18",
+     "text": "A fourth metric (latency) showed no significant regression slope for either dosing condition, yet nonetheless showed a small, but significant, positive simple offset between the two dosing conditions.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": -0.40478515625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c19",
+     "text": "For pursuit behaviour during the initiation (open loop) phase of ocular tracking, the average (± SD across subjects) baseline latency and acceleration were 149 ± 12 ms and 123 ± 32 deg/s2, respectively, consistent with our previous studies using high directional uncertainty.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": -0.1148681640625
+    },
+    {
+     "claim_id": "pubmed:33332605:13#c20",
+     "text": "For pursuit behaviour during the steady state (closed loop) phase of ocular tracking, the average gain and proportion smooth were 0.81 ± 0.14 and 0.77 ± 0.06, respectively, consistent with our previous findings.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:13",
+     "relevance": 0.419189453125
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c1",
+     "text": "The study was a randomized controlled trial with two dose conditions: lower dose and higher dose alcohol administration.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 1.96484375
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c2",
+     "text": "The study was counterbalanced for dose condition order separately by sex.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 0.8701171875
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c3",
+     "text": "The study used radial Rashbass like ocular tracking task (Rashbass, 1961; Krukowski & Stone, 2005) to measure oculomotor performance.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 1.57421875
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c4",
+     "text": "The study used motion stimuli and task parameters to mitigate anticipation and maximize performance based on processing of visual stimulus information.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": -0.371826171875
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c5",
+     "text": "The study used a high degree of spatiotemporal uncertainty across a multitude of task parameters.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": -0.282470703125
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c6",
+     "text": "The study used shortened runs of 90 trials instead of 180 trials in previous studies.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": -0.1151123046875
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c7",
+     "text": "The study used motion stimuli and task parameters to measure oculomotor performance.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 1.732421875
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c8",
+     "text": "The study used motion stimuli and task parameters to measure oculomot",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 3.236328125
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c9",
+     "text": "The study used a radial Rashbass like ocular tracking task to measure oculomotor performance.",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 1.640625
+    },
+    {
+     "claim_id": "pubmed:33332605:11#c10",
+     "text": "The study used motion stimuli and task",
+     "doc_id": "33332605",
+     "chunk_id": "pubmed:33332605:11",
+     "relevance": 2.39453125
+    }
+   ],
+   "selected": [
+    "textbooks:Neurology_Adams:1791#c1",
+    "textbooks:Neurology_Adams:1814#c4",
+    "pubmed:33332605:0#c5",
+    "textbooks:Neurology_Adams:1791#c2",
+    "pubmed:33332605:0#c4",
+    "textbooks:Neurology_Adams:1814#c12",
+    "textbooks:Psichiatry_DSM-5:445#c9",
+    "textbooks:Neurology_Adams:1791#c5",
+    "pubmed:33332605:0#c14",
+    "textbooks:Neurology_Adams:1814#c7",
+    "textbooks:Neurology_Adams:1791#c6",
+    "textbooks:Psichiatry_DSM-5:445#c7",
+    "pubmed:33332605:0#c15",
+    "textbooks:Psichiatry_DSM-5:445#c1",
+    "pubmed:33332605:0#c10",
+    "textbooks:Psichiatry_DSM-5:445#c3",
+    "textbooks:Psichiatry_DSM-5:445#c24",
+    "textbooks:Neurology_Adams:1814#c15",
+    "pubmed:33332605:16#c4",
+    "pubmed:31301370:0#c5",
+    "textbooks:Neurology_Adams:1791#c9",
+    "textbooks:Psichiatry_DSM-5:445#c21",
+    "pubmed:33332605:16#c11",
+    "textbooks:Neurology_Adams:1814#c16",
+    "pubmed:31301370:0#c7",
+    "textbooks:Psichiatry_DSM-5:445#c23",
+    "textbooks:Psichiatry_DSM-5:445#c22",
+    "pubmed:31301370:0#c8",
+    "textbooks:Neurology_Adams:1814#c13",
+    "pubmed:33332605:16#c8"
+   ],
+   "included": [
+    "textbooks:Neurology_Adams:1791#c1",
+    "textbooks:Neurology_Adams:1814#c4",
+    "pubmed:33332605:0#c5",
+    "textbooks:Neurology_Adams:1791#c2",
+    "pubmed:33332605:0#c4",
+    "textbooks:Neurology_Adams:1814#c12",
+    "textbooks:Psichiatry_DSM-5:445#c9",
+    "textbooks:Neurology_Adams:1791#c5",
+    "pubmed:33332605:0#c14",
+    "textbooks:Neurology_Adams:1814#c7",
+    "textbooks:Neurology_Adams:1791#c6",
+    "textbooks:Psichiatry_DSM-5:445#c7",
+    "pubmed:33332605:0#c15",
+    "textbooks:Psichiatry_DSM-5:445#c1",
+    "pubmed:33332605:0#c10",
+    "textbooks:Psichiatry_DSM-5:445#c3",
+    "textbooks:Psichiatry_DSM-5:445#c24",
+    "textbooks:Neurology_Adams:1814#c15",
+    "pubmed:33332605:16#c4",
+    "pubmed:31301370:0#c5",
+    "textbooks:Neurology_Adams:1791#c9",
+    "textbooks:Psichiatry_DSM-5:445#c21",
+    "pubmed:33332605:16#c11",
+    "textbooks:Neurology_Adams:1814#c16",
+    "pubmed:31301370:0#c7",
+    "textbooks:Psichiatry_DSM-5:445#c23",
+    "textbooks:Psichiatry_DSM-5:445#c22",
+    "pubmed:31301370:0#c8",
+    "textbooks:Neurology_Adams:1814#c13",
+    "pubmed:33332605:16#c8"
+   ]
+  },
+  "attribution": [
+   "31301370",
+   "33332605",
+   "Neurology_Adams",
+   "Psichiatry_DSM-5"
+  ],
+  "flags": [],
+  "stats": {
+   "n_claims": 141,
+   "n_unique_claims": 141,
+   "n_included": 30
+  },
+  "stage_timings": {
+   "context": 0.00728,
+   "claim_extraction": 167.711491,
+   "relevance": 9.335614
+  },
+  "cache_hits": []
+ },
+ "retrieval": {
+  "query_hash": "98eb9945a9b8f903a4c29f24413eb4bf2cbab0ab16987b03db71284b59f8592b",
+  "corpus_level": "TP",
+  "hits": [
+   {
+    "chunk_id": "textbooks:Psichiatry_DSM-5:445",
+    "doc_id": "Psichiatry_DSM-5",
+    "source": "textbooks",
+    "title": "Psichiatry DSM-5",
+    "rank": 1,
+    "score": 0.03278688524590164,
+    "fused_rank": 1,
+    "text": "These changes are accompanied by evidence of impaired functioning and judgment and, if intoxication is intense, can result in a life-threaten ing coma. The symptoms must not be attributable to another medical condition (e.g., diabetic ketoacidosis), are not a reflection of conditions such as delirium, and are not related to intoxi- cation with other depressant drugs (e.g., benzodiazepines) (Criterion D). The levels of incoor- dination can interfere with driving abilities and performance of usual activities to the point of causing accidents. Evidence of alcohol use can be obtained by smelling alcohol on the individ- ual s breath, eliciting a history from the individual or another observer, and, when needed, having the individual provide breath, blood, or urine samples for toxicology analyses.\nAlcohol intoxication is sometimes associated with amnesia for the events that occurred during the course of the intoxication ( blackouts\"). This phenomenon may be related to the presence of a high blood alcohol level and, perhaps, to the rapidity with which this level is reached. During even mild alcohol intoxication, different symptoms are likely to be observed at different time points. Evidence of mild intoxication with alcohol can be seen in most individuals after approximately two drinks (each standard drink is approximately 10 12 grams of ethanol and raises the blood alcohol concentration approximately 20 mg/ dL). Early in the drinking period, when blood alcohol levels are rising, symptoms often include talkativeness, a sensation of well-being, and a bright, expansive mood. Later, es- pecially when blood alcohol levels are falling, the individual is likely to become progres- sively more depressed, withdrawn, and cognitively impaired. At very high blood alcohol levels (e.g., 200 300 mg/dL), an individual who has not developed tolerance for alcohol is likely to fall asleep and enter a first stage of anesthesia. Higher blood alcohol levels (e.g., in excess of 300 400 mg/dL) can cause inhibition of respiration and pulse and even death in nontolerant individuals. The duration of intoxication depends on how much alcohol was consumed over what period of time. In general, the body is able to metabolize approxi- mately one drink per hour, so that the blood alcohol level generally decreases at a rate of 15 20 mg/dL per hour. Signs and symptoms of intoxication are likely to be more intense when the blood alcohol level is rising than when it is falling.\nAlcohol intoxication is an important contributor to suicidal behavior. There appears to be an increased rate of suicidal behavior, as well as of completed suicide, among persons intoxicated by alcohol.\nThe large majority of alcohol consumers are likely to have been intoxicated to some degree at some point in their lives. For example, in 2010, 44% of 12th grade students admitted to having been drunk in the past year, with more than 70% of college students reporting the same.\nIntoxication usually occurs as an episode usually developing over minutes to hours and typi cally lasting several hours. In the United States, the average age at first intoxication is approx imately 15 years, with the highest prevalence at approximately 18 25 years. Frequency and intensity usually decrease with further advancing age. The earlier the onset of regular intoxi cation, the greater the likelihood the individual will go on to develop alcohol use disorder.\nTemperamental. Episodes of alcohol intoxication increase with personality characteris- tics of sensation seeking and impulsivity.\nEnvironmental. Episodes of alcohol intoxication increase with a heavy drinking envi- ronment.\nThe major issues parallel the cultural differences regarding the use of alcohol overall.\nThus, college fraternities and sororities may encourage alcohol intoxication. This condi- tion is also frequent on certain dates of cultural significance (e.g., New Year s Eve) and, for some subgroups, during specific events (e.g., wakes following funerals). Other subgroups encourage drinking at religious celebrations (e.g., Jewish and Catholic holidays), while still others strongly discourage all drinking or intoxication (e.g., some religious groups, such as Mormons, fundamentalist Christians, and Muslims).\nHistorically, in many Western societies, acceptance of drinking and drunkenness is more tolerated for males, but such gender differences may be much less prominent in recent years, especially during adolescence and young adulthood.\nIntoxication is usually established by observing an individual s behavior and smelling alcohol on the breath. The degree of intoxication increases with an individual s blood or breath alcohol level and with the ingestion of other substances, especially those with sedating effects."
+   },
+   {
+    "chunk_id": "textbooks:Neurology_Adams:1814",
+    "doc_id": "Neurology_Adams",
+    "source": "textbooks",
+    "title": "Neurology Adams",
+    "rank": 2,
+    "score": 0.03229166666666666,
+    "fused_rank": 2,
+    "text": "Severe intoxication occurs with the ingestion of 10 to 20 times the oral hypnotic dose. The patient cannot be roused by any means, that is, the patient is comatose. Respiration is slow and shallow or irregular, and pulmonary edema and cyanosis may be present. The tendon reflexes are usually, but not invariably, absent. Most patients show no response to plantar stimulation, but in those who do, the responses are extensor. With deep coma, the corneal and gag reflexes may also be abolished. Ordinarily the pupillary light reflex is retained in severe intoxication and is lost only if the patient is asphyxiated; but in advanced cases, the pupils become miotic and poorly reactive, simulating opiate intoxication. At this point respiration is greatly depressed and oculocephalic and oculovestibular reflex responses are usually abolished. In the early hours of coma, there may be a phase of flexor or extensor posturing or rigidity of the limbs, hyperactive reflexes, ankle clonus, and extensor plantar signs; persistence of these signs indicates that anoxic damage has been added. The temperature may be subnormal, the pulse is faint and rapid, and the blood pressure is greatly reduced. Failure of respiration to quicken on painful stimulation is an ominous sign.\nThere are few conditions other than barbiturate intoxication that cause a flaccid coma with small reactive pupils, hypothermia, and hypotension. A pontine hemorrhage may do so, but a hysterical trance or catatonic stupor does not present a problem in differential diagnosis. Serum toxicology studies provide a reliable means of identifying the type and amount of barbiturate in the blood. A patient who has also ingested alcohol may be comatose with relatively low blood barbiturate concentrations. Contrariwise, the barbiturate addict may show only mild signs of intoxication with very high blood barbiturate concentrations.\nManagement In mild or moderate intoxication, recovery is the rule and special treatment is not required except to prevent aspiration. If the patient is unresponsive, special measures must be taken to maintain respiration and prevent infection. An endotracheal tube should be inserted, with suctioning as necessary. Any risk of respiratory depression or underventilation requires the use of a mechanical ventilator.\nHemodialysis or hemofiltration with charcoal may be used in comatose patients who have ingested long-acting barbiturates and these treatments are particularly advisable if anuria or uremia has developed. Occasionally, in the case of a barbiturate addict who has taken an overdose of the drug, recovery from coma is followed by the development of abstinence symptoms, as described later.\nBarbiturate Abstinence, or Withdrawal, Syndrome\nImmediately following withdrawal, the patient seemingly improves over a period of 8 to 12 h, as the symptoms of intoxication diminish. Then a new group of symptoms develops, consisting of nervousness, tremor, insomnia, postural hypotension, and weakness. With chronic phenobarbital or barbital intoxication, withdrawal symptoms may not become apparent until 48 to 72 h after the final dose or it does not occur at all because of the slow metabolism and long half-life of these drugs. Generalized seizures with loss of consciousness may occur, usually between the second and fourth days of abstinence, but occasionally as long as 6 or 7 days after withdrawal. There may be a single seizure, several seizures, or, rarely, status epilepticus. Characteristically, in the withdrawal period, there is a greatly heightened sensitivity to photic stimulation, to which the patient responds with myoclonus or a seizure accompanied by paroxysmal changes in the EEG. The convulsive phase may be followed directly by a delusional-hallucinatory state or, as occurred in one of our cases (Romero et al), a full-blown delirium indistinguishable from delirium tremens. Death has been reported under these circumstances. The abstinence syndrome may occur in varying degrees of completeness; some patients have seizures and recover without developing delirium, and others have a delirium without preceding seizures.\nThis is the oldest and one of the safest, most effective, and most inexpensive of the sedative-hypnotic drugs. After oral administration, chloral hydrate is reduced rapidly to trichloroethanol, which is responsible for the depressant effects on the CNS. A significant portion of the trichloroethanol is excreted in the urine as the glucuronide, which may give a false-positive test for glucose."
+   },
+   {
+    "chunk_id": "textbooks:Neurology_Adams:1791",
+    "doc_id": "Neurology_Adams",
+    "source": "textbooks",
+    "title": "Neurology Adams",
+    "rank": 3,
+    "score": 0.03021353930031804,
+    "fused_rank": 3,
+    "text": "39)\nA. Hepatic stupor and coma\nB. Chronic hepatocerebral degeneration\nVII. Traumatic brain lesions acquired during intoxication subdural hematoma, cerebral contusion\nThe usual manifestations of alcohol intoxication are so commonplace that they require little elaboration. They consist of varying degrees of exhilaration and excitement, loss of restraint, irregularity of behavior, loquacity and slurred speech, incoordination of movement and gait, irritability, drowsiness, and, in advanced cases, sleepiness, stupor, and coma. There are several complicated types of alcohol intoxication, which are considered below.\nAs has been indicated, the symptoms of alcoholic intoxication are the result of the depressant action of alcohol on cerebral and spinal neurons. In this respect, alcohol acts on nerve cells in a manner akin to the general anesthetics and can cause coma. Unlike the anesthetics, however, the margin between the dose of alcohol that produces surgical anesthesia and that which dangerously depresses respiration is a narrow one, a fact that adds an element of urgency to the diagnosis and treatment of alcoholic coma. One must also be alert to the possibility that other sedative-hypnotic drugs may have potentiated the depressant effects of alcohol. Another treacherous situation is that of traumatic brain injury that is complicated by intoxication, a circumstance that is prone to misinterpretation because of uncertainty as to the main cause of stupor or coma.\nDespite what has been said earlier, on rare occasions, alcohol has an exclusively excitatory rather than a sedative effect. This reaction has been referred to in the past as pathologic, or complicated, intoxication and as acute alcoholic paranoid state. Because all forms of intoxication are pathologic, atypical intoxication or idiosyncratic alcohol intoxication are more appropriate designations, nevertheless, the term pathologic intoxication is still used. The boundaries of this syndrome have never been clearly drawn. In the past, variant forms of delirium tremens and epileptic phenomena, as well as psychopathic and criminal behavior, were indiscriminately included. Now the term is generally used to designate an outburst of blind fury with assaultive and destructive behavior. Often the patient is subdued only with difficulty. The attack terminates with deep sleep, which occurs spontaneously or in response to parenteral sedation; on awakening, the patient has no memory of the episode. Lesser degrees are also known wherein the patient, after several drinks, repeatedly commits gross social indiscretions. Allegedly this reaction may follow the ingestion of a small amount of alcohol, but in some of the patients we have observed the amount has often been substantial. Unlike the usual forms of alcohol intoxication and withdrawal, the atypical form has not been produced in experimental subjects, and the diagnosis depends upon the aforementioned arbitrary criteria.\nPathologic intoxication has been ascribed to many factors, but there are no meaningful data to support any of them. However, an analogy may be drawn between pathologic intoxication and the paradoxical reaction that occasionally follows the administration of barbiturates or other sedative drugs. The few patients we have seen, mostly young men of college age or slightly older, have been docile and seemingly well adjusted when not drinking. Usually, they have avoided alcohol after a first episode of this sort, but there have been exceptions.\nThe main disorders to be distinguished from pathologic intoxication are temporal lobe seizures that occasionally take the form of outbursts of rage and violence and the explosive episodes that characterize the behavior of certain sociopaths. The diagnosis in these cases may be difficult and depends on eliciting the other manifestations of temporal lobe epilepsy or sociopathy. Pathologic intoxication may require the use of restraints and the parenteral administration of diazepam (5 to 10 mg) or haloperidol (2 to 5 mg), repeated once after 30 to 40 min if necessary.\nIn the language of the alcoholic, the term blackout refers to an interval of time, during a period of severe intoxication, for which the patient later has no memory even though the state of consciousness, as observed by others, was not grossly altered during that interval. However, a systematic assessment of mental function during the amnesic period has usually not been made. A few observations indicate that it is short-term (retentive) memory rather than immediate or long-term memory that is impaired; this feature and the subsequent amnesia for the episode are vaguely reminiscent of the disorder known as transient global amnesia (see Chap. 20) but without the incessant repetitive questioning and competence in nonmemory mental activities that characterize the latter."
+   },
+   {
+    "chunk_id": "pubmed:31301370:0",
+    "doc_id": "31301370",
+    "source": "pubmed",
+    "title": "Clinical relevance of ethanol coingestion in patients with GHB/GBL intoxication.",
+    "rank": 1,
+    "score": 0.03306010928961749,
+    "fused_rank": 1,
+    "text": "OBJECTIVE Ethanol intake can increase the sedative effects of gamma-hydroxybutyrate/gamma-butyrolactone (GHB/GBL), although the real clinical impact is unknown. We studied the clinical impact of the co-ingestion of ethanol in patients presenting to the Emergency Department (ED) with acute toxicity related to GHB/GBL use. METHOD We performed a secondary analysis of the Euro-DEN Plus Registry (14 countries, 22 EDs) which includes 17,371 consecutive patients presenting to the ED with acute recreational drug toxicity over 39 consecutive months (October 2013 - December 2016). We compared the epidemiological and clinical characteristics and ED management of patients identified as presenting with acute toxicity related to lone GHB/GBL (Group A) or GHB/GBL combined with ethanol (Group B) without other concomitant drugs. RESULTS A total of 609 patients were included (age 32 (8) years ; 116 women (19%) ; Group A: 183 patients and Group B: 426). The most common features were reduction in consciousness (defined as Glasgow Coma Score <13 points: 56.1%) and agitation/aggressiveness (33.6%). Those with ethanol co-ingestion were younger patients (Group A/B: 31.5/33.1 years, p = 0.029) and ethanol co-ingestion was associated with a lower frequency of bradycardia (23.5%/15.7%, p = 0.027) and more frequent arrival at the ED by ambulance (68.3/86.6% ; p < 0.001), reduction in consciousness (58.9%/49.1% ; p = 0.031), need for treatment in the ED (49.2%/60.4% ; p = 0.011), use of sedatives (20.1%/12.8% ; p = 0.034), admission to critical care units (22.4%/55.3% ; p < 0.001), and longer hospital stay (stay longer than 6 h: 16.9%/28.4% ; p = 0.003). CONCLUSIONS Co-ingestion of ethanol increases the adverse effects of patients intoxicated by GHB/GBL, leading to greater depression of consciousness, need for treatment, admission to the ICU and longer hospital stay."
+   },
+   {
+    "chunk_id": "pubmed:33332605:16",
+    "doc_id": "33332605",
+    "source": "pubmed",
+    "title": "Dose-dependent sensorimotor impairment in human ocular tracking after acute low-dose alcohol administration.",
+    "rank": 2,
+    "score": 0.03225806451612903,
+    "fused_rank": 2,
+    "text": "Speed noise showed a weak increasing trend that reached significance across the full, unbinned data set (F 1,143 = 6.22, r 2 = 0.042, P = 0.0137).\nAs expected, gaze holding was impaired by alcohol consumption, with eccentric gaze showing a dose dependent increase in centripetal drift (F 1,5 = 18.29, r 2 = 0.79, P = 0.0079) (Fig. 9 A), but there was no systematic effect on lateral drift (P = 0.20), even for a regression across the full, unbinned data set (P = 0.095) (Fig. 9 B). The pupillary light reflex (PLR) showed no consistent effect of low dose alcohol (Fig. 10) in either the constriction or dilatation time constants (P > 0.11 for both the binned and unbinned regressions) as well as in either the constriction or dilatation response latencies (P > 0.11 for both the binned and unbinned regressions). Pupil size showed no significant trend with BAC (P > 0.15 for both the binned and unbinned regressions).\nTable 3 summarizes our results and shows that most of the parameters of visual motion processing and oculomotor control that we measured show significant linear trends with increasing BAC. The first column reports the slopes of the linear regression as a measure of the sensitivity to BAC while the second column shows the lowest BAC level at which we were able to detect significant effects using post hoc Wilcoxon signed rank tests. Note that: (1) both pursuit and saccades show systematic changes across the range tested with decreasing pursuit performance and increased reliance on saccades at BAC levels as low as 0.015%, (2) visual motion processing is impaired, with direction uncertainty particularly sensitive, and (3) the PLR shows little or no effect of BAC in the range tested.\nFor those measures for which there were significant effects of BAC, we found that none showed significant residual hangover effects once BAC returned to 0% (Wilcoxon signed rank test, two tailed, P > 0.11), except for speed noise, which was borderline significant (P = 0.0833).\nDiscussion\nWe systematically examined the effects of low dose ethanol (leading to BAC levels up to 0.07%) on a wide variety of oculometric measures during voluntary tracking of unpredictable target motion with randomized directions, speeds, temporal onsets and initial spatial locations (including open loop measures that capture effects occurring prior to any possible visual information being available from the negative feedback control loop). We document for the first time that pursuit and saccadic behaviour, as well as the underlying visual motion processing (Stone & Krauzlis, 2003), were significantly altered at BAC levels as low as 0.015%. We also found that the precision of both direction and speed discrimination was reduced (i.e. noise increased) and that accuracy of speed processing was impaired, consistent with a systematic underestimation of target speed. The pursuit response was slightly delayed (by 15 ms at 0.065%) with pursuit gain (both open and closed loop) significantly reduced starting at 0.015% BAC, reaching reductions of 25% or more by 0.065% BAC. We also found that saccadic amplitude increases dramatically to compensate, accompanied by a modest increase in saccadic rate, such that overall tracking effectively covers the same target displacement at least up to 0.055% BAC, albeit less smoothly. Specifically, the 22% reduction in closed loop gain at 0.055% BAC resulted in 91% increase in lost ground of the eye with respect to the moving target compared to baseline performance, but the lost eye displacement was fully recouped by saccadic compensation ( 94% increase in ground gained). Note, however, that while the saccadic compensation places the image of the target at or near the fovea, it does not actually stabilize the target image on the retina as healthy pursuit does. Thus, despite the fact that the combined pursuit and saccadic tracking keeps up with the target, low dose alcohol probably results in a significant reduction in dynamic visual acuity due to the uncorrected residual retinal slip, i.e. the repeatedly re foveated target is not actually fully stabilized, so legibility or other perceptual judgments requiring good dynamic acuity may be impaired when residual slip exceeds about 3 deg/s (Westheimer & McKee, 1975)."
+   },
+   {
+    "chunk_id": "pubmed:33332605:0",
+    "doc_id": "33332605",
+    "source": "pubmed",
+    "title": "Dose-dependent sensorimotor impairment in human ocular tracking after acute low-dose alcohol administration.",
+    "rank": 3,
+    "score": 0.031544957774465976,
+    "fused_rank": 3,
+    "text": "Dose dependent sensorimotor impairment in human ocular tracking after acute low dose alcohol administration\nKey points\nOculomotor behaviours are commonly used to evaluate sensorimotor disruption due to ethanol (EtOH).\nThe current study demonstrates the dose dependent impairment in oculomotor and ocular behaviours across a range of ultra low BACs (<0.035%).\nProcessing of target speed and direction, as well as pursuit eye movements, are significantly impaired at 0.015% BAC, suggesting impaired neural activity within brain regions associated with the visual processing of motion.\nCatch up saccades during steady visual tracking of the moving target compensate for the reduced vigour of smooth eye movements that occurs with the ingestion of low dose alcohol.\nSaccade dynamics start to become sluggish at as low as 0.035% BAC.\nPupillary light responses appear unaffected at BAC levels up to 0.065%.\nAbstract\nChanges in oculomotor behaviours are often used as metrics of sensorimotor disruption due to ethanol (EtOH); however, previous studies have focused on deficits at blood alcohol concentrations (BACs) above about 0.04%. We investigated the dose dependence of the impairment in oculomotor and ocular behaviours caused by EtOH administration across a range of ultra low BACs (≤0.035%). We took repeated measures of oculomotor and ocular performance from sixteen participants, both pre and post EtOH administration. To assess the neurological impacts across a wide range of brain areas and pathways, our protocol measured 21 largely independent performance metrics extracted from a range of behavioural responses ranging from ocular tracking of radial step ramp stimuli, to eccentric gaze holding, to pupillary responses evoked by light flashes. Our results show significant impairment of pursuit and visual motion processing at 0.015% BAC, reflecting degraded neural processing within extrastriate cortical pathways. However, catch up saccades largely compensate for the tracking displacement shortfall caused by low pursuit gain, although there still is significant residual retinal slip and thus degraded dynamic acuity. Furthermore, although saccades are more frequent, their dynamics are more sluggish (i.e. show lower peak velocities) starting at BAC levels as low as 0.035%. Small effects in eccentric gaze holding and no effect in pupillary response dynamics were observed at levels below 0.07%, showing the higher sensitivity of the pursuit response to very low levels of blood alcohol, under the conditions of our study.\nKey points\nOculomotor behaviours are commonly used to evaluate sensorimotor disruption due to ethanol (EtOH).\nThe current study demonstrates the dose dependent impairment in oculomotor and ocular behaviours across a range of ultra low BACs (<0.035%).\nProcessing of target speed and direction, as well as pursuit eye movements, are significantly impaired at 0.015% BAC, suggesting impaired neural activity within brain regions associated with the visual processing of motion.\nCatch up saccades during steady visual tracking of the moving target compensate for the reduced vigour of smooth eye movements that occurs with the ingestion of low dose alcohol.\nSaccade dynamics start to become sluggish at as low as 0.035% BAC.\nPupillary light responses appear unaffected at BAC levels up to 0.065%.\nIntroduction\nThe consumption of ethyl alcohol (EtOH) is associated with approximately 29% of the vehicular related fatalities in the United States in 2017 (Traffic Safety Facts Annual Report Tables, 2017), diminished effectiveness in the workplace (Blum et al. 1993; Mangione et al."
+   },
+   {
+    "chunk_id": "pubmed:6108026:0",
+    "doc_id": "6108026",
+    "source": "pubmed",
+    "title": "[Mnemic disturbances following experimental alcohol-tranquilizer application (author's transl)].",
+    "rank": 4,
+    "score": 0.03137254901960784,
+    "fused_rank": 4,
+    "text": "Mnemic disturbances occurred in 8 of 14 subjects during a pharmcopsychological investigation of possible interactions between alcohol and dipotassium chlorazepate (Tranxilium). The blood alcohol concentrations were between 0.87% and 1.32% ; the serum concentrations of the active metabolite nordiazepam were in the therapeutic range between 145 ng/ml and 345 ng/ml. The constitutional, dispositional, and situative conditions are presented. The forensic medical interpretation of such mnemic disturbances must be made critically and with reservation when evaluating a psychopathological state."
+   },
+   {
+    "chunk_id": "pubmed:33332605:13",
+    "doc_id": "33332605",
+    "source": "pubmed",
+    "title": "Dose-dependent sensorimotor impairment in human ocular tracking after acute low-dose alcohol administration.",
+    "rank": 5,
+    "score": 0.03055037313432836,
+    "fused_rank": 5,
+    "text": "Specifically, a within subject baseline for each participant was computed by averaging their three pre dose baseline runs. Post dose measurements were then converted to percentage change from baseline by subtracting the baseline from all the post dose measurements, dividing the resulting difference by the baseline, and multiplying by 100. The within subject data were then binned into 0.01% BAC intervals and we computed medians across participants for each of the seven bins covering the intervals centred from 0.005 to 0.065% BAC (n from lowest to highest BAC bin: 14, 15, 16, 14, 15, 10 and 11 subjects). A putative bin centred at 0.075% BAC was excluded from the regression analysis because it would only have included data from four participants who overshot their target BAC. We used simple linear regression across the binned values (occasionally across the full set of unbinned values for greater statistical power) to estimate the dose dependent effects of BAC separately on each of the oculometric parameters measured. We then performed non parametric Bonferroni Holm corrected post hoc tests of the significance of their expected signed change (Wilcoxon signed rank test, one tailed, P < 0.05) for each of the individual binned values.\nControl\nTo assess the potential psychological effects of anticipation and subjective sense of intoxication with perceived alcohol consumption, we had participants report their level of subjective drunkenness using a slider scale. A simple linear regression model was fitted across all data points of reported drunkenness for each dose condition. The estimated slope and intercept regressors for the two dose conditions were fitted then compared using an ANCOVA to quantify any psychological (i.e. non BAC related) effect of dose condition. The same analysis was performed on each of the objective oculometrics.\nResults\nControl for subjective drunkenness\nOn two consecutive days, participants were given a higher (BACtarget = 0.06% BAC) or lower initial dose (BACtarget = 0.02% BAC) in random order using individually tailored dosing (Table 2), which elicited significantly (t 15 = 25.03, P < 0.01) different actual peak BACs in the two conditions (0.067 ± 0.010% BACactual and 0.015 ± 0.007% BACactual, respectively).\nTo assess the potential psychological effects of anticipated drunkenness and subjective sense of intoxication with perceived alcohol consumption, we had participants subjectively report their level of drunkenness. We found that, in the BAC region of overlap across the two dosage levels (0 0.025%), as expected, linear regression revealed a large and highly significant elevation in the y intercept estimate for the lower dose condition (Δ = +15.6%, F 1,23 = 12.67, P = 0.0017). This is consistent with the known placebo effect on the subjective sense of drunkenness (see Fig. 3). In stark contrast, we found that only three of the 21 objective oculometric measures showed significant y intercept offsets (Fig. 4) and only one of these (saccadic peak velocity slope) showed a small offset in the correct direction for a placebo effect (Δ = +4.3%, F 1,69 = 7.17, P = 0.0092, uncorrected for 21 multiple tests). A fourth metric (latency) showed no significant regression slope for either dosing condition, yet nonetheless showed a small, but significant, positive simple offset between the two dosing conditions (Δ = +2.5%, t 70 = 4.06, P = 0.0001).\nBaseline (pre dose) measures\nFor pursuit behaviour during the initiation (open loop) phase of ocular tracking, the average (± SD across subjects) baseline latency and acceleration were 149 ± 12 ms and 123 ± 32 deg/s2, respectively, consistent with our previous studies using high directional uncertainty (159 ms and 104 deg/s2, respectively, in Stone et al. 2019; 159 ms latency for Expt 5 in Krukowski & Stone, 2005). For pursuit behaviour during the steady state (closed loop) phase of ocular tracking, the average gain and proportion smooth were 0.81 ± 0.14 and 0.77 ± 0.06, respectively, consistent with our previous findings (0.76 and 0.76, respectively, in Stone et al. 2019)."
+   },
+   {
+    "chunk_id": "pubmed:33332605:11",
+    "doc_id": "33332605",
+    "source": "pubmed",
+    "title": "Dose-dependent sensorimotor impairment in human ocular tracking after acute low-dose alcohol administration.",
+    "rank": 6,
+    "score": 0.03055037313432836,
+    "fused_rank": 6,
+    "text": "On a given day, participants were randomly assigned either the lower dose or higher dose alcohol administration with target peak BACs of 0.02% and 0.06% BAC, respectively. Neither the participant, nor the experimenter running the oculomotor testing, was aware of which dosage would be given on any given day. The experiment was counterbalanced for dose condition order separately by sex (see Fig. 1). For the lower dose administration, male and female participants were given 0.24 and 0.20 g/kg, respectively, and for the higher dose, 0.56 and 0.48 g/kg, respectively (see Table 2 for summary of EtOH dosage). The dose administration occurred approximately 2.6 h after the pre dose BAC measurement and 1 h before the initial post dose BAC measurement. Sleep instructions between lab visits mimicked the at home phase of the study.\nOculometrics\nDuring the laboratory phase, participants performed a radial Rashbass like ocular tracking task (Rashbass, 1961; Krukowski & Stone, 2005) before (three pre dose runs) and after (5 13 post dose runs) alcohol administration. The task encompassed a high degree of spatiotemporal uncertainty across a multitude of task parameters (see Fig. 2) in order to mitigate anticipation and to maximize performance based on the processing of visual stimulus information, as opposed to prior expectation or prediction (e.g. Barnes, 2008). The motion stimuli and task have been explained in detail previously (Liston & Stone, 2014); however, each run was shortened to 90 trials (as opposed to 180 trials in previous studies, i.e. Liston & Stone, 2014, Liston et al."
+   }
+  ],
+  "pubmed_status": "cached"
+ },
+ "prepared_query": {
+  "rewritten_question": "\"46-year-old male, altered mental status, somnolent but responsive, pulse 64/min, respiratory rate 15/min, blood pressure 120/75 mm Hg, alcoholic smell, slurred speech, diminished deep tendon reflexes, ataxic gait, normal pupils, blood alcohol concentration 0.04%, ECG no abnormalities, most likely cause of symptoms\"",
+  "hyde_choice": "B",
+  "hyde_explanation": "The most likely cause of this patient's symptoms is ethanol intoxication (option B). The patient's somnolent but responsive state, slurred speech, ataxic gait, and alcoholic smell are all consistent with ethanol intoxication. The patient's normal pupils and ECG also support this diagnosis. Hypoglycemia (option A) is less likely given the patient's normal blood pressure and blood glucose levels. Cannabis intoxication (option C) is less likely given the patient's normal pupils and ECG. Benzodiazepine intoxication (option D) is less likely given the patient's normal pupils and ECG, as well as the absence of any signs of sedation or muscle relaxation.",
+  "query_text": "\"46-year-old male, altered mental status, somnolent but responsive, pulse 64/min, respiratory rate 15/min, blood pressure 120/75 mm Hg, alcoholic smell, slurred speech, diminished deep tendon reflexes, ataxic gait, normal pupils, blood alcohol concentration 0.04%, ECG no abnormalities, most likely cause of symptoms\"\nA. Hypoglycemia\nB. Ethanol intoxication\nC. Cannabis intoxication\nD. Benzodiazepine intoxication\n\"\nThe most likely cause of this patient's symptoms is ethanol intoxication (option B). The patient's somnolent but responsive state, slurred speech, ataxic gait, and alcoholic smell are all consistent with ethanol intoxication. The patient's normal pupils and ECG also support this diagnosis. Hypoglycemia (option A) is less likely given the patient's normal blood pressure and blood glucose levels. Cannabis intoxication (option C) is less likely given the patient's normal pupils and ECG. Benzodiazepine intoxication (option D) is less likely given the patient's normal pupils and ECG, as well as the absence of any signs of sedation or muscle relaxation.",
+  "query_hash": "98eb9945a9b8f903a4c29f24413eb4bf2cbab0ab16987b03db71284b59f8592b"
+ },
+ "options": {
+  "A": "Hypoglycemia",
+  "B": "Ethanol intoxication",
+  "C": "Cannabis intoxication",
+  "D": "Benzodiazepine intoxication\n\""
+ },
+ "variant": ""
+}

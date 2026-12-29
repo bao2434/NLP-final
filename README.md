@@ -99,8 +99,9 @@ Step-by-step instructions for the lead and each member: [docs/kaggle-guide.md](d
      per stage of P0 and P, appear in the version's Logs tab and in `runs/logs/<run id>.log`.
    - Sessions stop with exit code 3 before the 12-hour limit.
    - Save the session's output, then attach it as input in the next session (the notebook resumes from the newest one automatically).
-5. Set `MERGE_INPUTS` to the four members' final `runs` folders: the notebook runs `merge`, then
-   `report` for each experiment.
+5. Attach the four members' final output datasets and set `MERGE = True`: the notebook picks each
+   member's newest dataset, runs `merge`, then `report` for each experiment (`"partial"` for a
+   report before everyone has finished).
 
 ## Commands
 

@@ -1,0 +1,982 @@
+{
+ "method_output": {
+  "method": "claim_rag",
+  "settings_hash": "7bc856d096f027d4",
+  "context": "- The NBT test is not useful for diagnosing phagocyte dysfunctions other than chronic granulomatous disease (CGD).\n- The absolute absence of NBT reduction reflected the low bactericidal activity of neutrophils.\n- The cytochemical nitroblue tetrazolium (NBT) reduction test is used in clinical laboratories to detect defects in the oxidative metabolism of phagocytes.\n- The NBT reduction test is not specific for detecting defects in the oxidative metabolism of phagocytes.\n- The absolute absence of NBT reduction is not a reliable indicator of low bactericidal activity in neutrophils.\n- The ability of neutrophils to reduce NBT with or without a lipopolysaccharide stimulus was not correlated with the bactericidal activity of these cells.\n- Superoxide anion played a small role in NBT reduction by normal neutrophils.\n- The NBT reduction test does not accurately reflect the microbicidal activity of phagocytes.\n- Superoxide anion plays a small role in the NBT reduction reaction.\n- The NBT reduction test does not reflect the microbicidal activity of phagocytes.\n- Superoxide dismutase does not significantly inhibit the NBT reduction reaction.\n- Superoxide dismutase did not significantly inhibit the NBT reduction reaction.\n- The only clinical usefulness of the NBT test is for the screening of chronic granulomatous disease (CGD).\n- Neutrophils use the respiratory burst to ingest and kill microorganisms.\n- The present study evaluated the killing of Staphylococcus aureus by neutrophils from healthy adult individuals and from patients with phagocyte dysfunctions using a fluorochrome phagocytic assay.\n- Bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils in patients with phagocyte dysfunctions.\n- The study demonstrated high sensitivity of the NBT test for quantitative assessment of neutrophil response under conditions stimulating phagocytic activity.\n- The study was conducted on 70 healthy individuals to test the restoration of nitroblue tetrazolium (NBT) by intact blood neutrophils and neutrophils stimulated with various endotoxin doses of Gram-negative bacteria.\n- The fluorochrome phagocytic assay is a more reliable method for assessing the microbicidal function of neutrophils.\n- The specificity of the NBT reduction test is controversial.\n- Myeloperoxidase is a protein found in phagocytes that plays a role in the immune response.\n- The study found that the NBT quantity involved in the reaction is significantly higher in neutrophils with higher ANI than in those with lower ANI.\n- The study investigated the kinetics of Nitro blue tetrazolium (NBT) reduction to diformasan by neutrophils using 27 samples of human blood.\n- Bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils.\n- The study discovered that the reaction speed constant of the first order for NBT reduction is significantly higher in neutrophils with higher ANP than in those with lower ANP.\n- Respiratory burst is a process that involves the activation of the phagocyte NADPH oxidase complex.\n- Neutrophils are not tissue-resident cells and need to be recruited to a site of infection from the bloodstream.\n- Patients with chronic granulomatous disease (CGD) have a genetic deficiency of the NADPH oxidase, which means that their phagocytes do not produce the toxic oxygen derivatives characteristic of the respiratory burst and so are less able to kill ingested microorganisms and clear an infection.\n- Neutrophils are short-lived, dying soon after they have accomplished a round of phagocytosis and used up their primary and secondary granules.\n- Neutrophils are highly specialized for the uptake and killing of pathogens, and contain several different kinds of cytoplasmic granules, such as the primary and secondary granules.",
+  "context_tokens": 975,
+  "qa_prompt": "qa",
+  "artifacts": {
+   "claims": [
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c1",
+     "text": "The phagolysosome generates superoxide anion.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.458984375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c2",
+     "text": "Superoxide anion is converted into H2O2 by the enzyme superoxide dismutase (SOD).",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.02734375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c3",
+     "text": "H2O2 can be converted into the hydroxyl radical (OH), hypochlorite (OCl ), and hypobromite (OBr ) through further chemical and enzymatic reactions.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 1.3955078125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c4",
+     "text": "The recognition of bacterially derived polypeptides or previous pathogen recognition by the complement system activates a potent killing mechanism within macrophages and neutrophils.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.21484375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c5",
+     "text": "Neutrophils use the respiratory burst to ingest and kill microorganisms.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 5.73046875
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c6",
+     "text": "Neutrophils are not tissue-resident cells and need to be recruited to a site of infection from the bloodstream.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.734375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c7",
+     "text": "Neutrophils are short-lived and die soon after they have accomplished a round of phagocytosis and used up their primary and secondary granules.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.42578125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c8",
+     "text": "Dead and dying neutrophils are a major component of the pus that forms in abscesses and in wounds infected by certain extracellular capsulated bacteria such as streptococci and staphylococci.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.779296875
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c9",
+     "text": "Macrophages are long-lived cells and continue to generate new lysosomes.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 2.552734375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c10",
+     "text": "Patients with chronic granulomatous disease (CGD) have a genetic deficiency of the NADPH oxidase, which means that their phagocytes do not produce the toxic oxygen derivatives characteristic of the respiratory burst and so are less able to kill ingested microorganisms and clear an infection.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.66796875
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c11",
+     "text": "The most common form of CGD is an X-linked heritable disease that arises from inactivating mutations in the gene encoding the gp91 subunit of cytochrome b558.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": -0.935546875
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c12",
+     "text": "People with this defect are unusually susceptible to bacterial and fungal infections, especially in infancy, though they remain susceptible for life.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.078125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c13",
+     "text": "One autosomal recessive form of NADPH oxidase deficiency, p47phox deficiency, has very low but detectable activity and causes a milder form of CGD.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 1.2705078125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c14",
+     "text": "Acidification of lysosomes activates the many acid hydrolases that degrade the contents of the vacuole.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 1.3681640625
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c15",
+     "text": "Rac2 induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of O2 .",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 1.802734375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c16",
+     "text": "Neutrophils engulf and kill the microbes to which they bind.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.91015625
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c17",
+     "text": "Neutrophils are highly specialized for the uptake and killing of pathogens, and contain several different kinds of cytoplasmic granules, such as the primary and secondary granules.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.4375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c18",
+     "text": "These granules contain antimicrobial peptides and enzymes.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 2.80078125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c19",
+     "text": "In resting neutrophils, the cytochrome b558 subunits (gp91 and p22) of the NADPH oxidase are localized in the plasma membrane; the other oxidase components (p40, p47, and p67) are localized in the cytosol.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.58984375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c20",
+     "text": "The microbicidal respiratory burst in phagocytes is initiated by activation-induced assembly of the phagocyte NADPH oxidase.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 3.771484375
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c21",
+     "text": "The phagolysosome generates superoxide anion and hydrolytic enzymes that can cause tissue damage.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 2.84765625
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c22",
+     "text": "Neutrophils are short-lived, dying soon after they have accomplished a round of phagocytosis and used up their primary and secondary granules.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 4.45703125
+    },
+    {
+     "claim_id": "textbooks:Immunology_Janeway:83#c23",
+     "text": "Macrophages, in contrast, are long-lived cells and continue to generate new lysosomes.",
+     "doc_id": "Immunology_Janeway",
+     "chunk_id": "textbooks:Immunology_Janeway:83",
+     "relevance": 2.408203125
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c1",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated systolic blood pressure decreases of 15 mmHg (95% CI: 10-20 mmHg, p<0.001) after 6 weeks of treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.271484375
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c2",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed resting heart rate decreases of 8 bpm (95% CI: 5-11 bpm, p<0.001) after 6 weeks of treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.435546875
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c3",
+     "text": "The 2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50 demonstrated hemoglobin A1C level decreases of 1.2% (95% CI: 0.8-1.6%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.8671875
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c4",
+     "text": "The 2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial of 180 arthritis patients aged 50-75 showed morning stiffness duration decreases of 45 minutes (95% CI: 30-60 minutes, p<0.005) in patients receiving the experimental treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -2.4609375
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c5",
+     "text": "The 2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40 demonstrated body mass index decreases of 2.5 kg/m² (95% CI: 1.8-3.2 kg/m², p<0.001) after 12 months of structured weight management.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -4.20703125
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c6",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated diastolic blood pressure decreases of 5 mmHg (95% CI: 2-8 mmHg, p<0.001) after 6 weeks of treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.3671875
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c7",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed systolic blood pressure decreases of 10 mmHg (95% CI: 5-15 mmHg, p<0.001) after 12 weeks of treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.240234375
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c8",
+     "text": "The 2018-2020 Cleveland Clinic prospective cohort study of 250 diabetic patients aged 30-50 demonstrated hemoglobin A1C level decreases of 1.5% (95% CI: 0.9-2.1%, p<0.01) in the intervention group receiving intensive lifestyle modification.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.869140625
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c9",
+     "text": "The 2015-2017 Johns Hopkins Hospital double-blind placebo-controlled trial of 180 arthritis patients aged 50-75 showed morning stiffness duration decreases of 30 minutes (95% CI: 15-45 minutes, p<0.005) in patients receiving the experimental treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -2.462890625
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c10",
+     "text": "The 2012-2014 Stanford Medical Center retrospective analysis of 300 obesity clinic patients aged 18-40 demonstrated body mass index decreases of 3 kg/m² (95% CI: 1.5-4.5 kg/m², p<0.001) after 12 months of structured weight management.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -4.15625
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c11",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 demonstrated diastolic blood pressure decreases of 7 mmHg (95% CI: 3-11 mmHg, p<0.001) after 12 weeks of treatment.",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -3.279296875
+    },
+    {
+     "claim_id": "textbooks:InternalMed_Harrison:872#c12",
+     "text": "The 2010-2015 Mayo Clinic randomized controlled trial of 100 hypertensive patients aged 45-65 showed systolic blood pressure decreases of 12 mmHg (9",
+     "doc_id": "InternalMed_Harrison",
+     "chunk_id": "textbooks:InternalMed_Harrison:872",
+     "relevance": -0.8857421875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c1",
+     "text": "C4 deficiency is characterized by low C4 levels.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.4716796875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c2",
+     "text": "ACE inhibitors are contraindicated in patients with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.309326171875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c3",
+     "text": "C4 deficiency is associated with bradykinin.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.296630859375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c4",
+     "text": "C4 deficiency leads to complement-mediated intravascular hemolysis.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.93994140625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c5",
+     "text": "Haptoglobin is increased in patients with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.87841796875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c6",
+     "text": "Dark urine is a common finding in patients with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.1329345703125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c7",
+     "text": "Interferon-alpha, interferon-beta, and interferon-gamma are important cytokines in the immune response.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.18359375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c8",
+     "text": "IL-1, IL-6, and TNF-alpha are acute cytokines that recruit IL-8 and IL-12.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.3525390625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c9",
+     "text": "Respiratory burst is a process that involves the activation of the phagocyte NADPH oxidase complex.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 4.73828125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c10",
+     "text": "Myeloperoxidase is a protein found in phagocytes that plays a role in the immune response.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 5.2578125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c11",
+     "text": "Phagocytes of patients with CGD can utilize H2O2 generated by invading organisms and convert it to ROS.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.7421875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c12",
+     "text": "Pyocyanin of P aeruginosa generates ROS to kill competing pathogens.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 3.52734375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c13",
+     "text": "Oxidative burst leads to K+ influx, which releases lysosomal enzymes.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.45703125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c14",
+     "text": "Lactoferrin is a protein found in secretory fluids and neutrophils that inhibits microbial growth via iron chelation.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 3.580078125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c15",
+     "text": "Interferons interfere with both RNA and DNA viruses.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.2236328125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c16",
+     "text": "Chronic HBV, Kaposi sarcoma, hairy cell leukemia, condyloma acuminatum, renal cell carcinoma, malignant melanoma, multiple sclerosis, and chronic granulomatous disease are conditions associated with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c17",
+     "text": "Flu-like symptoms, depression, neutropenia, myopathy, interferon-induced autoimmunity, anergy, and hypersensitivity types are adverse effects of C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.8330078125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c18",
+     "text": "T cells are a type of white blood cell that plays a role in the immune response.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 3.044921875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c19",
+     "text": "CD3 is a protein associated with T cells for signal transduction.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.8671875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c20",
+     "text": "CD28 is a protein that binds B7 on APC and plays a role in the immune response.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.7978515625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c21",
+     "text": "Helper T cells are a type of T cell that plays a major role in activating antitumor immunity.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.056640625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c22",
+     "text": "CD4, CD40L, and CXCR4/CCR5 are co-receptors for HIV that play a role in the immune response.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.40185546875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c23",
+     "text": "Anergy is a state during which a cell cannot become activated by exposure to its antigen.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 3.095703125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c24",
+     "text": "Vaccination induces an active immune response to specific pathogens.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.759765625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c25",
+     "text": "Hypersensitivity is a type of immune response that can cause inflammation and tissue damage.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.4697265625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c26",
+     "text": "Antibodies bind to cell-surface antigens and can cause cellular destruction, inflammation, and cellular dysfunction.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.689453125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c27",
+     "text": "Phagocytosis is a process in which phagocytes engulf and destroy foreign particles.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 3.287109375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c28",
+     "text": "Complement activation is a process that leads to the formation of antibody-antigen complexes.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.53515625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c29",
+     "text": "NK cell killing is a process in which NK cells destroy infected cells.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.79296875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c30",
+     "text": "Fc receptor-mediated inflammation is a process that leads to inflammation.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.6455078125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c31",
+     "text": "Direct Coombs test detects antibodies attached directly to the RBC surface.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.67138671875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c32",
+     "text": "Indirect Coombs test detects the presence of unbound antibodies in the serum.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.95849609375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c33",
+     "text": "Hemolytic disease of the newborn is a condition associated with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.12176513671875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c34",
+     "text": "Hyperacute transplant rejection is a condition associated with C4 deficiency.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.257080078125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c35",
+     "text": "Serum sickness is a prototypic immune complex disease.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.037109375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c36",
+     "text": "Arthus reaction is a local subacute immune complex-mediated hypersensitivity reaction.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.88232421875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c37",
+     "text": "C4 deficiency is associated with an increased risk of autoimmune disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.33837890625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c38",
+     "text": "C4 deficiency is associated with an increased risk of cardiovascular disease.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.771484375
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c39",
+     "text": "C4 deficiency is associated with an increased risk of cancer.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.1883544921875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c40",
+     "text": "C4 deficiency is associated with an increased risk of neurological disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.10400390625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c41",
+     "text": "C4 deficiency is associated with an increased risk of respiratory infections.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 2.1328125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c42",
+     "text": "C4 deficiency is associated with an increased risk of skin disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.1610107421875
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c43",
+     "text": "C4 deficiency is associated with an increased risk of gastrointestinal disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.09844970703125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c44",
+     "text": "C4 deficiency is associated with an increased risk of endocrine disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.400634765625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c45",
+     "text": "C4 deficiency is associated with an increased risk of reproductive disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": -0.64697265625
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c46",
+     "text": "C4 deficiency is associated with an increased risk of hematologic disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 0.8564453125
+    },
+    {
+     "claim_id": "textbooks:First_Aid_Step1:27#c47",
+     "text": "C4 deficiency is associated with an increased risk of immunodeficiency disorders.",
+     "doc_id": "First_Aid_Step1",
+     "chunk_id": "textbooks:First_Aid_Step1:27",
+     "relevance": 1.56640625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c1",
+     "text": "The cytochemical nitroblue tetrazolium (NBT) reduction test is used in clinical laboratories to detect defects in the oxidative metabolism of phagocytes.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.80078125
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c2",
+     "text": "The specificity of the NBT reduction test is controversial.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.2578125
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c3",
+     "text": "The NBT reduction test does not reflect the microbicidal activity of phagocytes.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.21484375
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c4",
+     "text": "The present study evaluated the killing of Staphylococcus aureus by neutrophils from healthy adult individuals and from patients with phagocyte dysfunctions using a fluorochrome phagocytic assay.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.53515625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c5",
+     "text": "The results of the fluorochrome phagocytic assay were compared with those obtained with a cytochemical NBT test performed simultaneously.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 3.701171875
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c6",
+     "text": "The ability of neutrophils to reduce NBT with or without a lipopolysaccharide stimulus was not correlated with the bactericidal activity of these cells.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.3515625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c7",
+     "text": "The age and sex of the healthy adults did not influence the results of either assay.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 1.6826171875
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c8",
+     "text": "Superoxide anion played a small role in NBT reduction by normal neutrophils.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.3515625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c9",
+     "text": "Superoxide dismutase did not significantly inhibit the NBT reduction reaction.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.828125
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c10",
+     "text": "The absolute absence of NBT reduction reflected the low bactericidal activity of neutrophils.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.85546875
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c11",
+     "text": "The only clinical usefulness of the NBT test is for the screening of chronic granulomatous disease (CGD).",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.734375
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c12",
+     "text": "Bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 4.921875
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c13",
+     "text": "The NBT reduction test is not specific for detecting defects in the oxidative metabolism of phagocytes.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.78515625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c14",
+     "text": "The NBT reduction test does not accurately reflect the microbicidal activity of phagocytes.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.31640625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c15",
+     "text": "The fluorochrome phagocytic assay is a more reliable method for assessing the microbicidal function of neutrophils.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.29296875
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c16",
+     "text": "Superoxide anion plays a small role in the NBT reduction reaction.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.21484375
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c17",
+     "text": "Superoxide dismutase does not significantly inhibit the NBT reduction reaction.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.15625
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c18",
+     "text": "The absolute absence of NBT reduction is not a reliable indicator of low bactericidal activity in neutrophils.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 6.7578125
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c19",
+     "text": "The NBT test is not useful for diagnosing phagocyte dysfunctions other than chronic granulomatous disease (CGD).",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 7.9375
+    },
+    {
+     "claim_id": "pubmed:1342894:0#c20",
+     "text": "Bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils in patients with phagocyte dysfunctions.",
+     "doc_id": "1342894",
+     "chunk_id": "pubmed:1342894:0",
+     "relevance": 5.52734375
+    },
+    {
+     "claim_id": "pubmed:331772:0#c1",
+     "text": "The study was conducted on 70 healthy individuals to test the restoration of nitroblue tetrazolium (NBT) by intact blood neutrophils and neutrophils stimulated with various endotoxin doses of Gram-negative bacteria.",
+     "doc_id": "331772",
+     "chunk_id": "pubmed:331772:0",
+     "relevance": 5.3984375
+    },
+    {
+     "claim_id": "pubmed:331772:0#c2",
+     "text": "The study demonstrated high sensitivity of the NBT test for quantitative assessment of neutrophil response under conditions stimulating phagocytic activity.",
+     "doc_id": "331772",
+     "chunk_id": "pubmed:331772:0",
+     "relevance": 5.41796875
+    },
+    {
+     "claim_id": "pubmed:331772:0#c3",
+     "text": "A functional nonhomogeneity of the neutrophil population was noted, with the most distinct subset having minimal stimulating action.",
+     "doc_id": "331772",
+     "chunk_id": "pubmed:331772:0",
+     "relevance": 3.095703125
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c1",
+     "text": "The study investigated the kinetics of Nitro blue tetrazolium (NBT) reduction to diformasan by neutrophils using 27 samples of human blood.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 4.95703125
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c2",
+     "text": "The study analyzed the alteration in the share of activated neutrophils (ANP) and activated neutrophil index (ANI) in relation to the reaction time.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 3.419921875
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c3",
+     "text": "The study found that an induced NBT reduction occurs in parallel with a spontaneous reaction.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 4.18359375
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c4",
+     "text": "The study discovered that neutrophils have essentially different oxidizing power.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 3.771484375
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c5",
+     "text": "The kinetic approach enabled the study to discover some indices (NBT quantity involved in the reaction, and reaction speed constant of the first order) which in different samples varied within broader limits than ANP or ANI (within the limits of an order), i.e. provided a possibility to make a more delicate analysis of processes in neutrophils.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 3.966796875
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c6",
+     "text": "The study found that the reaction time of the induced NBT reduction is significantly shorter than that of the spontaneous reaction.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 4.03515625
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c7",
+     "text": "The study discovered that the reaction speed constant of the first order for NBT reduction is significantly higher in neutrophils with higher ANP than in those with lower ANP.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 4.7421875
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c8",
+     "text": "The study found that the NBT quantity involved in the reaction is significantly higher in neutrophils with higher ANI than in those with lower ANI.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 5.16796875
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c9",
+     "text": "The study discovered that the oxidizing power of neutrophils is significantly different between different populations of neutrophils.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 3.466796875
+    },
+    {
+     "claim_id": "pubmed:10752120:0#c10",
+     "text": "The study found that the kinetic approach enables a more accurate analysis of the processes in neutrophils than the traditional methods.",
+     "doc_id": "10752120",
+     "chunk_id": "pubmed:10752120:0",
+     "relevance": 2.943359375
+    }
+   ],
+   "selected": [
+    "pubmed:1342894:0#c19",
+    "pubmed:1342894:0#c10",
+    "pubmed:1342894:0#c1",
+    "pubmed:1342894:0#c13",
+    "pubmed:1342894:0#c18",
+    "pubmed:1342894:0#c6",
+    "pubmed:1342894:0#c8",
+    "pubmed:1342894:0#c14",
+    "pubmed:1342894:0#c16",
+    "pubmed:1342894:0#c3",
+    "pubmed:1342894:0#c17",
+    "pubmed:1342894:0#c9",
+    "pubmed:1342894:0#c11",
+    "textbooks:Immunology_Janeway:83#c5",
+    "pubmed:1342894:0#c4",
+    "pubmed:1342894:0#c20",
+    "pubmed:331772:0#c2",
+    "pubmed:331772:0#c1",
+    "pubmed:1342894:0#c15",
+    "pubmed:1342894:0#c2",
+    "textbooks:First_Aid_Step1:27#c10",
+    "pubmed:10752120:0#c8",
+    "pubmed:10752120:0#c1",
+    "pubmed:1342894:0#c12",
+    "pubmed:10752120:0#c7",
+    "textbooks:First_Aid_Step1:27#c9",
+    "textbooks:Immunology_Janeway:83#c6",
+    "textbooks:Immunology_Janeway:83#c10",
+    "textbooks:Immunology_Janeway:83#c22",
+    "textbooks:Immunology_Janeway:83#c17"
+   ],
+   "included": [
+    "pubmed:1342894:0#c19",
+    "pubmed:1342894:0#c10",
+    "pubmed:1342894:0#c1",
+    "pubmed:1342894:0#c13",
+    "pubmed:1342894:0#c18",
+    "pubmed:1342894:0#c6",
+    "pubmed:1342894:0#c8",
+    "pubmed:1342894:0#c14",
+    "pubmed:1342894:0#c16",
+    "pubmed:1342894:0#c3",
+    "pubmed:1342894:0#c17",
+    "pubmed:1342894:0#c9",
+    "pubmed:1342894:0#c11",
+    "textbooks:Immunology_Janeway:83#c5",
+    "pubmed:1342894:0#c4",
+    "pubmed:1342894:0#c20",
+    "pubmed:331772:0#c2",
+    "pubmed:331772:0#c1",
+    "pubmed:1342894:0#c15",
+    "pubmed:1342894:0#c2",
+    "textbooks:First_Aid_Step1:27#c10",
+    "pubmed:10752120:0#c8",
+    "pubmed:10752120:0#c1",
+    "pubmed:1342894:0#c12",
+    "pubmed:10752120:0#c7",
+    "textbooks:First_Aid_Step1:27#c9",
+    "textbooks:Immunology_Janeway:83#c6",
+    "textbooks:Immunology_Janeway:83#c10",
+    "textbooks:Immunology_Janeway:83#c22",
+    "textbooks:Immunology_Janeway:83#c17"
+   ]
+  },
+  "attribution": [
+   "10752120",
+   "1342894",
+   "331772",
+   "First_Aid_Step1",
+   "Immunology_Janeway"
+  ],
+  "flags": [],
+  "stats": {
+   "n_claims": 115,
+   "n_unique_claims": 115,
+   "n_included": 30
+  },
+  "stage_timings": {
+   "context": 0.003701,
+   "claim_extraction": 157.174437,
+   "relevance": 5.141449
+  },
+  "cache_hits": []
+ },
+ "retrieval": {
+  "query_hash": "4a81e41022524b7e01e3a2ac7b58528ebed661c0033e7986c1000c050faad73d",
+  "corpus_level": "TP",
+  "hits": [
+   {
+    "chunk_id": "textbooks:Immunology_Janeway:83",
+    "doc_id": "Immunology_Janeway",
+    "source": "textbooks",
+    "title": "Immunology Janeway",
+    "rank": 1,
+    "score": 0.03159203980099502,
+    "fused_rank": 1,
+    "text": "It generates superoxide anion within the lumen of the phagolysosome, and this is converted by the enzyme superoxide dismutase (SOD) into H2O2. Further chemical and enzymatic reactions produce a range of toxic ROS from H2O2, including the hydroxyl radical ( OH), hypochlorite (OCl ), and hypobromite (OBr ). In this way, the direct recognition of bacterially derived polypeptides or previous pathogen recognition by the complement system activates a potent killing mechanism within macrophages and neutrophils that have ingested microbes via their phagocytic receptors. However, phagocyte activation can also cause extensive tissue damage because hydrolytic enzymes, membrane-disrupting peptides, and reactive oxygen species can be released into the extracellular environment and are toxic to host cells.\nNeutrophils use the respiratory burst described above in their role as an early responder to infection. Neutrophils are not tissue-resident cells, and they need to be recruited to a site of infection from the bloodstream. Their sole function is to ingest and kill microorganisms. Although neutrophils are eventually present in much larger numbers than macrophages in some types of acute infection, they are short-lived, dying soon after they have accomplished a round of phagocytosis and used up their primary and secondary granules. Dead and dying neutrophils are a major component of the pus that forms in abscesses and in wounds infected by certain extracellular capsulated bacteria such as streptococci and staphylococci, which are thus known as pus-forming, or pyogenic, bacteria. Macrophages, in contrast, are long-lived cells and continue to generate new lysosomes.\nPatients with a disease called chronic granulomatous disease (CGD) have a genetic deficiency of the NADPH oxidase, which means that their phagocytes do not produce the toxic oxygen derivatives characteristic of the respiratory burst and so are less able to kill ingested microorganisms and clear an infection. The most common form of CGD is an X-linked heritable disease that arises from inactivating mutations in the gene encoding the gp91 subunit of cytochrome b558. People with this defect are unusually susceptible to bacterial and fungal infections, especially in infancy, though they remain susceptible for life. One autosomal recessive form of NADPH oxidase deficiency, p47phox deficiency, has very low but detectable activity and causes a milder form of CGD.\nFig. 3.4 Bactericidal agents produced or released by phagocytes after uptake of microorganisms. Most of the agents listed are directly toxic to microbes and can act directly in the phagolysosome. They can also be secreted into the extracellular environment, and many of these substances are toxic to host cells. Other phagocyte products sequester essential nutrients in the extracellular environment, rendering them inaccessible to microbes and hindering microbial growth. Besides being directly bacteriostatic or bactericidal, acidification of lysosomes also activates the many acid hydrolases that degrade the contents of the vacuole.\nO2 OCl H2O2phagosomeprimarygranuleNADPHoxidasesecondarygranulegp91p22Rac2fMLFlysosomeBacterial fMet-Leu-Phe peptides activate Rac2, and bacteria are taken up into phagosomes Phagosomes fuse with primary and secondary granules. Rac2 induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of O2 . Acidifcation as a result of ion infux releases granule proteases from granule matrix p67p47p40Neutrophils engulf and kill the microbes to which they bind primarygranulesecondarygranulemicrobelysosomeK+K+K+SOD\nFig. 3.5 The microbicidal respiratory burst in phagocytes is initiated by activation-induced assembly of the phagocyte NADPH oxidase. First panel: neutrophils are highly specialized for the uptake and killing of pathogens, and contain several different kinds of cytoplasmic granules, such as the primary and secondary granules shown in the first panel. These granules contain antimicrobial peptides and enzymes. Second panel: in resting neutrophils, the cytochrome b558 subunits (gp91 and p22) of the NADPH oxidase are localized in the plasma membrane; the other oxidase components (p40, p47, and p67) are located in the cytosol."
+   },
+   {
+    "chunk_id": "textbooks:InternalMed_Harrison:872",
+    "doc_id": "InternalMed_Harrison",
+    "source": "textbooks",
+    "title": "InternalMed Harrison",
+    "rank": 2,
+    "score": 0.03036576949620428,
+    "fused_rank": 2,
+    "text": "Three other proteins (40, 47, and 67 kDa, abnormal in the other autosomal recessive forms of CGD) are cytoplasmic in origin and interact with the cytochrome after cell activation to form NADPH oxidase, required for hydrogen peroxide production. Leukocytes from patients with CGD have severely diminished hydrogen peroxide production. The genes involved in each of the defects have been cloned and sequenced and the chromosome locations identified. Patients with CGD characteristically have increased numbers of infections\nCHAPTER 80 Disorders of Granulocytes and Monocytes\nChronic Granulomatous Diseases (70% X-Linked, 30% Autosomal Recessive)\nSevere infections of skin, ears, lungs, liver, and bone with catalase-positive microorganisms such as Staphylococcus aureus, Burkholderia cepacia complex, Aspergillus spp., Chromobacterium violaceum; often hard to culture organism; excessive inflammation with granulomas, frequent lymph node suppuration; granulomas can obstruct GI or GU tracts; gingivitis, aphthous ulcers, seborrheic dermatitis\nNo respiratory burst due to the lack of one of five DHR or NBT test; no superoxide and H2O2 NADPH oxidase subunits in neutrophils, monocytes, production by neutrophils; immunoblot and eosinophils for NADPH oxidase components; genetic\nPART 2 Cardinal Manifestations and Presentation of Diseases\nRecurrent infections of skin, ears, and sinopulmonary tract; Abnormal chemotaxis, impaired respiratory burst Lack of secondary (specific) granules in delayed wound healing; decreased inflammation; bleed-and bacterial killing, failure to upregulate chemotac-neutrophils (Wright s stain), no neutrophiling diathesis tic and adhesion receptors with stimulation, defect specific granule contents (i.e., lactoferrin), no in transcription of granule proteins; defect in CEBPE defensins, platelet α granule abnormality; genetic detection\nClinically normal except in patients with underlying dis-No myeloperoxidase due to preand posttransla-No peroxidase in neutrophils; genetic detecease such as diabetes mellitus; then candidiasis or other tional defects in myeloperoxidase deficiency tion fungal infections\nType 1: Delayed separation of umbilical cord, sustained Impaired phagocyte adherence, aggregation, neutrophilia, recurrent infections of skin and mucosa, gin-spreading, chemotaxis, phagocytosis of C3bi-coated givitis, periodontal disease particles; defective production of CD18 subunit common to leukocyte integrins\nType 2: Mental retardation, short stature, Bombay (hh) Impaired phagocyte rolling along endothelium; due blood phenotype, recurrent infections, neutrophilia to defects in fucose transporter\nType 3: Petechial hemorrhage, recurrent infections Impaired signaling for integrin activation resulting in impaired adhesion due to mutation in FERMT3\nReduced phagocyte surface expression of the CD18-containing integrins with monoclonal antibodies against LFA-1 (CD18/ CD11a), Mac-1 or CR3 (CD18/CD11b), p150,95 (CD18/CD11c); genetic detection\nReduced phagocyte surface expression of Sialyl-Lewisx, with monoclonal antibodies against CD15s; genetic detection\nAbbreviations: C/EBPε, CCAAT/enhancer binding protein-ε; DHR, dihydrorhodamine (oxidation test); DOCK8, dedicator of cytokinesis 8; GI, gastrointestinal; GU, genitourinary; HPV, human papilloma virus; HSV, herpes simplex virus; IFN, interferon; IL, interleukin; IRAK4, IL-1 receptor associated kinase 4; LFA-1, leukocyte function associated antigen 1; MyD88, myeloid differentiation primary response gene 88; NADPH, nicotinamide adenine dinueleotide phosphate; NBT, nitroblue tetrazolium (dye test); NEMO, NF-κB essential modulator; NF-κB, nuclear factor-κB; NK, natural killer; STAT1 3, signal transducer and activator of transcription 1 3; TLR, Toll-like receptor; TNF, tumor necrosis factor.\nFIguRE 80-9 Chédiak-Higashi syndrome."
+   },
+   {
+    "chunk_id": "textbooks:First_Aid_Step1:27",
+    "doc_id": "First_Aid_Step1",
+    "source": "textbooks",
+    "title": "First Aid Step1",
+    "rank": 3,
+    "score": 0.030330882352941176,
+    "fused_rank": 3,
+    "text": "deficiency Characterized by C4 levels. ACE inhibitors are contraindicated (also bradykinin).\nParoxysmal nocturnal A defect in the PIGA gene preventing the formation of glycosylphosphatidylinositol (GPI) anchors for hemoglobinuria complement inhibitors, such as decay-accelerating factor (DAF/CD55) and membrane inhibitor of reactive lysis (MIRL/CD59). Causes complement-mediated intravascular hemolysis haptoglobin, dark urine\nA .\nImportant cytokines Acute (IL-1, IL-6, TNF-α), then recruit (IL-8, IL-12).\nRespiratory burst Also called oxidative burst. Involves the activation of the phagocyte NADPH oxidase complex (eg, in neutrophils, monocytes), which utilizes O2 as a substrate. Plays an important role in the immune response rapid release of reactive oxygen species (ROS). NADPH plays a role in both the creation and neutralization of ROS. Myeloperoxidase contains a blue-green, heme-containing pigment that gives sputum its color.\nPhagocytes of patients with CGD can utilize H2O2 generated by invading organisms and convert it to ROS. Patients are at risk for infection by catalase species (eg, S aureus, Aspergillus) capable of neutralizing their own H2O2, leaving phagocytes without ROS for fighting infections.\nPyocyanin of P aeruginosa generates ROS to kill competing pathogens. Oxidative burst also leads to K+ influx, which releases lysosomal enzymes. Lactoferrin is a protein found in secretory fluids and neutrophils that inhibits microbial growth via iron chelation.\nInterferons IFN-α, IFN-β, IFN-γ mechanISm A part of innate host defense, interferons interfere with both RNA and DNA viruses. Cells infected with a virus synthesize these glycoproteins, which act on local cells, priming them for viral defense by downregulating protein synthesis to resist potential viral replication and by upregulating MHC expression to facilitate recognition of infected cells. Also play a major role in activating antitumor immunity.\nclInIcal uSe Chronic HBV, Kaposi sarcoma, hairy cell leukemia, condyloma acuminatum, renal cell carcinoma, malignant melanoma, multiple sclerosis, chronic granulomatous disease.\nadVerSe eFFectS Flu-like symptoms, depression, neutropenia, myopathy, interferon-induced autoimmunity.\nT cells TCR (binds antigen-MHC complex) CD3 (associated with TCR for signal transduction) CD28 (binds B7 on APC)\nHelper T cells CD4, CD40L, CXCR4/CCR5 (co-receptors for HIV)\nAnergy State during which a cell cannot become activated by exposure to its antigen. T and B cells become anergic when exposed to their antigen without costimulatory signal (signal 2). Another mechanism of self-tolerance.\nVaccination Induces an active immune response (humoral and/or cellular) to specific pathogens.\nHypersensitivity types Four types (ABCD): Anaphylactic and Atopic (type I), AntiBody-mediated (type II), Immune Complex (type III), Delayed (cell-mediated, type IV). Types I, II, and III are all antibody-mediated.\nAntibodies bind to cell-surface antigens cellular destruction, inflammation, and cellular dysfunction.\nCellular destruction cell is opsonized (coated) by antibodies, leading to either:\nPhagocytosis and/or activation of complement system.\nNK cell killing (antibody-dependent cellular cytotoxicity).\nInflammation binding of antibodies to cell surfaces activation of complement system and Fc receptor-mediated inflammation.\nCellular dysfunction antibodies bind to cell surface receptors abnormal blockade or activation of downstream process.\nDirect Coombs test detects antibodies attached directly to the RBC surface. Indirect Coombs test detects presence of unbound antibodies in the serum\nExamples:\nHemolytic disease of the newborn\nExamples:\nHyperacute transplant rejection Examples:\nImmune complex antigen-antibody (mostly IgG) complexes activate complement, which attracts neutrophils; neutrophils release lysosomal enzymes.\nCan be associated with vasculitis and systemic manifestations.\nSerum sickness the prototypic immune complex disease. Antibodies to foreign proteins are produced and 1 2 weeks later, antibody-antigen complexes form and deposit in tissues complement activation inflammation and tissue damage.\nArthus reaction a local subacute immune complex-mediated hypersensitivity reaction."
+   },
+   {
+    "chunk_id": "pubmed:1342894:0",
+    "doc_id": "1342894",
+    "source": "pubmed",
+    "title": "Functional evaluation of human neutrophils. Is the bactericidal activity correlated with nitroblue tetrazolium reduction?",
+    "rank": 1,
+    "score": 0.03333333333333333,
+    "fused_rank": 1,
+    "text": "The cytochemical nitroblue tetrazolium (NBT) reduction test continues to be used in clinical laboratories to detect defects in the oxidative metabolism of phagocytes. However, the specificity of the test is controversial, and it is not clear whether NBT reduction really reflects the microbicidal activity of these cells. In the present study, we evaluated the killing of Staphylococcus aureus by neutrophils from healthy adult individuals and from patients with phagocyte dysfunctions using a fluorochrome phagocytic assay, and compared the results with those obtained with a cytochemical NBT test performed simultaneously. The ability of neutrophils to reduce NBT (expressed as percent reducing neutrophils) with or without a lipopolysaccharide stimulus was not correlated with the bactericidal activity of these cells (expressed as percent killed bacteria per 100 neutrophils). The age and sex of the healthy adults did not influence the results of either assay. It seems that the superoxide anion played a small role in NBT reduction by normal neutrophils, since superoxide dismutase did not significantly inhibit this reaction. Only the absolute absence of NBT reduction reflected the low bactericidal activity of neutrophils, as seen in patients with chronic granulomatous disease (CGD). We conclude that the only clinical usefulness of the NBT test is for the screening of CGD, and that bacterial phagocytic assays are more appropriate for assessing the microbicidal function of neutrophils."
+   },
+   {
+    "chunk_id": "pubmed:331772:0",
+    "doc_id": "331772",
+    "source": "pubmed",
+    "title": "[Characteristics of the functional activity of human blood neutrophils using the nitroblue tetrazolium reduction test].",
+    "rank": 2,
+    "score": 0.03278688524590164,
+    "fused_rank": 2,
+    "text": "A study was made of the test of restoration of the nitroblue tetrazolium (NBT) by the intact blood neutrophils and the neutrophils stimulated with various endotoxin doses of Gram-negative bacteria in 70 healthy persons. A high sensitivity of the test with the NBT for the quantitative assessment of the neutrophil response under conditions stimulating the phagocytic activity was demonstrated. A functional nonhomogeneity of the neutrophil population, the most distinct with the minimal stimulating action, was noted."
+   },
+   {
+    "chunk_id": "pubmed:10752120:0",
+    "doc_id": "10752120",
+    "source": "pubmed",
+    "title": "[Kinetics of the reaction of nitroblue tetrazolium reduction by human blood neutrophils].",
+    "rank": 3,
+    "score": 0.03225806451612903,
+    "fused_rank": 3,
+    "text": "Kinetics of Nitro blue tetrazolium (NBT) reduction to diformasan by neutrophils was investigated using 27 samples of human blood. Analysis of alteration in the share of activated neutrophils (ANP) and activated neutrophil index (ANI) was done in relation to the reaction time. The former reaction is an irreversible reaction of zero (pseudozero) order, while the latter is an irreversible reaction of the first (pseudofirst) order. It has been found out that an induced NBT reduction occurs in parallel with a spontaneous reaction, and that neutrophils have essentially different oxidizing power. The kinetic approach enabled us to discover some indices (NBT quantity involved in the reaction, and reaction speed constant of the first order) which in different samples varied within broader limits than ANP or ANI (within the limits of an order), i.e. provided a possibility to make a more delicate analysis of processes in neutrophils."
+   }
+  ],
+  "pubmed_status": "cached"
+ },
+ "prepared_query": {
+  "rewritten_question": "\"Recurrent infections by Aspergillus species, Pseudomonas species, and Staphylococcus aureus in a 5-year-old female with neutrophil dysfunction during nitroblue tetrazolium test. Immunoglobulin class switching, superoxide dismutase, myeloperoxidase, and respiratory burst.\"",
+  "hyde_choice": null,
+  "hyde_explanation": "The most likely dysfunctional in this patient is D. Respiratory burst.\n\nThe nitroblue tetrazolium test measures the ability of neutrophils to produce reactive oxygen species (ROS) during the respiratory burst. If the neutrophils fail to react during this test, it suggests that there is a problem with the production of ROS.\n\nSuperoxide dismutase and myeloperoxidase are enzymes that help to break down ROS, so if they were dysfunctional, it would not necessarily affect the ability of neutrophils to produce ROS.\n\nImmunoglobulin class switching is a process that occurs in B cells and is not related to the respiratory burst or ROS production in neutrophils.",
+  "query_text": "\"Recurrent infections by Aspergillus species, Pseudomonas species, and Staphylococcus aureus in a 5-year-old female with neutrophil dysfunction during nitroblue tetrazolium test. Immunoglobulin class switching, superoxide dismutase, myeloperoxidase, and respiratory burst.\"\nA. Immunoglobulin class switching\nB. Superoxide dismutase\nC. Myeloperoxidase\nD. Respiratory burst\nThe most likely dysfunctional in this patient is D. Respiratory burst.\n\nThe nitroblue tetrazolium test measures the ability of neutrophils to produce reactive oxygen species (ROS) during the respiratory burst. If the neutrophils fail to react during this test, it suggests that there is a problem with the production of ROS.\n\nSuperoxide dismutase and myeloperoxidase are enzymes that help to break down ROS, so if they were dysfunctional, it would not necessarily affect the ability of neutrophils to produce ROS.\n\nImmunoglobulin class switching is a process that occurs in B cells and is not related to the respiratory burst or ROS production in neutrophils.",
+  "query_hash": "4a81e41022524b7e01e3a2ac7b58528ebed661c0033e7986c1000c050faad73d"
+ },
+ "options": {
+  "A": "Immunoglobulin class switching",
+  "B": "Superoxide dismutase",
+  "C": "Myeloperoxidase",
+  "D": "Respiratory burst"
+ },
+ "variant": ""
+}

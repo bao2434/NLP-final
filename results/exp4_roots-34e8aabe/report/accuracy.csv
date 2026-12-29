@@ -1,0 +1,5 @@
+label,dataset,accuracy_avg,acc_ord0,n,parse_failures,retrieval_failures,errors
+P0[k=10],mmlu,0.48,0.48,100,0,0,0
+P0[k=5],mmlu,0.48,0.48,100,0,0,0
+P[k=10],mmlu,0.48,0.48,100,0,0,0
+P[k=5],mmlu,0.48,0.48,100,0,0,0

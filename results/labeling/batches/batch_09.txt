@@ -1,0 +1,750 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0601 to i0675). Example: i0001,B
+
+=== i0601 ===
+QUESTION: A "dished face" profile is often associated with
+OPTIONS:
+  A. a protruding mandible due to reactivation of the condylar cartilage by acromegaly.
+  B. a recessive maxilla due to failure of elongation of the cranial base.
+  C. an enlarged frontal bone due to hydrocephaly.
+  D. defective development of the maxillary air sinus.
+ANSWER: Acromegaly is a disorder of the pituitary gland that results from excessive growth hormone (GH) secretion. It is characterized by enlargement of the hands and feet, prognathism (a protruding jaw), and thickening of the skin. The condition can be caused by a tumor in the pituitary gland or by hyperplasia of the pituitary gland. Acromegaly can also be associated with other hormonal imbalances, such as hyperthyroidism or diabetes mellitus. Diagnosis of acromegaly is typically made through a combination of clinical examination, laboratory tests, and imaging studies. Treatment options for acromegaly include surgery, radiation therapy, and medical therapy with somatostatin analogs or GH-inhibiting drugs.
+
+=== i0602 ===
+QUESTION: Which of the following describes the cluster of blood capillaries found in each nephron in the kidney?
+OPTIONS:
+  A. Afferent arteriole
+  B. Glomerulus
+  C. Loop of Henle
+  D. Renal pelvis
+ANSWER: The glomerulus is a cluster of blood capillaries found in each nephron in the kidney.
+
+=== i0603 ===
+QUESTION: A patient suffers a broken neck with damage to the spinal cord at the level of the sixth cervical vertebra.
+OPTIONS:
+  A. They will be unable to breathe without life support.
+  B. They will only be able to breathe quietly.
+  C. It is impossible to predict an effect on breathing.
+  D. Breathing will be unaffected.
+ANSWER: The spinal cord is a vital organ that controls movement, sensation, and other functions in the body. The cervical spine is the upper part of the spine that supports the head and neck. Injuries to the cervical spine can cause a range of symptoms, including paralysis, numbness, and tingling. The level of the spinal cord damage can be determined from clinical findings, such as the presence of diaphragmatic paralysis or the ability to move the arms and legs. The prognosis for recovery depends on the severity of the injury and the presence of other factors, such as age and overall health. Treatment for spinal cord injuries may include surgery, physical therapy, and medication.
+
+=== i0604 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at 15-21 days post-fertilization.
+
+=== i0605 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at 16.0 weeks post-fertilization.
+
+=== i0606 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at 17 days 12 hours post-fertilization.
+
+=== i0607 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at 17 days 6 hours post-fertilization. The palatal processes continue their growth in a horizontal plane between 17 days 6 hours and 17 days 12 hours. During this time, the processes undergo significant changes that are crucial for the development of the palate and the formation of the teeth. The growth of the palatal processes is closely related to the development of the tongue and the muscles that control it. As the processes grow, they push the tongue forward, creating a space for the teeth to develop. The microvilli located on the free extremities of the palatal processes play a crucial role in anchoring the palate during development. These epithelial adhesive factors provide a means of anchorage that intervenes later when the palatal processes come into contact. The presence of these microvilli is supported by related claims that suggest they are involved in the formation and maintenance of the palate. It is important to monitor the growth of the palatal processes during this critical period to ensure that the development of the teeth and the palate is progressing normally.
+
+=== i0608 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at 17 days post-fertilization.
+
+=== i0609 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at six weeks post-fertilization.
+
+=== i0610 ===
+QUESTION: The palatine processes begin to fuse at
+OPTIONS:
+  A. six weeks post-fertilization.
+  B. eight weeks post-fertilization.
+  C. ten weeks post-fertilization.
+  D. twelve weeks post-fertilization.
+ANSWER: The palatine processes begin to fuse at twelve weeks post-fertilization.
+
+=== i0611 ===
+QUESTION: Which of the following statements is true of the temporomandibular joint?
+OPTIONS:
+  A. It has an articular disc of hyaline cartilage
+  B. Its articular surfaces are covered by hyaline cartilage
+  C. Proprioceptive information is carried by the chorda tympani and deep temporal nerves
+  D. Proprioceptive information is carried by the masseteric and auriculotemporal nerves.
+ANSWER: The temporomandibular joint (TMJ) is a complex joint that allows for the movement of the lower jaw. It is synovial and is formed between the head of the mandible and the articular fossa and articular tubercle of the temporal bone. The joint is divided into two parts by a fibrous articular disc, which allows for the hinge-like depression and elevation of the mandible. The movements of the mandible are generated by the coordinated activity of several muscles, including the temporalis, masseter, and medial pterygoid. The lateral pterygoid is the major protruder of the lower jaw, and the geniohyoid and digastric muscles are involved in retraction. The masseter muscle is a powerful muscle of mastication that elevates the mandible. The temporal fossa is a narrow fan-shaped space that covers the lateral surface of the skull, and the temporalis muscle is the major structure in the fossa. The zygomaticotemporal branch of the maxillary nerve passes through the fossa. The temporalis muscle attaches down the anterior surface of the coronoid process and along the related margin of the ramus of the mandible, almost to the last molar tooth. The temporalis is a powerful elevator of the mandible and also retracts the mandible or pulls it posteriorly. The lateral pterygoid is innervated by the nerve to the lateral pterygoid from the mandibular nerve, and when it contracts it pulls the articular disc and head of the mandible forward onto the articular tubercle. The buccal nerve is a branch of the anterior trunk of the mandibular nerve and is predominantly a sensory nerve, but may also carry the motor innervation to the lateral pterygoid muscle and to part of the temporalis muscle. The buccal nerve passes laterally between the upper and lower heads of the lateral pterygoid and then descends around the anterior margin of the insertion of the temporalis muscle to the anterior margin of the ramus of the mandible.
+
+=== i0612 ===
+QUESTION: Which of the following statements is true of the temporomandibular joint?
+OPTIONS:
+  A. It has an articular disc of hyaline cartilage
+  B. Its articular surfaces are covered by hyaline cartilage
+  C. Proprioceptive information is carried by the chorda tympani and deep temporal nerves
+  D. Proprioceptive information is carried by the masseteric and auriculotemporal nerves.
+ANSWER: The temporomandibular joint (TMJ) is a complex joint that connects the jawbone (mandible) to the skull. It is responsible for the movement of the jaw and plays a crucial role in chewing, speaking, and breathing. The TMJ is surrounded by a synovial fluid that lubricates the joint and allows for smooth movement. The joint is also responsible for producing the sounds we make when we speak, such as "p" and "b" sounds. Dysfunction of the TMJ can lead to a variety of symptoms, including jaw pain, difficulty opening and closing the mouth, and headaches. Treatment options for TMJ dysfunction include physical therapy, medication, and in some cases, surgery. The TMJ is a crucial component of the human body that connects the jawbone (mandible) to the skull. The lateral ligament is a vital component of the TMJ that runs diagonally backward from the margin of the articular tubercle to the neck of the mandible. The ligament plays a critical role in maintaining the stability and function of the TMJ, allowing for smooth movement of the jaw and protecting it from injury. The lateral pterygoid muscle is another crucial component of the TMJ system that is responsible for movements such as opening and closing the mouth. The muscle has two heads, upper and lower, which can influence the position of the articular disc directly during TMJ movements. The buccal nerve is a sensory nerve that transmits sensory information from the mouth to the brain, passing laterally between the upper and lower heads of the lateral pterygoid. The masseter muscle is a powerful muscle of mastication that elevates the mandible, and the deep part of the masseter muscle inserts into the central and upper part of the ramus of the mandible as high as the coronoid process. The mandibular nerve [V3] is the largest of the three divisions of the trigeminal nerve [V], responsible for transmitting sensory information from the face, jaw, and neck to the brain. The nerve supplies motor signals to several muscles in the face and neck, including the tensor tympani muscle in the middle ear and the tensor veli palatini muscle of the soft palate. The nerve is also involved in the production of saliva and the regulation of blood pressure. The synovial membrane is a
+
+=== i0613 ===
+QUESTION: Which of the following statements is true of the temporomandibular joint?
+OPTIONS:
+  A. It has an articular disc of hyaline cartilage
+  B. Its articular surfaces are covered by hyaline cartilage
+  C. Proprioceptive information is carried by the chorda tympani and deep temporal nerves
+  D. Proprioceptive information is carried by the masseteric and auriculotemporal nerves.
+ANSWER: The temporomandibular joint (TMJ) is a complex joint that connects the jawbone (mandible) to the skull. It is responsible for the movement of the jaw and plays a crucial role in chewing, speaking, and breathing. The TMJ is surrounded by a synovial fluid that lubricates the joint and allows for smooth movement. The joint is also responsible for producing the sounds we make when we speak, such as "p" and "b" sounds. Dysfunction of the TMJ can lead to a variety of symptoms, including jaw pain, difficulty opening and closing the mouth, and headaches. Treatment options for TMJ dysfunction include physical therapy, medication, and in some cases, surgery. The TMJ is also connected to the masseter muscle, which is a powerful muscle of mastication that elevates the mandible. The masseter muscle is anchored above to the zygomatic arch and below to the lateral surface of the ramus of the mandible. The sensory part of the mandibular nerve [V3] originates from the trigeminal ganglion in the middle cranial fossa and is responsible for transmitting sensory information from the face and mouth to the brain. The mandibular nerve is a crucial component of the facial nervous system, which controls facial movements, sensory perception, and motor function. It is also involved in the production of saliva and the regulation of blood pressure. The TMJ is also surrounded by a synovial membrane, which plays a crucial role in joint lubrication and protection. The fibrous membrane of the joint capsule encloses the TMJ complex and is attached around its periphery to the inner aspect of the fibrous membrane, allowing the disc to move freely within the joint while also providing stability and support. The articular disc attaches around its periphery to the inner aspect of the fibrous membrane, which lines the joint cavity and produces synovial fluid. This attachment allows the disc to move freely within the joint, while also providing stability and support. The fibrous membrane is also attached to the fascia of the masseter muscle and part of the lateral ligament inserts into the temporalis fascia. This attachment helps to maintain proper joint function and stability. The lateral deviation of the mandible is a phenomenon that occurs when the lateral and medial pteryg
+
+=== i0614 ===
+QUESTION: Which of the following statements is true of the temporomandibular joint?
+OPTIONS:
+  A. It has an articular disc of hyaline cartilage
+  B. Its articular surfaces are covered by hyaline cartilage
+  C. Proprioceptive information is carried by the chorda tympani and deep temporal nerves
+  D. Proprioceptive information is carried by the masseteric and auriculotemporal nerves.
+ANSWER: The temporomandibular joint is a complex joint located in the jaw that is completely divided by a fibrous articular disc into two parts: the lower part and the upper part. Three extracapsular ligaments are associated with the temporomandibular joint: the lateral, sphenomandibular, and stylomandibular ligaments. These ligaments provide stability and support to the joint and help it function properly. The lateral pterygoid muscle, located in the medial portion of the discus articularis in the temporomandibular joint (TMJ), is mainly responsible for protraction of the jaw, with some assistance from the medial pterygoid. The upper and lower heads of the lateral pterygoid muscle are likely to influence the position of the articular disc directly during temporomandibular joint movements. The lateral pterygoid muscle is a crucial component of the TMJ, which is a complex joint that connects the jawbone (mandible) to the skull and is responsible for smooth movement of the jaw and protecting it from injury. The efficient movement and coordination of the jaw muscles, including the lateral pterygoid muscle, are essential for proper functioning of the TMJ and preventing injury or discomfort.
+
+=== i0615 ===
+QUESTION: Which muscles are normally active during quiet inspiration?
+OPTIONS:
+  A. External and internal intercostal muscles
+  B. External intercostal muscles and diaphragm
+  C. Internal intercostal muscles and diaphragm
+  D. External and internal intercostal muscles and diaphragm
+ANSWER: The respiratory function of the rib cage muscles is an important aspect of respiration. The parasternal intercostal muscles, scalene muscles, and external intercostal muscles are all involved in the process of breathing. During quiet breathing, the parasternal intercostal muscles and scalene muscles are active, while the external intercostal muscles are not. The diaphragm is also involved in the process of breathing, and it is the primary muscle responsible for generating airway pressures during maximal inspiratory effort. The diaphragm can generate pressures of up to 150 to 200 cm H2O during maximal inspiratory effort. During tidal breathing, the diaphragm moves approximately 1 cm, but during deep-breathing maneuvers, it can move as much as 10 cm. The diaphragm is innervated by the right and left phrenic nerves, which originate from the third to fifth cervical segments of the spinal cord (C3 to C5).
+
+=== i0616 ===
+QUESTION: Oxygenated blood is carried to the heart by which of the following structures?
+OPTIONS:
+  A. Aorta
+  B. Carotid arteries
+  C. Inferior vena cava
+  D. Pulmonary veins
+ANSWER: The analysis showed that in Rana pipiens the carotids receive primarily left atrial blood, which is highly oxygenated.
+
+=== i0617 ===
+QUESTION: Oxygenated blood is carried to the heart by which of the following structures?
+OPTIONS:
+  A. Aorta
+  B. Carotid arteries
+  C. Inferior vena cava
+  D. Pulmonary veins
+ANSWER: The oxygenated blood is carried to the heart by the inferior vena cava.
+
+=== i0618 ===
+QUESTION: In relation to the rib, the corresponding intercostal nerve lies
+OPTIONS:
+  A. deep to its superior border.
+  B. superficial to its superior border.
+  C. deep to its inferior border.
+  D. superficial to its inferior border.
+ANSWER: The intercostal nerves are a group of nerves that innervate the muscles between the ribs in the thoracic cavity. They are the anterior rami of spinal nerves T1 to T11 and lie in the intercostal spaces between adjacent ribs. The nerves are named according to their positions, with the external intercostal muscles being the most superficial, the internal intercostal muscles being sandwiched between the external and innermost muscles, and the innermost intercostal muscles being the deepest of the three muscles. The nerves are innervated by the related intercostal nerves and provide structural support for the intercostal spaces during breathing. They can also move the ribs. The intercostal nerves are divided into two groups: the external intercostal nerves and the internal intercostal nerves. The external intercostal nerves extend from the inferior margins (lateral edges of costal grooves) of the ribs above to the superior margins of the ribs below. The internal intercostal nerves pass between the most inferior lateral edge of the costal grooves of the ribs above, to the superior margins of the ribs below. The intercostal nerves are innervated by the related intercostal nerves and provide structural support for the intercostal spaces during breathing. They can also move the ribs. The intercostal nerves are divided into two groups: the external intercostal nerves and the internal intercostal nerves. The external intercostal nerves extend from the inferior margins (lateral edges of costal grooves) of the ribs above to the superior margins of the ribs below. The internal intercostal nerves pass between the most inferior lateral edge of the costal grooves of the ribs above, to the superior margins of the ribs below. The intercostal nerves are innervated by the related intercostal nerves and provide structural support for the intercostal spaces during breathing. They can also move the ribs.
+
+=== i0619 ===
+QUESTION: The regional lymphatic drainage of the left side of the tip of the tongue is to the
+OPTIONS:
+  A. left submental lymph node.
+  B. left and right submental lymph nodes.
+  C. left submandibular lymph node.
+  D. left and right submandibular lymph nodes.
+ANSWER: The lymphatic flow from these superficial lymph nodes passes in several directions:
+
+* Drainage from the occipital and mastoid nodes passes to the superficial cervical nodes along the external jugular vein.
+* Drainage from the pre-auricular and parotid nodes, the submandibular nodes, and the submental nodes passes to the deep cervical nodes.
+
+The superficial cervical nodes are a collection of lymph nodes along the external jugular vein on the superficial surface of the sternocleidomastoid muscle (Fig. 8.197). They primarily receive lymphatic drainage from the posterior and posterolateral regions of the scalp through the occipital and mastoid nodes, and send lymphatic vessels in the direction of the deep cervical nodes.
+
+The deep cervical nodes are a collection of lymph nodes that form a chain along the internal jugular vein (Fig. 8.197). They are divided into upper and lower groups where the intermediate tendon of the omohyoid muscle crosses the common carotid artery and the internal jugular vein.
+
+The most superior node in the upper deep cervical group is the jugulodigastric node (Fig. 8.197). This large node is where the posterior belly of the digastric muscle crosses the internal jugular vein and receives lymphatic drainage from the tonsils and tonsillar region.
+
+Another large node, usually associated with the lower deep cervical group because it is at or just inferior to the intermediate tendon of the omohyoid muscle, is the jugulo-omohyoid node (Fig. 8.197). This node receives lymphatic drainage from the tongue.
+
+The deep cervical nodes eventually receive all lymphatic drainage from the head and neck either directly or through regional groups of nodes.
+
+From the deep cervical nodes, lymphatic vessels form the right and left jugular trunks, which empty into the right lymphatic duct on the right side or the thoracic duct on the left side.
+
+The pharynx is a musculofascial half-cylinder that
+
+=== i0620 ===
+QUESTION: The regional lymphatic drainage of the left side of the tip of the tongue is to the
+OPTIONS:
+  A. left submental lymph node.
+  B. left and right submental lymph nodes.
+  C. left submandibular lymph node.
+  D. left and right submandibular lymph nodes.
+ANSWER: The regional lymphatic drainage of the left side of the tip of the tongue is to the left submandibular lymph node.
+
+=== i0621 ===
+QUESTION: The spheno-occipital synchondrosis
+OPTIONS:
+  A. is a secondary growth cartilage.
+  B. influences the position of the viscerocranium.
+  C. ceases activity at 7 years of age.
+  D. can be reactivated in patients affected by acromegaly.
+ANSWER: The spheno-occipital synchondrosis is a crucial factor in determining the spatial position of the upper face and maxillary dentition. This synchondrosis is a fusion of two bones in the skull, the sphenoid and occipital, which affects the overall structure and function of the face and teeth. The speno-occipital synchondrosis plays a significant role in the development and growth of the face and teeth, and any abnormalities or variations in this synchondrosis can lead to a range of dental and facial issues. Therefore, it is important to understand the role of the speno-occipital synchondrosis in the spatial position of the upper face and maxillary dentition, and how any variations or abnormalities can impact overall health and well-being.
+
+=== i0622 ===
+QUESTION: The spheno-occipital synchondrosis
+OPTIONS:
+  A. is a secondary growth cartilage.
+  B. influences the position of the viscerocranium.
+  C. ceases activity at 7 years of age.
+  D. can be reactivated in patients affected by acromegaly.
+ANSWER: The spheno-occipital synchondrosis is a growth cartilage located in the base of the skull that plays a crucial role in the spatial positioning of the upper face and maxillary dentition. The traditional method of superimposing cephalometric tracings on the anterior cranial base has led to a gross misinterpretation of treatment results due to the erroneous assumption that the overall direction of growth of the face is demonstrated by stable areas of the anterior cranial base. The spheno-occipital synchondrosis is a fluorescence and polarization microscopy study in Cercopithecus aethiops monkeys that investigated the histomorphology and dynamics of growth and calcification of the spheno-occipital synchondrosis. The study found that the spheno-occipital synchondrosis showed no ossification in the gap which is filled with cartilage in late change of teeth, and that the closing of the synchondrosis started in the cranial region and progressed toward the caudal region. The study also found that the sphenoidal and occipital pole of the synchondrosis showed equal growth potential.
+
+=== i0623 ===
+QUESTION: The spheno-occipital synchondrosis
+OPTIONS:
+  A. is a secondary growth cartilage.
+  B. influences the position of the viscerocranium.
+  C. ceases activity at 7 years of age.
+  D. can be reactivated in patients affected by acromegaly.
+ANSWER: The spheno-occipital synchondrosis is a primary growth cartilage.
+
+=== i0624 ===
+QUESTION: The spheno-occipital synchondrosis
+OPTIONS:
+  A. is a secondary growth cartilage.
+  B. influences the position of the viscerocranium.
+  C. ceases activity at 7 years of age.
+  D. can be reactivated in patients affected by acromegaly.
+ANSWER: The spheno-occipital synchondrosis is a secondary growth cartilage that fuses the sphenoid and occipital bones together. It is responsible for the development of the base of the skull and the formation of the cranial cavity. The synchondrosis typically fuses at around 7 years of age and is not affected by acromegaly.
+
+=== i0625 ===
+QUESTION: The spheno-occipital synchondrosis
+OPTIONS:
+  A. is a secondary growth cartilage.
+  B. influences the position of the viscerocranium.
+  C. ceases activity at 7 years of age.
+  D. can be reactivated in patients affected by acromegaly.
+ANSWER: The spheno-occipital synchondrosis is a secondary growth cartilage that fuses the sphenoid and occipital bones together. It is responsible for the growth of the base of the skull and the formation of the cranial cavity. The synchondrosis typically fuses at around 7 years of age and is not affected by acromegaly.
+
+=== i0626 ===
+QUESTION: Which of the following conditions is characterized by the presence of kidney stones (renal calculi)?
+OPTIONS:
+  A. Glomerulonephritis
+  B. Interstitial nephritis
+  C. Nephrolithiasis
+  D. Polycystic kidney
+ANSWER: The textbook "Pediatric Nephrolithiasis" discusses the various types of kidney stones and their causes. The most common type of kidney stone is calcium oxalate stones, which are caused by hypercalciuria. Other types of kidney stones include calcium phosphate stones, uric acid stones, and struvite stones. The textbook also discusses the various metabolic and anatomical conditions that can cause kidney stones, such as primary hyperparathyroidism, distal renal tubular acidosis, and neurogenic bladder.
+
+The textbook "Internal Medicine Harrison" discusses the various types of kidney stones and their causes in more detail. It notes that calcium oxalate stones are the most common type of kidney stone, and that hypercalciuria is a common cause of this type of stone. It also notes that other types of kidney stones, such as calcium phosphate stones and uric acid stones, can be caused by a variety of metabolic and anatomical conditions.
+
+The textbook "Pediatric Urology" discusses the various types of kidney stones and their causes in the context of pediatric urology. It notes that kidney stones are a common condition in children, and that the most common type of kidney stone in children is calcium oxalate stones. It also notes that other types of kidney stones, such as uric acid stones and struvite stones, can occur in children. The textbook also discusses the various metabolic and anatomical conditions that can cause kidney stones in children, such as primary hyperparathyroidism and neurogenic bladder.
+
+=== i0627 ===
+QUESTION: A pulse may be felt on a patient's face where the
+OPTIONS:
+  A. facial artery crosses the mandible.
+  B. facial artery crosses the maxilla.
+  C. superficial temporal artery crosses the maxilla.
+  D. superficial temporal artery crosses the orbital rim.
+ANSWER: The facial artery (FA) is a branch of the external carotid artery (ECA) that supplies the skin of the face, lips, and the area between these structures. The superficial temporal artery (STA) is another branch of the ECA that supplies the temporal and frontal areas and a part of the auricle. The transverse facial artery (TFA) is a branch of the STA that supplies the buccal area and the zygomatic area. The middle temporal artery (MTA) is a branch of the STA that supplies the temporalis muscle and anastomoses with branches of the deep temporal arteries. The deep temporal arteries are branches of the ECA that supply the temporalis muscle and anastomose with the MTA. The zygomaticotemporal artery is a branch of the zygomatic nerve that supplies the skin of the temple. The deep temporal nerves are branches of the mandibular nerve that supply the temporalis muscle. The facial vein is the major vein that drains the face and anastomoses with the angular vein. The transverse facial vein is a small vein that accompanies the transverse facial artery in its journey across the face. The facial vein has numerous connections with venous channels passing into deeper regions of the head. The zygomaticofacial and zygomaticotemporal arteries are branches of the lacrimal branch of the ophthalmic artery that enter the face through the zygomaticofacial and zygomaticotemporal foramina and supply the area of the face over the zygomatic bone. The dorsal nasal artery is a terminal branch of the ophthalmic artery that exits the orbit in the medial corner and supplies the dorsum of the nose. The supraorbital and supratrochlear arteries supply the anterior scalp. The temporal vein is a venous channel that drains the temporal fossa and anastomoses with the facial vein. The deep temporal veins are venous channels that drain the temporalis muscle and anastomose with the facial vein. The intracranial cavernous sinus is a venous structure that receives blood from the facial vein and other venous channels in the head.
+
+=== i0628 ===
+QUESTION: A pulse may be felt on a patient's face where the
+OPTIONS:
+  A. facial artery crosses the mandible.
+  B. facial artery crosses the maxilla.
+  C. superficial temporal artery crosses the maxilla.
+  D. superficial temporal artery crosses the orbital rim.
+ANSWER: The facial artery crosses the maxilla.
+
+=== i0629 ===
+QUESTION: A patient sustains severe blunt trauma to the left upper abdomen and requires surgery. Which one of the following organs is most likely to be involved?
+OPTIONS:
+  A. Appendix
+  B. Gallbladder
+  C. Spleen
+  D. Urinary bladder
+ANSWER: The most likely organ to be involved in a patient who sustains severe blunt trauma to the left upper abdomen and requires surgery is the spleen.
+
+=== i0630 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube connects the middle ear to the nasopharynx.
+
+=== i0631 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube is a narrow passageway that leads from the outer ear to the middle ear. The lining of the auditory tube is made up of ciliated pseudostratified columnar epithelium, which is a type of tissue that is commonly found in the respiratory and digestive systems. This type of tissue is characterized by its ability to regulate breathing and protect the airway during swallowing. The levator veli palatini is a muscle that passes through the pharyngeal fascia inferior to the pharyngotympanic tube and enters the soft palate. This muscle plays a crucial role in the movement and regulation of the auditory tube.
+
+=== i0632 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube, also known as the Eustachian tube, is a narrow passage that connects the middle ear to the nasopharynx. It is lined with ciliated pseudostratified columnar epithelium, which helps to protect the tube from infection and injury. The auditory tube plays a crucial role in hearing by transmitting sound waves from the eardrum to the inner ear. It also helps to maintain the delicate balance of fluids in the middle ear and protects the inner ear from infection and injury. The auditory tube is also connected to the nasopharynx, which is the area at the back of the throat that is responsible for producing and transmitting nasal sounds, such as vowels and consonants. This connection allows for the coordination of sound production and transmission, ensuring that we can hear and produce sounds accurately.
+
+=== i0633 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube, also known as the Eustachian tube, is a narrow tube that connects the middle ear to the nasopharynx. It is responsible for equalizing the pressure between the middle ear and the external environment, allowing for the transmission of sound waves from the eardrum to the inner ear. The auditory tube is lined with ciliated pseudostratified columnar epithelium and is responsible for the transmission of infections from the pharynx to the middle ear, causing otitis media. The two muscles that attach to the ossicles of the middle ear, the tensor tympani and stapedius, affect the movement of the ossicles and help to protect the inner ear from damage.
+
+=== i0634 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube, also known as the ear canal, is a narrow passageway that leads from the outer ear to the middle ear. The lining of the auditory tube is made up of ciliated pseudostratified columnar epithelium, which is a type of tissue that is commonly found in the respiratory and digestive systems. This type of tissue is characterized by the presence of cilia, which are small, hair-like structures that help to move mucus and other substances out of the body. The ciliated pseudostratified columnar epithelium in the auditory tube plays an important role in protecting the inner ear from infection and other harmful substances. Additionally, the lining of the auditory tube is lined with small glands that produce mucus to help lubricate the passageway and trap any foreign particles that may enter. The auditory tube connects the middle ear to the nasopharynx, which is the passageway that leads from the back of the nose to the throat. The nasopharynx is lined with ciliated pseudostratified columnar epithelium, which is similar to the tissue found in the auditory tube. This type of tissue is also found in the respiratory and digestive systems and plays an important role in protecting the body from infection and other harmful substances. The ciliated pseudostratified columnar epithelium in the nasopharynx helps to lubricate the passageway and trap any foreign particles that may enter.
+
+=== i0635 ===
+QUESTION: The auditory tube
+OPTIONS:
+  A. connects the inner ear and nasopharynx.
+  B. is derived from the second pharyngeal pouch.
+  C. is opened by the action of levator veli palatini.
+  D. is closed by the action of tensor veli palatini.
+ANSWER: The auditory tube, also known as the pharyngotympanic tube, is a narrow passage that connects the middle ear to the nasopharynx. It plays a crucial role in the transmission of sound waves from the eardrum to the inner ear, allowing us to hear. The auditory tube is a vital component of the ear's anatomy, and any damage or blockage can lead to hearing loss or other auditory disorders. The walls of the auditory tube are normally pressed together but separate during yawning and swallowing.
+
+=== i0636 ===
+QUESTION: Which of the following is the lymphoid organ that is a reservoir for red blood cells and filters organisms from the blood?
+OPTIONS:
+  A. Appendix
+  B. Gallbladder
+  C. Pancreas
+  D. Spleen
+ANSWER: The spleen is a lymphatic organ that filters blood and reacts immunologically to blood-borne antigens. It has both morphologic and immunologic filtering functions. The substance of the spleen is divided into white pulp and red pulp. White pulp is rich in lymphocytes that form a periarterial lymphatic sheath (PALS) around branches of the splenic artery that penetrate the white pulp. Red pulp contains large numbers of red blood cells that it filters and degrades. Aged, damaged, or abnormal red blood cells are trapped by macrophages associated with unusual vascular sinuses in the red pulp. These macrophages break down the red cells, begin the metabolic breakdown of hemoglobin, and retrieve and store the iron from the heme for reutilization in the formation of new red blood cells in the bone marrow.
+
+=== i0637 ===
+QUESTION: The coronal suture joins the
+OPTIONS:
+  A. frontal and parietal bones.
+  B. left and right parietal bones.
+  C. parietal and occipital bones.
+  D. parietal, squamous temporal and greater wing of the sphenoid.
+ANSWER: The coronal suture is a suture that joins the frontal and parietal bones in the skull. It is one of the three major sutures in the skull, along with the sagittal and lambdoid sutures. The coronal suture runs from the frontal bone to the parietal bone, and it is used as a reference point for determining the projection of superficial cerebral lesions onto the cranium. The suture is particularly important in neurosurgical applications, as it allows for the precise identification of the relationship between the coronal suture and the sulci of the lateral convexity of the frontal lobe. This information can be used to guide the approach to the cerebral convexity and to delimit the surgical access to the brain.
+
+=== i0638 ===
+QUESTION: The coronal suture joins the
+OPTIONS:
+  A. frontal and parietal bones.
+  B. left and right parietal bones.
+  C. parietal and occipital bones.
+  D. parietal, squamous temporal and greater wing of the sphenoid.
+ANSWER: The coronal suture joins the frontal and parietal bones.
+
+=== i0639 ===
+QUESTION: The coronal suture joins the
+OPTIONS:
+  A. frontal and parietal bones.
+  B. left and right parietal bones.
+  C. parietal and occipital bones.
+  D. parietal, squamous temporal and greater wing of the sphenoid.
+ANSWER: The coronal suture joins the parietal and squamous temporal bones.
+
+=== i0640 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct is a tube-like structure that carries saliva from the parotid gland to the oral cavity. It is approximately 6-8 cm long and passes through the masseter muscle and penetrates the buccinator muscle before opening into the oral cavity. The parotid duct is important for maintaining a healthy oral cavity as it helps to regulate the amount of saliva produced by the parotid gland. The duct is surrounded by various structures, including the facial nerve, external carotid artery, and retromandibular vein. The parotid duct is also in close proximity to the buccinator muscle, which may play a role in regulating the flow of saliva into the duct.
+
+=== i0641 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to masseter and enters the mouth opposite the upper second molar.
+
+=== i0642 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to the masseter and enters the mouth opposite the upper second molar.
+
+=== i0643 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to the masseter muscle and enters the mouth adjacent to the crown of the second upper molar tooth.
+
+=== i0644 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to the masseter muscle and enters the mouth near the second upper molar tooth.
+
+=== i0645 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to the masseter muscle and enters the mouth opposite the second upper molar tooth.
+
+=== i0646 ===
+QUESTION: The parotid duct runs
+OPTIONS:
+  A. deep to masseter and enters the mouth opposite the upper second molar.
+  B. superficial to masseter and enters the mouth opposite the upper second molar.
+  C. deep to masseter and enters the mouth opposite the upper second premolar.
+  D. superficial to masseter and enters the mouth opposite the upper second premolar.
+ANSWER: The parotid duct runs deep to the masseter muscle and enters the mouth opposite the upper second molar.
+
+=== i0647 ===
+QUESTION: Which of the following muscles initiates elevation of the mandible?
+OPTIONS:
+  A. Masseter
+  B. Temporalis
+  C. Lateral pterygoid
+  D. Medial pterygoid.
+ANSWER: The masseter muscle initiates elevation of the mandible.
+
+=== i0648 ===
+QUESTION: Which of the following best describes the location where the carotid pulse can be found?
+OPTIONS:
+  A. In front of the ears and just above eye level
+  B. In the antecubital space
+  C. In the middle of the groin
+  D. On the anterior side of the neck
+ANSWER: The carotid pulse can be found on the anterior side of the neck.
+
+=== i0649 ===
+QUESTION: In the brain stem, pathways for:
+OPTIONS:
+  A. nociception decussate in the medial lemniscus
+  B. skilled movements decussate in the medial lemniscus
+  C. skilled motor movements decussate in the pyramids.
+  D. discriminative touch decussate in the pyramids.
+ANSWER: The medial lemniscus is a pathway in the brain that carries information from the dorsal column of the spinal cord to the thalamus. It is responsible for transmitting information about fine-touch and vibratory sensations. The lateral lemniscus is another pathway that carries information from the spinothalamic tract to the thalamus. It is responsible for transmitting information about pain and temperature. The spinoreticular tract is a pathway that carries information about the emotional and arousal aspects of pain to the reticular formation in the brainstem. The spinomesencephalic tract is a pathway that carries information about the central modulation of pain to the periaqueductal gray matter and superior colliculi in the midbrain.
+
+=== i0650 ===
+QUESTION: The major concentrations of proprioceptive receptors providing information about position of the TMJ are located in
+OPTIONS:
+  A. the capsule and ligaments of the TMJ and the medial pterygoid muscle.
+  B. the capsule and ligaments of the TMJ and the lateral pterygoid muscle.
+  C. the articular disc of the TMJ and the medial pterygoid muscle.
+  D. the articular disc of the TMJ and the lateral pterygoid muscle.
+ANSWER: The major concentrations of proprioceptive receptors providing information about position of the TMJ are located in the capsule and ligaments of the TMJ and the medial pterygoid muscle.
+
+=== i0651 ===
+QUESTION: The major concentrations of proprioceptive receptors providing information about position of the TMJ are located in
+OPTIONS:
+  A. the capsule and ligaments of the TMJ and the medial pterygoid muscle.
+  B. the capsule and ligaments of the TMJ and the lateral pterygoid muscle.
+  C. the articular disc of the TMJ and the medial pterygoid muscle.
+  D. the articular disc of the TMJ and the lateral pterygoid muscle.
+ANSWER: The medial pterygoid muscle is a crucial component of the facial muscles that mainly elevates the mandible. It is located in the medial aspect of the pterygoid bone and plays a significant role in facial movements and expressions. The medial pterygoid muscle is connected to the mandible through a series of tendons and works in conjunction with other facial muscles to create a range of movements. The muscle is also involved in the production of speech sounds, particularly the "p" and "b" sounds. The medial pterygoid muscle is an important part of the facial musculature and plays a vital role in maintaining facial symmetry and balance.
+
+=== i0652 ===
+QUESTION: The major concentrations of proprioceptive receptors providing information about position of the TMJ are located in
+OPTIONS:
+  A. the capsule and ligaments of the TMJ and the medial pterygoid muscle.
+  B. the capsule and ligaments of the TMJ and the lateral pterygoid muscle.
+  C. the articular disc of the TMJ and the medial pterygoid muscle.
+  D. the articular disc of the TMJ and the lateral pterygoid muscle.
+ANSWER: The medial pterygoid muscle is a quadrilateral-shaped muscle located in the temporal bone of the skull that plays a crucial role in facial movements and speech production. It has two distinct heads: deep and superficial. The deep head is responsible for the movement of the lower jaw, while the superficial head is involved in the movement of the tongue. The muscle is connected to the lateral pterygoid muscle, which is responsible for the movement of the jaw and neck muscles. The nerve to the medial pterygoid is a branch of the mandibular nerve [V3] that innervates the medial pterygoid muscle. This nerve provides sensory and motor input to the muscle, allowing for the movement of the lower jaw and the opening and closing of the mouth. The medial pterygoid muscle contains 15 muscle spindles, which are specialized muscle fibers that help maintain muscle tone and prevent excessive movement. These spindles are particularly important in the jaw, where precise and coordinated movements are essential for proper function. The presence of these spindles in the medial pterygoid muscle helps to ensure that the muscle remains stable and able to perform its functions effectively.
+
+=== i0653 ===
+QUESTION: When an emergency opening into the airway is required, the cricothyroid membrane should be pierced immediately
+OPTIONS:
+  A. superior to the thyroid cartilage.
+  B. inferior to the thyroid cartilage.
+  C. inferior to the cricoid cartilage.
+  D. superior to the thyroid isthmus.
+ANSWER: The cricothyroid space is a region in the neck that is important for airway management. It is located between the anterior inferior border of the thyroid cartilage and the anterior superior border of the cricoid cartilage. The space is filled with structures such as the airway and digestive tract, and nerves and vessels that pass between the thorax and head. The median cricothyroid ligament is an important structure located within the cricothyroid space. It can be found by palpating the laryngeal prominence and arch of the cricoid cartilage, and feeling posterolateral to the larynx. The ligament can be used for artificial penetration of the airway in emergency situations.
+
+=== i0654 ===
+QUESTION: Laryngeal oedema is usually confined to the larynx above the vocal folds because
+OPTIONS:
+  A. there are numerous mucous glands in the vestibular folds.
+  B. the mucosa covering the vocal folds is tightly attached to underlying tissues.
+  C. fluid will drain rapidly into the thorax below the vocal folds.
+  D. the mucosa above the vocal folds is more vascular than that below the vocal folds.
+ANSWER: The larynx is a complex structure located at the entrance of the trachea into the pharynx. It is composed of several structures, including the vestibular folds, the ventricular folds, the vocal folds, the crico-arytenoid joints, the crico-thyroid joints, the thyroid cartilage, the cricoid cartilage, and the arytenoid cartilage. The larynx is lined with mucosa, which is covered by ciliated, pseudostratified columnar epithelium. The vocal folds are the most important structure in the larynx, as they are responsible for producing sound during phonation. The mucosa of the vocal folds is lined with stratified squamous epithelium, which is covered by the vocal ligament and the underlying vocalis muscle. The larynx is also home to several glands, including mucous glands, which secrete mucus into the laryngeal cavity.
+
+=== i0655 ===
+QUESTION: The coronary arteries
+OPTIONS:
+  A. arise from the arch of the aorta and fill during diastole.
+  B. arise from the ascending aorta and fill during systole.
+  C. arise from the arch of the aorta and fill during systole.
+  D. arise from the ascending aorta and fill during diastole.
+ANSWER: The coronary arteries are the blood vessels that supply blood to the heart muscle. They arise from the aortic sinuses adjacent to the pulmonary trunk and run through the coronary sulcus, which is a groove on the posterior surface of the heart. The left and right coronary arteries have different origins and can have anomalous branches. The main stem of the left coronary artery can arise from the pulmonary trunk or the aorta, and can have an anomalous origin from the pulmonary trunk. The right coronary artery can also have an anomalous origin from the pulmonary trunk or the aorta, and can have an accessory anterior descending artery that passes across the right ventricle. The truncal valve and the pulmonary valve are located at the base of the aorta and the pulmonary trunk, respectively, and regulate the flow of blood between the systemic and pulmonary circulations. The presence of truncus arteriosus is an indication for surgery, and repair is usually undertaken in the neonatal period or as soon as the diagnosis is established.
+
+=== i0656 ===
+QUESTION: The coronary arteries
+OPTIONS:
+  A. arise from the arch of the aorta and fill during diastole.
+  B. arise from the ascending aorta and fill during systole.
+  C. arise from the arch of the aorta and fill during systole.
+  D. arise from the ascending aorta and fill during diastole.
+ANSWER: The right and left coronary arteries are two major blood vessels that supply blood to the heart muscle. They originate from the right and left aortic sinuses, respectively, which are located adjacent to the pulmonary trunk, the main artery that carries oxygenated blood from the lungs to the rest of the body. The aortic valvar sinuses are part of the aortic valve, which regulates the flow of blood from the aorta to the heart and the rest of the body. The right and left coronary arteries are important for the proper functioning of the heart and the overall health of the body.
+Anomalous origins from the pulmonary trunk can lead to compression of the artery and subsequent ischemia due to the intramural origin from the aorta and the passage of the artery between the aortic root and the subpulmonary infundibulum. These factors can cause serious health complications such as coronary artery disease, heart failure, and arrhythmias. It is important to seek medical attention if you suspect you may have this condition to receive proper diagnosis and treatment.
+The right coronary artery originates from the right aortic sinus of the ascending aorta and passes anteriorly before descending vertically in the coronary sulcus, between the right atrium and right ventricle. This artery supplies blood to the right side of the heart and other tissues in the chest. The main stem of the left coronary artery runs a short course before dividing to become the anterior interventricular and circumflex arteries.
+The right coronary artery can give rise to an important accessory anterior descending artery, which often passes across the RV in the exact location where the right ventriculotomy is commonly performed during repair. This finding may have implications for the diagnosis and treatment of cardiovascular diseases involving these arteries, as well as the development of surgical techniques for repairing or replacing these arteries.
+The study suggests that the anterior descending and circumflex arteries may originate from separated orifices, challenging the traditional understanding of these arteries as originating from a single orifice. The separation of the orifices may have implications for the development and function of these arteries. The right coronary artery supplies several branches to the heart, including the early atrial
+
+=== i0657 ===
+QUESTION: The phrenic nerves innervate the
+OPTIONS:
+  A. diaphragm.
+  B. diaphragm and parietal pleura.
+  C. diaphragm, parietal pleura and pericardium.
+  D. diaphragm, parietal pleura, pericardium and intercostals muscles.
+ANSWER: The diaphragm is a vital muscle that separates the thoracic cavity from the abdominal cavity and plays a crucial role in breathing by contracting and expanding to create a vacuum that draws air into the lungs. The diaphragm is innervated by the phrenic nerves (C3, C4, and C5), which penetrate the diaphragm and innervate it from its abdominal surface. The phrenic nerves also play a role in regulating heart rate and blood pressure. The diaphragm is a thin musculotendinous structure that fills the inferior thoracic aperture and separates the thoracic cavity from the abdominal cavity. It is attached to several structures in the body, including the xiphoid process of the sternum, costal margin of the thoracic wall, ends of ribs XI and XII, ligaments that span across structures of the posterior abdominal wall, and vertebrae of the lumbar region. The thoracic duct is a major lymphatic vessel that passes behind the diaphragm and is located near the aorta, responsible for transporting lymph fluid from the chest cavity to the right atrium of the heart. The left vagus nerve and the left phrenic nerve are both vital nerves that pass through the diaphragm and enter the superior mediastinum, responsible for innervating the diaphragm and transmitting signals from the brain to the muscle, allowing it to contract and move air in and out of the lungs. The left phrenic nerve passes through the muscular part of the diaphragm just anterior to the central tendon on the left side, while the left vagus nerve enters the superior mediastinum posterior to the left brachiocephalic vein and between the left common carotid and left subclavian arteries. Both nerves are responsible for controlling the movement of the diaphragm, which is essential for breathing. The right phrenic nerve accompanies the inferior vena cava through the caval opening, while the left phrenic nerve passes through the diaphragm by itself. The right phrenic nerve enters the superior mediastinum in a position similar to the path taken by the left ph
+
+=== i0658 ===
+QUESTION: The phrenic nerves innervate the
+OPTIONS:
+  A. diaphragm.
+  B. diaphragm and parietal pleura.
+  C. diaphragm, parietal pleura and pericardium.
+  D. diaphragm, parietal pleura, pericardium and intercostals muscles.
+ANSWER: The human phrenic nerve serves as a morphological conduit for autonomic nerves and innervates the caval body of the diaphragm. The phrenic nerve arises from the anterior roots of the third to fifth cervical nerves and is known to innervate the diaphragm. Accessory fibres from cervical segments that join the phrenic nerve are common and mainly originate from the subclavian nerve, the ansa cervicalis, and the sternohyoid nerve. Communicating fibres between the sympathetic trunk and the phrenic nerve in the cervical region were already described by Luschka in 1853. Some phrenic fibres may contribute to the cardiac plexus, but the evidence is limited. Communications between the phrenic nerve and the ansa subclavian, a structure known to contribute to the inferior cervical sympathetic cardiac nerve, have been described more often. A continuation of the right phrenic nerve towards the aortic autonomic plexus in the abdomen, the so-called phrenicabdominal branch, is often reported. This branch contains one or several ganglia that stain positive for tyrosine hydroxylase (TH), indicating catecholaminergic signal transmission. The phrenic nerve is a key component in the treatment of central sleep apnoea, where increased sympathetic activity is associated with increased mortality.
+
+=== i0659 ===
+QUESTION: The phrenic nerves innervate the
+OPTIONS:
+  A. diaphragm.
+  B. diaphragm and parietal pleura.
+  C. diaphragm, parietal pleura and pericardium.
+  D. diaphragm, parietal pleura, pericardium and intercostals muscles.
+ANSWER: The phrenic nerves innervate the diaphragm.
+
+=== i0660 ===
+QUESTION: In a patient with a normal healthy mouth, you would expect the mucosa covering the alveolar process supporting the mandibular teeth to be
+OPTIONS:
+  A. light pink in colour on both sides of the mucogingigival junction.
+  B. light pink below the mucogingival junction and red above it.
+  C. red below the mucogingival junction and light pink above it.
+  D. red on both sides of the mucogingival junction.
+ANSWER: The color of the gingiva and mucosa varies depending on the individual and their overall health. In general, younger people tend to have lighter colored tissues, while older individuals may have darker tissues. The color of the tissues can also be affected by habits such as smoking and the use of certain medications. There are different types of oral mucosa, including the gingiva, which is a specialized part of the mucous membrane located around the neck of the tooth. The gingiva is firmly attached to the teeth and to underlying alveolar bony tissue. The color of the gingiva can range from white to pink to red, depending on the individual and their overall health.
+
+=== i0661 ===
+QUESTION: In a patient with a normal healthy mouth, you would expect the mucosa covering the alveolar process supporting the mandibular teeth to be
+OPTIONS:
+  A. light pink in colour on both sides of the mucogingigival junction.
+  B. light pink below the mucogingival junction and red above it.
+  C. red below the mucogingival junction and light pink above it.
+  D. red on both sides of the mucogingival junction.
+ANSWER: The gingiva is a specialized part of the oral mucosa that is firmly attached to the teeth and underlying alveolar bony tissue. It plays a crucial role in maintaining the stability of the teeth and protecting them from damage, as well as in oral hygiene by preventing plaque buildup and gum disease. The color and temperature of the gingiva can be affected by various factors such as genetics, nutrition, and oral health habits. A spectrometric study was conducted to develop a shade guide for pink aesthetics in healthy gingiva. The study examined five points on either side of the mucogingival junction using a thermocouple probe and found a significant correlation between the color difference and temperature difference between attached gingiva and alveolar mucosa. The proposed color classification can be used as a gingival shade guide reference by dental laboratory technicians. The periodontal ligament plays a crucial role in maintaining the stability and health of teeth by providing tooth attachment, tooth support, and bone remodeling during movement of a tooth. It is composed of thin, longitudinally disposed oxytalan fibers. Three articles were published in Japanese and dealt with the color of gingival and alveolar mucosa. In a patient with a normal healthy mouth, you would expect the mucosa covering the alveolar process supporting the mandibular teeth to be light pink in color on both sides of the mucogingival junction.
+
+=== i0662 ===
+QUESTION: In a patient with a normal healthy mouth, you would expect the mucosa covering the alveolar process supporting the mandibular teeth to be
+OPTIONS:
+  A. light pink in colour on both sides of the mucogingigival junction.
+  B. light pink below the mucogingival junction and red above it.
+  C. red below the mucogingival junction and light pink above it.
+  D. red on both sides of the mucogingival junction.
+ANSWER: The gingiva is a specialized part of the oral mucosa that is firmly attached to the teeth and underlying alveolar bony tissue. This attachment helps to maintain the stability of the teeth and protect them from damage. The gingiva also plays a crucial role in oral hygiene, as it helps to prevent plaque buildup and gum disease. Additionally, the gingiva can be affected by various factors such as genetics, nutrition, and oral health habits, which can impact its overall health and function.
+
+=== i0663 ===
+QUESTION: In a patient with a normal healthy mouth, you would expect the mucosa covering the alveolar process supporting the mandibular teeth to be
+OPTIONS:
+  A. light pink in colour on both sides of the mucogingigival junction.
+  B. light pink below the mucogingival junction and red above it.
+  C. red below the mucogingival junction and light pink above it.
+  D. red on both sides of the mucogingival junction.
+ANSWER: The present spectrometric study analyzed healthy gingiva to develop a shade guide for pink aesthetics. This study provides a useful tool for dental prostheses color choice, as it allows dentists to accurately match the color of the prosthetic to the surrounding healthy tissue. The study's findings can be used to improve the appearance of dental prostheses and enhance patient satisfaction. The study's use of spectrometric analysis provides a reliable and accurate method for color matching, which can be applied to other areas of dentistry beyond prosthetics. Overall, the study's findings contribute to the field of dentistry by providing a valuable tool for color choice and improving patient outcomes.
+
+=== i0664 ===
+QUESTION: The head of the sixth rib articulates with
+OPTIONS:
+  A. The inferior articular facet of T5 and superior articular facet of T6.
+  B. The inferior articular demifacet of T5 and superior articular facet of T6.
+  C. The inferior articular demifacet of T5 and the superior articular demifacet of T6.
+  D. The superior and inferior demifacets of T6.
+ANSWER: The head of the sixth rib articulates with the inferior articular facet of T5 and the superior articular facet of T6.
+
+=== i0665 ===
+QUESTION: The head of the sixth rib articulates with
+OPTIONS:
+  A. The inferior articular facet of T5 and superior articular facet of T6.
+  B. The inferior articular demifacet of T5 and superior articular facet of T6.
+  C. The inferior articular demifacet of T5 and the superior articular demifacet of T6.
+  D. The superior and inferior demifacets of T6.
+ANSWER: The head of the sixth rib articulates with the superior articular facet of T6.
+
+=== i0666 ===
+QUESTION: The head of the sixth rib articulates with
+OPTIONS:
+  A. The inferior articular facet of T5 and superior articular facet of T6.
+  B. The inferior articular demifacet of T5 and superior articular facet of T6.
+  C. The inferior articular demifacet of T5 and the superior articular demifacet of T6.
+  D. The superior and inferior demifacets of T6.
+ANSWER: The head of the sixth rib articulates with the superior articular facet of T6.
+
+The superior costal facet of vertebra TI has a single facet for articulation with the head of its own rib, whereas the head of rib I does not articulate with vertebra CVII. Therefore, the head of the sixth rib will only be able to articulate with the superior articular facet of T6, which is the only facet on the body of T6 that it can connect to. The inferior articular facet of T5 is not a possible connection point for the head of the sixth rib, as it does not have any facets on the body of T5. The inferior articular demifacet of T5 is also not a possible connection point, as it is only present on the superior aspect of the body of T5 and cannot connect to the head of the sixth rib. The superior and inferior demifacets of T6 are not a possible connection point, as they are both located on the superior aspect of the body of T6 and cannot connect to the head of the sixth rib.
+
+=== i0667 ===
+QUESTION: The head of the sixth rib articulates with
+OPTIONS:
+  A. The inferior articular facet of T5 and superior articular facet of T6.
+  B. The inferior articular demifacet of T5 and superior articular facet of T6.
+  C. The inferior articular demifacet of T5 and the superior articular demifacet of T6.
+  D. The superior and inferior demifacets of T6.
+ANSWER: The ribs are a series of curved bones that form the lateral walls of the thoracic cavity. They are connected to the vertebral column by joints that allow for movement and flexibility. The ribs are divided into two main types: true ribs and false ribs. True ribs are the first seven ribs and are connected directly to the sternum. False ribs are the remaining five pairs of ribs and are connected to the vertebral column. The ribs are made up of a curved shaft, a head, a neck, and a tubercle. The head of the rib is located at the top of the rib and is connected to the vertebral column by two facets. The neck of the rib is located below the head and is connected to the tubercle. The tubercle is located at the end of the neck and is connected to the transverse process of the vertebra above. The shaft of the rib is the main part of the bone and is connected to the head, neck, and tubercle. The ribs are essential for altering the volume of the thoracic cavity during breathing.
+
+=== i0668 ===
+QUESTION: A patient is admitted after a head injury and sinks rapidly into a coma. An MRI scan indicates an extradural haemorrhage because extravasated blood can be detected between the
+OPTIONS:
+  A. skull bones and dura mater.
+  B. dura mater and arachnoid.
+  C. arachnoid and pia mater.
+  D. pia mater and brain surface.
+ANSWER: The dura mater is a tough, fibrous sheet that covers the brain and spinal cord. It is composed of two layers: the outer periosteal layer, which is adherent to the skull, and the inner meningeal layer, which is adjacent to the arachnoid mater. The outer periosteal layer of dura mater is firmly attached to the skull, while the inner meningeal layer is not. The extradural space is the potential space between the dura mater and bone, which can become filled with blood during a vascular hemorrhage. The subdural space is the potential space between the meningeal dura layer and the underlying arachnoid mater, which can also become filled with blood during a vascular hemorrhage. The subarachnoid space is the only normally occurring fluid-filled space associated with the meninges, which surrounds the brain and spinal cord and is filled with cerebrospinal fluid.
+
+=== i0669 ===
+QUESTION: A successful infraorbital nerve block will produce anaesthesia of the
+OPTIONS:
+  A. maxillary anterior teeth.
+  B. maxillary anterior teeth and their labial gingivae.
+  C. maxillary anterior teeth, their labial gingivae and the upper lip.
+  D. maxillary anterior teeth, their labial gingivae, the upper lip and anterior hard palate.
+ANSWER: Contexts:
+
+1. PubMed: Regional Nerve Blocks for Equine Dentistry
+2. PubMed: Infraorbital Nerve Block Anesthesia-Extended Coverage Using Intra-Oral 'Molar Approach'
+3. Anatomy Gray
+4. PubMed: New Anatomic Intraoral Reference for the Anesthetic Blocking of the Anterior and Middle Maxillary Alveolar Nerves (Infraorbital)
+5. Anatomy Gray
+
+=== i0670 ===
+QUESTION: A successful infraorbital nerve block will produce anaesthesia of the
+OPTIONS:
+  A. maxillary anterior teeth.
+  B. maxillary anterior teeth and their labial gingivae.
+  C. maxillary anterior teeth, their labial gingivae and the upper lip.
+  D. maxillary anterior teeth, their labial gingivae, the upper lip and anterior hard palate.
+ANSWER: The infra-orbital nerve is a branch of the trigeminal nerve that originates from the floor of the orbit and continues forward in the infra-orbital canal. It is responsible for transmitting sensory information from the face and jaw to the brain. The nerve exits the infra-orbital canal through the infra-orbital foramen, which is located inferior to the orbital margin. From there, it divides into three branches: nasal, palpebral, and superior labial. The nasal branch is responsible for transmitting sensory information from the nose and nasal cavity to the brain, the palpebral branch is responsible for transmitting sensory information from the eyelids and surrounding areas to the brain, and the superior labial branch is responsible for transmitting sensory information from the lips and surrounding areas to the brain. The infra-orbital nerve is an important component of the facial nervous system and plays a crucial role in our ability to sense and perceive the world around us.
+
+=== i0671 ===
+QUESTION: A successful infraorbital nerve block will produce anaesthesia of the
+OPTIONS:
+  A. maxillary anterior teeth.
+  B. maxillary anterior teeth and their labial gingivae.
+  C. maxillary anterior teeth, their labial gingivae and the upper lip.
+  D. maxillary anterior teeth, their labial gingivae, the upper lip and anterior hard palate.
+ANSWER: The infraorbital nerve block is a surgical technique used to anesthetize the maxillary teeth, specifically the caudal maxillary teeth. The block is achieved by blocking the infraorbital nerve, which is a branch of the maxillary nerve. The infraorbital nerve block is necessary for anesthesia of the caudal maxillary teeth, as the nerve supplies sensation to these teeth. The block is commonly used in dentistry and is considered safe and effective. It is important to note that the infraorbital nerve block should only be performed by a qualified medical professional and should be used as part of a comprehensive anesthesia plan.
+
+=== i0672 ===
+QUESTION: Which of the following foramina pierce the sphenoid bone?
+OPTIONS:
+  A. The foramen ovale
+  B. The foramen ovale and rotundum
+  C. The foramen ovale, rotundum and spinosum
+  D. The foramen ovale, rotundum and spinosum and foramen lacerum
+ANSWER: The foramen ovale and rotundum pierce the sphenoid bone.
+
+=== i0673 ===
+QUESTION: Which of the following foramina pierce the sphenoid bone?
+OPTIONS:
+  A. The foramen ovale
+  B. The foramen ovale and rotundum
+  C. The foramen ovale, rotundum and spinosum
+  D. The foramen ovale, rotundum and spinosum and foramen lacerum
+ANSWER: The sphenoid bone is a complex bone in the skull that contains several foramina, which are openings in the bone that allow for the passage of nerves and blood vessels. The greater wing of the sphenoid bone is particularly important in skull base surgeries, as it contains several vital structures such as the internal carotid arteries, optic nerve, and cranial nerves.
+
+One of the most important foramina in the greater wing of the sphenoid bone is the foramen ovale, which is a small opening in the bone that allows for the passage of the venous anastomoses between the interior of the skull and the extracranial veins. The foramen ovale is divided into 2 or 3 components in 4.5% of cases, and the borders of the foramen ovale in some skulls are irregular and rough.
+
+Another important forumina in the greater wing of the sphenoid bone is the foramen rotundum, which is a small canal that passes through the bone and allows for the passage of the maxillary nerve. The foramen rotundum is located on the posterior wall of the pterygopalatine fossa, which is a bony cavity that forms the roof of the nasal cavity and the floor of the orbit.
+
+The pterygopalatine fossa is a complex structure that contains several important nerves and blood vessels, including the maxillary nerve, the terminal part of the maxillary artery, the greater petrosal nerve, the facial nerve, and the sympathetic fibers from the internal carotid plexus. The walls of the pterygopalatine fossa are formed by parts of the palatine, maxilla, and sphenoid bones. The foramen rotundum and the pterygoid canal are two important foramina in the pterygopalatine fossa that allow for the passage of nerves and blood vessels.
+
+The sphenoid sinus is another important structure in the greater wing of the sphenoid bone that is surrounded by several vital anatomical structures, including the internal carotid arteries, optic nerve, and cranial nerves inside the cavernous sinus. Understanding the anatomical relationships of the sphenoid bone is central to the expanded endonasal approaches to the skull base.
+
+=== i0674 ===
+QUESTION: Which of the following foramina pierce the sphenoid bone?
+OPTIONS:
+  A. The foramen ovale
+  B. The foramen ovale and rotundum
+  C. The foramen ovale, rotundum and spinosum
+  D. The foramen ovale, rotundum and spinosum and foramen lacerum
+ANSWER: The sphenoid bone is a complex bone in the skull that forms the base of the cranium and the orbits of the eyes. One of its parts, the greater wing, is composed of an extensive membrane bone that supports the structures within it. The association of these structures with the membrane bone of the greater wing of the sphenoid is discussed in detail, providing valuable context for understanding the function and structure of this important bone. The context also makes implicit connections explicit by suggesting a cause-effect relationship between the structure of the greater wing of the sphenoid and its function.
+
+=== i0675 ===
+QUESTION: Which of the following foramina pierce the sphenoid bone?
+OPTIONS:
+  A. The foramen ovale
+  B. The foramen ovale and rotundum
+  C. The foramen ovale, rotundum and spinosum
+  D. The foramen ovale, rotundum and spinosum and foramen lacerum
+ANSWER: The sphenoid bone is a complex bone in the skull that forms the base of the cranium and the orbits of the eyes. One of its parts, the greater wing, is composed of an extensive membrane bone that supports the structures within it. The association of these structures with the membrane bone of the greater wing of the sphenoid is discussed in detail, providing valuable context for understanding the function and structure of this important bone. The structure of the greater wing of the sphenoid in the region of the foramen ovale and sphenoidal angle is described in both the adult human and in two partly ossified human embryos. This contextualizes the claims by providing a detailed understanding of the bone's structure and function in both the adult and developing stages of life. The context also makes implicit connections explicit by suggesting a cause-effect relationship between the structure of the greater wing of the sphenoid and its function. Finally, the context filters out redundant or tangential information by focusing on the key details of the sphenoid bone's structure and function. The pterygopalatine fossa is a bony canal that runs horizontally through the root of the pterygoid process of the sphenoid bone. This canal opens posteriorly into the middle cranial fossa, which is a key anatomical structure in the skull. The pterygoid process is a complex bone that forms the lateral walls of the orbits and the roof of the nasal cavity. The sphenoid bone is one of the most important bones in the skull, as it houses many critical structures such as the pituitary gland and the cranial nerves. The pterygopalatine fossa plays a crucial role in the formation of the facial structures and the transmission of sensory information from the face to the brain. The maxillary nerve [V2], a sensory nerve that originates from the trigeminal impression on the anterior surface of the petrous part of the temporal bone, passes through the pterygopalatine fossa and exits as the infra-orbital nerve through the inferior orbital fissure. This nerve provides sensation to the face, teeth, and tongue, and is a crucial component of the sensory system. Our study presented the classification of mid sphenoid section positions for the first time, showing that 74% of cases were at the

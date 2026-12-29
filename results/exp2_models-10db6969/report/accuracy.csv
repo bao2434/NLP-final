@@ -1,0 +1,5 @@
+label,dataset,accuracy_avg,acc_ord0,n,parse_failures,retrieval_failures,errors
+P0[qa=biomistral-7b],mmlu,0.5133333333333333,0.5133333333333333,300,0,0,0
+P0[qa=mistral-7b-instruct-v0.1],mmlu,0.5066666666666667,0.5066666666666667,300,0,0,0
+P[qa=biomistral-7b],mmlu,0.5266666666666666,0.5266666666666666,300,0,0,0
+P[qa=mistral-7b-instruct-v0.1],mmlu,0.52,0.52,300,0,0,0

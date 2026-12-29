@@ -1,0 +1,1004 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0526 to i0600). Example: i0001,B
+
+=== i0526 ===
+QUESTION: A 35-year-old woman presents to a psychiatrist for an initial consultation. She reports that for the past 3 years, she has experienced several periods of depressed mood. The episodes do not coincide with any specific life events and seem to resolve after 4-6 weeks. During these episodes, she experiences a depressed mood, sleep disturbances, and a poor appetite, but she at times is able to enjoy spending time with her children and husband but other times she is distressed and cannot enjoy time with them. Upon further questioning, she also reports experiencing occasional episodes of elevated mood over the past ten years. During these episodes, she is very productive at her work as a lawyer and requires less sleep than usual. Her past medical history is notable for obesity, type I diabetes mellitus, and rheumatoid arthritis. She is on insulin and takes methotrexate. She smokes marijuana occasionally. Her temperature is 99.2°F (37.3°C), blood pressure is 124/80 mmHg, pulse is 78/min, and respirations are 17/min. On exam, she is quiet with a flattened affect, but is cooperative and answers questions thoroughly. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Bipolar I disorder
+  B. Cyclothymic disorder
+  C. Persistent depressive disorder
+  D. Schizoaffective disorder
+ANSWER: The most likely diagnosis in this patient is Bipolar I disorder. The patient has a history of both depressed and elevated mood episodes, and the elevated mood episodes are associated with increased productivity and less sleep requirements, which are characteristic of bipolar I disorder. Additionally, the patient has a history of medical conditions such as obesity, type I diabetes mellitus, and rheumatoid arthritis, which are known to increase the risk of bipolar disorder. The patient's current presentation of a depressed mood, sleep disturbances, and poor appetite, along with occasional elevated mood episodes, is consistent with the symptoms of bipolar I disorder.
+
+=== i0527 ===
+QUESTION: A 35-year-old woman presents to a psychiatrist for an initial consultation. She reports that for the past 3 years, she has experienced several periods of depressed mood. The episodes do not coincide with any specific life events and seem to resolve after 4-6 weeks. During these episodes, she experiences a depressed mood, sleep disturbances, and a poor appetite, but she at times is able to enjoy spending time with her children and husband but other times she is distressed and cannot enjoy time with them. Upon further questioning, she also reports experiencing occasional episodes of elevated mood over the past ten years. During these episodes, she is very productive at her work as a lawyer and requires less sleep than usual. Her past medical history is notable for obesity, type I diabetes mellitus, and rheumatoid arthritis. She is on insulin and takes methotrexate. She smokes marijuana occasionally. Her temperature is 99.2°F (37.3°C), blood pressure is 124/80 mmHg, pulse is 78/min, and respirations are 17/min. On exam, she is quiet with a flattened affect, but is cooperative and answers questions thoroughly. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Bipolar I disorder
+  B. Cyclothymic disorder
+  C. Persistent depressive disorder
+  D. Schizoaffective disorder
+ANSWER: The most likely diagnosis in this patient is Bipolar I disorder. The patient has experienced both depressive and elevated mood episodes, which are characteristic of bipolar disorder. Additionally, the patient has a history of obesity, type I diabetes mellitus, and rheumatoid arthritis, which are known risk factors for bipolar disorder. The patient's past medical history and current symptoms are consistent with a diagnosis of bipolar I disorder. It is important to note that a diagnosis of bipolar disorder should be made by a qualified mental health professional who can assess the patient's symptoms and provide appropriate treatment.
+
+=== i0528 ===
+QUESTION: A 35-year-old woman presents to a psychiatrist for an initial consultation. She reports that for the past 3 years, she has experienced several periods of depressed mood. The episodes do not coincide with any specific life events and seem to resolve after 4-6 weeks. During these episodes, she experiences a depressed mood, sleep disturbances, and a poor appetite, but she at times is able to enjoy spending time with her children and husband but other times she is distressed and cannot enjoy time with them. Upon further questioning, she also reports experiencing occasional episodes of elevated mood over the past ten years. During these episodes, she is very productive at her work as a lawyer and requires less sleep than usual. Her past medical history is notable for obesity, type I diabetes mellitus, and rheumatoid arthritis. She is on insulin and takes methotrexate. She smokes marijuana occasionally. Her temperature is 99.2°F (37.3°C), blood pressure is 124/80 mmHg, pulse is 78/min, and respirations are 17/min. On exam, she is quiet with a flattened affect, but is cooperative and answers questions thoroughly. Which of the following is the most likely diagnosis in this patient?
+OPTIONS:
+  A. Bipolar I disorder
+  B. Cyclothymic disorder
+  C. Persistent depressive disorder
+  D. Schizoaffective disorder
+ANSWER: The most likely diagnosis in this patient is Bipolar I disorder. The patient reports experiencing both depressive and elevated mood episodes, which are characteristic of bipolar disorder. Additionally, the patient's medical history of obesity, type I diabetes mellitus, and rheumatoid arthritis, as well as her use of marijuana, are also risk factors for bipolar disorder. The patient's flattened affect and cooperative demeanor on exam are also consistent with a bipolar disorder diagnosis. While cyclothymic disorder and persistent depressive disorder may also be considered, they do not have the same level of evidence for bipolar disorder as Bipolar I disorder. Schizoaffective disorder is also a possibility, but it is less likely given the patient's lack of hallucinations or delusions.
+
+=== i0529 ===
+QUESTION: A 3-year-old boy presents with episodic diarrhea with malodorous stools, stunted growth, occasional abdominal cramps, and an itchy rash. His mother says that these symptoms developed approximately 2 years ago. The patient was exclusively breastfed up to the age of 7 months. Supplementary feeding was started with non-starchy vegetable followed by starchy vegetables, meat, fish, eggs, and bread. Bread and cookies were the last product to be introduced at the age of 12 months. The patient’s mother tried to withdraw dairy products from the patient’s diet because she heard that lactose can cause such symptoms, but it did not help. The patient’s vital signs include: blood pressure 90/55 mm Hg, heart rate 101/min, respiratory rate 19/min, and temperature 36.3℃ (97.3℉). His weight is 11 kg (24.2 lb, -2 SD) and height is 90 cm (2 ft 11 in, -1 SD). On physical examination, the patient’s skin is pale with a papulovesicular rash on his abdomen and back. There are a few aphthous ulcers in the oral cavity. The abdomen is distended but no tenderness to palpation. No hepatosplenomegaly. An immunological assay is performed and shows positive anti-transglutaminase and anti-endomysial antibodies. Which of the following changes would you most likely expect to see on intestinal biopsy in this patient?
+OPTIONS:
+  A. Granulomas in the submucous tissue
+  B. Crypt abscesses
+  C. Villous atrophy and crypt hypertrophy
+  D. Villous hyperplasia
+ANSWER: The most likely change to expect to see on intestinal biopsy in this patient would be villous atrophy and crypt hypertrophy (C). This is consistent with the patient's symptoms of diarrhea, malodorous stools, stunted growth, and abdominal cramps, as well as the positive anti-transglutaminase and anti-endomysial antibodies. Villous atrophy is a hallmark of celiac disease, and crypt hypertrophy is a compensatory response to the damage caused by the disease. Granulomas in the submucous tissue (A), crypt abscesses (B), and villous hyperplasia (D) are not typical changes seen on intestinal biopsy in celiac disease.
+
+=== i0530 ===
+QUESTION: A 3-year-old boy presents with episodic diarrhea with malodorous stools, stunted growth, occasional abdominal cramps, and an itchy rash. His mother says that these symptoms developed approximately 2 years ago. The patient was exclusively breastfed up to the age of 7 months. Supplementary feeding was started with non-starchy vegetable followed by starchy vegetables, meat, fish, eggs, and bread. Bread and cookies were the last product to be introduced at the age of 12 months. The patient’s mother tried to withdraw dairy products from the patient’s diet because she heard that lactose can cause such symptoms, but it did not help. The patient’s vital signs include: blood pressure 90/55 mm Hg, heart rate 101/min, respiratory rate 19/min, and temperature 36.3℃ (97.3℉). His weight is 11 kg (24.2 lb, -2 SD) and height is 90 cm (2 ft 11 in, -1 SD). On physical examination, the patient’s skin is pale with a papulovesicular rash on his abdomen and back. There are a few aphthous ulcers in the oral cavity. The abdomen is distended but no tenderness to palpation. No hepatosplenomegaly. An immunological assay is performed and shows positive anti-transglutaminase and anti-endomysial antibodies. Which of the following changes would you most likely expect to see on intestinal biopsy in this patient?
+OPTIONS:
+  A. Granulomas in the submucous tissue
+  B. Crypt abscesses
+  C. Villous atrophy and crypt hypertrophy
+  D. Villous hyperplasia
+ANSWER: The most likely change to see on intestinal biopsy in this patient would be villous atrophy and crypt hypertrophy (C). This is a characteristic finding in celiac disease, which is the underlying cause of the patient's symptoms. Villous atrophy is the loss of the lining of the small intestine, while crypt hypertrophy is an increase in the size of the crypts in the lining of the small intestine. This can lead to malabsorption of nutrients and other complications.
+
+=== i0531 ===
+QUESTION: A 3-year-old boy presents with episodic diarrhea with malodorous stools, stunted growth, occasional abdominal cramps, and an itchy rash. His mother says that these symptoms developed approximately 2 years ago. The patient was exclusively breastfed up to the age of 7 months. Supplementary feeding was started with non-starchy vegetable followed by starchy vegetables, meat, fish, eggs, and bread. Bread and cookies were the last product to be introduced at the age of 12 months. The patient’s mother tried to withdraw dairy products from the patient’s diet because she heard that lactose can cause such symptoms, but it did not help. The patient’s vital signs include: blood pressure 90/55 mm Hg, heart rate 101/min, respiratory rate 19/min, and temperature 36.3℃ (97.3℉). His weight is 11 kg (24.2 lb, -2 SD) and height is 90 cm (2 ft 11 in, -1 SD). On physical examination, the patient’s skin is pale with a papulovesicular rash on his abdomen and back. There are a few aphthous ulcers in the oral cavity. The abdomen is distended but no tenderness to palpation. No hepatosplenomegaly. An immunological assay is performed and shows positive anti-transglutaminase and anti-endomysial antibodies. Which of the following changes would you most likely expect to see on intestinal biopsy in this patient?
+OPTIONS:
+  A. Granulomas in the submucous tissue
+  B. Crypt abscesses
+  C. Villous atrophy and crypt hypertrophy
+  D. Villous hyperplasia
+ANSWER: The most likely change to see on intestinal biopsy in this patient would be villous atrophy and crypt hypertrophy (C). This is a characteristic finding in celiac disease, which is the underlying condition causing the patient's symptoms. Villous atrophy is the loss of the lining of the small intestine, which can lead to malabsorption of nutrients. Crypt hypertrophy is an increase in the height of the crypts in the lining of the small intestine, which can also contribute to malabsorption. The other options (A, B, and D) are not characteristic findings in celiac disease and are therefore less likely to be seen on intestinal biopsy.
+
+=== i0532 ===
+QUESTION: An 18-year-old patient is visiting the pediatrician with her mother for her annual exam before college starts. Her height and weight are appropriate for her age, and she is up to date on all her vaccinations and has no medical complaints. She is doing well in school and has a part-time job stocking shelves at a clothing store. She was offered a higher-paying job as a cashier at the store, but she declined. She is very shy and withdrawn with the physician. Afterwards, her mother asks to speak to the physician alone and expresses concern that her daughter is very socially isolated and feels lonely. She is also worried that her daughter is extremely sensitive to criticism, even from family. The daughter is interested in art and music, but hasn’t participated in any extracurriculars because she says that she is untalented and thinks nobody wants to hang out with her. When her mother has encouraged her to invite friends over, the daughter bursts into tears and says, “Nobody wants to be friends with me, I am too lame and ugly and I just know I’ll end up getting rejected.” Which of the following is the most likely explanation for the daughter’s behavior?
+OPTIONS:
+  A. Schizotypal personality disorder
+  B. Generalized anxiety disorder
+  C. Avoidant personality disorder
+  D. Dependent personality disorder
+ANSWER: The most likely explanation for the daughter's behavior is Avoidant personality disorder. The symptoms described, such as shyness, social isolation, sensitivity to criticism, and difficulty making friends, are characteristic of this disorder. Additionally, the daughter's reluctance to participate in extracurricular activities and her fear of rejection are also common features of avoidant personality disorder. It is important to note that a proper diagnosis can only be made by a qualified mental health professional after a thorough evaluation.
+
+=== i0533 ===
+QUESTION: A 48-year-old woman comes to the emergency department because of a 1-day history of fever, vomiting, and abdominal pain. Two weeks ago, while visiting Guatemala, she had an emergency appendectomy under general inhalational anesthesia. During the surgery, she received a transfusion of 1 unit of packed red blood cells. Her temperature is 38.3°C (100.9°F) and blood pressure is 138/76 mm Hg. Examination shows jaundice and tender hepatomegaly. Serum studies show:
+Alkaline phosphatase 102 U/L
+Aspartate aminotransferase 760 U/L
+Bilirubin
+Total 3.8 mg/dL
+Direct 3.1 mg/dL
+Anti-HAV IgG positive
+Anti-HAV IgM negative
+Anti-HBs positive
+HBsAg negative
+Anti-HCV antibodies negative
+Abdominal ultrasonography shows an enlarged liver. A biopsy of the liver shows massive centrilobular necrosis. Which of the following is the most likely underlying cause of this patient's condition?"
+OPTIONS:
+  A. Acalculous inflammation of the gallbladder
+  B. Virus-mediated hepatocellular injury
+  C. Adverse effect of anesthetic
+  D. Gram-negative bacteria in the bloodstream
+ANSWER: The clinical presentation of acute hepatitis is characterized by jaundice, fatigue, and abdominal pain. The laboratory findings include elevated levels of serum transaminases (AST and ALT) and bilirubin. The diagnosis of acute hepatitis is made by serologic markers such as HBsAg, HBcAb, and HBeAg. Treatment is etiology-specific and may involve steroids for severe cases of alcoholic hepatitis or immunosuppression for autoimmune hepatitis.
+
+=== i0534 ===
+QUESTION: A 10-year-old African American girl with known sickle cell disease becomes acutely anemic in the setting of underlying infection. Her mother denies any previous history of blood clots in her past, but she says that her mother has also had to be treated for pulmonary embolism in the recent past. The patient’s past medical history is significant for a few episodes of acute pain crisis and a need for splenectomy 3 years ago. The vital signs upon arrival include: temperature 36.7°C (98.0°F), blood pressure 106/74 mm Hg, heart rate 111/min and regular, and respiratory rate 17/min. On physical examination, her pulses are bounding and fingernails are pale, but breath sounds remain clear. Oxygen saturation was initially 91% on room air and electrocardiogram (ECG) shows sinus tachycardia. A blood transfusion is initiated. Shortly after the transfusion has begun, the patient experiences fevers, chills, a burning sensation at the intravenous (IV) site, and sudden hypotension. What is the name of this reaction, and what is the best treatment?
+OPTIONS:
+  A. Nonhemolytic febrile reaction; administer antihistamines
+  B. Minor allergic reaction; discontinue transfusion
+  C. Hemolytic transfusion reaction; administer antihistamines
+  D. Hemolytic transfusion reaction; discontinue transfusion
+ANSWER: The patient is experiencing a febrile nonhemolytic transfusion reaction (FNHTR). This type of reaction is not caused by preformed donor or recipient antibody, but rather by the accumulation of biologic response modifiers in the platelet product during storage. The best treatment for this type of reaction is to stop the transfusion and report it to the blood bank for investigation. The patient should also be given antipyretics to manage the fever.
+
+=== i0535 ===
+QUESTION: A 10-year-old African American girl with known sickle cell disease becomes acutely anemic in the setting of underlying infection. Her mother denies any previous history of blood clots in her past, but she says that her mother has also had to be treated for pulmonary embolism in the recent past. The patient’s past medical history is significant for a few episodes of acute pain crisis and a need for splenectomy 3 years ago. The vital signs upon arrival include: temperature 36.7°C (98.0°F), blood pressure 106/74 mm Hg, heart rate 111/min and regular, and respiratory rate 17/min. On physical examination, her pulses are bounding and fingernails are pale, but breath sounds remain clear. Oxygen saturation was initially 91% on room air and electrocardiogram (ECG) shows sinus tachycardia. A blood transfusion is initiated. Shortly after the transfusion has begun, the patient experiences fevers, chills, a burning sensation at the intravenous (IV) site, and sudden hypotension. What is the name of this reaction, and what is the best treatment?
+OPTIONS:
+  A. Nonhemolytic febrile reaction; administer antihistamines
+  B. Minor allergic reaction; discontinue transfusion
+  C. Hemolytic transfusion reaction; administer antihistamines
+  D. Hemolytic transfusion reaction; discontinue transfusion
+ANSWER: The patient's symptoms of fever, chills, a burning sensation at the IV site, and sudden hypotension suggest a severe acute hemolytic transfusion reaction. This is a life-threatening complication that can occur when the transfused blood is incompatible with the recipient's blood type or has other issues. The best treatment for this reaction is to immediately stop the transfusion, intravenous access should be maintained, and the reaction reported to the blood bank. The patient should also be given supportive care, such as fluid and electrolyte replacement, and may require blood product replacement. The cause of the acute hemolysis should be investigated to prevent it from happening again in the future.
+
+=== i0536 ===
+QUESTION: A 63-year-old man presents to the clinic for left calf pain when walking a distance of more than 200 m. He has had this pain for more than 8 months now, and he rates it as 7 out of 10. The pain subsides with rest. The patient has had a history of diabetes mellitus for the past 2 years which is well controlled. A percutaneous coronary intervention was performed in 2014. His current medications are insulin and aspirin. Family history is significant for coronary artery disease. He has an 80 pack-year history of smoking and currently smokes. He consumes 4 drinks per day of alcohol. On physical examination, his blood pressure is 144/89 mm Hg, the heart rate is 80/min and regular, the breathing rate is 25/min, and the pulse oximetry is 96%. Normal cardiac and lung sounds were heard on auscultation. Which of the following is the appropriate treatment to improve the patient’s symptoms?
+OPTIONS:
+  A. Cilostazol
+  B. Femoral embolectomy
+  C. Femoral-to-popliteal bypass graft
+  D. Interventional endovascular treatment
+ANSWER: The appropriate treatment to improve the patient's symptoms would be interventional endovascular treatment. This is based on the patient's presentation of calf claudication, which is a symptom of peripheral artery disease (PAD). The patient's history of diabetes mellitus, smoking, and alcohol consumption also increase the risk of PAD. The patient's age and family history of coronary artery disease also suggest a higher risk of PAD.
+
+Interventional endovascular treatment is a minimally invasive procedure that involves the use of catheters and stents to open or bypass blocked arteries. This treatment has been shown to be effective in improving symptoms of PAD, including calf claudication.
+
+Cilostazol is a medication that can be used to treat PAD, but it is not the most appropriate treatment for this patient. Femoral embolectomy and femoral-to-popliteal bypass graft are surgical procedures that may be considered in some cases, but they are more invasive and carry a higher risk of complications.
+
+It is important to note that the specific treatment plan for this patient would depend on a variety of factors, including the severity of the PAD, the patient's overall health, and the patient's individual needs and preferences. A thorough evaluation by a healthcare professional, including a vascular specialist, would be necessary to determine the best course of treatment for this patient.
+
+=== i0537 ===
+QUESTION: A 24-year-old woman presents to the emergency department with a 2-week history of a foot ulcer. She says that she punctured her foot with a rusty nail while she was playing tennis and that the puncture wound has since progressed to a non-healing ulcer. Over the last 2 days, she has also been experiencing a fever and drainage from the wound. On presentation, she is found to have a slightly fruity smelling red ulcer with purulent drainage. Probing the ulcer goes all the way down to bone. Which of the following characteristics is true of the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Gram-negative bacilli
+  B. Gram-negative diplococci
+  C. Gram-positive cocci in chains
+  D. Gram-positive cocci in clusters
+ANSWER: The most likely cause of this patient's symptoms is Gram-positive cocci in chains (staphylococci including MRSA, Group A and B streptococci). The patient's history of a puncture wound, non-healing ulcer, fever, and purulent drainage, along with the finding of probing the ulcer going all the way down to bone, are consistent with a diagnosis of diabetic foot osteomyelitis. The presence of a fruity smell is also consistent with a gram-positive infection. Gram-negative bacilli, diplococci, and gram-positive cocci in clusters are less likely causes of this patient's symptoms.
+
+=== i0538 ===
+QUESTION: A 24-year-old woman presents to the emergency department with a 2-week history of a foot ulcer. She says that she punctured her foot with a rusty nail while she was playing tennis and that the puncture wound has since progressed to a non-healing ulcer. Over the last 2 days, she has also been experiencing a fever and drainage from the wound. On presentation, she is found to have a slightly fruity smelling red ulcer with purulent drainage. Probing the ulcer goes all the way down to bone. Which of the following characteristics is true of the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Gram-negative bacilli
+  B. Gram-negative diplococci
+  C. Gram-positive cocci in chains
+  D. Gram-positive cocci in clusters
+ANSWER: The most likely cause of this patient's symptoms is gram-negative bacilli. The patient's history of a non-healing foot ulcer that progressed to a deep tissue infection, along with the presence of purulent drainage and a fruity smell, are consistent with a bacterial infection. The fact that probing the ulcer went all the way down to bone also supports this diagnosis. Gram-negative bacilli, such as Pseudomonas spp. and Escherichia coli, are commonly found in foot ulcers and can cause deep tissue infections.
+
+=== i0539 ===
+QUESTION: A 23-year-old man comes to the physician because of a 1-week history of anorexia, nausea, upper abdominal pain, and dark-colored urine. He recently returned from a trip to Belize. His temperature is 38.3°C (100.9°F). Physical examination shows scleral icterus and tender hepatomegaly. Serum studies show markedly elevated transaminases and anti-hepatitis A virus antibodies. In this patient, infected cells express more MHC class I molecules on their surfaces. This cellular event is primarily induced by a molecule that is also responsible for which of the following changes?
+OPTIONS:
+  A. Upregulated expression of exogenously synthesized antigens
+  B. Enhanced macrophage phagocytic function
+  C. Activation of eukaryotic initiation factor 2
+  D. Increased breakdown of intracellular RNA
+ANSWER: The MHC class I molecules are synthesized in the endoplasmic reticulum (ER) and typically acquire their peptides at this location. The peptides loaded onto MHC class I molecules are derived from proteins that have been degraded in the cytosol by the proteasome, transported into the ER by the heterodimeric ATP-binding protein TAP, and further processed by the aminopeptidase ERAAP before being loaded onto the MHC molecules. Peptide binding to MHC class I molecules is required for them to be released from chaperones in the ER and to travel to the cell surface. Certain subsets of dendritic cells are able to produce peptides from exogenous proteins and load them onto MHC class I molecules. Such cross-presentation of antigens ensures that CD8 T cells can be activated by pathogens that may not directly infect antigen-presenting cells.
+
+=== i0540 ===
+QUESTION: A 54-year-old man is brought to the emergency department after he was found outside in the middle of a blizzard. On presentation, he is conscious but does not know where he is nor how he got there. His wife is contacted and says that he has been getting increasingly confused over the past 6 weeks. This progressed from misplacing objects to getting lost in places that he knew how to navigate previously. Most worryingly, he has recently started forgetting the names of their children. In addition to these memory changes, she says that he now has rapid jerky movements of his extremities as well as coordination and balance problems. Finally, he has become extremely paranoid about government surveillance and has had hallucinations about secret agents in their house. His previous medical history is significant for a previous car crash in which the patient required internal fixation of a femur fracture and a corneal transplant for corneal degeneration. Otherwise he had no neurologic deficits prior to 6 weeks ago. Physical exam reveals myoclonus and ataxia. Which of the following is true of the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Can be transmitted on medical equipment even after autoclaving instruments
+  B. Contains genetic material but is unable to survive independent from a host
+  C. Has a cell wall containing peptidoglycan
+  D. Leads to intracellular aggregations of hyperphosphorylated tau protein
+ANSWER: The most likely cause of the patient's symptoms is Creutzfeldt-Jakob disease. The patient's history of memory loss, rapid jerky movements, coordination and balance problems, paranoia, and hallucinations are consistent with this diagnosis. The patient's previous medical history of a car crash and corneal transplant is also relevant, as these events may have weakened the patient's immune system and made them more susceptible to infections such as Creutzfeldt-Jakob disease. The patient's physical exam findings of myoclonus and ataxia also support this diagnosis. Creutzfeldt-Jakob disease is a rare and progressive brain disorder that can lead to dementia and death. It is caused by the accumulation of abnormal proteins in the brain, which can lead to a range of symptoms including memory loss, rapid movements, and hallucinations. The disease is not contagious and does not have a cure, but treatment can help manage symptoms and slow the progression of the disease.
+
+=== i0541 ===
+QUESTION: A 54-year-old man is brought to the emergency department after he was found outside in the middle of a blizzard. On presentation, he is conscious but does not know where he is nor how he got there. His wife is contacted and says that he has been getting increasingly confused over the past 6 weeks. This progressed from misplacing objects to getting lost in places that he knew how to navigate previously. Most worryingly, he has recently started forgetting the names of their children. In addition to these memory changes, she says that he now has rapid jerky movements of his extremities as well as coordination and balance problems. Finally, he has become extremely paranoid about government surveillance and has had hallucinations about secret agents in their house. His previous medical history is significant for a previous car crash in which the patient required internal fixation of a femur fracture and a corneal transplant for corneal degeneration. Otherwise he had no neurologic deficits prior to 6 weeks ago. Physical exam reveals myoclonus and ataxia. Which of the following is true of the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Can be transmitted on medical equipment even after autoclaving instruments
+  B. Contains genetic material but is unable to survive independent from a host
+  C. Has a cell wall containing peptidoglycan
+  D. Leads to intracellular aggregations of hyperphosphorylated tau protein
+ANSWER: The textbook describes Alzheimer's disease (AD) as a degenerative disease of the cortex that is the most common cause of dementia. The clinical features of AD include slow-onset memory loss, progressive disorientation, and the development of focal neurologic deficits in the later stages of the disease. The textbook also notes that most cases of AD are sporadic and seen in the elderly, with the risk of developing the disease increasing with age. The textbook also mentions that the E4 allele of the apolipoprotein E (APOE) gene is associated with an increased risk of developing AD, while the E2 allele is associated with a decreased risk.
+
+The textbook also describes vascular dementia as a degenerative disease of the frontal and temporal cortex that is the second most common cause of dementia. The clinical features of vascular dementia include multifocal infarction and injury due to hypertension, atherosclerosis, or vasculitis. The textbook also notes that vascular dementia is characterized by round aggregates of tau protein in the cortex, and that behavioral and language symptoms arise early in the disease, eventually progressing to dementia.
+
+The textbook also describes Lewy body dementia as a degenerative disease of the basal ganglia that is characterized by the presence of Lewy bodies in the substantia nigra of the basal ganglia. The clinical features of Lewy body dementia include tremor, rigidity, akinesia/bradykinesia, and dementia. The textbook also notes that the presence of Lewy bodies in the brain is a common feature of Parkinson's disease.
+
+The textbook also describes Huntington's disease as a degenerative disease of the basal ganglia that is characterized by the presence of GABAergic neuron degeneration in the caudate nucleus of the basal ganglia. The clinical features of Huntington's disease include chorea, athetosis, aggression, depression, and dementia. The textbook also notes that Huntington's disease is an autosomal dominant disorder that is characterized by the presence of an expanded trinucleotide repeat (CAG) in the huntingtin gene on chromos
+
+=== i0542 ===
+QUESTION: A 35-year-old woman comes to the physician for sleeping problems and the inability to concentrate for 3 months. She says she is worried because she and her husband have been trying to conceive for more than a year with no success. Conception by in vitro fertilization was attempted once 3 months ago but was unsuccessful. Analysis of her husband's semen has shown normal sperm counts and morphology. She has a 6-year-old daughter who was born at term after an uncomplicated pregnancy. She has no history of severe illness and tries to stay healthy by going to the gym an hour per day. Her menses occur at regular 28-day intervals and last 5 to 6 days; her last menstrual period started 2 days ago. Physical examination shows no abnormalities. Which of the following is the most likely cause of this patient's inability to conceive?
+OPTIONS:
+  A. Pelvic inflammatory disease
+  B. Diminished ovarian reserve
+  C. Hypogonadotropic hypogonadism
+  D. Premature ovarian failure
+ANSWER: The main causes of infertility are female factor (ovulatory dysfunction, tubal disease, endometriosis, and ovarian failure), male factor (low or absent numbers of motile sperm in the ejaculate, and erectile dysfunction), or unexplained infertility. More than 80% of couples will conceive within one year if the woman is aged under 40 and they have regular sexual intercourse. Of those who fail to conceive in the first year, around half will do so in the second year, giving a cumulative pregnancy rate > 90%. A woman of reproductive age who has not conceived after a year of regular sexual intercourse, and has no known cause of infertility, should be offered referral for further clinical assessment and investigation with her partner. Women who have a BMI > or = 30 are likely to take longer to conceive. Those with a BMI < 19 who have irregular or absent menstrual cycles should be advised that putting on weight is likely to improve their chance of conception. The best test of ovulation is an appropriately timed mid-luteal serum progesterone level. Women with irregular or absent menstrual cycles should be offered a blood test to measure serum gonadotropin levels (FSH and LH). Women older than 35 years also may benefit from ovarian reserve testing of follicle-stimulating hormone and estradiol levels on day 3 of the menstrual cycle, the clomiphene citrate challenge test, or pelvic ultrasonography for antral follicle count to determine treatment options and the likelihood of success. Options for the treatment of male factor infertility include gonadotropin therapy, intrauterine insemination, or in vitro fertilization. Infertility attributed to ovulatory dysfunction often can be treated with oral ovulation-inducing agents in a primary care setting. Women with poor ovarian reserve have more success with oocyte donation. In certain cases, tubal disease may be treatable by surgical repair or by in vitro fertilization. Infertility attributed to endometriosis may be amenable to surgery, induction of ovulation with intrauterine insemination, or
+
+=== i0543 ===
+QUESTION: A 35-year-old woman comes to the physician for sleeping problems and the inability to concentrate for 3 months. She says she is worried because she and her husband have been trying to conceive for more than a year with no success. Conception by in vitro fertilization was attempted once 3 months ago but was unsuccessful. Analysis of her husband's semen has shown normal sperm counts and morphology. She has a 6-year-old daughter who was born at term after an uncomplicated pregnancy. She has no history of severe illness and tries to stay healthy by going to the gym an hour per day. Her menses occur at regular 28-day intervals and last 5 to 6 days; her last menstrual period started 2 days ago. Physical examination shows no abnormalities. Which of the following is the most likely cause of this patient's inability to conceive?
+OPTIONS:
+  A. Pelvic inflammatory disease
+  B. Diminished ovarian reserve
+  C. Hypogonadotropic hypogonadism
+  D. Premature ovarian failure
+ANSWER: The most likely cause of this patient's inability to conceive is diminished ovarian reserve. Diminished ovarian reserve is a condition in which the ovaries do not produce enough eggs to support a pregnancy. It is a common cause of infertility in women over the age of 35. The patient's age, history of unexplained infertility, and normal semen analysis support this diagnosis. The patient's regular menstrual cycles and lack of abnormalities on physical examination also suggest that the cause of infertility is not related to pelvic inflammatory disease or hypogonadotropic hypogonadism. Premature ovarian failure is another possibility, but it is less likely given the patient's age and normal semen analysis.
+
+=== i0544 ===
+QUESTION: A 35-year-old woman comes to the physician for sleeping problems and the inability to concentrate for 3 months. She says she is worried because she and her husband have been trying to conceive for more than a year with no success. Conception by in vitro fertilization was attempted once 3 months ago but was unsuccessful. Analysis of her husband's semen has shown normal sperm counts and morphology. She has a 6-year-old daughter who was born at term after an uncomplicated pregnancy. She has no history of severe illness and tries to stay healthy by going to the gym an hour per day. Her menses occur at regular 28-day intervals and last 5 to 6 days; her last menstrual period started 2 days ago. Physical examination shows no abnormalities. Which of the following is the most likely cause of this patient's inability to conceive?
+OPTIONS:
+  A. Pelvic inflammatory disease
+  B. Diminished ovarian reserve
+  C. Hypogonadotropic hypogonadism
+  D. Premature ovarian failure
+ANSWER: The most likely cause of this patient's inability to conceive is diminished ovarian reserve. Diminished ovarian reserve is a condition in which the ovaries do not produce enough eggs to support fertility. This can be caused by a variety of factors, including age, genetics, and environmental factors such as smoking and exposure to toxins. Diminished ovarian reserve can be diagnosed through a combination of medical history, physical examination, and diagnostic tests, and it is important for individuals experiencing infertility to seek support from healthcare professionals and loved ones to help them cope with the emotional and psychological challenges that can arise. While both genders may contribute to infertility, the specific causes and contributing factors may vary from person to person. It is important to approach infertility with a holistic and proactive mindset, seeking out all available resources and treatments to improve fertility outcomes.
+
+=== i0545 ===
+QUESTION: A 25-year-old female is brought to the emergency department by her family. They found her somnolent next to her computer and scattered pill bottles over two hours ago. The family cannot recall the types of pill bottles that they found and did not bring them to the ED. The patient's past medical history is notable for anxiety, obesity, hypertension, and polycystic ovarian syndrome. She is currently not on any medications other than an exercise program with which she is non-compliant. A physical exam is performed and is within normal limits. The patient begins communicating with the physician and states that she did take acetaminophen but it was only a few pills. Her temperature is 99.5°F (37.5°C), pulse is 82/min, blood pressure is 125/85 mmHg, respirations are 11/min, and oxygen saturation is 97% on room air. Which of the following is the next best step in management?
+OPTIONS:
+  A. N-acetylcysteine
+  B. Charcoal
+  C. IV fluids
+  D. Syrup of ipecac
+ANSWER: The next best step in management for this patient would be to administer N-acetylcysteine (NAC). NAC is an antioxidant that has been shown to protect the liver from damage caused by acetaminophen overdose. In this case, the patient has taken acetaminophen and has a history of anxiety, obesity, hypertension, and polycystic ovarian syndrome, which may increase the risk of acetaminophen toxicity. NAC can help prevent liver damage and improve outcomes in patients with acetaminophen poisoning. It is important to note that NAC should only be used in patients who have taken extended-release acetaminophen and have a high concentration of the drug in their blood. It should not be used in patients who have not taken extended-release acetaminophen or who have a normal acetaminophen concentration. Additionally, it is important to monitor the patient's liver function while they are receiving NAC therapy. If the liver function deteriorates, the therapy should be stopped immediately and the patient should be treated for liver damage.
+
+=== i0546 ===
+QUESTION: A 25-year-old female is brought to the emergency department by her family. They found her somnolent next to her computer and scattered pill bottles over two hours ago. The family cannot recall the types of pill bottles that they found and did not bring them to the ED. The patient's past medical history is notable for anxiety, obesity, hypertension, and polycystic ovarian syndrome. She is currently not on any medications other than an exercise program with which she is non-compliant. A physical exam is performed and is within normal limits. The patient begins communicating with the physician and states that she did take acetaminophen but it was only a few pills. Her temperature is 99.5°F (37.5°C), pulse is 82/min, blood pressure is 125/85 mmHg, respirations are 11/min, and oxygen saturation is 97% on room air. Which of the following is the next best step in management?
+OPTIONS:
+  A. N-acetylcysteine
+  B. Charcoal
+  C. IV fluids
+  D. Syrup of ipecac
+ANSWER: The next best step in management for this patient would be to administer N-acetylcysteine (NAC). NAC is an antioxidant that has been shown to protect the liver from damage caused by acetaminophen overdose. It is recommended to give NAC to patients who have taken extended-release acetaminophen and have an acetaminophen concentration above the treatment line, as determined by the Rumack-Matthew nomogram. In this case, the patient's past medical history of anxiety, obesity, hypertension, and polycystic ovarian syndrome, as well as her non-compliance with an exercise program, suggest that she may be at higher risk for acetaminophen overdose. Additionally, the fact that she cannot recall the types of pill bottles that she found and did not bring them to the ED further supports the possibility of acetaminophen overdose. Therefore, administering NAC would be the most appropriate next step in management for this patient.
+
+=== i0547 ===
+QUESTION: A 25-year-old female is brought to the emergency department by her family. They found her somnolent next to her computer and scattered pill bottles over two hours ago. The family cannot recall the types of pill bottles that they found and did not bring them to the ED. The patient's past medical history is notable for anxiety, obesity, hypertension, and polycystic ovarian syndrome. She is currently not on any medications other than an exercise program with which she is non-compliant. A physical exam is performed and is within normal limits. The patient begins communicating with the physician and states that she did take acetaminophen but it was only a few pills. Her temperature is 99.5°F (37.5°C), pulse is 82/min, blood pressure is 125/85 mmHg, respirations are 11/min, and oxygen saturation is 97% on room air. Which of the following is the next best step in management?
+OPTIONS:
+  A. N-acetylcysteine
+  B. Charcoal
+  C. IV fluids
+  D. Syrup of ipecac
+ANSWER: The next best step in management for this patient would be to administer activated charcoal. Activated charcoal can help to reduce the absorption of acetaminophen and other toxins in the gastrointestinal tract. It should be administered within one hour of ingestion to be most effective. In this case, since the patient took acetaminophen and the family cannot recall the types of pill bottles they found, activated charcoal is a reasonable choice. It is important to note that this is just one aspect of management and supportive care should also be provided, such as IV fluids and monitoring for signs of hepatotoxicity.
+
+=== i0548 ===
+QUESTION: A 25-year-old female is brought to the emergency department by her family. They found her somnolent next to her computer and scattered pill bottles over two hours ago. The family cannot recall the types of pill bottles that they found and did not bring them to the ED. The patient's past medical history is notable for anxiety, obesity, hypertension, and polycystic ovarian syndrome. She is currently not on any medications other than an exercise program with which she is non-compliant. A physical exam is performed and is within normal limits. The patient begins communicating with the physician and states that she did take acetaminophen but it was only a few pills. Her temperature is 99.5°F (37.5°C), pulse is 82/min, blood pressure is 125/85 mmHg, respirations are 11/min, and oxygen saturation is 97% on room air. Which of the following is the next best step in management?
+OPTIONS:
+  A. N-acetylcysteine
+  B. Charcoal
+  C. IV fluids
+  D. Syrup of ipecac
+ANSWER: The next best step in management of the patient would be to administer N-acetylcysteine (NAC). NAC is an antidote for acetaminophen overdose and has been shown to be effective in reducing the risk of liver failure and death. The recommended dose is 140 mg/kg PO initially, followed by 70 mg/kg PO q4hr × 17 doses. It is important to note that NAC should only be administered if the patient has ingested acetaminophen, and not if the patient has ingested other drugs or substances.
+
+=== i0549 ===
+QUESTION: A 58-year-old Caucasian female presents to her primary care physician with concerns about several recent health changes. The patient has recently gained weight and can't seem to exercise like she used to. She also notes that her thinking seems slow. Physical examination shows thickened, dry skin. Serum analysis confirms the physician's suspicions. Which of the following findings was most helpful in the diagnosis?
+OPTIONS:
+  A. High T4 and T3
+  B. Low T4 and T3
+  C. High TSH
+  D. Hypercholesterolemia
+ANSWER: The most helpful finding in the diagnosis of hypothyroidism in this case was a low serum free thyroxine (fT4) level. This is the most common form of hypothyroidism and is often caused by autoimmune thyroiditis (Hashimoto's thyroiditis). Other possible causes of hypothyroidism include pituitary or hypothalamic disease, radiation therapy, or iodine deficiency. Symptoms of hypothyroidism can include fatigue, cold intolerance, weight gain, dry skin, and hair loss. Diagnosis is typically made by measuring TSH and fT4 levels in the blood. Treatment for hypothyroidism typically involves replacing the missing thyroid hormone with synthetic thyroxine (levothyroxine).
+
+=== i0550 ===
+QUESTION: A 68-year-old postmenopausal woman presents to the clinic for a dual-energy X-ray absorptiometry (DEXA) scan. The patient states that she has mild joint pain, which she attributes to osteoarthritis, but she notes no recent fractures. She says that her mother had osteoporosis and she is concerned that she may develop it as well. She takes calcium and vitamin D supplements daily. After review of her DEXA scan, her physician states that she has osteopenia. Which of the following is this patient’s most likely DEXA scan result?
+OPTIONS:
+  A. T-score of 1.2
+  B. T-score of -0.8
+  C. Z-score of -2.0
+  D. T-score of -1.6
+ANSWER: The most likely DEXA scan result for this patient is a T-score of -1.6. Osteopenia is defined as a T-score between -1 and -2.5, indicating that the patient has lower bone density than expected for her age, but not low enough to be classified as osteoporosis. A T-score of -1.2 is within the normal range, while a T-score of -0.8 is borderline osteoporosis. A Z-score of -2.0 is not relevant in this case, as it measures the difference between the patient's bone density and that of a healthy young adult, rather than the patient's bone density relative to her own age.
+
+=== i0551 ===
+QUESTION: A 68-year-old postmenopausal woman presents to the clinic for a dual-energy X-ray absorptiometry (DEXA) scan. The patient states that she has mild joint pain, which she attributes to osteoarthritis, but she notes no recent fractures. She says that her mother had osteoporosis and she is concerned that she may develop it as well. She takes calcium and vitamin D supplements daily. After review of her DEXA scan, her physician states that she has osteopenia. Which of the following is this patient’s most likely DEXA scan result?
+OPTIONS:
+  A. T-score of 1.2
+  B. T-score of -0.8
+  C. Z-score of -2.0
+  D. T-score of -1.6
+ANSWER: The most likely DEXA scan result for this patient is a T-score of -1.6. Osteopenia is defined as a T-score between -1.0 and -2.5, and a T-score of -1.6 falls within this range. The patient's history of joint pain and her mother's history of osteoporosis, as well as her daily calcium and vitamin D supplementation, are consistent with osteopenia. However, it is important to note that a T-score of -1.6 does not necessarily mean that the patient is at high risk for fractures, and further evaluation and treatment decisions should be made based on the patient's individual risk factors and medical history.
+
+=== i0552 ===
+QUESTION: A 68-year-old postmenopausal woman presents to the clinic for a dual-energy X-ray absorptiometry (DEXA) scan. The patient states that she has mild joint pain, which she attributes to osteoarthritis, but she notes no recent fractures. She says that her mother had osteoporosis and she is concerned that she may develop it as well. She takes calcium and vitamin D supplements daily. After review of her DEXA scan, her physician states that she has osteopenia. Which of the following is this patient’s most likely DEXA scan result?
+OPTIONS:
+  A. T-score of 1.2
+  B. T-score of -0.8
+  C. Z-score of -2.0
+  D. T-score of -1.6
+ANSWER: The most likely DEXA scan result for this patient is a T-score of -1.6. Osteopenia is defined as a T-score between -1.0 and -2.5, and a T-score of -1.6 falls within this range. The patient's mother had osteoporosis, which puts her at increased risk for developing osteoporosis herself. While the patient reports mild joint pain, which could be attributed to osteoarthritis, there is no recent history of fractures. The patient's daily calcium and vitamin D supplementation is a positive step towards preventing osteoporosis, but it is not enough to prevent osteoporosis in this case.
+
+=== i0553 ===
+QUESTION: A 68-year-old postmenopausal woman presents to the clinic for a dual-energy X-ray absorptiometry (DEXA) scan. The patient states that she has mild joint pain, which she attributes to osteoarthritis, but she notes no recent fractures. She says that her mother had osteoporosis and she is concerned that she may develop it as well. She takes calcium and vitamin D supplements daily. After review of her DEXA scan, her physician states that she has osteopenia. Which of the following is this patient’s most likely DEXA scan result?
+OPTIONS:
+  A. T-score of 1.2
+  B. T-score of -0.8
+  C. Z-score of -2.0
+  D. T-score of -1.6
+ANSWER: The most likely DEXA scan result for this patient is a T-score of -1.6. Osteopenia is defined as a T-score between 1 and 2.5, and the patient's mother had osteoporosis, which increases her risk of developing osteoporosis herself. While the patient reports mild joint pain, which could be attributed to osteoarthritis, there is no recent fracture history. The patient's calcium and vitamin D supplementation is also a positive factor in reducing her risk of osteoporosis. However, it is important to note that a T-score of -1.6 is still within the osteopenic range, and further evaluation and management may be necessary to reduce her risk of fracture.
+
+=== i0554 ===
+QUESTION: A 68-year-old postmenopausal woman presents to the clinic for a dual-energy X-ray absorptiometry (DEXA) scan. The patient states that she has mild joint pain, which she attributes to osteoarthritis, but she notes no recent fractures. She says that her mother had osteoporosis and she is concerned that she may develop it as well. She takes calcium and vitamin D supplements daily. After review of her DEXA scan, her physician states that she has osteopenia. Which of the following is this patient’s most likely DEXA scan result?
+OPTIONS:
+  A. T-score of 1.2
+  B. T-score of -0.8
+  C. Z-score of -2.0
+  D. T-score of -1.6
+ANSWER: The textbook "First Aid Step2" provides information on various medical conditions, including osteoporosis. Osteoporosis is a common metabolic bone disease characterized by low bone mass and microarchitectural disruption, with bone mineral density (BMD) > 2.5 SDs below normal peak bone mass. It most often affects thin, postmenopausal women, especially Caucasians and Asians, and risk doubles (30%) after age 65. The majority of osteoporotic fractures occur in individuals with low bone mass rather than BMD osteoporosis, and attempts are ongoing to redefine the disease as a fracture risk rather than a specific BMD.
+
+=== i0555 ===
+QUESTION: A 27-year-old female is brought to the emergency department by police when she attacked her date outside of a pizza restaurant. The patient refused to explain her behavior to the police. She seemed to be responding to internal stimuli when being initially interviewed. The patient has a past medical history of depression, anxiety, and obesity. The patient has a known history of medication non-compliance. Her temperature is 99.5°F (37.5°C), pulse is 112/min, blood pressure is 100/70 mmHg, respirations are 18/min, and oxygen saturation is 98% on room air. On physical exam the patient is poorly kempt and has an odd body odor. Inspection of her oropharynx reveals multiple ulcers. Cardiac exam is unrevealing with the exception of a friction rub. Since the incident, the patient has calmed down and is currently resting. She is no longer responding to internal stimuli and is more cooperative. Lab values are obtained and are below.
+
+Serum:
+Na+: 135 mEq/L
+Cl-: 100 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 24 mEq/L
+BUN: 20 mg/dL
+Glucose: 70 mg/dL
+Creatinine: 1.7 mg/dL
+Ca2+: 10.0 mg/dL
+Mg2+: 1.5 mEq/L
+
+Hemoglobin: 10 g/dL
+Hematocrit: 35%
+Reticulocyte count: 4.9%
+Platelet count: 275,000/mm^3
+Leukocyte count: 5,500/mm^3
+
+Which of the following is the next best step in management for this patient's underlying condition?
+OPTIONS:
+  A. IM haloperidol
+  B. Clozapine
+  C. Urine toxicology
+  D. ANA and anti-dsDNA levels
+ANSWER: The next best step in management for this patient's underlying condition would be to perform a urine toxicology test to determine if the patient has been using any drugs or alcohol. This information can help to identify any potential underlying causes for the patient's symptoms and guide treatment decisions. If the patient has been using drugs or alcohol, it may be necessary to administer appropriate treatment, such as detoxification or medication management, to help the patient manage their symptoms and improve their overall well-being. If the patient has been using drugs or alcohol, it may also be necessary to address any underlying mental health conditions, such as depression or anxiety, that may have contributed to their substance use.
+
+=== i0556 ===
+QUESTION: A 27-year-old female is brought to the emergency department by police when she attacked her date outside of a pizza restaurant. The patient refused to explain her behavior to the police. She seemed to be responding to internal stimuli when being initially interviewed. The patient has a past medical history of depression, anxiety, and obesity. The patient has a known history of medication non-compliance. Her temperature is 99.5°F (37.5°C), pulse is 112/min, blood pressure is 100/70 mmHg, respirations are 18/min, and oxygen saturation is 98% on room air. On physical exam the patient is poorly kempt and has an odd body odor. Inspection of her oropharynx reveals multiple ulcers. Cardiac exam is unrevealing with the exception of a friction rub. Since the incident, the patient has calmed down and is currently resting. She is no longer responding to internal stimuli and is more cooperative. Lab values are obtained and are below.
+
+Serum:
+Na+: 135 mEq/L
+Cl-: 100 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 24 mEq/L
+BUN: 20 mg/dL
+Glucose: 70 mg/dL
+Creatinine: 1.7 mg/dL
+Ca2+: 10.0 mg/dL
+Mg2+: 1.5 mEq/L
+
+Hemoglobin: 10 g/dL
+Hematocrit: 35%
+Reticulocyte count: 4.9%
+Platelet count: 275,000/mm^3
+Leukocyte count: 5,500/mm^3
+
+Which of the following is the next best step in management for this patient's underlying condition?
+OPTIONS:
+  A. IM haloperidol
+  B. Clozapine
+  C. Urine toxicology
+  D. ANA and anti-dsDNA levels
+ANSWER: The next best step in management for this patient's underlying condition would be to perform a urine toxicology test to determine if the patient has been using any substances that may be contributing to her symptoms. This would help to identify any potential substance-related causes for her behavior and guide further treatment.
+
+=== i0557 ===
+QUESTION: A 27-year-old female is brought to the emergency department by police when she attacked her date outside of a pizza restaurant. The patient refused to explain her behavior to the police. She seemed to be responding to internal stimuli when being initially interviewed. The patient has a past medical history of depression, anxiety, and obesity. The patient has a known history of medication non-compliance. Her temperature is 99.5°F (37.5°C), pulse is 112/min, blood pressure is 100/70 mmHg, respirations are 18/min, and oxygen saturation is 98% on room air. On physical exam the patient is poorly kempt and has an odd body odor. Inspection of her oropharynx reveals multiple ulcers. Cardiac exam is unrevealing with the exception of a friction rub. Since the incident, the patient has calmed down and is currently resting. She is no longer responding to internal stimuli and is more cooperative. Lab values are obtained and are below.
+
+Serum:
+Na+: 135 mEq/L
+Cl-: 100 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 24 mEq/L
+BUN: 20 mg/dL
+Glucose: 70 mg/dL
+Creatinine: 1.7 mg/dL
+Ca2+: 10.0 mg/dL
+Mg2+: 1.5 mEq/L
+
+Hemoglobin: 10 g/dL
+Hematocrit: 35%
+Reticulocyte count: 4.9%
+Platelet count: 275,000/mm^3
+Leukocyte count: 5,500/mm^3
+
+Which of the following is the next best step in management for this patient's underlying condition?
+OPTIONS:
+  A. IM haloperidol
+  B. Clozapine
+  C. Urine toxicology
+  D. ANA and anti-dsDNA levels
+ANSWER: The next best step in management for this patient's underlying condition would be to perform a urine toxicology test to determine if the patient has ingested any drugs or substances that may be contributing to her symptoms. This test can help identify the specific substance(s) that may be causing the patient's symptoms and guide appropriate treatment. It is important to note that the financial burden created by these laboratory tests should be considered when determining their usefulness in a particular context.
+
+=== i0558 ===
+QUESTION: A 27-year-old female is brought to the emergency department by police when she attacked her date outside of a pizza restaurant. The patient refused to explain her behavior to the police. She seemed to be responding to internal stimuli when being initially interviewed. The patient has a past medical history of depression, anxiety, and obesity. The patient has a known history of medication non-compliance. Her temperature is 99.5°F (37.5°C), pulse is 112/min, blood pressure is 100/70 mmHg, respirations are 18/min, and oxygen saturation is 98% on room air. On physical exam the patient is poorly kempt and has an odd body odor. Inspection of her oropharynx reveals multiple ulcers. Cardiac exam is unrevealing with the exception of a friction rub. Since the incident, the patient has calmed down and is currently resting. She is no longer responding to internal stimuli and is more cooperative. Lab values are obtained and are below.
+
+Serum:
+Na+: 135 mEq/L
+Cl-: 100 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 24 mEq/L
+BUN: 20 mg/dL
+Glucose: 70 mg/dL
+Creatinine: 1.7 mg/dL
+Ca2+: 10.0 mg/dL
+Mg2+: 1.5 mEq/L
+
+Hemoglobin: 10 g/dL
+Hematocrit: 35%
+Reticulocyte count: 4.9%
+Platelet count: 275,000/mm^3
+Leukocyte count: 5,500/mm^3
+
+Which of the following is the next best step in management for this patient's underlying condition?
+OPTIONS:
+  A. IM haloperidol
+  B. Clozapine
+  C. Urine toxicology
+  D. ANA and anti-dsDNA levels
+ANSWER: The next best step in management for this patient's underlying condition would be to perform a urine toxicology test. The patient's symptoms, history of medication non-compliance, and laboratory findings suggest the possibility of drug intoxication or overdose. A urine toxicology test can help identify the specific substance(s) that may be causing the patient's symptoms and guide appropriate treatment.
+
+=== i0559 ===
+QUESTION: A 27-year-old female is brought to the emergency department by police when she attacked her date outside of a pizza restaurant. The patient refused to explain her behavior to the police. She seemed to be responding to internal stimuli when being initially interviewed. The patient has a past medical history of depression, anxiety, and obesity. The patient has a known history of medication non-compliance. Her temperature is 99.5°F (37.5°C), pulse is 112/min, blood pressure is 100/70 mmHg, respirations are 18/min, and oxygen saturation is 98% on room air. On physical exam the patient is poorly kempt and has an odd body odor. Inspection of her oropharynx reveals multiple ulcers. Cardiac exam is unrevealing with the exception of a friction rub. Since the incident, the patient has calmed down and is currently resting. She is no longer responding to internal stimuli and is more cooperative. Lab values are obtained and are below.
+
+Serum:
+Na+: 135 mEq/L
+Cl-: 100 mEq/L
+K+: 3.9 mEq/L
+HCO3-: 24 mEq/L
+BUN: 20 mg/dL
+Glucose: 70 mg/dL
+Creatinine: 1.7 mg/dL
+Ca2+: 10.0 mg/dL
+Mg2+: 1.5 mEq/L
+
+Hemoglobin: 10 g/dL
+Hematocrit: 35%
+Reticulocyte count: 4.9%
+Platelet count: 275,000/mm^3
+Leukocyte count: 5,500/mm^3
+
+Which of the following is the next best step in management for this patient's underlying condition?
+OPTIONS:
+  A. IM haloperidol
+  B. Clozapine
+  C. Urine toxicology
+  D. ANA and anti-dsDNA levels
+ANSWER: The study found that routine urine drug testing does not add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine toxicology data add significant diagnostic value to all ED psychiatric evaluations when combined with standard substance use histories obtained on a routine basis. The study did not find that urine
+
+=== i0560 ===
+QUESTION: A 26-year-old woman developed rapidly progressive septic shock associated with nuchal rigidity, petechiae, and purpura. She tested positive for both Kernig and Brudzinski's signs and shows signs of confusion, dyspnea, and hypotension. The blood culture results confirmed the presence of Neisseria meningitidis, and a complete blood count (CBC) revealed leukocytosis. Which one of the cytokines below takes part in the pathogenesis of septic shock?
+OPTIONS:
+  A. Tumor necrosis factor-α
+  B. Interleukin-5
+  C. Interleukin-12
+  D. Interleukin-4
+ANSWER: The cytokine that takes part in the pathogenesis of septic shock is Tumor necrosis factor-alpha (TNF-α). TNF-α is a cytokine mediator of sepsis and septic shock that is produced by cells of haematopoietic origin such as macrophages/monocytes, but can also be produced by other cells such as endothelium and fibroblasts. TNF-α has been implicated as the most important host mediator in the pathogenesis of septic shock. It has also been suggested that IL-6 is involved in the pathogenesis of septic shock. The major biologic activities of IL-6 include B-cell differentiation and induction of the acute-phase proteins.
+
+=== i0561 ===
+QUESTION: A four-day-old neonate is brought to the pediatrician with vaginal discharge for the last two days. Her mother is concerned about the blood-tinged discharge but states that her daughter has been feeding and voiding well. The neonate was delivered at 39 weeks gestation by an uncomplicated vaginal delivery, and she and her mother were discharged home after two days. The prenatal course was complicated by chlamydia in the mother during the first trimester, for which she and the partner were both treated with a negative test of cure. The neonate’s biological father is no longer involved the patient's care, but her mother’s boyfriend has been caring for the baby whenever the mother rests. At this visit, the neonate’s temperature is 98.5°F (36.9°C), pulse is 138/min, and respirations are 51/min. She appears comfortable, and cardiopulmonary and abdominal exams are unremarkable. There are no bruises or marks on her skin. Examination of the genitals reveals no vulvar irritation or skin changes, but there is scant pink mucoid discharge at the introitus. Which of the following is the best next step in management?
+OPTIONS:
+  A. Vaginal exam under anesthesia
+  B. Vaginal culture
+  C. Warm water irrigation of the vagina
+  D. Reassurance
+ANSWER: The best next step in management for a four-day-old neonate with vaginal discharge and a history of chlamydia in the mother during the first trimester would be to perform a vaginal culture. This will help to determine the specific cause of the discharge and whether the neonate has been infected with chlamydia. If the culture is positive, appropriate antibiotics should be prescribed to treat the infection. If the culture is negative, other causes of the discharge should be considered and appropriate management should be initiated. Reassurance alone may not be sufficient in this case, as the neonate's symptoms and history suggest a potential infection.
+
+=== i0562 ===
+QUESTION: A four-day-old neonate is brought to the pediatrician with vaginal discharge for the last two days. Her mother is concerned about the blood-tinged discharge but states that her daughter has been feeding and voiding well. The neonate was delivered at 39 weeks gestation by an uncomplicated vaginal delivery, and she and her mother were discharged home after two days. The prenatal course was complicated by chlamydia in the mother during the first trimester, for which she and the partner were both treated with a negative test of cure. The neonate’s biological father is no longer involved the patient's care, but her mother’s boyfriend has been caring for the baby whenever the mother rests. At this visit, the neonate’s temperature is 98.5°F (36.9°C), pulse is 138/min, and respirations are 51/min. She appears comfortable, and cardiopulmonary and abdominal exams are unremarkable. There are no bruises or marks on her skin. Examination of the genitals reveals no vulvar irritation or skin changes, but there is scant pink mucoid discharge at the introitus. Which of the following is the best next step in management?
+OPTIONS:
+  A. Vaginal exam under anesthesia
+  B. Vaginal culture
+  C. Warm water irrigation of the vagina
+  D. Reassurance
+ANSWER: The best next step in management for a four-day-old neonate with vaginal discharge and a history of chlamydial infection in the mother during the first trimester would be to perform a vaginal culture to confirm the presence of Chlamydia trachomatis. This would help to determine the cause of the vaginal discharge and guide appropriate treatment. If the culture is positive, antibiotics such as erythromycin or azithromycin would be recommended to treat the infection. If the culture is negative, other causes of vaginal discharge such as bacterial vaginosis or trichomoniasis would need to be considered. Reassurance alone may not be sufficient in this case, as the presence of chlamydial infection in the mother during pregnancy may put the neonate at risk for complications.
+
+=== i0563 ===
+QUESTION: A four-day-old neonate is brought to the pediatrician with vaginal discharge for the last two days. Her mother is concerned about the blood-tinged discharge but states that her daughter has been feeding and voiding well. The neonate was delivered at 39 weeks gestation by an uncomplicated vaginal delivery, and she and her mother were discharged home after two days. The prenatal course was complicated by chlamydia in the mother during the first trimester, for which she and the partner were both treated with a negative test of cure. The neonate’s biological father is no longer involved the patient's care, but her mother’s boyfriend has been caring for the baby whenever the mother rests. At this visit, the neonate’s temperature is 98.5°F (36.9°C), pulse is 138/min, and respirations are 51/min. She appears comfortable, and cardiopulmonary and abdominal exams are unremarkable. There are no bruises or marks on her skin. Examination of the genitals reveals no vulvar irritation or skin changes, but there is scant pink mucoid discharge at the introitus. Which of the following is the best next step in management?
+OPTIONS:
+  A. Vaginal exam under anesthesia
+  B. Vaginal culture
+  C. Warm water irrigation of the vagina
+  D. Reassurance
+ANSWER: The best next step in management for a four-day-old neonate with vaginal discharge is to perform a vaginal culture to determine the cause of the discharge. This will help to identify any potential infections and guide appropriate treatment. The other options listed (vaginal exam under anesthesia, warm water irrigation of the vagina, and reassurance) are not appropriate for this situation and may not provide the necessary information to make an accurate diagnosis or treatment plan.
+
+=== i0564 ===
+QUESTION: A 35-year-old woman presents with an unsteady and broad-based gait, dysmetria, and intention tremor in the distal upper extremities. Her past medical history is relevant for depression, personality changes, and declining work performance, for which she has been put on leave from her current job as an elementary school teacher. On physical examination, patient has dysarthria, dystonia, and an ataxic gait. Ophthalmologic examination reveals multi-colored irises with concentric rings around the periphery (findings shown in the photo). Sensation and motor functions are preserved. Which of the following would you expect to be abnormally accumulated in this patient’s tissues?
+OPTIONS:
+  A. Iron
+  B. Copper
+  C. Lead
+  D. Mercury
+ANSWER: The patient's symptoms and signs suggest a neurological disorder with iron accumulation in the basal ganglia, which is consistent with a diagnosis of neurodegeneration with brain iron accumulation (NBIA). The patient's symptoms include dysarthria, dystonia, ataxia, and intention tremor. The patient's ophthalmologic examination reveals multi-colored irises with concentric rings around the periphery, which are characteristic of Kayser-Fleischer (KF) rings. KF rings are a hallmark of NBIA and represent the deposition of copper in Descemet's membrane around the cornea. The patient's symptoms and signs are consistent with a diagnosis of NBIA, and the patient's KF rings support this diagnosis.
+
+=== i0565 ===
+QUESTION: A 28-year-old male presents with a recent onset of upsetting dreams, anxiety, and disturbing flashbacks. The patient reports that he returned from active duty in Iraq 3 months ago and was adjusting to life back at home until about 7 weeks ago when he began having intense fear of loud noises and seeing sudden flashbacks to bombing attacks he endured during his time in Iraq. He had to take a leave from his army instructor duties as he was not able to handle the familiar settings of practice shooting ranges and sudden loud explosions during battalion training. After refusing to leave his house, he was finally persuaded by his wife to visit your clinic. What is the most likely diagnosis?
+OPTIONS:
+  A. Acute stress disorder
+  B. Performance anxiety
+  C. Posttraumatic stress disorder
+  D. Panic attack
+ANSWER: The most likely diagnosis for the patient described in the scenario is Acute Stress Disorder (ASD). ASD is a pattern of dissociative and anxiety symptoms and other reactions that may be manifested in reaction to trauma. These symptoms are often identified across different kinds of traumatic events and are likely to constitute a psychological adaptation to a stressful event, limiting painful thoughts and feelings associated with the event and allowing the person to function at least minimally. Continuation of these symptoms beyond a month following the traumatic event may indicate the development of Post Traumatic Stress Disorder (PTSD).
+
+=== i0566 ===
+QUESTION: A 28-year-old male presents with a recent onset of upsetting dreams, anxiety, and disturbing flashbacks. The patient reports that he returned from active duty in Iraq 3 months ago and was adjusting to life back at home until about 7 weeks ago when he began having intense fear of loud noises and seeing sudden flashbacks to bombing attacks he endured during his time in Iraq. He had to take a leave from his army instructor duties as he was not able to handle the familiar settings of practice shooting ranges and sudden loud explosions during battalion training. After refusing to leave his house, he was finally persuaded by his wife to visit your clinic. What is the most likely diagnosis?
+OPTIONS:
+  A. Acute stress disorder
+  B. Performance anxiety
+  C. Posttraumatic stress disorder
+  D. Panic attack
+ANSWER: The most likely diagnosis for the patient's symptoms is Acute Stress Disorder (ASD). The patient's recent onset of upsetting dreams, anxiety, and disturbing flashbacks, along with his history of returning from active duty in Iraq and experiencing sudden flashbacks to bombing attacks, are consistent with the symptoms of ASD. The patient's difficulty in handling familiar settings and sudden loud explosions during battalion training also support this diagnosis. ASD is a temporary condition that typically resolves within a few weeks to a few months, but if left untreated, it can lead to the development of more severe mental health disorders, such as post-traumatic stress disorder (PTSD) or depression. Treatment for ASD typically involves cognitive-behavioral therapy, exposure therapy, and medication.
+
+=== i0567 ===
+QUESTION: A 28-year-old male presents with a recent onset of upsetting dreams, anxiety, and disturbing flashbacks. The patient reports that he returned from active duty in Iraq 3 months ago and was adjusting to life back at home until about 7 weeks ago when he began having intense fear of loud noises and seeing sudden flashbacks to bombing attacks he endured during his time in Iraq. He had to take a leave from his army instructor duties as he was not able to handle the familiar settings of practice shooting ranges and sudden loud explosions during battalion training. After refusing to leave his house, he was finally persuaded by his wife to visit your clinic. What is the most likely diagnosis?
+OPTIONS:
+  A. Acute stress disorder
+  B. Performance anxiety
+  C. Posttraumatic stress disorder
+  D. Panic attack
+ANSWER: The most likely diagnosis for the patient's symptoms is Acute Stress Disorder (ASD). The patient's symptoms of intense fear of loud noises and sudden flashbacks to bombing attacks he endured during his time in Iraq, along with his difficulty handling familiar settings of practice shooting ranges and sudden loud explosions during battalion training, are consistent with ASD. ASD is a temporary mental health condition that can develop after experiencing or witnessing a traumatic event, and it is characterized by a range of symptoms, including dissociation, anxiety, and other reactions that may occur during and immediately following the event. The patient's symptoms began 7 weeks after returning from Iraq, which is within the timeframe for the onset of ASD. It is important to note that ASD is a temporary condition, and most individuals recover within a few months to a year. However, some individuals may develop chronic stress disorder or post-traumatic stress disorder (PTSD) if they do not receive appropriate treatment.
+
+=== i0568 ===
+QUESTION: An 8-year-old boy is brought to the physician by his parents for short stature. Neither his clothing nor his shoe size have changed over the past year. He also frequently bumps into obstacles such as furniture and has headaches at night. He is always thirsty for cold water and has been urinating more frequently. Three years ago, he had an asthma attack that was treated with albuterol and a one-week course of steroids. His mother has Hashimoto's thyroiditis and had precocious puberty. His mother's height is 147 cm (4 ft 10 in) and his father's height is 160 cm (5 ft 3 in). He is at the 5th percentile for height and 5th percentile for weight. His temperature is 37°C (98.6°F), pulse is 98/min, respirations are 16/min, and blood pressure is 100/64 mm Hg. Examination shows a soft and nontender abdomen. The genitals and pubic hair are both Tanner stage 1. Axillary hair is absent. Patellar reflexes are 1+ bilaterally. Laboratory studies show:
+Na+ 145 mEq/L
+K+ 4.1 mEq/L
+Cl- 102 mEq/L
+HCO3- 25 mEq/L
+Ca2+ 9.4 mg/dL
+Glucose 110 mg/dL
+Thyroid-stimulating hormone 0.3 μU/mL
+Thyroxine 3.9 μg/dL
+Insulin-like growth factor 1 24 ng/mL (N=61–356 ng/mL)
+Insulin-like growth factor binding protein 3 2.1 mcg/mL (N=1.6–6.5 μg/mL)
+Which of the following is the most likely diagnosis?"
+OPTIONS:
+  A. Rathke cleft cyst
+  B. Craniopharyngioma
+  C. Multiple endocrine neoplasia
+  D. Pituitary adenoma
+ANSWER: Based on the symptoms and laboratory results described, the most likely diagnosis is growth hormone deficiency. The patient's short stature, frequent bumps into obstacles, headaches at night, thirst for cold water, and increased urination are all consistent with growth hormone deficiency. Additionally, the patient's mother has Hashimoto's thyroiditis, which can cause growth hormone deficiency. The patient's laboratory results, including low insulin-like growth factor 1 and insulin-like growth factor binding protein 3 levels, further support this diagnosis.
+
+While other conditions such as Rathke cleft cyst, craniopharyngioma, multiple endocrine neoplasia, and pituitary adenoma can also cause growth hormone deficiency, they are less likely given the patient's normal thyroid function and lack of other symptoms associated with these conditions.
+
+Therefore, the most likely diagnosis for this patient is growth hormone deficiency.
+
+=== i0569 ===
+QUESTION: An 8-year-old boy is brought to the physician by his parents for short stature. Neither his clothing nor his shoe size have changed over the past year. He also frequently bumps into obstacles such as furniture and has headaches at night. He is always thirsty for cold water and has been urinating more frequently. Three years ago, he had an asthma attack that was treated with albuterol and a one-week course of steroids. His mother has Hashimoto's thyroiditis and had precocious puberty. His mother's height is 147 cm (4 ft 10 in) and his father's height is 160 cm (5 ft 3 in). He is at the 5th percentile for height and 5th percentile for weight. His temperature is 37°C (98.6°F), pulse is 98/min, respirations are 16/min, and blood pressure is 100/64 mm Hg. Examination shows a soft and nontender abdomen. The genitals and pubic hair are both Tanner stage 1. Axillary hair is absent. Patellar reflexes are 1+ bilaterally. Laboratory studies show:
+Na+ 145 mEq/L
+K+ 4.1 mEq/L
+Cl- 102 mEq/L
+HCO3- 25 mEq/L
+Ca2+ 9.4 mg/dL
+Glucose 110 mg/dL
+Thyroid-stimulating hormone 0.3 μU/mL
+Thyroxine 3.9 μg/dL
+Insulin-like growth factor 1 24 ng/mL (N=61–356 ng/mL)
+Insulin-like growth factor binding protein 3 2.1 mcg/mL (N=1.6–6.5 μg/mL)
+Which of the following is the most likely diagnosis?"
+OPTIONS:
+  A. Rathke cleft cyst
+  B. Craniopharyngioma
+  C. Multiple endocrine neoplasia
+  D. Pituitary adenoma
+ANSWER: The most likely diagnosis for the 8-year-old boy with short stature, frequent bumps into obstacles, headaches at night, thirst for cold water, and frequent urination is growth hormone deficiency. The patient's family history of Hashimoto's thyroiditis and precocious puberty, as well as the patient's low height and weight percentiles, support this diagnosis. Additionally, the patient's laboratory results show low levels of insulin-like growth factor 1 and insulin-like growth factor binding protein 3, which are both important for growth hormone function. The patient's normal temperature, pulse, respirations, and blood pressure, as well as the absence of tenderness or abnormalities on examination, further support this diagnosis. Therefore, the most likely diagnosis for the patient is growth hormone deficiency.
+
+=== i0570 ===
+QUESTION: An 8-year-old boy is brought to the physician by his parents for short stature. Neither his clothing nor his shoe size have changed over the past year. He also frequently bumps into obstacles such as furniture and has headaches at night. He is always thirsty for cold water and has been urinating more frequently. Three years ago, he had an asthma attack that was treated with albuterol and a one-week course of steroids. His mother has Hashimoto's thyroiditis and had precocious puberty. His mother's height is 147 cm (4 ft 10 in) and his father's height is 160 cm (5 ft 3 in). He is at the 5th percentile for height and 5th percentile for weight. His temperature is 37°C (98.6°F), pulse is 98/min, respirations are 16/min, and blood pressure is 100/64 mm Hg. Examination shows a soft and nontender abdomen. The genitals and pubic hair are both Tanner stage 1. Axillary hair is absent. Patellar reflexes are 1+ bilaterally. Laboratory studies show:
+Na+ 145 mEq/L
+K+ 4.1 mEq/L
+Cl- 102 mEq/L
+HCO3- 25 mEq/L
+Ca2+ 9.4 mg/dL
+Glucose 110 mg/dL
+Thyroid-stimulating hormone 0.3 μU/mL
+Thyroxine 3.9 μg/dL
+Insulin-like growth factor 1 24 ng/mL (N=61–356 ng/mL)
+Insulin-like growth factor binding protein 3 2.1 mcg/mL (N=1.6–6.5 μg/mL)
+Which of the following is the most likely diagnosis?"
+OPTIONS:
+  A. Rathke cleft cyst
+  B. Craniopharyngioma
+  C. Multiple endocrine neoplasia
+  D. Pituitary adenoma
+ANSWER: The most likely diagnosis for the patient described is growth hormone deficiency (GHD). The patient's short stature, delayed bone age, and growth velocity, as well as the presence of other hormonal deficiencies such as thyroid hormone deficiency and low insulin-like growth factor 1 (IGF-1) levels, are consistent with a diagnosis of GHD. The patient's history of asthma and precocious puberty in his mother with Hashimoto's thyroiditis also suggests a possible genetic component to the growth deficiency. The patient's normal thyroid function tests and normal karyotype further support the diagnosis of GHD.
+
+=== i0571 ===
+QUESTION: An 8-year-old boy is brought to the physician by his parents for short stature. Neither his clothing nor his shoe size have changed over the past year. He also frequently bumps into obstacles such as furniture and has headaches at night. He is always thirsty for cold water and has been urinating more frequently. Three years ago, he had an asthma attack that was treated with albuterol and a one-week course of steroids. His mother has Hashimoto's thyroiditis and had precocious puberty. His mother's height is 147 cm (4 ft 10 in) and his father's height is 160 cm (5 ft 3 in). He is at the 5th percentile for height and 5th percentile for weight. His temperature is 37°C (98.6°F), pulse is 98/min, respirations are 16/min, and blood pressure is 100/64 mm Hg. Examination shows a soft and nontender abdomen. The genitals and pubic hair are both Tanner stage 1. Axillary hair is absent. Patellar reflexes are 1+ bilaterally. Laboratory studies show:
+Na+ 145 mEq/L
+K+ 4.1 mEq/L
+Cl- 102 mEq/L
+HCO3- 25 mEq/L
+Ca2+ 9.4 mg/dL
+Glucose 110 mg/dL
+Thyroid-stimulating hormone 0.3 μU/mL
+Thyroxine 3.9 μg/dL
+Insulin-like growth factor 1 24 ng/mL (N=61–356 ng/mL)
+Insulin-like growth factor binding protein 3 2.1 mcg/mL (N=1.6–6.5 μg/mL)
+Which of the following is the most likely diagnosis?"
+OPTIONS:
+  A. Rathke cleft cyst
+  B. Craniopharyngioma
+  C. Multiple endocrine neoplasia
+  D. Pituitary adenoma
+ANSWER: The most likely diagnosis for this 8-year-old boy with short stature, frequent bumps into obstacles, headaches at night, thirst, and increased urination is growth hormone deficiency (GHD). The patient's family history of Hashimoto's thyroiditis and precocious puberty in his mother, as well as his own short stature and low levels of insulin-like growth factor 1 (IGFI) and insulin-like growth factor binding protein 3 (IGFBP3), support this diagnosis. The patient's normal thyroid function and the absence of other signs of endocrine dysfunction, such as abnormal growth hormone levels or abnormalities in other hormones, further support this diagnosis.
+
+Therefore, the most likely diagnosis for this patient is GHD.
+
+=== i0572 ===
+QUESTION: A 31-year-old woman, gravida 2, para 1, at 32 weeks' gestation presents to the emergency department for clear vaginal discharge that started roughly 26 hours ago. Her pregnancy has been uncomplicated. Her first child was born at term by vaginal delivery. She has no history of any serious illnesses. She does not drink alcohol or smoke cigarettes. Current medications include vitamin supplements. Her temperature is 37.2°C (98.9°F), pulse is 70/min, respirations are 18/min, and blood pressure is 128/82 mm Hg. Speculum examination demonstrates clear fluid at the cervical os. The fetal heart rate is reactive at 160/min with no decelerations. Tocometry shows uterine contractions. Nitrazine testing is positive. She is started on indomethacin. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Administer ampicillin and perform amnioinfusion
+  B. Administer ampicillin and progesterone
+  C. Administer betamethasone, ampicillin, and proceed with cesarean section
+  D. Administer betamethasone, ampicillin, and proceed with induction of labor
+ANSWER: The most appropriate next step in management for this patient would be to administer ampicillin and proceed with induction of labor. The patient's symptoms of clear vaginal discharge and positive nitrazine testing suggest that she may have a bacterial infection of the amniotic fluid, which can increase the risk of preterm labor and delivery. Inducing labor can help to deliver the baby before the infection has a chance to cause harm. Ampicillin can be given to treat the infection and reduce the risk of preterm labor. It is important to note that the decision to induce labor should be made in consultation with a healthcare provider, and the patient should be closely monitored throughout the induction process.
+
+=== i0573 ===
+QUESTION: A 31-year-old woman, gravida 2, para 1, at 32 weeks' gestation presents to the emergency department for clear vaginal discharge that started roughly 26 hours ago. Her pregnancy has been uncomplicated. Her first child was born at term by vaginal delivery. She has no history of any serious illnesses. She does not drink alcohol or smoke cigarettes. Current medications include vitamin supplements. Her temperature is 37.2°C (98.9°F), pulse is 70/min, respirations are 18/min, and blood pressure is 128/82 mm Hg. Speculum examination demonstrates clear fluid at the cervical os. The fetal heart rate is reactive at 160/min with no decelerations. Tocometry shows uterine contractions. Nitrazine testing is positive. She is started on indomethacin. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Administer ampicillin and perform amnioinfusion
+  B. Administer ampicillin and progesterone
+  C. Administer betamethasone, ampicillin, and proceed with cesarean section
+  D. Administer betamethasone, ampicillin, and proceed with induction of labor
+ANSWER: The most appropriate next step in management for this patient would be to administer ampicillin and proceed with induction of labor. The patient's symptoms of clear vaginal discharge and positive nitrazine testing suggest that she may have chorioamnionitis, which is an infection of the placenta and amniotic fluid. Ampicillin is a commonly used antibiotic for the treatment of chorioamnionitis and can help to reduce the risk of preterm labor and other complications. Induction of labor is recommended for women with chorioamnionitis to deliver the baby as soon as possible to reduce the risk of infection and other complications.
+
+=== i0574 ===
+QUESTION: A 31-year-old woman, gravida 2, para 1, at 32 weeks' gestation presents to the emergency department for clear vaginal discharge that started roughly 26 hours ago. Her pregnancy has been uncomplicated. Her first child was born at term by vaginal delivery. She has no history of any serious illnesses. She does not drink alcohol or smoke cigarettes. Current medications include vitamin supplements. Her temperature is 37.2°C (98.9°F), pulse is 70/min, respirations are 18/min, and blood pressure is 128/82 mm Hg. Speculum examination demonstrates clear fluid at the cervical os. The fetal heart rate is reactive at 160/min with no decelerations. Tocometry shows uterine contractions. Nitrazine testing is positive. She is started on indomethacin. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Administer ampicillin and perform amnioinfusion
+  B. Administer ampicillin and progesterone
+  C. Administer betamethasone, ampicillin, and proceed with cesarean section
+  D. Administer betamethasone, ampicillin, and proceed with induction of labor
+ANSWER: The most appropriate next step in management for this patient would be to administer betamethasone and proceed with induction of labor.
+
+The patient's symptoms of clear vaginal discharge and positive nitrazine testing suggest that she may have amniotic fluid leakage, which can be a sign of preterm labor. The fact that her pregnancy has been uncomplicated and she has no history of serious illnesses or risk factors for preterm labor makes her a good candidate for induction of labor.
+
+Betamethasone is a steroid hormone that can help to reduce the risk of stillbirth and improve fetal growth in patients with preterm labor. It works by reducing inflammation and promoting the maturation of the fetal lungs, which can help to reduce the risk of respiratory distress syndrome (RDS) in the newborn.
+
+Induction of labor involves starting labor artificially using medications such as oxytocin or prostaglandins. In this case, since the patient has a positive nitrazine test, which indicates that her amniotic fluid has been contaminated with bacteria, it is important to administer antibiotics to prevent infection. Ampicillin is a commonly used antibiotic for this purpose.
+
+In summary, the most appropriate next step in management for this patient would be to administer betamethasone and proceed with induction of labor, while also administering ampicillin to prevent infection.
+
+=== i0575 ===
+QUESTION: A 31-year-old woman, gravida 2, para 1, at 32 weeks' gestation presents to the emergency department for clear vaginal discharge that started roughly 26 hours ago. Her pregnancy has been uncomplicated. Her first child was born at term by vaginal delivery. She has no history of any serious illnesses. She does not drink alcohol or smoke cigarettes. Current medications include vitamin supplements. Her temperature is 37.2°C (98.9°F), pulse is 70/min, respirations are 18/min, and blood pressure is 128/82 mm Hg. Speculum examination demonstrates clear fluid at the cervical os. The fetal heart rate is reactive at 160/min with no decelerations. Tocometry shows uterine contractions. Nitrazine testing is positive. She is started on indomethacin. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Administer ampicillin and perform amnioinfusion
+  B. Administer ampicillin and progesterone
+  C. Administer betamethasone, ampicillin, and proceed with cesarean section
+  D. Administer betamethasone, ampicillin, and proceed with induction of labor
+ANSWER: The most appropriate next step in management would be to administer betamethasone, ampicillin, and proceed with induction of labor. The patient's symptoms of clear vaginal discharge and positive nitrazine testing suggest a possible infection with Group B Streptococcus (GBS). Induction of labor is recommended in this case to prevent the transmission of GBS to the neonate. Ampicillin is given to treat the infection, and betamethasone is given to reduce the risk of neonatal morbidity.
+
+=== i0576 ===
+QUESTION: A 31-year-old woman, gravida 2, para 1, at 32 weeks' gestation presents to the emergency department for clear vaginal discharge that started roughly 26 hours ago. Her pregnancy has been uncomplicated. Her first child was born at term by vaginal delivery. She has no history of any serious illnesses. She does not drink alcohol or smoke cigarettes. Current medications include vitamin supplements. Her temperature is 37.2°C (98.9°F), pulse is 70/min, respirations are 18/min, and blood pressure is 128/82 mm Hg. Speculum examination demonstrates clear fluid at the cervical os. The fetal heart rate is reactive at 160/min with no decelerations. Tocometry shows uterine contractions. Nitrazine testing is positive. She is started on indomethacin. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Administer ampicillin and perform amnioinfusion
+  B. Administer ampicillin and progesterone
+  C. Administer betamethasone, ampicillin, and proceed with cesarean section
+  D. Administer betamethasone, ampicillin, and proceed with induction of labor
+ANSWER: The textbook "Obstetric Practice" discusses the management of chorioamnionitis, which is a common infection-related complication in labor and delivery units worldwide. The book notes that clinical chorioamnionitis is the most common infection-related complication in labor and delivery units worldwide, affecting 1-6% of pregnancies in the United States. The book also notes that neonates born to mothers diagnosed with clinical chorioamnionitis are at higher risk for low Apgar scores at 5 minutes, neonatal seizures, neonatal sepsis, bronchopulmonary dysplasia, intraventricular hemorrhage (IVH), periventricular leukomalacia, use of mechanical ventilation, admission to the neonatal intensive care unit (NICU), neonatal death, and long-term infectious morbidity compared to neonates born to women without this syndrome. The book also notes that there is little utility for routine amniocentesis to diagnose intraamnionic infection.
+
+=== i0577 ===
+QUESTION: A 45-year-old woman presents to the physician with a history of headache, palpitations, and episodic diaphoresis. She was diagnosed with hypertension in the past and is now regularly taking antihypertensive medication (amlodipine 10 mg once daily). She has had a diffuse thyroid swelling for the past 4 months. She complains of pain in the long bones of her arms and legs for the past 3 months. She is slightly built, appears thin, and is anxious and apprehensive. Her skin is moist and warm. Her weight is 45 kg (99.2 lb) and height is 146 cm (4 ft 7 in); BMI is 21.12 kg/m2. Her pulse is 116/min, the blood pressure is 196/102 mm Hg, the respiratory rate is 29/min, and the temperature is 37.2°C (99.0°F). Diffuse and firm thyromegaly is present. Her upper extremities exhibit fine tremors during an anxiety attack. The laboratory test results reveal elevated 24-hour urinary VMA and metanephrines. Serum epinephrine, calcitonin, and parathormone levels are also elevated. Hypercalcemia and hyperglycemia are also noted. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Von Hippel-Lindau syndrome
+  B. Multiple endocrine neoplasia (MEN) 2A
+  C. Multiple endocrine neoplasia (MEN) 2B
+  D. Neurofibromatosis
+ANSWER: The most likely diagnosis for the patient's symptoms and laboratory findings is von Hippel-Lindau syndrome (VHL). VHL is a rare genetic disorder characterized by the development of tumors in various parts of the body, including the brain, kidneys, and pancreas. The patient's symptoms of headache, palpitations, diaphoresis, and tremors, along with the elevated levels of 24-hour urinary VMA and metanephrines, are consistent with pheochromocytoma, which is a tumor that produces excessive amounts of catecholamines. The patient's elevated serum epinephrine, calcitonin, and parathormone levels, as well as her hypercalcemia and hyperglycemia, are also consistent with VHL. The patient's family history of VHL and her missense mutation in the VHL gene further support this diagnosis. The patient's bilateral pheochromocytomas and neuroendocrine medullary thyroid cancer are also consistent with VHL.
+
+=== i0578 ===
+QUESTION: A 45-year-old woman presents to the physician with a history of headache, palpitations, and episodic diaphoresis. She was diagnosed with hypertension in the past and is now regularly taking antihypertensive medication (amlodipine 10 mg once daily). She has had a diffuse thyroid swelling for the past 4 months. She complains of pain in the long bones of her arms and legs for the past 3 months. She is slightly built, appears thin, and is anxious and apprehensive. Her skin is moist and warm. Her weight is 45 kg (99.2 lb) and height is 146 cm (4 ft 7 in); BMI is 21.12 kg/m2. Her pulse is 116/min, the blood pressure is 196/102 mm Hg, the respiratory rate is 29/min, and the temperature is 37.2°C (99.0°F). Diffuse and firm thyromegaly is present. Her upper extremities exhibit fine tremors during an anxiety attack. The laboratory test results reveal elevated 24-hour urinary VMA and metanephrines. Serum epinephrine, calcitonin, and parathormone levels are also elevated. Hypercalcemia and hyperglycemia are also noted. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Von Hippel-Lindau syndrome
+  B. Multiple endocrine neoplasia (MEN) 2A
+  C. Multiple endocrine neoplasia (MEN) 2B
+  D. Neurofibromatosis
+ANSWER: The most likely diagnosis in this case is Von Hippel-Lindau syndrome (VHL). The patient's symptoms of headache, palpitations, diaphoresis, and hot flashes, along with the elevated levels of 24-hour urinary VMA and metanephrines, suggest the presence of a pheochromocytoma. The patient's family history of type 2 diabetes and dyslipidemia, but no history of pheochromocytoma, paraganglioma, unexplained sudden death, or condition that may lead to thinking about VHL disease, is also consistent with VHL. The patient's large abdominal café-au-lait spot, thyroid, abdominal, and neurological examinations being normal, and the presence of grade 3 hypertensive retinopathy without any other abnormalities, also support the diagnosis of VHL. The patient's elevated intact PTH level, which was found to be ectopic, further supports the diagnosis of VHL.
+
+=== i0579 ===
+QUESTION: A 45-year-old woman presents to the physician with a history of headache, palpitations, and episodic diaphoresis. She was diagnosed with hypertension in the past and is now regularly taking antihypertensive medication (amlodipine 10 mg once daily). She has had a diffuse thyroid swelling for the past 4 months. She complains of pain in the long bones of her arms and legs for the past 3 months. She is slightly built, appears thin, and is anxious and apprehensive. Her skin is moist and warm. Her weight is 45 kg (99.2 lb) and height is 146 cm (4 ft 7 in); BMI is 21.12 kg/m2. Her pulse is 116/min, the blood pressure is 196/102 mm Hg, the respiratory rate is 29/min, and the temperature is 37.2°C (99.0°F). Diffuse and firm thyromegaly is present. Her upper extremities exhibit fine tremors during an anxiety attack. The laboratory test results reveal elevated 24-hour urinary VMA and metanephrines. Serum epinephrine, calcitonin, and parathormone levels are also elevated. Hypercalcemia and hyperglycemia are also noted. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Von Hippel-Lindau syndrome
+  B. Multiple endocrine neoplasia (MEN) 2A
+  C. Multiple endocrine neoplasia (MEN) 2B
+  D. Neurofibromatosis
+ANSWER: The most likely diagnosis is Multiple Endocrine Neoplasia (MEN) 2A. The patient's symptoms of headache, palpitations, diaphoresis, and tremors, along with the laboratory findings of elevated 24-hour urinary VMA and metanephrines, serum epinephrine, calcitonin, and parathormone levels, and hypercalcemia and hyperglycemia, are consistent with MEN 2A. MEN 2A is a rare genetic disorder characterized by the development of multiple endocrine tumors (NETs) and pheochromocytomas (PCCs). The patient's diffuse thyromegaly and anxiety attacks may also be associated with MEN 2A.
+
+=== i0580 ===
+QUESTION: A 57-year-old man comes to the physician because of a 1-year history of increasing shortness of breath on exertion and a cough productive of a small amount of grayish-white phlegm. The cough had been initially nonproductive. He has not had fever or chest pain. He is originally from China and visits his family there once every year. He has worked as a car salesman for 15 years and worked in a shipyard before that for 22 years. He smoked half a pack of cigarettes daily for 13 years but stopped 25 years ago. His temperature is 37.1°C (98.8°F), pulse is 86/min, respirations are 16/min, and blood pressure is 130/80 mm Hg. Fine expiratory crackles are heard at both lung bases. An x-ray of the chest shows patchy infiltrates and supradiaphragmatic pleural thickening in both lungs. A photomicrograph from a sputum sample is shown. Further evaluation of this patient is most likely to show which of the following findings?
+OPTIONS:
+  A. Increased alveolar-arterial gradient
+  B. Bloody pleural effusion
+  C. Concave flow-volume loop
+  D. Increased diffusing capacity (DLCO)
+ANSWER: The most likely finding in this patient is an increased alveolar-arterial gradient (AAG). This is a measure of the difference in oxygen partial pressure between the arterial blood and the alveoli, and is commonly used to diagnose pulmonary vascular disease. The presence of fine expiratory crackles on auscultation, patchy infiltrates on chest radiography, and supradiaphragmatic pleural thickening are all consistent with pulmonary edema, which can be caused by a variety of factors including fluid overload, infections, and certain medications. However, the fact that the patient has a history of smoking and is originally from China, as well as the presence of fine expiratory crackles, suggest that the underlying cause of the pulmonary edema may be pulmonary vascular disease. An increased AAG would support this diagnosis and prompt further evaluation for pulmonary hypertension.
+
+=== i0581 ===
+QUESTION: A 57-year-old man comes to the physician because of a 1-year history of increasing shortness of breath on exertion and a cough productive of a small amount of grayish-white phlegm. The cough had been initially nonproductive. He has not had fever or chest pain. He is originally from China and visits his family there once every year. He has worked as a car salesman for 15 years and worked in a shipyard before that for 22 years. He smoked half a pack of cigarettes daily for 13 years but stopped 25 years ago. His temperature is 37.1°C (98.8°F), pulse is 86/min, respirations are 16/min, and blood pressure is 130/80 mm Hg. Fine expiratory crackles are heard at both lung bases. An x-ray of the chest shows patchy infiltrates and supradiaphragmatic pleural thickening in both lungs. A photomicrograph from a sputum sample is shown. Further evaluation of this patient is most likely to show which of the following findings?
+OPTIONS:
+  A. Increased alveolar-arterial gradient
+  B. Bloody pleural effusion
+  C. Concave flow-volume loop
+  D. Increased diffusing capacity (DLCO)
+ANSWER: The most likely finding in this patient is an increased alveolar-arterial gradient (AAG). This is a measure of the difference in oxygen partial pressure between the arteries and the alveoli, and is commonly used to diagnose chronic obstructive pulmonary disease (COPD). The patient's history of shortness of breath on exertion, cough, and fine expiratory crackles on chest x-ray are consistent with COPD. The photomicrograph from the sputum sample may also show characteristic features of COPD, such as mucus plugs and squamous epithelial cells.
+
+=== i0582 ===
+QUESTION: A 26-year-old man presents to the office complaining of persistent epigastric pain for the past 2 months. He states that his pain is worse a few hours after he eats. His father had similar symptoms. Past medical history is insignificant. He is a non-smoker and does not drink alcohol. The vital signs include blood pressure 120/90 mm Hg, heart rate 83/min, and temperature 37.0°C (98.6°F). Physical examination is insignificant except for mild epigastric tenderness. A metabolic panel reveals the following:
+Serum sodium 136 mEq/L
+Serum potassium 4.2 mEq/L
+Calcium 13.2 mg/dL
+Bicarbonate 26 mEq/L
+Upper gastrointestinal endoscopy reveals multiple duodenal ulcers. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Gastroesophageal reflux disease
+  B. Gastric adenocarcinoma, intestinal type
+  C. VIPoma
+  D. MEN1
+ANSWER: The most likely diagnosis for a 26-year-old man with persistent epigastric pain for the past 2 months, worse a few hours after eating, and mild epigastric tenderness on physical examination is gastroesophageal reflux disease (GERD). The patient's symptoms are consistent with GERD, and his father's history of similar symptoms also supports this diagnosis. The patient's metabolic panel results are also consistent with GERD, as low potassium levels can be seen in patients with GERD. Upper gastrointestinal endoscopy revealing multiple duodenal ulcers is also consistent with GERD. VIPoma, MEN1, and gastric adenocarcinoma, intestinal type are less likely diagnoses based on the patient's age, lack of other symptoms, and the results of his endoscopy.
+
+=== i0583 ===
+QUESTION: A 26-year-old man presents to the office complaining of persistent epigastric pain for the past 2 months. He states that his pain is worse a few hours after he eats. His father had similar symptoms. Past medical history is insignificant. He is a non-smoker and does not drink alcohol. The vital signs include blood pressure 120/90 mm Hg, heart rate 83/min, and temperature 37.0°C (98.6°F). Physical examination is insignificant except for mild epigastric tenderness. A metabolic panel reveals the following:
+Serum sodium 136 mEq/L
+Serum potassium 4.2 mEq/L
+Calcium 13.2 mg/dL
+Bicarbonate 26 mEq/L
+Upper gastrointestinal endoscopy reveals multiple duodenal ulcers. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Gastroesophageal reflux disease
+  B. Gastric adenocarcinoma, intestinal type
+  C. VIPoma
+  D. MEN1
+ANSWER: The most likely diagnosis for the patient's symptoms is gastric ulcers. The patient's persistent epigastric pain that worsens a few hours after eating, mild epigastric tenderness, and family history of similar symptoms are consistent with this diagnosis. The patient's metabolic panel also shows low potassium levels, which can be a complication of gastric ulcers. Upper gastrointestinal endoscopy revealing multiple duodenal ulcers further supports this diagnosis. While gastroesophageal reflux disease (GERD) and VIPoma can also cause similar symptoms, they are less likely given the patient's normal metabolic panel and the absence of other symptoms associated with these conditions. Gastric adenocarcinoma, intestinal type, and MEN1 are rare and unlikely given the patient's age and lack of other risk factors.
+
+=== i0584 ===
+QUESTION: A 26-year-old man presents to the office complaining of persistent epigastric pain for the past 2 months. He states that his pain is worse a few hours after he eats. His father had similar symptoms. Past medical history is insignificant. He is a non-smoker and does not drink alcohol. The vital signs include blood pressure 120/90 mm Hg, heart rate 83/min, and temperature 37.0°C (98.6°F). Physical examination is insignificant except for mild epigastric tenderness. A metabolic panel reveals the following:
+Serum sodium 136 mEq/L
+Serum potassium 4.2 mEq/L
+Calcium 13.2 mg/dL
+Bicarbonate 26 mEq/L
+Upper gastrointestinal endoscopy reveals multiple duodenal ulcers. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Gastroesophageal reflux disease
+  B. Gastric adenocarcinoma, intestinal type
+  C. VIPoma
+  D. MEN1
+ANSWER: The most likely diagnosis for the patient's symptoms is gastric ulcers. The patient's persistent epigastric pain that worsens after eating, mild epigastric tenderness, and the presence of multiple duodenal ulcers on upper gastrointestinal endoscopy are consistent with this diagnosis. The patient's family history of similar symptoms also supports this diagnosis. The patient's metabolic panel is also consistent with this diagnosis, as gastric ulcers can cause electrolyte imbalances such as low potassium and high sodium levels. The patient's age and lack of smoking or alcohol use are also consistent with this diagnosis, as gastric ulcers are more common in men and non-smokers.
+
+=== i0585 ===
+QUESTION: A 26-year-old man presents to the office complaining of persistent epigastric pain for the past 2 months. He states that his pain is worse a few hours after he eats. His father had similar symptoms. Past medical history is insignificant. He is a non-smoker and does not drink alcohol. The vital signs include blood pressure 120/90 mm Hg, heart rate 83/min, and temperature 37.0°C (98.6°F). Physical examination is insignificant except for mild epigastric tenderness. A metabolic panel reveals the following:
+Serum sodium 136 mEq/L
+Serum potassium 4.2 mEq/L
+Calcium 13.2 mg/dL
+Bicarbonate 26 mEq/L
+Upper gastrointestinal endoscopy reveals multiple duodenal ulcers. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Gastroesophageal reflux disease
+  B. Gastric adenocarcinoma, intestinal type
+  C. VIPoma
+  D. MEN1
+ANSWER: The most likely diagnosis for the patient's symptoms is peptic ulcer disease (PUD). The patient's history of persistent epigastric pain that is worse after eating, as well as his father's similar symptoms, are consistent with PUD. The patient's metabolic panel also shows mild hyponatremia, which can be a complication of PUD. The upper gastrointestinal endoscopy findings of multiple duodenal ulcers further support this diagnosis. It is important to note that PUD can be symptomatic or asymptomatic, and can be diagnosed through various diagnostic tests such as endoscopy and 24-hour ambulatory pH monitoring.
+
+=== i0586 ===
+QUESTION: A 25-year-old woman comes to the physician because of irregular menstrual bleeding. Menses have occurred at 30- to 90-day intervals since menarche at the age of 12 years. Her last menstrual period was 6 weeks ago. She is sexually active with her husband and they do not use condoms. There is no personal or family history of serious illness. She is 170 cm (5 ft 7 in) tall and weighs 73 kg (161 lb); BMI is 25.3 kg/m2. Her vital signs are within normal limits. Examination shows oily skin and severe acne on the face. There is dark hair on the upper lip and around both nipples. Laboratory studies show:
+Dehydroepiandrosterone sulfate 6.2 μg/mL (N=0.5–5.4)
+Follicle-stimulating hormone 20 mIU/mL
+Luteinizing hormone 160 mIU/mL
+Testosterone 4.1 nmol/L (N < 3.5)
+A urine pregnancy test is negative. Which of the following tests is the most appropriate next step in screening for comorbidities in this patient?"
+OPTIONS:
+  A. 17-hydroxyprogesterone and cortisol level measurements
+  B. CA-125 level measurement
+  C. Blood glucose and cholesterol level measurements
+  D. TSH and T4 level measurements
+ANSWER: The most appropriate next step in screening for comorbidities in this patient would be to measure the 17-hydroxyprogesterone and cortisol levels. This is because the patient has symptoms of hirsutism, which is a common symptom of polycystic ovary syndrome (PCOS), and the laboratory results show elevated levels of dehydroepiandrosterone sulfate (DHEAS) and testosterone. Measuring the 17-hydroxyprogesterone and cortisol levels can help to confirm the diagnosis of PCOS and assess the severity of the condition. Additionally, these tests can help to identify any potential comorbidities, such as Cushing's syndrome or androgen-secreting adrenocortical tumors.
+
+=== i0587 ===
+QUESTION: A 25-year-old woman comes to the physician because of irregular menstrual bleeding. Menses have occurred at 30- to 90-day intervals since menarche at the age of 12 years. Her last menstrual period was 6 weeks ago. She is sexually active with her husband and they do not use condoms. There is no personal or family history of serious illness. She is 170 cm (5 ft 7 in) tall and weighs 73 kg (161 lb); BMI is 25.3 kg/m2. Her vital signs are within normal limits. Examination shows oily skin and severe acne on the face. There is dark hair on the upper lip and around both nipples. Laboratory studies show:
+Dehydroepiandrosterone sulfate 6.2 μg/mL (N=0.5–5.4)
+Follicle-stimulating hormone 20 mIU/mL
+Luteinizing hormone 160 mIU/mL
+Testosterone 4.1 nmol/L (N < 3.5)
+A urine pregnancy test is negative. Which of the following tests is the most appropriate next step in screening for comorbidities in this patient?"
+OPTIONS:
+  A. 17-hydroxyprogesterone and cortisol level measurements
+  B. CA-125 level measurement
+  C. Blood glucose and cholesterol level measurements
+  D. TSH and T4 level measurements
+ANSWER: The most appropriate next step in screening for comorbidities in this patient would be to measure the 17-hydroxyprogesterone and cortisol levels. This is because the patient presents with irregular menstrual bleeding, oily skin, acne, and dark hair on the upper lip and around both nipples, which are all symptoms of hyperandrogenemia. The laboratory results show a high level of luteinizing hormone (LH) and a low level of follicle-stimulating hormone (FSH), which is consistent with polycystic ovary syndrome (PCOS). However, the low level of testosterone suggests that the patient may have a different form of hyperandrogenemia, such as Cushing's syndrome or congenital adrenal hyperplasia (CAH). Measuring the 17-hydroxyprogesterone and cortisol levels can help to differentiate between these conditions and determine the appropriate course of treatment.
+
+=== i0588 ===
+QUESTION: A 25-year-old woman comes to the physician because of irregular menstrual bleeding. Menses have occurred at 30- to 90-day intervals since menarche at the age of 12 years. Her last menstrual period was 6 weeks ago. She is sexually active with her husband and they do not use condoms. There is no personal or family history of serious illness. She is 170 cm (5 ft 7 in) tall and weighs 73 kg (161 lb); BMI is 25.3 kg/m2. Her vital signs are within normal limits. Examination shows oily skin and severe acne on the face. There is dark hair on the upper lip and around both nipples. Laboratory studies show:
+Dehydroepiandrosterone sulfate 6.2 μg/mL (N=0.5–5.4)
+Follicle-stimulating hormone 20 mIU/mL
+Luteinizing hormone 160 mIU/mL
+Testosterone 4.1 nmol/L (N < 3.5)
+A urine pregnancy test is negative. Which of the following tests is the most appropriate next step in screening for comorbidities in this patient?"
+OPTIONS:
+  A. 17-hydroxyprogesterone and cortisol level measurements
+  B. CA-125 level measurement
+  C. Blood glucose and cholesterol level measurements
+  D. TSH and T4 level measurements
+ANSWER: The most appropriate next step in screening for comorbidities in this patient would be to measure the levels of 17-hydroxyprogesterone and cortisol. These hormones are associated with hyperandrogenism, which is a common comorbidity in women with irregular menstrual bleeding and oily skin. The patient's symptoms of oily skin, severe acne, and dark hair on the upper lip and around both nipples are consistent with hyperandrogenism. The laboratory results of elevated luteinizing hormone (LH) and testosterone levels, as well as the negative urine pregnancy test, support the diagnosis of hyperandrogenism. The 17-hydroxyprogesterone and cortisol level measurements can help to confirm the diagnosis of hyperandrogenism and identify any underlying medical conditions that may be contributing to the symptoms.
+
+=== i0589 ===
+QUESTION: A 25-year-old woman comes to the physician because of irregular menstrual bleeding. Menses have occurred at 30- to 90-day intervals since menarche at the age of 12 years. Her last menstrual period was 6 weeks ago. She is sexually active with her husband and they do not use condoms. There is no personal or family history of serious illness. She is 170 cm (5 ft 7 in) tall and weighs 73 kg (161 lb); BMI is 25.3 kg/m2. Her vital signs are within normal limits. Examination shows oily skin and severe acne on the face. There is dark hair on the upper lip and around both nipples. Laboratory studies show:
+Dehydroepiandrosterone sulfate 6.2 μg/mL (N=0.5–5.4)
+Follicle-stimulating hormone 20 mIU/mL
+Luteinizing hormone 160 mIU/mL
+Testosterone 4.1 nmol/L (N < 3.5)
+A urine pregnancy test is negative. Which of the following tests is the most appropriate next step in screening for comorbidities in this patient?"
+OPTIONS:
+  A. 17-hydroxyprogesterone and cortisol level measurements
+  B. CA-125 level measurement
+  C. Blood glucose and cholesterol level measurements
+  D. TSH and T4 level measurements
+ANSWER: The most appropriate next step in screening for comorbidities in this patient would be to measure the levels of 17-hydroxyprogesterone and cortisol. These hormones are involved in the regulation of the menstrual cycle and can be affected by certain medical conditions such as Cushing's syndrome and polycystic ovary syndrome (PCOS). Measuring these hormones can help to identify any underlying medical conditions that may be contributing to the patient's irregular menstrual bleeding.
+
+=== i0590 ===
+QUESTION: A 25-year-old woman comes to the physician because of irregular menstrual bleeding. Menses have occurred at 30- to 90-day intervals since menarche at the age of 12 years. Her last menstrual period was 6 weeks ago. She is sexually active with her husband and they do not use condoms. There is no personal or family history of serious illness. She is 170 cm (5 ft 7 in) tall and weighs 73 kg (161 lb); BMI is 25.3 kg/m2. Her vital signs are within normal limits. Examination shows oily skin and severe acne on the face. There is dark hair on the upper lip and around both nipples. Laboratory studies show:
+Dehydroepiandrosterone sulfate 6.2 μg/mL (N=0.5–5.4)
+Follicle-stimulating hormone 20 mIU/mL
+Luteinizing hormone 160 mIU/mL
+Testosterone 4.1 nmol/L (N < 3.5)
+A urine pregnancy test is negative. Which of the following tests is the most appropriate next step in screening for comorbidities in this patient?"
+OPTIONS:
+  A. 17-hydroxyprogesterone and cortisol level measurements
+  B. CA-125 level measurement
+  C. Blood glucose and cholesterol level measurements
+  D. TSH and T4 level measurements
+ANSWER: The textbooks Gynecology Novak and Internal Medicine Harrison provide information on the evaluation of hirsutism in women. Hirsutism is a condition characterized by excessive hair growth in women on areas typically seen in men, such as the face, chest, abdomen, and back. Hirsutism can be caused by various factors, including hormonal imbalances, medication side effects, and certain medical conditions.
+
+In the context of hirsutism, the textbooks discuss the measurement of various hormones, including testosterone, dehydroepiandrosterone (DHEAS), and 17-hydroxyprogesterone (17-OHP). These hormones are important in the diagnosis and management of hirsutism, as they can help identify the underlying cause of the condition.
+
+For example, in the textbook Gynecology Novak, it is recommended to measure 17-OHP in patients presenting with precocious puberty, and a subsequent ACTH stimulation test is recommended if basal 17-OHP is greater than 200 ng/dL. Similarly, in the textbook Internal Medicine Harrison, it is recommended to measure total testosterone levels in patients with hirsutism, as well as to consider other hormonal imbalances, such as prolactin and thyroid hormones.
+
+In addition to hormonal measurements, the textbooks also discuss other diagnostic tests that may be useful in the evaluation of hirsutism, such as ultrasound and imaging studies. For example, transvaginal ultrasound may be used to evaluate the ovaries and adrenal glands in patients with hirsutism, while CT scans may be used to diagnose adrenal tumors.
+
+Overall, the textbooks provide a comprehensive overview of the various diagnostic tests and approaches that can be used to evaluate hirsutism in women. The choice of diagnostic tests will depend on the specific clinical presentation and underlying cause of the hirsutism, as well as other factors such as age, medical history, and family history.
+
+=== i0591 ===
+QUESTION: A 51-year-old woman goes to respiratory function testing in order to evaluate her shortness of breath. She recently joined a walking program with her friends in order to lose weight; however, she noticed that she was not able to keep up with her friends during the program. She has a 60-pack-year history of smoking as well as hypertension well-controlled on medication. The following represent the parameters for this patient's respiratory anatomy and function:
+
+Vital capacity (VC): 5,000 mL
+Inspiratory reserve volume (IRV): 2,500 mL
+Functional reserve capacity (FRC): 2,700 mL
+Residual volume (RV): 1,000 mL
+Upper airway volume: 100 mL
+Conducting airway volume: 125 mL
+
+Inspired CO2 pressure (PiCO2): 1 mmHg
+Arterial CO2 pressure (PaCO2): 50 mmHg
+Expired CO2 pressure (PeCO2): 20 mmHg
+
+Which of the following best represents the total volume of gas in this patient's airways and lungs that does not participate in gas exchange?
+OPTIONS:
+  A. 480 mL
+  B. 600 mL
+  C. 800 mL
+  D. 1200 mL
+ANSWER: The total volume of gas in the airways and lungs that does not participate in gas exchange is the residual volume (RV). In this case, the RV is 1,000 mL.
+
+=== i0592 ===
+QUESTION: A 55-year-old nulligravid woman comes to the physician because of a 3-day history of heavy vaginal bleeding, requiring more than 5 pads per day. Menopause occurred 1 year ago. She attained menarche at 10 years of age. She has a history of hypothyroidism and type 2 diabetes mellitus. She has smoked 1 pack of cigarettes daily for 20 years but quit 5 years ago. Current medications include levothyroxine and metformin. She is 165 cm (5 ft 5 in) tall and weighs 86 kg (190 lb); BMI is 32 kg/m2. Physical examination shows mild vaginal atrophy and a normal cervix. The uterus and adnexa are nontender to palpation. Transvaginal ultrasonography shows an endometrial thickness of 6 mm. Endometrial biopsy shows non-invasive proliferation of endometrial glands with no nuclear or cytological atypia. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Total hysterectomy
+  B. Estrogen vaginal cream
+  C. Reassurance and follow-up
+  D. Progestin therapy
+ANSWER: The most appropriate next step in management for a 55-year-old nulligravid woman with a 3-day history of heavy vaginal bleeding, requiring more than 5 pads per day, and a history of hypothyroidism and type 2 diabetes mellitus, who has smoked 1 pack of cigarettes daily for 20 years but quit 5 years ago, and has a BMI of 32 kg/m2, is to perform a repeat endometrial biopsy in 3 to 6 months. The endometrial thickness of 6 mm and the non-invasive proliferation of endometrial glands with no nuclear or cytological atypia suggest that the patient may have endometrial hyperplasia. The management of endometrial hyperplasia involves an understanding of the natural history of the lesion involved, and repeat endometrial biopsy is recommended in 3 to 6 months for management of endometrial hyperplasia. The decision to undergo hysterectomy or another management option depends on the individual patient's circumstances and preferences.
+
+=== i0593 ===
+QUESTION: A 55-year-old nulligravid woman comes to the physician because of a 3-day history of heavy vaginal bleeding, requiring more than 5 pads per day. Menopause occurred 1 year ago. She attained menarche at 10 years of age. She has a history of hypothyroidism and type 2 diabetes mellitus. She has smoked 1 pack of cigarettes daily for 20 years but quit 5 years ago. Current medications include levothyroxine and metformin. She is 165 cm (5 ft 5 in) tall and weighs 86 kg (190 lb); BMI is 32 kg/m2. Physical examination shows mild vaginal atrophy and a normal cervix. The uterus and adnexa are nontender to palpation. Transvaginal ultrasonography shows an endometrial thickness of 6 mm. Endometrial biopsy shows non-invasive proliferation of endometrial glands with no nuclear or cytological atypia. Which of the following is the most appropriate next step in management?
+OPTIONS:
+  A. Total hysterectomy
+  B. Estrogen vaginal cream
+  C. Reassurance and follow-up
+  D. Progestin therapy
+ANSWER: The most appropriate next step in management for a 55-year-old nulligravid woman with a 3-day history of heavy vaginal bleeding, requiring more than 5 pads per day, and a transvaginal ultrasonography showing an endometrial thickness of 6 mm would be to perform a D&C to rule out endometrial cancer. The patient's history of hypothyroidism and type 2 diabetes mellitus, smoking history, and BMI of 32 kg/m2 increase her risk of developing endometrial cancer. The patient's age and history of menopause also increase her risk of developing endometrial cancer. The patient's endometrial biopsy showing non-invasive proliferation of endometrial glands with no nuclear or cytological atypia does not rule out endometrial cancer. Therefore, a D&C is necessary to rule out endometrial cancer and to determine the cause of the patient's bleeding.
+
+=== i0594 ===
+QUESTION: A 15-year-old boy is brought to the emergency department 1 hour after falling from his bicycle. The boy was racing with his cousin when he lost control and fell onto his right side. He has nausea and severe pain in the right shoulder. He is in acute distress. His temperature is 37°C (98.6°F), pulse is 85/min, respirations are 15/min, and blood pressure is 135/85 mm Hg. Examination shows swelling and tenderness over the right clavicle and pain exacerbated by movement; range of motion is limited. The skin over the clavicle is intact. The radial pulse in the right arm is intact. Sensory examination of the right upper limb shows no abnormalities. An x‑ray of the chest is shown. Which of the following is the most appropriate next step in management for this patient's shoulder?
+OPTIONS:
+  A. Perform tension banding
+  B. Apply a simple shoulder sling
+  C. Obtain an MRI of the right shoulder
+  D. Perform arteriography
+ANSWER: The most appropriate next step in management for this patient's shoulder would be to perform a simple shoulder sling. This is because the patient has a clavicular fracture, which is a common injury from a fall onto the shoulder. A sling will help to immobilize the arm and reduce pain, allowing the fracture to heal. Tension banding, arteriography, and an MRI of the right shoulder are not necessary for the initial management of a clavicular fracture.
+
+=== i0595 ===
+QUESTION: A 51-year-old man is brought to the physician by his wife because of a 3-week history of abnormal behavior. His wife reports he has been preoccupied with gambling at the local casino. He becomes restless and irritable when his wife attempts to restrict his gambling. Four months ago, he was diagnosed with Parkinson disease and treatment was initiated. Which of the following best describes the mechanism of action of the drug that was most likely prescribed for this patient?
+OPTIONS:
+  A. Peripheral inhibition of DOPA decarboxylase
+  B. Direct activation of dopamine receptors
+  C. Selective inhibition of monoamine oxidase B
+  D. Inhibition of catechol-O-methyl transferase
+ANSWER: The most likely drug that was prescribed for this patient is a MAO-B inhibitor. MAO-B inhibitors work by blocking the breakdown of dopamine in the brain, which can help alleviate symptoms of Parkinson's disease. However, they can also cause an increase in blood pressure and heart rate, which can be dangerous in some patients. Therefore, it is important for the physician to closely monitor the patient's blood pressure and heart rate while on MAO-B inhibitors.
+
+=== i0596 ===
+QUESTION: A 51-year-old man is brought to the physician by his wife because of a 3-week history of abnormal behavior. His wife reports he has been preoccupied with gambling at the local casino. He becomes restless and irritable when his wife attempts to restrict his gambling. Four months ago, he was diagnosed with Parkinson disease and treatment was initiated. Which of the following best describes the mechanism of action of the drug that was most likely prescribed for this patient?
+OPTIONS:
+  A. Peripheral inhibition of DOPA decarboxylase
+  B. Direct activation of dopamine receptors
+  C. Selective inhibition of monoamine oxidase B
+  D. Inhibition of catechol-O-methyl transferase
+ANSWER: The textbooks provide information on the pharmacology of various drugs used in the treatment of Parkinson's disease. Some of the drugs mentioned include:
+
+1. Dopamine agonists: These drugs are used to treat Parkinson's disease by increasing the levels of dopamine in the brain. Examples of dopamine agonists include apomorphine, rotigotine, and bromocriptine.
+2. MAO-B inhibitors: These drugs are used to treat Parkinson's disease by increasing the levels of dopamine in the brain. Examples of MAO-B inhibitors include selegiline, rasagiline, and entacapone.
+3. COMT inhibitors: These drugs are used to treat Parkinson's disease by increasing the levels of dopamine in the brain. Examples of COMT inhibitors include tolcapone, entacapone, and Stalevo.
+4. 5-HT agonists: These drugs are used to treat migraine and cluster headache attacks. Examples of 5-HT agonists include sumatriptan, naratriptan, and rizatriptan.
+5. Local anesthetics: These drugs are used to numb the skin and mucous membranes. Examples of local anesthetics include procaine, tetracaine, and lidocaine.
+
+The basic validity of the physiologic-pharmacologic model outlined in the textbooks is supported by the observation that excess doses of L-dopa or of a direct-acting dopamine receptor agonist lead to excessive motor activity. The therapeutic effects of the main drugs used in the treatment of Parkinson disease are understandable in the context of neurotransmitter function.
+
+=== i0597 ===
+QUESTION: A 55-year-old woman with no significant past medical history presents to her primary care doctor with fever, fatigue, and bleeding gums for the past 3 days. She denies any sick contacts. Her temperature is 101°F (38.3°C), blood pressure is 110/70 mmHg, pulse is 96/min, and respirations are 15/min. Physical exam reveals several oral mucosal petechiae, bleeding gums, bilateral submandibular lymphadenopathy, and hepatosplenomegaly. Initial laboratory workup shows the following:
+
+Leukocyte count and differential:
+Leukocyte count: 6,600/mm^3
+Segmented neutrophils: 60%
+Bands: 20%
+Eosinophils: 9%
+Basophils: 1%
+Lymphocytes: 0%
+Monocytes: 10%
+Platelet count: 99,000/mm^3
+
+Hemoglobin: 8.1 g/dL
+Hematocrit: 25%
+
+Prothrombin time: 25 sec
+Partial thromboplastin time: 50 sec
+International normalized ratio: 1.6
+D-dimer: 2,000 µg/mL
+Fibrinogen: 99 mg/dL
+
+A bone marrow biopsy demonstrates 34% myeloblasts with Auer rods that are myeloperoxidase positive. What is best treatment option?
+OPTIONS:
+  A. Ascorbic acid
+  B. Fresh frozen plasma
+  C. Retinoic acid
+  D. Zoledronic acid
+ANSWER: The best treatment option for this patient is likely to be a combination of chemotherapy and supportive care. The patient's symptoms and laboratory findings are consistent with acute myeloid leukemia (AML), which is a type of cancer that affects the bone marrow and bloodstream. The presence of Auer rods in the bone marrow biopsy is a characteristic finding in AML and supports the diagnosis.
+
+The treatment of AML typically involves a combination of chemotherapy and supportive care, such as blood transfusions and antibiotics to prevent infections. The specific chemotherapy regimen used will depend on the patient's age, overall health, and the genetic characteristics of their leukemia.
+
+In general, the goal of treatment in AML is to achieve a complete remission (CR) of the leukemia, which involves eliminating all cancer cells from the bone marrow and bloodstream. This can be achieved through a combination of chemotherapy and supportive care, and may require multiple rounds of treatment over several months.
+
+It is important to note that the prognosis for AML can vary widely depending on the patient's age, overall health, and the genetic characteristics of their leukemia. In general, younger patients with less aggressive forms of AML tend to have a better prognosis than older patients with more aggressive forms of the disease.
+
+In summary, the best treatment option for this patient is likely to be a combination of chemotherapy and supportive care, as recommended by the American Society of Clinical Oncology (ASCO) and the National Comprehensive Cancer Network (NCCN). The specific chemotherapy regimen used will depend on the patient's age, overall health, and the genetic characteristics of their leukemia.
+
+=== i0598 ===
+QUESTION: A 40-year-old woman with Down syndrome comes to the physician for the evaluation of fatigue, progressive clumsiness when using her hands, and difficulty walking for 3 months. During this period, the patient has had several episodes of dizziness as well as double vision. She also reports that she has lost control of her bladder on several occasions lately. She has not had any trauma or weight changes. She lives with her sister and works as a cashier in a local retail store. She takes no medications. Her vital signs are within normal limits. On mental status examination, she is oriented to person and place only. There is moderate weakness of the upper and lower extremities. Sensory examination shows no abnormalities. Deep tendon reflexes are 3+ bilaterally. Babinski's sign is present bilaterally. Which of the following would most likely improve this patient's symptoms?
+OPTIONS:
+  A. Administration of botulism antitoxin
+  B. Surgical fusion of C1/C2
+  C. Administration of methylprednisolone
+  D. Administration of pyridostigmine
+ANSWER: The patient's symptoms are consistent with myasthenia gravis (MG) and Lambert-Eaton myasthenic syndrome (LEMS). The patient's history of Down syndrome and the presence of Babinski's sign suggest that she may have an underlying autoimmune disorder. The patient's symptoms of fatigue, progressive clumsiness, difficulty walking, dizziness, and loss of bladder control are consistent with MG. The patient's history of dizziness and double vision are consistent with LEMS.
+
+The most likely treatment for this patient would be the administration of cholinesterase inhibitors, such as pyridostigmine. Cholinesterase inhibitors work by increasing the levels of acetylcholine in the synapse, which can improve muscle weakness and fatigue. In addition, the patient's symptoms of dizziness and double vision may be improved with the use of cholinesterase inhibitors.
+
+Other treatment options for MG include the administration of corticosteroids, such as methylprednisolone, and the use of immunosuppressive agents, such as azathioprine or mycophenolate mofetil. However, these treatments may have side effects and may not be appropriate for all patients.
+
+Surgical fusion of C1/C2 may be considered in some cases of MG, but it is not a common treatment option. Surgical fusion of C1/C2 can improve symptoms of double vision and dizziness, but it may not improve muscle weakness or fatigue.
+
+In summary, the most likely treatment for this patient would be the administration of cholinesterase inhibitors, such as pyridostigmine. Other treatment options for MG, such as corticosteroids and immunosuppressive agents, may have side effects and may not be appropriate for all patients. Surgical fusion of C1/C2 may be considered in some cases of MG, but it is not a common treatment option.
+
+=== i0599 ===
+QUESTION: A 40-year-old woman with Down syndrome comes to the physician for the evaluation of fatigue, progressive clumsiness when using her hands, and difficulty walking for 3 months. During this period, the patient has had several episodes of dizziness as well as double vision. She also reports that she has lost control of her bladder on several occasions lately. She has not had any trauma or weight changes. She lives with her sister and works as a cashier in a local retail store. She takes no medications. Her vital signs are within normal limits. On mental status examination, she is oriented to person and place only. There is moderate weakness of the upper and lower extremities. Sensory examination shows no abnormalities. Deep tendon reflexes are 3+ bilaterally. Babinski's sign is present bilaterally. Which of the following would most likely improve this patient's symptoms?
+OPTIONS:
+  A. Administration of botulism antitoxin
+  B. Surgical fusion of C1/C2
+  C. Administration of methylprednisolone
+  D. Administration of pyridostigmine
+ANSWER: The patient's symptoms of fatigue, progressive clumsiness, difficulty walking, dizziness, double vision, and bladder incontinence are consistent with myasthenia gravis (MG). The patient's history of Down syndrome and the presence of Babinski's sign also support this diagnosis. The patient's normal vital signs and mental status examination findings suggest that her symptoms are not due to an acute illness or delirium.
+
+The most likely treatment for this patient's symptoms would be the administration of pyridostigmine, which is a medication commonly used to treat MG. Pyridostigine works by increasing the levels of acetylcholine in the body, which helps to improve muscle strength and reduce symptoms. The patient's symptoms of fatigue, progressive clumsiness, difficulty walking, dizziness, double vision, and bladder incontinence are all symptoms of MG that can be improved with pyridostigine.
+
+It is important to note that pyridostigine is not a cure for MG, and the patient may need to continue taking the medication long-term to manage her symptoms. Additionally, pyridostigmine can have side effects such as sweating, nausea, and dizziness, which may need to be managed with additional medications or lifestyle changes. The patient's sister and healthcare provider should work together to monitor the patient's response to pyridostigine and adjust the dosage as needed.
+
+=== i0600 ===
+QUESTION: A 40-year-old woman with Down syndrome comes to the physician for the evaluation of fatigue, progressive clumsiness when using her hands, and difficulty walking for 3 months. During this period, the patient has had several episodes of dizziness as well as double vision. She also reports that she has lost control of her bladder on several occasions lately. She has not had any trauma or weight changes. She lives with her sister and works as a cashier in a local retail store. She takes no medications. Her vital signs are within normal limits. On mental status examination, she is oriented to person and place only. There is moderate weakness of the upper and lower extremities. Sensory examination shows no abnormalities. Deep tendon reflexes are 3+ bilaterally. Babinski's sign is present bilaterally. Which of the following would most likely improve this patient's symptoms?
+OPTIONS:
+  A. Administration of botulism antitoxin
+  B. Surgical fusion of C1/C2
+  C. Administration of methylprednisolone
+  D. Administration of pyridostigmine
+ANSWER: The patient's symptoms of fatigue, progressive clumsiness, difficulty walking, dizziness, double vision, and loss of bladder control are consistent with myasthenia gravis (MG). The patient's history of Down syndrome and the presence of Babinski's sign also support this diagnosis.
+
+The most likely treatment for this patient would be the administration of pyridostigmine, a medication that prolongs the action of acetylcholine, a neurotransmitter that plays a crucial role in the communication between neurons in the nervous system. Pyridostigmine has been shown to improve muscle strength, cognitive function, and overall quality of life in patients with MG.
+
+It is important to note that pyridostigmine can have side effects, such as nausea, dizziness, and increased heart rate, and should only be taken under the guidance of a healthcare professional. Additionally, the patient's symptoms may require further evaluation and management by a neurologist or other healthcare professional.

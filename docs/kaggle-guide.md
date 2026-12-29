@@ -36,7 +36,7 @@ as it is. The plans are now **`team4-v4`**; the earlier test sessions are not co
 | 3 | lead | prepare data | `PREPARE = True` | ~1.5 h build + ~2 h prefetch | dataset `claimsqa-prepared` (done ✔) |
 | 4 | lead | optional: models | `DOWNLOAD_MODELS = "..."` | ~30 min each | datasets `claimsqa-models-*` |
 | 5 | each member | run your plan | `MEMBER = "memberN"` | 12 h per session, 3 sessions | dataset `claimsqa-memberN-sK` |
-| 6 | lead | merge + report | `MERGE_INPUTS = [...]` | < 1 h | the reports |
+| 6 | lead | merge + report | `MERGE = True` | < 1 h | the reports |
 
 Members can only start once step 3 is done. Use **one switch per session**: the notebook prints
 `this session: ...` at the top so you can check what it is about to do.
@@ -91,8 +91,8 @@ lead: the remaining questions can be moved to member4.
 - **Output:** everything in `/kaggle/working` is kept as the version's output (20 GB max). A
   version's output can be turned into a dataset (**Output → New Dataset**) and attached later.
 - **Paths:** attached datasets appear under `/kaggle/input/datasets/<owner>/<dataset>/...`. The
-  notebook finds the code, data and models by itself. Only `MERGE_INPUTS` needs a
-  path: copy it from the *Input* panel on the right (hover the folder → copy path).
+  notebook finds the code, data, models and the members' output datasets by itself; no paths
+  to copy.
 - **Python:** Kaggle's Python is 3.13; claimsqa needs older package versions, so cell 1 builds a
   separate Python 3.11 environment (about 2 minutes with internet on). Nothing to do for you.
 - **Notebook settings** are all in the second cell. Each session: **Accelerator → GPU T4 x2**,
@@ -374,20 +374,31 @@ switch to it; by default keep the version you started with.
 
 When all four members finished with exit code 0:
 
-1. Each member shares their **final** session dataset (e.g. `claimsqa-member1-s2`) with the lead.
-2. The lead attaches `claimsqa`, `claimsqa-prepared` and the four final datasets.
-3. Second cell: every switch off, and
-   `MERGE_INPUTS = ["<member1 final>/runs", "<member2 final>/runs", "<member3 final>/runs", "<member4 final>/runs"]`
-   (in member order, paths copied from the Input panel). Commit.
-4. `merge` checks that the four plans cover every sampled question exactly once and that everyone
-   used the same settings, and stops if not. The results are in `/kaggle/working/merged/<run>/`,
-   one folder per experiment: `summary.md` (start here), `accuracy.csv`, `latency.csv`, the
-   win/loss tables and `report.json`. Exp 4's folder also has `latency_stages.csv` (mean, median
-   and 90th percentile per method, k and stage): these are the latency results. The latency
-   tables of Exp 1–3 are marked "not comparable" (several questions shared GPU batches).
+1. Each member shares their **final** session dataset (e.g. `claimsqa-member2-s4`) with the lead
+   (dataset → **Share**).
+2. The lead attaches `claimsqa`, `claimsqa-prepared` and the four final datasets. Remove older
+   `claimsqa-member1-s…` inputs if you can; if one stays attached, the notebook uses the newest
+   session of each member anyway.
+3. Second cell: leave `MEMBER` and every other switch as they are, set `MERGE = True`, commit.
+4. Check the log:
+   - a box listing the dataset picked for each member (`member1: claimsqa-member1-s4`, …);
+   - `progress per member`: every item should read `N/N units started`. If one doesn't, that
+     member's dataset is not their final one: attach the right one and commit again;
+   - `merge exit code 0`, then one `report …: exit code 0` per experiment, then `DONE`.
+5. `merge` checks that the four plans cover every sampled question exactly once and that everyone
+   used the same settings, and stops if not (`STOP: the merge was refused`, with the reasons
+   above it). The results are in the version's Output under `merged/<run>/`, one folder per
+   experiment: `summary.md` (start here), `accuracy.csv`, `latency.csv`, the win/loss tables and
+   `report.json`. Exp 4's folder also has `latency_stages.csv` (mean, median and 90th percentile
+   per method, k and stage): these are the latency results. The latency tables of Exp 1–3 are
+   marked "not comparable" (several questions shared GPU batches).
 
-A report before everyone is done: also set `MERGE_PARTIAL = True` in the merge cell; the report
-then lists the missing questions.
+A report before everyone is done: set `MERGE = "partial"` instead. It merges whatever is attached
+(members with nothing attached are left out), and each folder gets `covered_qids.txt` listing
+the questions included. Use `MERGE = True` for the final report.
+
+If the automatic choice is ever wrong, `MERGE_INPUTS = ["<member1 runs path>", …, "<member4 runs
+path>"]` (in member order, paths from the *Input* panel) forces the four folders.
 
 ## Common problems
 

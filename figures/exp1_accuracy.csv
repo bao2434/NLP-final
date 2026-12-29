@@ -1,0 +1,6 @@
+Method,MedQA Gemini,MedQA Claude,MedQA Agreement,PubMedQA Gemini,PubMedQA Claude,PubMedQA Agreement,MMLU Gemini,MMLU Claude,MMLU Agreement
+B0,41.7,41.7,41.7,37.3,37.7,37.3,50.3,50.3,50.3
+B1,36.0,34.3,34.3,43.7,48.0,43.0,34.7,34.3,33.3
+B2,48.0,47.7,47.7,52.0,52.0,52.0,55.7,55.7,55.7
+P0,43.7,43.7,43.7,44.0,46.7,44.0,53.7,53.7,53.7
+P,41.3,41.0,41.0,53.0,56.3,53.0,54.0,54.0,54.0

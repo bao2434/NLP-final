@@ -1,0 +1,907 @@
+{
+  "provenance": {
+    "run_id": "exp1_overall-94c4c2c6",
+    "experiment": "exp1_overall",
+    "config_hash": "045f693a2ad29741282d1d2888d2a017b63f833be2d861d77db7fea9f3b662e9",
+    "config_hash_no_shard": "94c4c2c6b34ad85ef8ac6362479b74e940ea2c935dc5d2e8c206358f11dd9d63",
+    "models": {
+      "bge-large-en-v1.5": {
+        "repo": "BAAI/bge-large-en-v1.5",
+        "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+        "precision": "fp16"
+      },
+      "bge-reranker-v2-gemma": {
+        "repo": "BAAI/bge-reranker-v2-gemma",
+        "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+        "precision": "fp16"
+      },
+      "mistral-7b-instruct-v0.1": {
+        "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+        "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+        "precision": "awq4"
+      },
+      "en_core_sci_scibert": {
+        "repo": "en_core_sci_scibert",
+        "revision": "package:0.5.4",
+        "precision": "fp32"
+      }
+    },
+    "corpus_versions": {
+      "statpearls": {
+        "content_hash": "8f62f363309268bd31f1ca50c554c7e8e4d92f0534b1768d702390b08c86d264",
+        "n_chunks": 391845
+      },
+      "textbooks": {
+        "content_hash": "c66c6ed65ec5e65f273d336f45b2ca9f34bf45ad269757a92da358e9de9955f5",
+        "n_chunks": 25797
+      },
+      "wiki_simple": {
+        "content_hash": "1254d0ecd4a9cca6ad80e5994f2cf4c50e23af7650fcf7d328979d0ab2eaafb3",
+        "n_chunks": 267523
+      }
+    },
+    "index_backends": {
+      "statpearls": {
+        "bm25": "bm25s",
+        "dense": "faiss"
+      },
+      "textbooks": {
+        "bm25": "bm25s",
+        "dense": "faiss"
+      },
+      "wiki_simple": {
+        "bm25": "bm25s",
+        "dense": null
+      }
+    },
+    "seed": 42,
+    "orderings": {
+      "count": 1,
+      "seed": 42
+    },
+    "question_list": "merged",
+    "question_list_hash": "188379d6fd716973a647b12708f76c7b97187ceeb514ddf9b8f2bb86c75ca67b",
+    "question_count": 900,
+    "dataset_files": {
+      "medqa": "6f7f08c64cd2efe02a5d0c247229813c90db345d9dd6e3a451b5d24146d0f8fa"
+    },
+    "deviations": [
+      "Corpus: MedQA textbooks + PubMed only (Simple Wikipedia and StatPearls not used, for compute)",
+      "4-bit AWQ quantization of all generative 7-8B models (vLLM)",
+      "Qwen3-8B run with thinking mode disabled (enable_thinking=false)",
+      "Datasets loaded from the MIRAGE benchmark release",
+      "Authored prompts (not in paper): question rewrite, triple repair, entity pair, relation",
+      "Outermost-layer claims keep their original text (summarization starts at the second-outermost layer)"
+    ],
+    "code_version": "0.1.0",
+    "hardware": {
+      "gpu_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "gpu_count": 2,
+      "cuda_version": "12.1",
+      "backend": "vllm"
+    },
+    "members": [
+      {
+        "member": "member1",
+        "shard_items": [
+          {
+            "item": 0,
+            "experiment": "configs/experiments/exp1.yaml",
+            "dataset": "medqa",
+            "range": [
+              0,
+              300
+            ],
+            "n": 300
+          }
+        ],
+        "qid_list_hash": "abdc477fa48b40553427dd6a435ae36aacaad014659720dcc08d0337254a6899",
+        "n_qids": 300,
+        "models": {
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 5
+      },
+      {
+        "member": "member2",
+        "shard_items": [
+          {
+            "item": 0,
+            "experiment": "configs/experiments/exp1.yaml",
+            "dataset": "pubmedqa",
+            "range": [
+              0,
+              300
+            ],
+            "n": 300
+          }
+        ],
+        "qid_list_hash": "09c71471a420be734d98778a929dbbb2f90616729c1ac269669cce3f5a0536fe",
+        "n_qids": 300,
+        "models": {
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 4
+      },
+      {
+        "member": "member3",
+        "shard_items": [
+          {
+            "item": 0,
+            "experiment": "configs/experiments/exp1.yaml",
+            "dataset": "mmlu",
+            "range": [
+              100,
+              300
+            ],
+            "n": 200
+          }
+        ],
+        "qid_list_hash": "83c40c5e28bf00f849548765e4a5d2ba013e44917dc31c7b2240f7c660dfa2d1",
+        "n_qids": 200,
+        "models": {
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 5
+      },
+      {
+        "member": "member4",
+        "shard_items": [
+          {
+            "item": 1,
+            "experiment": "configs/experiments/exp1.yaml",
+            "dataset": "mmlu",
+            "range": [
+              0,
+              100
+            ],
+            "n": 100
+          }
+        ],
+        "qid_list_hash": "cd853202fc9dd88f28d6412390c4bb9f4fc5c5bc1a74b292ff5d9f956487dcf2",
+        "n_qids": 100,
+        "models": {
+          "bge-reranker-v2-gemma": {
+            "kind": "reranker",
+            "backend": "hf",
+            "repo": "BAAI/bge-reranker-v2-gemma",
+            "revision": "1787044f8b6fb740a9de4557c3a12377f84d9e17",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "mistral-7b-instruct-v0.1": {
+            "kind": "llm",
+            "backend": "vllm",
+            "repo": "casperhansen/mistral-7b-instruct-v0.1-awq",
+            "revision": "7f363fc644c1b5540cd771a1a36f03a479bdd123",
+            "precision": "awq4",
+            "quantization": "awq4",
+            "device": "cuda:0",
+            "source": "hub",
+            "local_path": null
+          },
+          "bge-large-en-v1.5": {
+            "kind": "embedder",
+            "backend": "hf",
+            "repo": "BAAI/bge-large-en-v1.5",
+            "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+            "precision": "fp16",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          },
+          "en_core_sci_scibert": {
+            "kind": "ner",
+            "backend": "hf",
+            "repo": "en_core_sci_scibert",
+            "revision": "package:0.5.4",
+            "precision": "fp32",
+            "quantization": null,
+            "device": "cuda:1",
+            "source": "hub",
+            "local_path": null
+          }
+        },
+        "sessions": 2
+      }
+    ]
+  },
+  "coverage": "complete",
+  "data_source": "subset merged",
+  "orderings_averaged": 1,
+  "shared_retrieval_check": {
+    "passed": true,
+    "violations": [],
+    "n_violations": 0
+  },
+  "warnings": [],
+  "accuracy": [
+    {
+      "label": "B0",
+      "dataset": "medqa",
+      "accuracy_avg": 0.42,
+      "acc_ord0": 0.42,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B0",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.51,
+      "acc_ord0": 0.51,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B0",
+      "dataset": "pubmedqa",
+      "accuracy_avg": 0.37333333333333335,
+      "acc_ord0": 0.37333333333333335,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B1",
+      "dataset": "medqa",
+      "accuracy_avg": 0.38,
+      "acc_ord0": 0.38,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B1",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.2733333333333333,
+      "acc_ord0": 0.2733333333333333,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B1",
+      "dataset": "pubmedqa",
+      "accuracy_avg": 0.5766666666666667,
+      "acc_ord0": 0.5766666666666667,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B2",
+      "dataset": "medqa",
+      "accuracy_avg": 0.49666666666666665,
+      "acc_ord0": 0.49666666666666665,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B2",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.5533333333333333,
+      "acc_ord0": 0.5533333333333333,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "B2",
+      "dataset": "pubmedqa",
+      "accuracy_avg": 0.5233333333333333,
+      "acc_ord0": 0.5233333333333333,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P",
+      "dataset": "medqa",
+      "accuracy_avg": 0.43,
+      "acc_ord0": 0.43,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.52,
+      "acc_ord0": 0.52,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P",
+      "dataset": "pubmedqa",
+      "accuracy_avg": 0.6133333333333333,
+      "acc_ord0": 0.6133333333333333,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P0",
+      "dataset": "medqa",
+      "accuracy_avg": 0.42333333333333334,
+      "acc_ord0": 0.42333333333333334,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P0",
+      "dataset": "mmlu",
+      "accuracy_avg": 0.5066666666666667,
+      "acc_ord0": 0.5066666666666667,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    },
+    {
+      "label": "P0",
+      "dataset": "pubmedqa",
+      "accuracy_avg": 0.5466666666666666,
+      "acc_ord0": 0.5466666666666666,
+      "n": 300,
+      "parse_failures": 0,
+      "retrieval_failures": 0,
+      "errors": 0
+    }
+  ],
+  "accuracy_topics": [
+    {
+      "label": "B0",
+      "topic": "anatomy",
+      "accuracy_avg": 0.43243243243243246
+    },
+    {
+      "label": "B0",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.547945205479452
+    },
+    {
+      "label": "B0",
+      "topic": "college_biology",
+      "accuracy_avg": 0.55
+    },
+    {
+      "label": "B0",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.5531914893617021
+    },
+    {
+      "label": "B0",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.5357142857142857
+    },
+    {
+      "label": "B0",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.4533333333333333
+    },
+    {
+      "label": "B1",
+      "topic": "anatomy",
+      "accuracy_avg": 0.13513513513513514
+    },
+    {
+      "label": "B1",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.2328767123287671
+    },
+    {
+      "label": "B1",
+      "topic": "college_biology",
+      "accuracy_avg": 0.4
+    },
+    {
+      "label": "B1",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.3191489361702128
+    },
+    {
+      "label": "B1",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.32142857142857145
+    },
+    {
+      "label": "B1",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.26666666666666666
+    },
+    {
+      "label": "B2",
+      "topic": "anatomy",
+      "accuracy_avg": 0.3783783783783784
+    },
+    {
+      "label": "B2",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.5342465753424658
+    },
+    {
+      "label": "B2",
+      "topic": "college_biology",
+      "accuracy_avg": 0.675
+    },
+    {
+      "label": "B2",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.5957446808510638
+    },
+    {
+      "label": "B2",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.6785714285714286
+    },
+    {
+      "label": "B2",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.52
+    },
+    {
+      "label": "P",
+      "topic": "anatomy",
+      "accuracy_avg": 0.43243243243243246
+    },
+    {
+      "label": "P",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4383561643835616
+    },
+    {
+      "label": "P",
+      "topic": "college_biology",
+      "accuracy_avg": 0.625
+    },
+    {
+      "label": "P",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.6170212765957447
+    },
+    {
+      "label": "P",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.7142857142857143
+    },
+    {
+      "label": "P",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.4533333333333333
+    },
+    {
+      "label": "P0",
+      "topic": "anatomy",
+      "accuracy_avg": 0.43243243243243246
+    },
+    {
+      "label": "P0",
+      "topic": "clinical_knowledge",
+      "accuracy_avg": 0.4931506849315068
+    },
+    {
+      "label": "P0",
+      "topic": "college_biology",
+      "accuracy_avg": 0.6
+    },
+    {
+      "label": "P0",
+      "topic": "college_medicine",
+      "accuracy_avg": 0.5531914893617021
+    },
+    {
+      "label": "P0",
+      "topic": "medical_genetics",
+      "accuracy_avg": 0.6785714285714286
+    },
+    {
+      "label": "P0",
+      "topic": "professional_medicine",
+      "accuracy_avg": 0.41333333333333333
+    }
+  ],
+  "latency": [
+    {
+      "label": "B0",
+      "mean_end_to_end": 18.058286081111113,
+      "median_end_to_end": 16.8921585,
+      "lat_qa": 10.507079906666666,
+      "lat_answer_extraction": 7.55115024111111,
+      "lat_context_build": 5.5933333333333335e-05,
+      "lat_query_prep": NaN,
+      "lat_retrieval": NaN,
+      "lat_rerank": NaN,
+      "lat_claim_extraction": NaN,
+      "lat_relevance": NaN,
+      "lat_triple_extraction": NaN,
+      "lat_graph": NaN,
+      "lat_root_selection": NaN,
+      "lat_summarization": NaN,
+      "lat_final_compression": NaN,
+      "lat_attribution": NaN
+    },
+    {
+      "label": "B1",
+      "mean_end_to_end": 25.402585305555558,
+      "median_end_to_end": 21.1907395,
+      "lat_qa": 10.507079906666666,
+      "lat_answer_extraction": 7.782156154444444,
+      "lat_context_build": 4.504238770000001,
+      "lat_query_prep": 4.161777777777778e-05,
+      "lat_retrieval": 2.6090688355555556,
+      "lat_rerank": 4.491422892222222,
+      "lat_claim_extraction": NaN,
+      "lat_relevance": NaN,
+      "lat_triple_extraction": NaN,
+      "lat_graph": NaN,
+      "lat_root_selection": NaN,
+      "lat_summarization": NaN,
+      "lat_final_compression": NaN,
+      "lat_attribution": NaN
+    },
+    {
+      "label": "B2",
+      "mean_end_to_end": 199.9178554488889,
+      "median_end_to_end": 189.754484,
+      "lat_qa": 10.507079906666666,
+      "lat_answer_extraction": 4.645359287777778,
+      "lat_context_build": 182.15630578000003,
+      "lat_query_prep": 4.161777777777778e-05,
+      "lat_retrieval": 2.6090688355555556,
+      "lat_rerank": NaN,
+      "lat_claim_extraction": 175.8734452288889,
+      "lat_relevance": 6.277966413333334,
+      "lat_triple_extraction": NaN,
+      "lat_graph": NaN,
+      "lat_root_selection": NaN,
+      "lat_summarization": NaN,
+      "lat_final_compression": NaN,
+      "lat_attribution": NaN
+    },
+    {
+      "label": "P",
+      "mean_end_to_end": 490.4323083688889,
+      "median_end_to_end": 432.0392805,
+      "lat_qa": 10.094999897777777,
+      "lat_answer_extraction": 5.7135473999999995,
+      "lat_context_build": 472.0146505966667,
+      "lat_query_prep": 4.161777777777778e-05,
+      "lat_retrieval": 2.6090688355555556,
+      "lat_rerank": NaN,
+      "lat_claim_extraction": 175.8734452288889,
+      "lat_relevance": 6.277966413333334,
+      "lat_triple_extraction": 116.08513642000001,
+      "lat_graph": 0.007041314444444445,
+      "lat_root_selection": 0.00014414999999999998,
+      "lat_summarization": 172.52362361555558,
+      "lat_final_compression": 0.01682154222222222,
+      "lat_attribution": 1.223085158888889
+    },
+    {
+      "label": "P0",
+      "mean_end_to_end": 982.925443188889,
+      "median_end_to_end": 856.8327805,
+      "lat_qa": 10.029931784444445,
+      "lat_answer_extraction": 5.655024668888889,
+      "lat_context_build": 964.6313762611111,
+      "lat_query_prep": 4.161777777777778e-05,
+      "lat_retrieval": 2.6090688355555556,
+      "lat_rerank": NaN,
+      "lat_claim_extraction": 175.8734452288889,
+      "lat_relevance": 6.277966413333334,
+      "lat_triple_extraction": 116.08513642000001,
+      "lat_graph": 0.38282578222222224,
+      "lat_root_selection": 61.31012950111111,
+      "lat_summarization": 603.2567112144445,
+      "lat_final_compression": 0.013429362222222222,
+      "lat_attribution": 1.42573592
+    }
+  ],
+  "winloss": {
+    "B0_vs_B1": {
+      "pairs": 900,
+      "B0_wins": 205,
+      "B1_wins": 183,
+      "both_correct": 186,
+      "both_wrong": 326
+    },
+    "B0_vs_B2": {
+      "pairs": 900,
+      "B0_wins": 92,
+      "B2_wins": 173,
+      "both_correct": 299,
+      "both_wrong": 336
+    },
+    "B0_vs_P": {
+      "pairs": 900,
+      "B0_wins": 109,
+      "P_wins": 187,
+      "both_correct": 282,
+      "both_wrong": 322
+    },
+    "B0_vs_P0": {
+      "pairs": 900,
+      "B0_wins": 114,
+      "P0_wins": 166,
+      "both_correct": 277,
+      "both_wrong": 343
+    },
+    "B1_vs_B2": {
+      "pairs": 900,
+      "B1_wins": 151,
+      "B2_wins": 254,
+      "both_correct": 218,
+      "both_wrong": 277
+    },
+    "B1_vs_P": {
+      "pairs": 900,
+      "B1_wins": 103,
+      "P_wins": 203,
+      "both_correct": 266,
+      "both_wrong": 328
+    },
+    "B1_vs_P0": {
+      "pairs": 900,
+      "B1_wins": 113,
+      "P0_wins": 187,
+      "both_correct": 256,
+      "both_wrong": 344
+    },
+    "B2_vs_P": {
+      "pairs": 900,
+      "B2_wins": 106,
+      "P_wins": 103,
+      "both_correct": 366,
+      "both_wrong": 325
+    },
+    "B2_vs_P0": {
+      "pairs": 900,
+      "B2_wins": 137,
+      "P0_wins": 108,
+      "both_correct": 335,
+      "both_wrong": 320
+    },
+    "P_vs_P0": {
+      "pairs": 900,
+      "P_wins": 118,
+      "P0_wins": 92,
+      "both_correct": 351,
+      "both_wrong": 339
+    }
+  },
+  "latency_comparable": false,
+  "latency_stages": [],
+  "p0_vs_p": [
+    {
+      "dataset": "medqa",
+      "pairs": 300,
+      "acc_P0": 0.42333333333333334,
+      "acc_P": 0.43,
+      "acc_diff": -0.006666666666666667,
+      "latency_diff_mean": 568.9750126333333
+    },
+    {
+      "dataset": "mmlu",
+      "pairs": 300,
+      "acc_P0": 0.5066666666666667,
+      "acc_P": 0.52,
+      "acc_diff": -0.013333333333333334,
+      "latency_diff_mean": 441.73545141333335
+    },
+    {
+      "dataset": "pubmedqa",
+      "pairs": 300,
+      "acc_P0": 0.5466666666666666,
+      "acc_P": 0.6133333333333333,
+      "acc_diff": -0.06666666666666667,
+      "latency_diff_mean": 466.76894041333327
+    }
+  ],
+  "accuracy_vs_latency": [
+    {
+      "label": "B0",
+      "accuracy": 0.43444444444444447,
+      "n": 900,
+      "mean_end_to_end": 18.058286081111113
+    },
+    {
+      "label": "B1",
+      "accuracy": 0.41,
+      "n": 900,
+      "mean_end_to_end": 25.402585305555558
+    },
+    {
+      "label": "B2",
+      "accuracy": 0.5244444444444445,
+      "n": 900,
+      "mean_end_to_end": 199.9178554488889
+    },
+    {
+      "label": "P",
+      "accuracy": 0.5211111111111111,
+      "n": 900,
+      "mean_end_to_end": 490.4323083688889
+    },
+    {
+      "label": "P0",
+      "accuracy": 0.4922222222222222,
+      "n": 900,
+      "mean_end_to_end": 982.925443188889
+    }
+  ],
+  "graph_stats": {
+    "P": {
+      "component_claims_mean": 7.39788888888889,
+      "component_claims_max": 98.0,
+      "layers_max": 12.0,
+      "prompt5_calls_per_unit": 41.11555555555555
+    },
+    "P0": {
+      "component_claims_mean": 35.61480952380952,
+      "component_claims_max": 169.0,
+      "layers_max": 17.0,
+      "prompt5_calls_per_unit": 148.5077777777778
+    },
+    "projection": {
+      "mean_seconds_per_unit": 1716.7364783933335,
+      "remaining_units": 0.0,
+      "projected_gpu_hours_remaining": 0.0,
+      "projected_gpu_hours_total": 429.1841195983334
+    }
+  }
+}

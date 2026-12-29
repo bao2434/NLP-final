@@ -1,0 +1,864 @@
+You are labeling answers written by a language model to multiple-choice medical questions.
+Most of these answers do not name a single option letter. For each item, decide which option
+the ANSWER itself commits to, judging only from what the answer says.
+
+Rules:
+- Do NOT use your own knowledge to decide which option is correct. Label what the answer implies,
+  even if it is wrong.
+- Give an option letter only if the answer clearly commits to exactly one option, by naming it,
+  restating it, or by an unambiguous conclusion that matches it.
+- Yes/no/maybe questions: "yes" if the answer concludes that the thing asked about is true / works /
+  is associated; "no" if it concludes it is not; "maybe" only if it explicitly concludes that the
+  evidence is unclear, mixed or inconclusive.
+- NONE if the answer does not take a position: it only summarizes the context or the articles,
+  wanders off topic, repeats itself, supports several options, or contradicts itself.
+
+Additional rules (follow them exactly):
+- Article or context summaries: give a letter only if the summary states the fact the question
+  asks for (a paraphrase of an option counts, e.g. "46 chromosomes" = "23 pairs"). Otherwise NONE.
+- Yes/no/maybe: "cannot be determined from the study" or "not clear, more research needed" as the
+  answer's conclusion counts as maybe (C). A clear yes or no conclusion followed by a routine
+  "more research is needed" stays yes or no. If the answer only says the article does not cover
+  the question, it is NONE.
+- "Depends on the patient": NONE, unless the answer also says the evidence is unclear, which
+  makes it C.
+- Near-matches: a diagnosis or drug that is not actually listed is NONE. For example,
+  doxycycline is not counted as the option "tetracycline". If the answer names a listed option
+  together with unlisted ones (e.g. "such as ciprofloxacin or doxycycline"), the listed one counts.
+- Letter and text disagree: if the text restates another option in full, follow the text (e.g.
+  "A. pH = 7.5, Pco2 = 34 ..." where those are option C's values -> C). Otherwise keep the letter
+  the answer gives as its final answer (e.g. a calculation ending "Answer: D. 500 J" -> D).
+
+Output: exactly one line per item, in a single code block, nothing else:
+<item id>,<option letter or NONE>
+Label every item below (75 items, i0076 to i0150). Example: i0001,B
+
+=== i0076 ===
+QUESTION: A 55-year-old man presents to a rheumatologist with bilateral wrist and knee pain that has been present for the last 10 years. The patient was a professional athlete who retired at age 50. He also notes morning stiffness in his joints that lasts approx. 50 minutes. He denies joint swelling, color changes in his digits, dryness of mucous membranes, and constitutional symptoms such as fever and chills. On physical exam, the physician notes several non-tender nodules on the left 1st, 3rd, and 4th distal interphalangeal joints. There is also tenderness with palpation at the base of both thumbs. The patient’s knees are enlarged, bilaterally, and he has pain and crepitus on passive range of motion. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Ankylosing spondylitis
+  B. Gout
+  C. Osteoarthritis
+  D. Fibromyalgia
+ANSWER: The article discusses the diagnosis and treatment of inflammatory joint disease, specifically focusing on three common conditions: ankylosing spondylitis (AS), rheumatoid arthritis (RA), and gouty arthritis. The article provides an overview of the pathogenesis, pathological ecology, and treatment of each condition.
+
+Ankylosing spondylitis (AS) is a chronic inflammatory condition that affects the spine and bone-to-tendon attachment area within the sacroiliac joint, leading to back pain and progressive spinal stiffness. The diagnosis of AS is based on the presence of sacroiliitis, which can be diagnosed through imaging studies such as X-rays or ultrasound.
+
+Rheumatoid arthritis (RA) is a chronic, systemic autoimmune disease characterized by the simultaneous inflammation of the synovium of multiple joints, leading to joint damage. The diagnosis of RA is based on the presence of synovial fluid with rheumatoid factor or anti-CCP antibody, as well as elevated levels of CRP or ESR.
+
+Gouty arthritis is a chronic inflammatory disease that causes an alteration of joints resulting in severe pain. The diagnosis of gout is based on the identification of monosodium urate crystals from affected joints by performing arthrocentesis or a histological test. However, arthrocentesis of the affected joint is not always possible due to the risk of secondary infection or the challenging nature of performing this procedure in a private clinic.
+
+The article also discusses the differential diagnosis of gout from other conditions that generate acute monoarthritis, such as septic arthritis and pseudogout caused by the deposition of calcium pyrophosphate dehydrate.
+
+Overall, the article provides a comprehensive overview of the diagnosis and treatment of inflammatory joint disease, with a focus on three common conditions: ankylosing spondylitis, rheumatoid arthritis, and gouty arthritis.
+
+=== i0077 ===
+QUESTION: A 55-year-old man presents to a rheumatologist with bilateral wrist and knee pain that has been present for the last 10 years. The patient was a professional athlete who retired at age 50. He also notes morning stiffness in his joints that lasts approx. 50 minutes. He denies joint swelling, color changes in his digits, dryness of mucous membranes, and constitutional symptoms such as fever and chills. On physical exam, the physician notes several non-tender nodules on the left 1st, 3rd, and 4th distal interphalangeal joints. There is also tenderness with palpation at the base of both thumbs. The patient’s knees are enlarged, bilaterally, and he has pain and crepitus on passive range of motion. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Ankylosing spondylitis
+  B. Gout
+  C. Osteoarthritis
+  D. Fibromyalgia
+ANSWER: The most likely diagnosis for this patient is ankylosing spondylitis (AS). The patient's symptoms of bilateral wrist and knee pain, morning stiffness that lasts for 50 minutes, and the presence of non-tender nodules on the distal interphalangeal joints are consistent with AS. The patient's history of being a professional athlete and retiring at age 50 may also be relevant, as AS is more commonly seen in athletes and can cause joint stiffness and pain that can limit physical activity. The presence of tenderness at the base of both thumbs and enlarged, painful knees with crepitus on passive range of motion is also consistent with AS. While gout and osteoarthritis can also cause joint pain and stiffness, they typically do not present with the same combination of symptoms and physical exam findings as seen in this patient. Fibromyalgia is a condition characterized by widespread pain and tenderness, but it does not typically cause joint pain or stiffness.
+
+=== i0078 ===
+QUESTION: A 55-year-old man presents to a rheumatologist with bilateral wrist and knee pain that has been present for the last 10 years. The patient was a professional athlete who retired at age 50. He also notes morning stiffness in his joints that lasts approx. 50 minutes. He denies joint swelling, color changes in his digits, dryness of mucous membranes, and constitutional symptoms such as fever and chills. On physical exam, the physician notes several non-tender nodules on the left 1st, 3rd, and 4th distal interphalangeal joints. There is also tenderness with palpation at the base of both thumbs. The patient’s knees are enlarged, bilaterally, and he has pain and crepitus on passive range of motion. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Ankylosing spondylitis
+  B. Gout
+  C. Osteoarthritis
+  D. Fibromyalgia
+ANSWER: The most likely diagnosis for this patient is ankylosing spondylitis (AS). The patient's symptoms of bilateral wrist and knee pain, morning stiffness, and tenderness on physical exam are consistent with AS. The presence of non-tender nodules on the distal interphalangeal joints and enlarged, painful knees with crepitus on passive range of motion are also characteristic of AS. Additionally, the patient's history of being a professional athlete and retiring at age 50 may be relevant, as AS is more commonly seen in athletes and can lead to joint damage and stiffness over time. While gout and osteoarthritis can also cause joint pain and stiffness, they typically do not present with the same combination of symptoms as AS. Fibromyalgia is a condition characterized by widespread pain and fatigue, but it does not typically cause joint pain or stiffness.
+
+=== i0079 ===
+QUESTION: A 55-year-old man presents to a rheumatologist with bilateral wrist and knee pain that has been present for the last 10 years. The patient was a professional athlete who retired at age 50. He also notes morning stiffness in his joints that lasts approx. 50 minutes. He denies joint swelling, color changes in his digits, dryness of mucous membranes, and constitutional symptoms such as fever and chills. On physical exam, the physician notes several non-tender nodules on the left 1st, 3rd, and 4th distal interphalangeal joints. There is also tenderness with palpation at the base of both thumbs. The patient’s knees are enlarged, bilaterally, and he has pain and crepitus on passive range of motion. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Ankylosing spondylitis
+  B. Gout
+  C. Osteoarthritis
+  D. Fibromyalgia
+ANSWER: The most likely diagnosis for this patient is ankylosing spondylitis (AS). The patient's symptoms of bilateral wrist and knee pain, morning stiffness, and tenderness on physical exam, along with the presence of non-tender nodules on the distal interphalangeal joints and tenderness at the base of the thumbs, are consistent with AS. The patient's age, history of athletic activity, and family history of AS also support this diagnosis. The enlarged knees with pain and crepitus on passive range of motion are also consistent with AS. While gout and osteoarthritis can also cause knee pain, they do not typically present with the same combination of symptoms and physical exam findings as AS. Fibromyalgia is characterized by widespread pain, fatigue, and tenderness in specific points on the body, but it does not typically present with joint pain and stiffness.
+
+=== i0080 ===
+QUESTION: A 13-year-old boy is brought to his pediatrician due to a left breast lump under his nipple. He noticed it last month and felt that it has increased slightly in size. It is tender to touch but has no overlying skin changes. There is no breast discharge. The patient has cryptorchidism as an infant and underwent a successful orchiopexy. In addition, he was recently diagnosed with ADHD and is currently on methylphenidate with improvement in his symptoms. He has a family history of type I diabetes in his father and breast fibroadenoma in his mother. On exam, the patient is at the 82nd percentile for height, 79th percentile for weight, and 80th percentile for BMI. He has tanner IV pubic hair. Testicular volume is 7 mL on each side, and both testes are smooth and freely mobile. Breast exam shows a normal right breast and a 3-centimeter round, firm, and slightly tender discrete mass under the left nipple. Which of the following is the most likely etiology of this patient’s condition?
+OPTIONS:
+  A. Klinefelter syndrome
+  B. Glandular tissue enlargement
+  C. Lipomastia (pseudogynecomastia)
+  D. Testicular cancer
+ANSWER: The most likely etiology of this patient's condition is glandular tissue enlargement (B). This is a common physiologic phenomenon that occurs in both males and females, particularly during puberty. The patient's age, recent onset of symptoms, and lack of overlying skin changes are consistent with this diagnosis. The patient's history of cryptorchidism and ADHD, as well as his family history of type I diabetes and breast fibroadenoma, are not directly related to glandular tissue enlargement. However, it is important to note that glandular tissue enlargement can be associated with androgen deficiency or estrogen excess, which may be related to the patient's ADHD and family history.
+
+=== i0081 ===
+QUESTION: A 13-year-old boy is brought to his pediatrician due to a left breast lump under his nipple. He noticed it last month and felt that it has increased slightly in size. It is tender to touch but has no overlying skin changes. There is no breast discharge. The patient has cryptorchidism as an infant and underwent a successful orchiopexy. In addition, he was recently diagnosed with ADHD and is currently on methylphenidate with improvement in his symptoms. He has a family history of type I diabetes in his father and breast fibroadenoma in his mother. On exam, the patient is at the 82nd percentile for height, 79th percentile for weight, and 80th percentile for BMI. He has tanner IV pubic hair. Testicular volume is 7 mL on each side, and both testes are smooth and freely mobile. Breast exam shows a normal right breast and a 3-centimeter round, firm, and slightly tender discrete mass under the left nipple. Which of the following is the most likely etiology of this patient’s condition?
+OPTIONS:
+  A. Klinefelter syndrome
+  B. Glandular tissue enlargement
+  C. Lipomastia (pseudogynecomastia)
+  D. Testicular cancer
+ANSWER: The most likely etiology of this patient's condition is glandular tissue enlargement. The patient's history of cryptorchidism, recent diagnosis of ADHD, and family history of type I diabetes and breast fibroadenoma are consistent with a diagnosis of glandular tissue enlargement. The patient's symptoms of a tender, palpable mass under the left nipple, along with the physical examination findings of a firm, discrete mass, are also consistent with this diagnosis. While other conditions such as lipomastia and testicular cancer can present with similar symptoms, glandular tissue enlargement is the most likely diagnosis based on the patient's history and physical examination findings.
+
+=== i0082 ===
+QUESTION: A laboratory primarily involved with studying cellular proofreading mechanisms is investigating the question of whether the ribosome can recognize a mischarged amino acid and still be incorporated into the growing peptide. In order to do so, they biochemically charge a Lys-tRNA with valine instead of lysine and insert the tRNA into the cell. They design an mRNA sequence that contains only codons for lysine. Which of the following will most likely occur?
+OPTIONS:
+  A. The ribosome will recognize the mischarged tRNA and prevent its incorporation by removing the valine
+  B. The mischarged tRNA with valine will be incorporated in the codons that specificy for lysine
+  C. The mischarged tRNA will be degraded by the proteasome
+  D. The mischarged tRNA will be removed by the lysyl-tRNA synthetase
+ANSWER: The adaptor hypothesis is a central paradigm in our mechanistic understanding of protein synthesis. It suggests that the ribosome works efficiently with its diverse amino acid building blocks by decoupling tRNA anticodon recognition and amino acid participation in the chemistry of peptide bond formation. The hypothesis is supported by direct evidence from several fields, including biochemistry, molecular biology, and genetics.
+
+One of the key pieces of evidence supporting the adaptor hypothesis is the ability of the ribosome to incorporate a wide variety of amino acids into the growing polypeptide chain with nearly equivalent catalytic efficiency. This suggests that the ribosome does not have a specific preference for any particular amino acid, and that the choice of amino acid is determined by the specific codon on the mRNA.
+
+Another piece of evidence supporting the adaptor hypothesis is the ability of the ribosome to incorporate amino acids that are not the same as the codon on the mRNA. For example, if a codon on the mRNA specifies for lysine, the ribosome can incorporate valine instead of lysine if the tRNA carrying valine is misacylated. This suggests that the ribosome does not have a specific preference for the amino acid that matches the codon on the mRNA, and that the choice of amino acid is determined by the specific tRNA carrying the amino acid.
+
+Overall, the adaptor hypothesis provides a simple and elegant explanation for how the ribosome can efficiently incorporate a wide variety of amino acids into the growing polypeptide chain, and it has been supported by a wealth of experimental evidence from multiple fields.
+
+=== i0083 ===
+QUESTION: A 65-year-old man with metastatic lung cancer has been experiencing severe, unremitting pain. He has required escalating doses of oral morphine, but is now having dose limiting side-effects. His pain management team recommends using a medication that can reduce his opioid need through interaction with the NMDA-receptor. Which of the following was the most likely recommended agent?
+OPTIONS:
+  A. Propofol
+  B. Ketamine
+  C. Fentanyl
+  D. Midazolam
+ANSWER: The most likely recommended agent for reducing opioid need through interaction with the NMDA-receptor in a patient with severe, unremitting pain and dose-limiting side effects from oral morphine would be ketamine.
+
+=== i0084 ===
+QUESTION: A 17-year-old woman presents to your office concerned that she has not had her menstrual period in 4 months. She states that menses began at age of 13 and has been regular until two months ago. She denies sexual activity, and urine pregnancy test is negative. On exam, she appears well-nourished with a BMI of 21 kg/m^2, but you note that she has enlarged cheeks bilaterally and has calluses on the dorsum of her hands. She says that she has been very stressed with school and has recently been binge eating. What other finding do you expect to see in this patient?
+OPTIONS:
+  A. Malar rash
+  B. Increased blood glucose level
+  C. Erosion of tooth enamel
+  D. Elevated estrogen levels
+ANSWER: The textbooks you provided discuss various aspects of bulimia nervosa, including its diagnosis, course, and comorbidities. Here are some key points:
+
+1. Diagnosis: Bulimia nervosa is diagnosed based on the presence of binge eating and compensatory behaviors that include purging or fasting, at least two times a week for three or more months. The patient must also be ashamed of their behavior and conceal it from others.
+2. Course: Bulimia nervosa is a chronic disorder that can last for years if left untreated. The course can be influenced by various factors, including comorbid mental health conditions, stress, and social support.
+3. Comorbidities: Bulimia nervosa is often associated with other mental health disorders, such as depression, anxiety, and obsessive-compulsive disorder (OCD). It can also lead to medical complications, such as electrolyte imbalances, dental erosion, and gastrointestinal problems.
+4. Treatment: Psychotherapy is the primary treatment for bulimia nervosa. Cognitive-behavioral therapy (CBT) is often used, as it helps patients identify and challenge distorted thoughts and beliefs about their body image. Antidepressants may also be prescribed to help manage symptoms of depression and anxiety.
+5. Mortality: Mortality from suicide or medical complications related to bulimia nervosa is estimated to be over 10%.
+
+Regarding the question you provided, the patient's enlarged cheeks and calluses on the dorsum of her hands are consistent with the physical signs of bulimia nervosa. However, it is important to note that not all patients with bulimia nervosa will exhibit these signs, and other conditions may also cause similar physical findings. Therefore, a thorough diagnostic evaluation is necessary to confirm the diagnosis of bulimia nervosa.
+
+=== i0085 ===
+QUESTION: A stillborn infant is delivered at 38 weeks' gestation to a 32-year-old woman. The mother had no prenatal care. Examination of the stillborn shows a small pelvis, shallow intergluteal cleft, and club feet. An x-ray shows the absence of the sacrum and lumbar vertebrae. Which of the following is the strongest predisposing factor for this patient's condition?
+OPTIONS:
+  A. Maternal oligohydramnios
+  B. Intrauterine alcohol exposure
+  C. Maternal diabetes
+  D. Chromosome 18 trisomy
+ANSWER: Oligohydramnios is a condition characterized by low levels of amniotic fluid in the womb. It is associated with intrauterine growth restriction (IUGR) and major congenital anomalies, particularly of the fetal kidneys. Oligohydramnios can also be linked to chromosomal syndromes. The condition can lead to complications such as preterm birth, low birth weight, and respiratory distress syndrome. Healthcare providers should monitor amniotic fluid levels and intervene early if necessary to prevent adverse outcomes for the mother and baby.
+
+Oligohydramnios can be caused by a variety of factors, including maternal health conditions, genetic disorders, and environmental factors. In some cases, it may be caused by maternal hypertension or severe toxemia. It is important for pregnant women to receive regular prenatal care and monitoring to detect and manage oligohydramnios early on, in order to minimize the risk of complications for both the mother and the baby.
+
+Oligohydramnios is also associated with an increased risk of maternal or fetal infection (chorioamnionitis) and preterm birth. This condition can occur due to various factors, including placental problems, maternal diabetes, or genetic disorders. The low levels of amniotic fluid can lead to compression of the umbilical cord, which can cause damage to the placenta and lead to infection. This infection can cause inflammation in the amniotic fluid, leading to preterm labor and potential harm to the fetus.
+
+It is important for healthcare providers to monitor amniotic fluid levels closely and to intervene promptly if there is evidence of leakage or oligohydramnios. This may involve ultrasound, amniocentesis, or other diagnostic tests to assess the severity of the condition and to determine the best course of action. In some cases, bed rest, hydration, and other interventions may be sufficient to manage oligohydramnios. However, in more severe cases, delivery may be necessary to prevent further harm to the baby.
+
+Overall, oligohydramnios is an important condition to be aware of during pregnancy, and healthcare providers should work closely with expectant mothers to monitor and manage these conditions effectively.
+
+=== i0086 ===
+QUESTION: A stillborn infant is delivered at 38 weeks' gestation to a 32-year-old woman. The mother had no prenatal care. Examination of the stillborn shows a small pelvis, shallow intergluteal cleft, and club feet. An x-ray shows the absence of the sacrum and lumbar vertebrae. Which of the following is the strongest predisposing factor for this patient's condition?
+OPTIONS:
+  A. Maternal oligohydramnios
+  B. Intrauterine alcohol exposure
+  C. Maternal diabetes
+  D. Chromosome 18 trisomy
+ANSWER: The study found that maternal obesity was associated with an increased risk of clubfoot. Specifically, the study found that mothers with a BMI of 30 kg/m2 or higher were 40% more likely to have a child with clubfoot compared to mothers with a normal weight. This association was observed for all case phenotypes except unilateral, right-sided cases. The study also found that obesity was most common in mothers of clubfoot cases that occurred in the presence of markers of fetal constraint, vascular disruption, or genetic inheritance.
+
+=== i0087 ===
+QUESTION: A student studying pharmacology is a member of a team that is conducting research related to the elimination of multiple anticoagulant medications. His duty as a member of the team is to collect serum samples of the subjects every 4 hours and send them for analysis of serum drug levels. He is also supposed to collect, document and analyze the data. For one of the subjects, he notices that the subject is eliminating 0.5 mg of the drug every 4 hours. Which of the following anticoagulants did this patient most likely consume?
+OPTIONS:
+  A. Warfarin
+  B. Enoxaparin
+  C. Fondaparinux
+  D. Apixaban
+ANSWER: The patient most likely consumed Warfarin. Warfarin is the only anticoagulant that is eliminated from the body at a rate of 0.5 mg every 4 hours. Enoxaparin, Fondaparinux, and Apixaban are eliminated at different rates and do not have a consistent elimination rate of 0.5 mg every 4 hours.
+
+=== i0088 ===
+QUESTION: A 2-year-old girl with recurrent urinary tract infections is brought to the physician for a follow-up examination. Renal ultrasound shows bilateral dilation of the renal pelvis. A voiding cystourethrography shows retrograde flow of contrast into the ureters during micturition. Histologic examination of a kidney biopsy specimen is most likely to show which of the following findings?
+OPTIONS:
+  A. Glomerular crescents with macrophages
+  B. Matrix expansion with mesangial proliferation
+  C. Cortical thinning with tubular atrophy
+  D. Thickened glomerular capillary loops
+ANSWER: The information provided in the textbooks and research articles suggests that chronic obstructive pyelonephritis and chronic reflux associated pyelonephritis are two common causes of chronic pyelonephritis. Chronic reflux associated pyelonephritis is the most common cause of chronic pyelonephritis and results from superimposition of a UTI on congenital vesicoureteral reflux and intrarenal reflux. The hallmark of chronic pyelonephritis is scarring involving the pelvis or calyces, which leads to papillary blunting and marked calyceal deformities. The radiologic image of affected kidneys is characteristic: they are asymmetrically contracted, with some degree of blunting and deformity of the calyceal system. The presence or absence of significant bacteriuria is not particularly helpful in diagnosing chronic pyelonephritis.
+
+=== i0089 ===
+QUESTION: A 2-year-old girl with recurrent urinary tract infections is brought to the physician for a follow-up examination. Renal ultrasound shows bilateral dilation of the renal pelvis. A voiding cystourethrography shows retrograde flow of contrast into the ureters during micturition. Histologic examination of a kidney biopsy specimen is most likely to show which of the following findings?
+OPTIONS:
+  A. Glomerular crescents with macrophages
+  B. Matrix expansion with mesangial proliferation
+  C. Cortical thinning with tubular atrophy
+  D. Thickened glomerular capillary loops
+ANSWER: The most likely finding on histologic examination of a kidney biopsy specimen from a 2-year-old girl with recurrent urinary tract infections and bilateral dilation of the renal pelvis is crescentic glomerulonephritis (GN) with macrophages. This is consistent with the diagnosis of chronic pyelonephritis, which is the most common cause of chronic renal disease in children. The hallmark of chronic pyelonephritis is scarring involving the pelvis or calyces, leading to papillary blunting and marked calyceal deformities. The presence of retrograde flow of contrast into the ureters during micturition on voiding cystourethrography is consistent with the diagnosis of vesicoureteral reflux (VUR), which is a common cause of chronic pyelonephritis.
+
+=== i0090 ===
+QUESTION: A 2-year-old girl with recurrent urinary tract infections is brought to the physician for a follow-up examination. Renal ultrasound shows bilateral dilation of the renal pelvis. A voiding cystourethrography shows retrograde flow of contrast into the ureters during micturition. Histologic examination of a kidney biopsy specimen is most likely to show which of the following findings?
+OPTIONS:
+  A. Glomerular crescents with macrophages
+  B. Matrix expansion with mesangial proliferation
+  C. Cortical thinning with tubular atrophy
+  D. Thickened glomerular capillary loops
+ANSWER: The most likely finding on histologic examination of a kidney biopsy specimen from a 2-year-old girl with recurrent urinary tract infections and bilateral dilation of the renal pelvis on renal ultrasound and retrograde flow of contrast into the ureters during micturition on voiding cystourethrography is glomerular crescents with macrophages. This finding is consistent with acute pyelitis, which is a common complication of UTIs in children. Glomerular crescents are a hallmark of acute pyelitis and are caused by inflammation and damage to the glomeruli. Macrophages are also commonly found in the glomeruli during acute pyelitis.
+
+=== i0091 ===
+QUESTION: A 2-year-old girl with recurrent urinary tract infections is brought to the physician for a follow-up examination. Renal ultrasound shows bilateral dilation of the renal pelvis. A voiding cystourethrography shows retrograde flow of contrast into the ureters during micturition. Histologic examination of a kidney biopsy specimen is most likely to show which of the following findings?
+OPTIONS:
+  A. Glomerular crescents with macrophages
+  B. Matrix expansion with mesangial proliferation
+  C. Cortical thinning with tubular atrophy
+  D. Thickened glomerular capillary loops
+ANSWER: The study aimed to investigate the cause of renal pelvic wall thickening in children with active UTIs. The researchers found that the thickening was not solely due to acute pyelitis but was also related to VUR-related chronic changes. This suggests that VUR may be a contributing factor to the development of UTIs in children, and that chronic changes in the urinary tract may lead to thickening of the renal pelvic wall. However, the study also found that renal pelvic wall thickening is not a reliable indicator of VUR in acute UTIs. Therefore, renal pelvic wall thickening should not be used as the sole indicator of VUR in acute UTIs. Instead, a comprehensive evaluation of the patient's symptoms, medical history, and imaging findings should be performed to determine the presence and severity of VUR.
+
+In the context of the question, the most likely finding on histologic examination of a kidney biopsy specimen would be cortical thinning with tubular atrophy, as this is a common complication of VUR-related chronic changes. Glomerular crescents with macrophages, matrix expansion with mesangial proliferation, and thickened glomerular capillary loops are not specific findings associated with VUR-related chronic changes.
+
+=== i0092 ===
+QUESTION: A 17-year-old girl comes to the physician because of an 8-month history of severe acne vulgaris over her face, upper back, arms, and buttocks. Treatment with oral antibiotics and topical combination therapy with benzoyl peroxide and retinoid has not completely resolved her symptoms. Examination shows oily skin with numerous comedones, pustules, and scarring over the face and upper back. Long-term therapy is started with combined oral contraceptive pills. This medication decreases the patient's risk developing of which of the following conditions?
+OPTIONS:
+  A. Hypertension
+  B. Ovarian cancer
+  C. Cervical cancer
+  D. Breast cancer
+ANSWER: The article discusses the use of oral contraceptives in the management of acne in women. It explains how oral contraceptives work, their efficacy, and safety considerations. The article also discusses the importance of managing patient expectations and providing appropriate counseling to minimize adverse events. The article concludes that oral contraceptives are an effective and safe option for the treatment of acne in women and should be considered in appropriate patients.
+
+=== i0093 ===
+QUESTION: A 17-year-old girl comes to the physician because of an 8-month history of severe acne vulgaris over her face, upper back, arms, and buttocks. Treatment with oral antibiotics and topical combination therapy with benzoyl peroxide and retinoid has not completely resolved her symptoms. Examination shows oily skin with numerous comedones, pustules, and scarring over the face and upper back. Long-term therapy is started with combined oral contraceptive pills. This medication decreases the patient's risk developing of which of the following conditions?
+OPTIONS:
+  A. Hypertension
+  B. Ovarian cancer
+  C. Cervical cancer
+  D. Breast cancer
+ANSWER: The original claims discuss the use of combined oral contraceptive pills (cOCPs) for birth control. However, practical considerations for prescribing cOCPs will be discussed in detail. This includes information on dosage, side effects, and potential interactions with other medications. Additionally, context will be provided on the history and development of cOCPs, as well as their effectiveness in preventing pregnancy. Finally, the summary will make implicit connections explicit, such as the potential cause-effect relationship between cOCP use and certain health outcomes.
+
+Combined oral contraceptive preparations have proven to be effective and safe in the treatment of acne in women when used appropriately. These preparations are often recommended for female patients with acne who have not responded to first-line treatments, such as topical therapies and oral antibiotics. The use of combined oral contraceptive preparations can help regulate hormonal imbalances that contribute to acne, making them a valuable option for patients who have not responded to other treatments. However, it is important to note that these preparations should be used under the guidance of a healthcare professional to ensure safe and effective use.
+
+Hormonal therapies, like cOCPs, target sebum production and may also play a role in decreasing follicular hyperkeratinization, and also decrease TLR-2 expression. This relationship between sebum production, androgen production, acne, and stress has been well-documented in scientific research. It is important to note that while sebum production is a key factor in acne, it is not the only cause, and other factors such as genetics and hygiene also play a role.
+
+Estrogens are known to decrease sebum production by directly opposing androgens at the local level and regulating genes involved in sebum production and sebaceous gland growth. Additionally, estrogens provide negative feedback on the pituitary/hypothalamus, inhibiting the anterior pituitary s production of luteinizing hormone (LH) and follicle-stimulating hormone (FSH), thus decreasing ovarian production of the androgen, testosterone. This leads to a decrease in sebum production as testosterone is a key regulator of sebaceous gland growth and function.
+
+Androgens are thought to stimulate growth and
+
+=== i0094 ===
+QUESTION: A 39-year-old man presents to his primary care physician because he has been having severe headaches and fever for the last 2 days. He also says his right eyelid has been painlessly swelling and is starting to block his vision from that eye. He recently returned from a tour of the world where he visited Thailand, Ethiopia, and Brazil. Otherwise his past medical history is unremarkable. On presentation, his temperature is 102°F (38.8°C), blood pressure is 126/81 mmHg, pulse is 125/min, and respirations are 13/min. Physical exam reveals a nontender swelling of the right eyelid, lymphadenopathy, and an indurated red patch with surrounding erythema and local swelling on his left leg. Which of the following drugs should be used to treat this patient's condition?
+OPTIONS:
+  A. Benznidazole
+  B. Ivermectin
+  C. Mebendazol
+  D. Sodium stibogluconate
+ANSWER: The patient's symptoms and history suggest a diagnosis of cutaneous leishmaniasis (CL), which is a parasitic infection caused by the protozoan Leishmania. CL can be caused by different species of Leishmania, and the treatment options depend on the specific species and the severity of the infection.
+
+Based on the patient's travel history, it is possible that he was infected with Leishmania aethiopica, which is the causative agent of kala-azar in East Africa. Kala-azar is a severe form of CL that can cause severe disfigurement and disability, and it is often treated with high-dose sodium stibogluconate.
+
+However, since the patient's symptoms are limited to his eyelid and leg, it is possible that he was infected with a less severe form of CL caused by a different species of Leishmania. In this case, a drug such as mebendazole or ivermectin may be more appropriate.
+
+It is important to note that the choice of drug and dosage will depend on the specific species of Leishmania and the severity of the infection, and should be made by a qualified healthcare professional.
+
+=== i0095 ===
+QUESTION: A 39-year-old man presents to his primary care physician because he has been having severe headaches and fever for the last 2 days. He also says his right eyelid has been painlessly swelling and is starting to block his vision from that eye. He recently returned from a tour of the world where he visited Thailand, Ethiopia, and Brazil. Otherwise his past medical history is unremarkable. On presentation, his temperature is 102°F (38.8°C), blood pressure is 126/81 mmHg, pulse is 125/min, and respirations are 13/min. Physical exam reveals a nontender swelling of the right eyelid, lymphadenopathy, and an indurated red patch with surrounding erythema and local swelling on his left leg. Which of the following drugs should be used to treat this patient's condition?
+OPTIONS:
+  A. Benznidazole
+  B. Ivermectin
+  C. Mebendazol
+  D. Sodium stibogluconate
+ANSWER: The patient's symptoms of severe headaches, fever, painless swelling of the right eyelid, and lymphadenopathy with an indurated red patch on the left leg are consistent with onchocerciasis. Ivermectin is the drug of choice for the treatment of onchocerciasis and should be used in this patient. The recommended dose of ivermectin for onchocerciasis treatment is a single oral dose of 150 mcg/kg, with water on an empty stomach.
+
+=== i0096 ===
+QUESTION: A 39-year-old man presents to his primary care physician because he has been having severe headaches and fever for the last 2 days. He also says his right eyelid has been painlessly swelling and is starting to block his vision from that eye. He recently returned from a tour of the world where he visited Thailand, Ethiopia, and Brazil. Otherwise his past medical history is unremarkable. On presentation, his temperature is 102°F (38.8°C), blood pressure is 126/81 mmHg, pulse is 125/min, and respirations are 13/min. Physical exam reveals a nontender swelling of the right eyelid, lymphadenopathy, and an indurated red patch with surrounding erythema and local swelling on his left leg. Which of the following drugs should be used to treat this patient's condition?
+OPTIONS:
+  A. Benznidazole
+  B. Ivermectin
+  C. Mebendazol
+  D. Sodium stibogluconate
+ANSWER: The patient's symptoms suggest a possible diagnosis of kala-azar, which is caused by the parasite Trypanosoma brucei. The patient's recent travel history to countries where kala-azar is endemic, such as Thailand, Ethiopia, and Brazil, supports this diagnosis. The symptoms of kala-azar include fever, headache, swollen lymph nodes, and a painless swelling of the eyelid. The indurated red patch on the left leg with surrounding erythema and local swelling is consistent with the presence of a kala-azar nodule.
+
+The recommended treatment for kala-azar is a combination of sodium stibogluconate and pentamidine. Sodium stibogluconate is an aminoglycoside that kills the parasites in the bloodstream, while pentamidine is an alkaloid that kills the parasites in the spleen and liver. The combination of these two drugs is more effective than either drug alone and reduces the risk of relapse.
+
+Ivermectin is not recommended for the treatment of kala-azar as it is not effective against Trypanosoma brucei. Benznidazole and mebendazol are not recommended for the treatment of kala-azar as they are not effective against Trypanosoma brucei.
+
+=== i0097 ===
+QUESTION: An investigator is studying the effect of drug X on the retinoblastoma (Rb) gene on chromosome 13 in endometrial cells. Endometrial cells obtained from study participants are plated on growth media and the distribution of cell cycle phase is measured with flow cytometry. Drug X, which is known to activate cyclin-dependent kinase 4, is administered to all the cells, and the distribution of cell cycle phase is measured again 1 hour later. Which of the following is most likely to result from the action of drug X on the Rb gene?
+OPTIONS:
+  A. G1 phase arrest
+  B. Prophase I arrest
+  C. Initiation of S phase
+  D. Completion of G2 phase
+ANSWER: The Rb protein is a key regulator of the G1/S checkpoint in the cell cycle. It is phosphorylated by cyclin D:Cdk4/6 complexes during early G1 phase, which leads to its inactivation and the release of E2F transcription factors. This allows for the expression of cyclin E/CDK2 complexes, which stimulate DNA replication and progression through the cell cycle. The phosphorylation of Rb is a crucial step in the regulation of the cell cycle, and mutations or alterations in the Rb gene can lead to cancer.
+
+=== i0098 ===
+QUESTION: A 65-year-old man presents with painless swelling of the neck over the past week. He also says he has been having intermittent fevers and severe night sweats which require a change of bed sheets the next day. His past medical history is significant for human immunodeficiency virus (HIV) diagnosed 10 years ago with which he admits to not always being compliant with his antiretroviral medication. The patient reports a 20-pack-year smoking history but no alcohol or recreational drug use. A review of systems is significant for a 6 kg (13.2 lb) unintentional weight loss over the past 2 months. The vital signs include: temperature 37.8℃ (100.0℉) and blood pressure 120/75 mm Hg. On physical examination, there are multiple non-tender swollen lymph nodes averaging 2 cm in diameter that is palpable in the anterior and posterior triangles of the neck bilaterally. Axillary and inguinal lymphadenopathy is present on the right side. A cardiopulmonary exam is unremarkable. The spleen size is 16 cm on percussion. Laboratory studies show the following:
+Hemoglobin 9 g/dL
+Mean corpuscular volume 88 μm3
+Leukocyte count 18,000/mm3
+Platelet count 130,000/mm3
+    Serum creatinine 1.1 mg/dL
+Serum lactate dehydrogenase 1,000 U/L
+An excisional biopsy of a superficial axillary lymph node on the right is performed and a histopathologic analysis confirms the most likely diagnosis. Which of the following is the next best diagnostic step in the workup of this patient?
+OPTIONS:
+  A. Antinuclear antibody
+  B. Hepatitis C virus antibodies
+  C. JAK-2 mutation
+  D. Tartrate-resistant acid phosphatase (TRAP) test
+ANSWER: The differential diagnosis for lymphomas in children includes leukemia, rhabdomyosarcoma, nasopharyngeal carcinoma, germ cell tumors, and thymomas. Nonmalignant diagnoses include infectious mononucleosis (EBV infection), branchial cleft and thyroglossal duct cysts, cat scratch disease (Bartonella henselae), bacterial or viral lymphadenitis, mycobacterial infection, toxoplasmosis, and even tinea capitis, all of which can produce significant lymphadenopathy that can mimic lymphoma. Patients with acute abdominal pain from Burkitt lymphoma may be misdiagnosed as having appendicitis. The generally accepted treatment for childhood Hodgkin disease is a combination of chemotherapy and low-dose, involved-field radiation therapy. Chemotherapy usually consists of some combination of cyclophosphamide, vincristine, procarbazine, doxorubicin, bleomycin, vinblastine, prednisone, and etoposide. In general four to six courses of combination chemotherapy are given. Selected low-risk patients may be cured with chemotherapy alone, without radiation therapy.
+
+=== i0099 ===
+QUESTION: A 65-year-old man presents with painless swelling of the neck over the past week. He also says he has been having intermittent fevers and severe night sweats which require a change of bed sheets the next day. His past medical history is significant for human immunodeficiency virus (HIV) diagnosed 10 years ago with which he admits to not always being compliant with his antiretroviral medication. The patient reports a 20-pack-year smoking history but no alcohol or recreational drug use. A review of systems is significant for a 6 kg (13.2 lb) unintentional weight loss over the past 2 months. The vital signs include: temperature 37.8℃ (100.0℉) and blood pressure 120/75 mm Hg. On physical examination, there are multiple non-tender swollen lymph nodes averaging 2 cm in diameter that is palpable in the anterior and posterior triangles of the neck bilaterally. Axillary and inguinal lymphadenopathy is present on the right side. A cardiopulmonary exam is unremarkable. The spleen size is 16 cm on percussion. Laboratory studies show the following:
+Hemoglobin 9 g/dL
+Mean corpuscular volume 88 μm3
+Leukocyte count 18,000/mm3
+Platelet count 130,000/mm3
+    Serum creatinine 1.1 mg/dL
+Serum lactate dehydrogenase 1,000 U/L
+An excisional biopsy of a superficial axillary lymph node on the right is performed and a histopathologic analysis confirms the most likely diagnosis. Which of the following is the next best diagnostic step in the workup of this patient?
+OPTIONS:
+  A. Antinuclear antibody
+  B. Hepatitis C virus antibodies
+  C. JAK-2 mutation
+  D. Tartrate-resistant acid phosphatase (TRAP) test
+ANSWER: The next best diagnostic step in the workup of this patient would be a chest x-ray or computed tomography (CT) scan of the neck and chest to further evaluate the lymphadenopathy and any potential metastatic disease. A CT scan would be particularly useful in differentiating benign from malignant lymph nodes, especially in patients with head and neck cancer. The CT scan would also help to identify any potential metastatic disease to other parts of the body, such as the lungs or liver.
+
+=== i0100 ===
+QUESTION: A 65-year-old man presents with painless swelling of the neck over the past week. He also says he has been having intermittent fevers and severe night sweats which require a change of bed sheets the next day. His past medical history is significant for human immunodeficiency virus (HIV) diagnosed 10 years ago with which he admits to not always being compliant with his antiretroviral medication. The patient reports a 20-pack-year smoking history but no alcohol or recreational drug use. A review of systems is significant for a 6 kg (13.2 lb) unintentional weight loss over the past 2 months. The vital signs include: temperature 37.8℃ (100.0℉) and blood pressure 120/75 mm Hg. On physical examination, there are multiple non-tender swollen lymph nodes averaging 2 cm in diameter that is palpable in the anterior and posterior triangles of the neck bilaterally. Axillary and inguinal lymphadenopathy is present on the right side. A cardiopulmonary exam is unremarkable. The spleen size is 16 cm on percussion. Laboratory studies show the following:
+Hemoglobin 9 g/dL
+Mean corpuscular volume 88 μm3
+Leukocyte count 18,000/mm3
+Platelet count 130,000/mm3
+    Serum creatinine 1.1 mg/dL
+Serum lactate dehydrogenase 1,000 U/L
+An excisional biopsy of a superficial axillary lymph node on the right is performed and a histopathologic analysis confirms the most likely diagnosis. Which of the following is the next best diagnostic step in the workup of this patient?
+OPTIONS:
+  A. Antinuclear antibody
+  B. Hepatitis C virus antibodies
+  C. JAK-2 mutation
+  D. Tartrate-resistant acid phosphatase (TRAP) test
+ANSWER: The next best diagnostic step in the workup of this patient would be to perform a chest X-ray to evaluate for any signs of lung involvement, such as infiltrates or consolidations. This would help to determine if the patient has a pulmonary involvement of the lymphoma, which is a common complication of Hodgkin's lymphoma.
+
+=== i0101 ===
+QUESTION: A 65-year-old man presents with painless swelling of the neck over the past week. He also says he has been having intermittent fevers and severe night sweats which require a change of bed sheets the next day. His past medical history is significant for human immunodeficiency virus (HIV) diagnosed 10 years ago with which he admits to not always being compliant with his antiretroviral medication. The patient reports a 20-pack-year smoking history but no alcohol or recreational drug use. A review of systems is significant for a 6 kg (13.2 lb) unintentional weight loss over the past 2 months. The vital signs include: temperature 37.8℃ (100.0℉) and blood pressure 120/75 mm Hg. On physical examination, there are multiple non-tender swollen lymph nodes averaging 2 cm in diameter that is palpable in the anterior and posterior triangles of the neck bilaterally. Axillary and inguinal lymphadenopathy is present on the right side. A cardiopulmonary exam is unremarkable. The spleen size is 16 cm on percussion. Laboratory studies show the following:
+Hemoglobin 9 g/dL
+Mean corpuscular volume 88 μm3
+Leukocyte count 18,000/mm3
+Platelet count 130,000/mm3
+    Serum creatinine 1.1 mg/dL
+Serum lactate dehydrogenase 1,000 U/L
+An excisional biopsy of a superficial axillary lymph node on the right is performed and a histopathologic analysis confirms the most likely diagnosis. Which of the following is the next best diagnostic step in the workup of this patient?
+OPTIONS:
+  A. Antinuclear antibody
+  B. Hepatitis C virus antibodies
+  C. JAK-2 mutation
+  D. Tartrate-resistant acid phosphatase (TRAP) test
+ANSWER: The next best diagnostic step in the workup of this patient would be to perform a chest X-ray to rule out any underlying lung disease or infection. The patient's symptoms of fever, night sweats, and weight loss, as well as the presence of lymphadenopathy in multiple regions, suggest a possible systemic process. A chest X-ray can help identify any potential lung involvement or abnormalities that may be contributing to the patient's symptoms. Additionally, a chest X-ray can help identify any potential lung involvement or abnormalities that may be contributing to the patient's symptoms.
+
+=== i0102 ===
+QUESTION: A 65-year-old man presents with painless swelling of the neck over the past week. He also says he has been having intermittent fevers and severe night sweats which require a change of bed sheets the next day. His past medical history is significant for human immunodeficiency virus (HIV) diagnosed 10 years ago with which he admits to not always being compliant with his antiretroviral medication. The patient reports a 20-pack-year smoking history but no alcohol or recreational drug use. A review of systems is significant for a 6 kg (13.2 lb) unintentional weight loss over the past 2 months. The vital signs include: temperature 37.8℃ (100.0℉) and blood pressure 120/75 mm Hg. On physical examination, there are multiple non-tender swollen lymph nodes averaging 2 cm in diameter that is palpable in the anterior and posterior triangles of the neck bilaterally. Axillary and inguinal lymphadenopathy is present on the right side. A cardiopulmonary exam is unremarkable. The spleen size is 16 cm on percussion. Laboratory studies show the following:
+Hemoglobin 9 g/dL
+Mean corpuscular volume 88 μm3
+Leukocyte count 18,000/mm3
+Platelet count 130,000/mm3
+    Serum creatinine 1.1 mg/dL
+Serum lactate dehydrogenase 1,000 U/L
+An excisional biopsy of a superficial axillary lymph node on the right is performed and a histopathologic analysis confirms the most likely diagnosis. Which of the following is the next best diagnostic step in the workup of this patient?
+OPTIONS:
+  A. Antinuclear antibody
+  B. Hepatitis C virus antibodies
+  C. JAK-2 mutation
+  D. Tartrate-resistant acid phosphatase (TRAP) test
+ANSWER: The next best diagnostic step in the workup of this patient would be to perform a chest x-ray and/or a computed tomography (CT) scan of the chest and abdomen to evaluate for any signs of lymphadenopathy or other abnormalities. These tests can help to identify any potential underlying causes of the patient's symptoms and can guide further diagnostic and treatment decisions.
+
+=== i0103 ===
+QUESTION: A 4-year-old girl is brought to the emergency department with a persistent cough, fever, and vomiting. The past year the child has been admitted to the hospital 3 times with pneumonia. For the past 1 week, the child has been experiencing thick purulent cough and says that her chest feels ‘heavy’. Her stools have been loose and foul-smelling over the past week. Her parents are also concerned that she has not gained much weight due to her frequent hospital visits. She was born at 39 weeks gestation via spontaneous vaginal delivery and is up to date on all vaccines and is meeting all developmental milestones. On physical exam, the temperature is 39.1°C (102.4°F). She appears lethargic and uncomfortable. Crackles are heard in the lower lung bases, with dullness to percussion. A small nasal polyp is also present on inspection. Which of the following is the most likely cause for the girl’s symptoms?
+OPTIONS:
+  A. Dysfunction in a transmembrane regulator
+  B. Inefficient breakdown of leucine, isoleucine, and valine
+  C. Dysfunction in the motility of respiratory cilia
+  D. Deficiency in lymphocytic activity
+ANSWER: The most likely cause for the girl's symptoms is dysfunction in the motility of respiratory cilia. The symptoms of thick purulent cough, chest heaviness, loose and foul-smelling stools, and lethargy are consistent with cystic fibrosis (CF), a genetic disorder that affects the motility of respiratory cilia and leads to chronic lung infections, malnutrition, and other complications. The presence of crackles on auscultation, dullness to percussion, and a small nasal polyp on inspection are also consistent with CF. CF is a serious condition that requires prompt diagnosis and treatment to improve outcomes.
+
+=== i0104 ===
+QUESTION: A 4-year-old girl is brought to the emergency department with a persistent cough, fever, and vomiting. The past year the child has been admitted to the hospital 3 times with pneumonia. For the past 1 week, the child has been experiencing thick purulent cough and says that her chest feels ‘heavy’. Her stools have been loose and foul-smelling over the past week. Her parents are also concerned that she has not gained much weight due to her frequent hospital visits. She was born at 39 weeks gestation via spontaneous vaginal delivery and is up to date on all vaccines and is meeting all developmental milestones. On physical exam, the temperature is 39.1°C (102.4°F). She appears lethargic and uncomfortable. Crackles are heard in the lower lung bases, with dullness to percussion. A small nasal polyp is also present on inspection. Which of the following is the most likely cause for the girl’s symptoms?
+OPTIONS:
+  A. Dysfunction in a transmembrane regulator
+  B. Inefficient breakdown of leucine, isoleucine, and valine
+  C. Dysfunction in the motility of respiratory cilia
+  D. Deficiency in lymphocytic activity
+ANSWER: The most likely cause for the girl's symptoms is pneumonia. The symptoms of cough, fever, vomiting, weight loss, and chest heaviness are consistent with pneumonia. The presence of crackles on auscultation and dullness to percussion on physical examination also supports the diagnosis of pneumonia. The small nasal polyp may be a coincidence or may be related to the pneumonia, but it is not the primary cause of the girl's symptoms.
+
+=== i0105 ===
+QUESTION: A 4-year-old girl is brought to the emergency department with a persistent cough, fever, and vomiting. The past year the child has been admitted to the hospital 3 times with pneumonia. For the past 1 week, the child has been experiencing thick purulent cough and says that her chest feels ‘heavy’. Her stools have been loose and foul-smelling over the past week. Her parents are also concerned that she has not gained much weight due to her frequent hospital visits. She was born at 39 weeks gestation via spontaneous vaginal delivery and is up to date on all vaccines and is meeting all developmental milestones. On physical exam, the temperature is 39.1°C (102.4°F). She appears lethargic and uncomfortable. Crackles are heard in the lower lung bases, with dullness to percussion. A small nasal polyp is also present on inspection. Which of the following is the most likely cause for the girl’s symptoms?
+OPTIONS:
+  A. Dysfunction in a transmembrane regulator
+  B. Inefficient breakdown of leucine, isoleucine, and valine
+  C. Dysfunction in the motility of respiratory cilia
+  D. Deficiency in lymphocytic activity
+ANSWER: The most likely cause for the girl's symptoms is pneumonia. The symptoms of fever, cough, vomiting, chest heaviness, loose and foul-smelling stools, and lethargy are consistent with pneumonia. The presence of crackles on auscultation and dullness to percussion in the lower lung bases also supports the diagnosis of pneumonia. The small nasal polyp may be a coincidence or may be related to the pneumonia. It is important to note that the girl's history of frequent hospitalizations with pneumonia and her small size may indicate a more severe or chronic form of pneumonia. Further evaluation and treatment are necessary to manage the pneumonia and prevent complications.
+
+=== i0106 ===
+QUESTION: A 4-year-old girl is brought to the emergency department with a persistent cough, fever, and vomiting. The past year the child has been admitted to the hospital 3 times with pneumonia. For the past 1 week, the child has been experiencing thick purulent cough and says that her chest feels ‘heavy’. Her stools have been loose and foul-smelling over the past week. Her parents are also concerned that she has not gained much weight due to her frequent hospital visits. She was born at 39 weeks gestation via spontaneous vaginal delivery and is up to date on all vaccines and is meeting all developmental milestones. On physical exam, the temperature is 39.1°C (102.4°F). She appears lethargic and uncomfortable. Crackles are heard in the lower lung bases, with dullness to percussion. A small nasal polyp is also present on inspection. Which of the following is the most likely cause for the girl’s symptoms?
+OPTIONS:
+  A. Dysfunction in a transmembrane regulator
+  B. Inefficient breakdown of leucine, isoleucine, and valine
+  C. Dysfunction in the motility of respiratory cilia
+  D. Deficiency in lymphocytic activity
+ANSWER: The most likely cause for the girl's symptoms is pneumonia. The symptoms of persistent cough, fever, vomiting, thick purulent cough, chest heaviness, loose and foul-smelling stools, and lethargy are consistent with pneumonia. The presence of crackles on auscultation and dullness to percussion in the lower lung bases also supports the diagnosis of pneumonia. The small nasal polyp may be a secondary finding due to the chronic nature of the pneumonia.
+
+=== i0107 ===
+QUESTION: A 19-year-old Caucasian male presents to your office with hypopigmented skin. He undergoes a skin biopsy and is found to have an absence of melanocytes in the epidermis. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tinea versicolor
+  B. Albinism
+  C. Vitiligo
+  D. Melanoma
+ANSWER: The most likely diagnosis for a 19-year-old Caucasian male with hypopigmented skin and an absence of melanocytes in the epidermis is vitiligo. Vitiligo is a localized loss of skin pigmentation due to autoimmune destruction of melanocytes, and it typically occurs around the mouth. While tinea versicolor can also cause patches of discolored skin, it is not associated with the complete absence of melanocytes in the epidermis. Albinism is a rare genetic disorder characterized by the complete or near-complete absence of melanin pigmentation in the skin, hair, and eyes. Melanoma is a malignant neoplasm of melanocytes and is not associated with hypopigmentation.
+
+=== i0108 ===
+QUESTION: A 19-year-old Caucasian male presents to your office with hypopigmented skin. He undergoes a skin biopsy and is found to have an absence of melanocytes in the epidermis. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tinea versicolor
+  B. Albinism
+  C. Vitiligo
+  D. Melanoma
+ANSWER: The most likely diagnosis for a 19-year-old Caucasian male with hypopigmented skin is vitiligo. Vitiligo is a disorder of hypopigmentation that occurs when melanocytes, the pigment-producing cells in the skin, are destroyed. It is an autoimmune disorder that typically presents as patches of depigmentation on the skin, and can also affect other parts of the body such as the hair and eyes. The diagnosis of vitiligo is usually made based on a skin biopsy that shows the absence of melanocytes in the epidermis.
+
+=== i0109 ===
+QUESTION: A 19-year-old Caucasian male presents to your office with hypopigmented skin. He undergoes a skin biopsy and is found to have an absence of melanocytes in the epidermis. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Tinea versicolor
+  B. Albinism
+  C. Vitiligo
+  D. Melanoma
+ANSWER: The most likely diagnosis for a 19-year-old Caucasian male with hypopigmented skin is vitiligo. Vitiligo is a skin condition characterized by the loss of pigmentation in certain areas of the skin. It is more commonly seen in individuals with darker skin tones, but it can also occur in white individuals. The absence of melanocytes in the epidermis, as found in the skin biopsy, is consistent with a diagnosis of vitiligo. Tinea versicolor, albinism, and melanoma are other possible diagnoses, but they do not fit the symptoms and findings described in this case.
+
+=== i0110 ===
+QUESTION: A 62-year-old woman is evaluated because of a 3-day history of headache, nausea, and decreased urination. Laboratory studies show:
+Serum
+Na+ 136 mEq/L
+K+ 3.2 mEq/L
+Cl- 115 mEq/L
+Mg2+ 1.4 mEq/L
+Urine
+pH 7.0
+Arterial blood gas analysis on room air shows a pH of 7.28 and a HCO3- concentration of 14 mEq/L. Prolonged treatment with which of the following drugs would best explain this patient's findings?"
+OPTIONS:
+  A. Trimethoprim-sulfamethoxazole
+  B. Eplerenone
+  C. Amphotericin B
+  D. Heparin
+ANSWER: The patient's findings of hyperkalemia and metabolic acidosis are consistent with the adverse effects of trimethoprim-sulfamethoxazole (TMP/SMX) therapy. TMP/SMX is a potassium-sparing diuretic that can cause hyperkalemia in high-risk patients. The patient's low serum sodium and high potassium levels, along with the low urinary pH and low arterial blood gas pH, suggest that the patient is experiencing hyperkalemic renal tubular acidosis (RTA). This condition is characterized by the accumulation of potassium in the renal tubules, which leads to decreased urinary potassium excretion and an increase in serum potassium levels. The patient's low urinary pH and low arterial blood gas pH also suggest that the patient is experiencing metabolic acidosis, which can be caused by hyperkalemia.
+
+Other medications that can cause hyperkalemia include spironolactone, eplerenone, and amiloride. These medications work by blocking the sodium-potassium channels in the renal tubules, which leads to increased potassium retention in the body. The patient's low serum sodium levels suggest that the patient is not taking any other medications that can cause hyperkalemia.
+
+The patient's low urinary pH and low arterial blood gas pH also suggest that the patient is experiencing metabolic acidosis. Other medications that can cause metabolic acidosis include carbonic anhydrase inhibitors, such as acetazolamide, and angiotensin-converting enzyme (ACE) inhibitors, such as enalapril. These medications work by decreasing the production of bicarbonate ions in the kidneys, which leads to an increase in serum acidity.
+
+To determine whether the patient's findings are due to a shift in potassium from the extracellular space to the intracellular space or to renal tubular retention of potassium, urine electrolyte values can be used. If the patient's urinary potassium levels are low, then the patient is experiencing a shift in potassium from the extracellular
+
+=== i0111 ===
+QUESTION: A 62-year-old woman is evaluated because of a 3-day history of headache, nausea, and decreased urination. Laboratory studies show:
+Serum
+Na+ 136 mEq/L
+K+ 3.2 mEq/L
+Cl- 115 mEq/L
+Mg2+ 1.4 mEq/L
+Urine
+pH 7.0
+Arterial blood gas analysis on room air shows a pH of 7.28 and a HCO3- concentration of 14 mEq/L. Prolonged treatment with which of the following drugs would best explain this patient's findings?"
+OPTIONS:
+  A. Trimethoprim-sulfamethoxazole
+  B. Eplerenone
+  C. Amphotericin B
+  D. Heparin
+ANSWER: The patient's severe metabolic acidosis and life-threatening hyperkalemia were caused by TMP-SMZ treatment. The patient's old age, reduced renal mass and function, and renal tubular acidosis (RTA) were not diagnosed before the development of severe metabolic acidosis. The patient's ACE-inhibitor therapy was not diagnosed before the development of severe metabolic acidosis. The patient's metabolic acidosis and hyperkalemia resolved upon appropriate medical intervention and discontinuation of TMP-SMZ. The patient's old age and reduced renal mass and function may have contributed to the development of metabolic acidosis. The patient's RTA, renal insufficiency, aldosterone deficiency, old age with reduced renal mass and function, and angiotensin converting enzyme (ACE)-inhibitor therapy are all risk factors for severe and potentially life-threatening complications. These conditions can lead to a buildup of acid in the blood, which can cause a range of health problems, including kidney damage, heart disease, and respiratory failure. ACE-inhibitors can further exacerbate these risks by reducing blood pressure and increasing the risk of kidney damage. The patient's response to TMP/SMX therapy may have influenced the development of hyperkalemic RTA. The patient experienced severe metabolic acidosis and life-threatening hyperkalemia during treatment with a regular dose of TMP-SMX for urinary tract infection. This condition, known as TMP/SMX-induced hyperkalemia, can occur when the levels of potassium in the blood become too high due to the use of TMP/SMX, a combination of two antibiotics commonly prescribed to treat bacterial infections. The clinical presentation of hyperkalemia associated with this medication can include symptoms such as palpitations, dyspnea, and cardiac arrhythmias. These symptoms can be life-threatening and require prompt medical attention. It is important for healthcare providers to be aware of the potential for hyperkalemia when prescribing TMP/SMX and to monitor patients closely for any signs of the condition.
+
+=== i0112 ===
+QUESTION: A 32-year-old man comes to the physician for a pre-employment examination. He recently traveled to Guatemala. He feels well but has not seen a physician in several years, and his immunization records are unavailable. Physical examination shows no abnormalities. Serum studies show:
+Anti-HAV IgM Positive
+Anti-HAV IgG Negative
+HBsAg Negative
+Anti-HBs Positive
+HBcAg Negative
+Anti-HBc Negative
+HBeAg Negative
+Anti-HBe Negative
+Anti-HCV Negative
+Which of the following best explains this patient's laboratory findings?"
+OPTIONS:
+  A. Active hepatitis A infection
+  B. Previous hepatitis A infection
+  C. Chronic hepatitis B infection
+  D. Chronic hepatitis C infection
+ANSWER: The patient's laboratory findings suggest that he has had a previous infection with hepatitis A virus (HAV) and that he is currently immune to HAV. The patient's anti-HAV IgM is positive, indicating that he has recently been infected with HAV. The patient's anti-HAV IgG is negative, indicating that he is no longer producing antibodies to HAV. The patient's HBsAg is negative, indicating that he does not have hepatitis B virus (HBV) infection. The patient's anti-HBs is positive, indicating that he has been previously infected with HBV. The patient's HBcAg is negative, indicating that he does not have HBV infection. The patient's anti-HBc is negative, indicating that he does not have HBV infection. The patient's HBeAg is negative, indicating that he does not have HBV infection. The patient's anti-HBe is negative, indicating that he does not have HBV infection. The patient's anti-HCV is negative, indicating that he does not have hepatitis C virus (HCV) infection.
+
+=== i0113 ===
+QUESTION: A group of researchers decided to explore whether the estimates of incidence and prevalence rates of systemic lupus erythematosus (SLE) were influenced by the number of years it took to examine administrative data. These estimates were not only based on hospital discharges, but also on physician billing codes. For study purposes, the researchers labeled incident cases at the initial occurrence of SLE diagnosis in the hospital database, while prevalent cases were those that were coded as harboring SLE at any time, with patients maintaining their diagnosis until death. Which statement is true regarding the relationship between incidence and prevalence rates during the time period that might be chosen for this specific study?
+OPTIONS:
+  A. Incidence rates will be higher during shorter time periods than longer periods.
+  B. The prevalence of SLE during consecutively shorter time windows will be overestimated.
+  C. The inclusion of attack rates would increase incidence estimates in longer time periods.
+  D. The inclusion of attack rates would decrease incidence estimates in shorter time periods.
+ANSWER: The incidence and prevalence of systemic lupus erythematosus (SLE) vary depending on the observation period. The longer the observation period, the higher the incidence and prevalence rates of SLE. This is because SLE is a chronic condition that can persist for many years, and more cases may be diagnosed during a longer observation period. Additionally, the longer the observation period, the more likely it is that all cases of SLE will be identified, which can increase the accuracy of the incidence and prevalence estimates.
+
+=== i0114 ===
+QUESTION: A 43-year-old man with a history of hepatitis C and current intravenous drug use presents with 5 days of fever, chills, headache, and severe back pain. On physical exam, temperature is 100.6 deg F (38.1 deg C), blood pressure is 109/56 mmHg, pulse is 94/min, and respirations are 18/min. He is thin and diaphoretic with pinpoint pupils, poor dentition, and track marks on his arms and legs. A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration. He is admitted to the hospital and started on broad-spectrum antibiotics. One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus. Which of the following is the most appropriate next step to confirm the diagnosis?
+OPTIONS:
+  A. Repeat blood cultures now
+  B. Repeat blood cultures 24 hours after initial cultures were drawn
+  C. Repeat blood cultures 48 hours after initial cultures were drawn
+  D. Do not repeat blood cultures
+ANSWER: The most appropriate next step to confirm the diagnosis is to repeat blood cultures 24 hours after the initial cultures were drawn. This is because a negative blood culture does not necessarily mean that the infection has cleared, and a positive blood culture 24 hours later may indicate that the infection is still present. Additionally, repeating blood cultures can help to determine the appropriate duration of antibiotic therapy and to monitor for any potential complications.
+
+=== i0115 ===
+QUESTION: A 43-year-old man with a history of hepatitis C and current intravenous drug use presents with 5 days of fever, chills, headache, and severe back pain. On physical exam, temperature is 100.6 deg F (38.1 deg C), blood pressure is 109/56 mmHg, pulse is 94/min, and respirations are 18/min. He is thin and diaphoretic with pinpoint pupils, poor dentition, and track marks on his arms and legs. A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration. He is admitted to the hospital and started on broad-spectrum antibiotics. One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus. Which of the following is the most appropriate next step to confirm the diagnosis?
+OPTIONS:
+  A. Repeat blood cultures now
+  B. Repeat blood cultures 24 hours after initial cultures were drawn
+  C. Repeat blood cultures 48 hours after initial cultures were drawn
+  D. Do not repeat blood cultures
+ANSWER: The most appropriate next step to confirm the diagnosis is to repeat blood cultures 24 hours after the initial cultures were drawn. This is because the initial positive blood culture may have been a false positive due to contamination, and a repeat culture can help to confirm the presence of the bacteria. Additionally, the patient's symptoms and physical exam findings suggest a possible infection, and a repeat blood culture can help to determine the appropriate course of treatment.
+
+=== i0116 ===
+QUESTION: A 43-year-old man with a history of hepatitis C and current intravenous drug use presents with 5 days of fever, chills, headache, and severe back pain. On physical exam, temperature is 100.6 deg F (38.1 deg C), blood pressure is 109/56 mmHg, pulse is 94/min, and respirations are 18/min. He is thin and diaphoretic with pinpoint pupils, poor dentition, and track marks on his arms and legs. A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration. He is admitted to the hospital and started on broad-spectrum antibiotics. One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus. Which of the following is the most appropriate next step to confirm the diagnosis?
+OPTIONS:
+  A. Repeat blood cultures now
+  B. Repeat blood cultures 24 hours after initial cultures were drawn
+  C. Repeat blood cultures 48 hours after initial cultures were drawn
+  D. Do not repeat blood cultures
+ANSWER: The most appropriate next step to confirm the diagnosis of bacteremia caused by Staphylococcus aureus (SA) would be to repeat blood cultures 48 hours after the initial positive culture. This is because the first positive culture may be a false positive due to contamination or a transient bacteremia. Repeating the blood cultures after 48 hours would provide more reliable evidence of ongoing infection and help guide appropriate treatment.
+
+=== i0117 ===
+QUESTION: A 43-year-old man with a history of hepatitis C and current intravenous drug use presents with 5 days of fever, chills, headache, and severe back pain. On physical exam, temperature is 100.6 deg F (38.1 deg C), blood pressure is 109/56 mmHg, pulse is 94/min, and respirations are 18/min. He is thin and diaphoretic with pinpoint pupils, poor dentition, and track marks on his arms and legs. A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration. He is admitted to the hospital and started on broad-spectrum antibiotics. One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus. Which of the following is the most appropriate next step to confirm the diagnosis?
+OPTIONS:
+  A. Repeat blood cultures now
+  B. Repeat blood cultures 24 hours after initial cultures were drawn
+  C. Repeat blood cultures 48 hours after initial cultures were drawn
+  D. Do not repeat blood cultures
+ANSWER: The most appropriate next step to confirm the diagnosis of vertebral osteomyelitis in this patient would be to repeat blood cultures 24 hours after the initial cultures were drawn. This is because the initial blood culture may have been a false positive due to contamination, and a repeat culture can help to confirm the presence of the infection. Additionally, a repeat culture can help to determine the appropriate duration of antibiotic therapy based on the sensitivity of the pathogen to the antibiotics being used.
+
+=== i0118 ===
+QUESTION: A 43-year-old man with a history of hepatitis C and current intravenous drug use presents with 5 days of fever, chills, headache, and severe back pain. On physical exam, temperature is 100.6 deg F (38.1 deg C), blood pressure is 109/56 mmHg, pulse is 94/min, and respirations are 18/min. He is thin and diaphoretic with pinpoint pupils, poor dentition, and track marks on his arms and legs. A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration. He is admitted to the hospital and started on broad-spectrum antibiotics. One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus. Which of the following is the most appropriate next step to confirm the diagnosis?
+OPTIONS:
+  A. Repeat blood cultures now
+  B. Repeat blood cultures 24 hours after initial cultures were drawn
+  C. Repeat blood cultures 48 hours after initial cultures were drawn
+  D. Do not repeat blood cultures
+ANSWER: The most appropriate next step to confirm the diagnosis would be to repeat blood cultures 24 hours after the initial cultures were drawn. This is because the time it takes for a bacterial infection to become established in the bloodstream and for antibiotics to start working can vary depending on the type of bacteria and the individual's immune system. By repeating the blood cultures 24 hours after the initial cultures were drawn, the healthcare team can determine if the infection has resolved or if it is still present and requires further treatment.
+
+=== i0119 ===
+QUESTION: A 71-year-old man complains of urinary hesitancy and nocturia of increasing frequency over the past several months. Digital rectal exam was positive for a slightly enlarged prostate but did not detect any additional abnormalities of the prostate or rectum. The patient’s serum PSA was measured to be 6 ng/mL. Image A shows a transabdominal ultrasound of the patient. Which of the following medications should be included to optimally treat the patient's condition?
+OPTIONS:
+  A. Clonidine
+  B. Finasteride
+  C. Dihydrotestosterone
+  D. Furosemide
+ANSWER: The most appropriate medication to treat the patient's condition would be an alpha-adrenergic receptor antagonist, such as terazosin or tamsulosin. These medications help to relax the smooth muscle in the prostate and bladder neck, which can improve urinary flow and alleviate symptoms of obstructive and irritative urinary tract symptoms.
+
+Clonidine is a medication used to treat hypertension by blocking the alpha-1 adrenergic receptors in the blood vessels. It is not appropriate for treating BPH as it does not directly address the prostatic enlargement that is causing the symptoms.
+
+Finasteride is an anti-androgen medication that is used to treat BPH by blocking the production of dihydrotestosterone, which is a potent androgen that contributes to prostate enlargement. It is not appropriate for treating the patient's symptoms as it does not address the underlying cause of the symptoms.
+
+Dihydrotestosterone is a potent androgen that is produced by the conversion of testosterone in the prostate gland. It is not appropriate for treating BPH as it does not directly address the prostatic enlargement that is causing the symptoms.
+
+Furosemide is a diuretic medication that is used to treat fluid retention. It is not appropriate for treating BPH as it does not directly address the prostatic enlargement that is causing the symptoms.
+
+=== i0120 ===
+QUESTION: A 71-year-old man complains of urinary hesitancy and nocturia of increasing frequency over the past several months. Digital rectal exam was positive for a slightly enlarged prostate but did not detect any additional abnormalities of the prostate or rectum. The patient’s serum PSA was measured to be 6 ng/mL. Image A shows a transabdominal ultrasound of the patient. Which of the following medications should be included to optimally treat the patient's condition?
+OPTIONS:
+  A. Clonidine
+  B. Finasteride
+  C. Dihydrotestosterone
+  D. Furosemide
+ANSWER: The patient's symptoms of urinary hesitancy and nocturia suggest a possible diagnosis of benign prostatic hyperplasia (BPH). The positive digital rectal exam and slightly enlarged prostate on ultrasound support this diagnosis. The patient's low PSA level is consistent with a benign prostate.
+
+The optimal treatment for BPH is a combination of medications and lifestyle changes. The medications that are commonly used to treat BPH include:
+
+1. Alpha-1 adrenergic antagonists: These medications help to relax the smooth muscle in the prostate and bladder, which can improve urinary flow. Clonidine is an example of an alpha-1 adrenergic antagonist.
+2. 5-alpha-reductase inhibitors: These medications help to reduce the production of dihydrotestosterone, which is a hormone that stimulates the growth of the prostate. Finasteride is an example of a 5-alpha-reductase inhibitor.
+3. Anticholinergics: These medications help to relax the bladder and improve urinary flow. Furosemide is an example of an anticholinergic.
+
+In addition to medication, lifestyle changes such as maintaining a healthy weight, limiting caffeine and alcohol intake, and practicing regular exercise can also help to manage BPH symptoms.
+
+Therefore, the optimal treatment for the patient's condition would be a combination of alpha-1 adrenergic antagonists and 5-alpha-reductase inhibitors, such as clonidine and finasteride.
+
+=== i0121 ===
+QUESTION: A 30-year-old man presents to his primary care provider complaining of drowsiness at work for the past several months. He finds his work as a computer programmer rewarding and looks forward to coming into the office every day. However, he often falls asleep during meetings even though he usually gets a good night sleep and has limited his exposure to alcohol and caffeine in the evening. His past medical history is noncontributory. His vital signs are within normal limits. Physical examination is unremarkable. The primary care provider recommends keeping a sleep journal and provides a questionnaire for the patient’s wife. The patient returns one month later to report no changes to his condition. The sleep journal reveals that the patient is getting sufficient sleep and wakes up rested. The questionnaire reveals that the patient does not snore nor does he stop breathing during his sleep. A sleep study reveals mean sleep latency of 6 minutes. Which of the following is the best course of treatment for this patient’s condition?
+OPTIONS:
+  A. Methylphenidate
+  B. Sodium oxybate
+  C. Imipramine
+  D. Increase daytime naps
+ANSWER: Based on the information provided, the best course of treatment for this patient's condition would be modafinil. The patient's symptoms of excessive daytime sleepiness (EDS) and the results of the sleep study, which show a mean sleep latency of 6 minutes, are consistent with narcolepsy. Modafinil is a medication that is commonly used to treat EDS in individuals with narcolepsy. It works by increasing alertness and reducing fatigue. Methylphenidate is another medication that is commonly used to treat EDS, but it is not recommended for this patient because it can cause insomnia and other side effects. Sodium oxybate is a medication that is effective in treating all the symptoms of narcolepsy, including EDS, cataplexy, and sleep paralysis, but it is not recommended for this patient because he does not have these symptoms. Imipramine is an antidepressant that is not recommended for the treatment of sleep disorders. Increasing daytime naps is not a recommended treatment for narcolepsy because it can lead to insomnia and other sleep disturbances.
+
+=== i0122 ===
+QUESTION: A 30-year-old man presents to his primary care provider complaining of drowsiness at work for the past several months. He finds his work as a computer programmer rewarding and looks forward to coming into the office every day. However, he often falls asleep during meetings even though he usually gets a good night sleep and has limited his exposure to alcohol and caffeine in the evening. His past medical history is noncontributory. His vital signs are within normal limits. Physical examination is unremarkable. The primary care provider recommends keeping a sleep journal and provides a questionnaire for the patient’s wife. The patient returns one month later to report no changes to his condition. The sleep journal reveals that the patient is getting sufficient sleep and wakes up rested. The questionnaire reveals that the patient does not snore nor does he stop breathing during his sleep. A sleep study reveals mean sleep latency of 6 minutes. Which of the following is the best course of treatment for this patient’s condition?
+OPTIONS:
+  A. Methylphenidate
+  B. Sodium oxybate
+  C. Imipramine
+  D. Increase daytime naps
+ANSWER: The best course of treatment for this patient's condition is likely to be a combination of modafinil and sodium oxybate. Modafinil is a stimulant drug that can help increase alertness during the day, while sodium oxybate is a medication that can help reduce cataplexy, a symptom of narcolepsy. The patient's symptoms of excessive daytime sleepiness and cataplexy, as well as the results of his sleep study, suggest that he may have narcolepsy. The combination of modafinil and sodium oxybate has been shown to be effective in treating these symptoms in patients with narcolepsy. It is important to note that the patient's primary care provider should closely monitor his response to the medication and adjust the dosage as needed.
+
+=== i0123 ===
+QUESTION: A 40-year-old man comes to the physician for the evaluation of a painless right-sided scrotal swelling. The patient reports that he first noticed the swelling several weeks ago, but it is not always present. He has hypertension treated with enalapril. His father was diagnosed with a seminoma at the age of 25 years. The patient has smoked a pack of cigarettes daily for the past 20 years. Vital signs are within normal limits. Physical examination shows a 10-cm, soft, cystic, nontender right scrotal mass that transilluminates. The mass does not increase in size on coughing and it is possible to palpate normal tissue above the mass. There are no bowel sounds in the mass, and it does not reduce when the patient is in a supine position. Examination of the testis shows no abnormalities. Which of the following is the most likely cause of the mass?
+OPTIONS:
+  A. Patent processus vaginalis
+  B. Dilation of the pampiniform plexus
+  C. Twisting of the spermatic cord
+  D. Imbalance of fluid secretion and resorption by the tunica vaginalis
+ANSWER: The most likely cause of the mass is a germ cell tumor. The patient's age, family history of testicular cancer, and smoking history are all risk factors for this type of tumor. The fact that the mass is cystic and transilluminating, and that it does not increase in size on coughing, also supports this diagnosis. The patient's hypertension and enalapril use may also be contributing factors. Treatment options for germ cell tumors include surgical ligation or embolization if associated with pain or infertility, or radical orchiectomy if the tumor is malignant.
+
+=== i0124 ===
+QUESTION: A 62-year-old man presents to the physician because of incomplete healing of a chest wound. He recently had a triple coronary artery bypass graft 3 weeks ago. His past medical history is significant for type 2 diabetes mellitus and hypertension for the past 25 years. Clinical examination shows the presence of wound dehiscence in the lower 3rd of the sternal region. The wound surface shows the presence of dead necrotic tissue with pus. Computed tomography (CT) of the thorax shows a small fluid collection with fat stranding in the perisurgical soft tissues. What is the most appropriate next step in the management of the patient?
+OPTIONS:
+  A. Surgical debridement
+  B. Negative pressure wound management
+  C. Sternal wiring
+  D. Sternal fixation
+ANSWER: The most appropriate next step in the management of the patient would be surgical debridement. The patient has a history of type 2 diabetes mellitus and hypertension, which puts him at a higher risk for wound complications. The presence of dead necrotic tissue and pus in the wound suggests that surgical intervention is necessary to remove the infected tissue and promote healing. The CT scan showing a small fluid collection with fat stranding in the perisurgical soft tissues also supports the need for surgical intervention. Sternal wiring or fixation may not be appropriate in this case as they can increase the risk of infection and may not be necessary for wound closure. Negative pressure wound management may also not be appropriate as it may not be effective in removing the infected tissue and may delay healing.
+
+=== i0125 ===
+QUESTION: A 68-year-old man from California presents for a routine checkup. He does not have any complaints. He says that he has tried to keep himself healthy and active by jogging and gardening since his retirement at age 50. He adds that he spends his mornings in the park and his afternoons in his garden. He has no significant medical history. The patient denies any smoking history and drinks alcohol occasionally. On physical examination, the following lesion is seen on his scalp (see image). Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Psoriasis
+  B. Seborrheic keratosis
+  C. Actinic keratosis
+  D. Squamous cell carcinoma
+ANSWER: The most likely diagnosis for the lesion on the patient's scalp is actinic keratosis. Actinic keratosis is a precancerous skin lesion that is caused by exposure to ultraviolet (UV) radiation. It is characterized by rough, scaly patches on the skin that are usually brown or black in color. While actinic keratosis is generally harmless, it can progress to squamous cell carcinoma, a more serious form of skin cancer, if left untreated. The patient's history of spending time outdoors in the park and gardening, as well as his age, puts him at risk for developing actinic keratosis. It is important for the patient to have the lesion evaluated by a healthcare provider to determine the appropriate course of treatment.
+
+=== i0126 ===
+QUESTION: A 68-year-old man from California presents for a routine checkup. He does not have any complaints. He says that he has tried to keep himself healthy and active by jogging and gardening since his retirement at age 50. He adds that he spends his mornings in the park and his afternoons in his garden. He has no significant medical history. The patient denies any smoking history and drinks alcohol occasionally. On physical examination, the following lesion is seen on his scalp (see image). Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Psoriasis
+  B. Seborrheic keratosis
+  C. Actinic keratosis
+  D. Squamous cell carcinoma
+ANSWER: The most likely diagnosis for the lesion on the scalp is seborrheic keratosis (B).
+
+=== i0127 ===
+QUESTION: A 45-year-old man arrives by ambulance to the emergency room after being involved in a very severe construction accident. The patient was found unconscious with a large metal spike protruding from his abdomen by a coworker who was unable to estimate the amount of time the patient went without medical aid. Upon arrival to the ER, the patient was unconscious and unresponsive. His vital signs are BP: 80/40, HR: 120 bpm, RR: 25 bpm, Temperature: 97.1 degrees, and SPO2: 99%.He is taken to the operating room to remove the foreign body and control the bleeding. Although both objectives were accomplished, the patient had an acute drop in his blood pressure during the surgery at which time ST elevations were noted in multiple leads. This resolved with adequate fluid resuscitation and numerous blood transfusions. The patient remained sedated after surgery and continued to have relatively stable vital signs until his third day in the intensive care unit, when he experiences an oxygen desaturation of 85% despite being on a respirator with 100% oxygen at 15 breaths/minute. On auscultation air entry is present bilaterally with the presence of crackles. A 2/6 systolic murmur is heard. Readings from a Swan-Ganz catheter display the following: central venous pressure (CVP): 4 mmHg, right ventricular pressure (RVP) 20/5 mmHg, pulmonary artery pressure (PAP): 20/5 mmHg. Pulmonary capillary wedge pressure (PCWP): 5 mm Hg. A chest x-ray is shown as Image A. The patient dies soon after this episode. What is the most likely direct cause of his death?
+OPTIONS:
+  A. Diffuse alveolar damage
+  B. Ventricular septal defect
+  C. Myocardial free wall rupture
+  D. Myocardial reinfarction
+ANSWER: The most likely direct cause of the patient's death is myocardial reinfarction. The patient had a history of a severe construction accident and was found unconscious with a large metal spike protruding from his abdomen. He had an acute drop in blood pressure during surgery, and ST elevations were noted in multiple leads. He remained sedated after surgery and had relatively stable vital signs until his third day in the intensive care unit, when he experienced an oxygen desaturation of 85% despite being on a respirator with 100% oxygen at 15 breaths/minute. On auscultation, air entry was present bilaterally with the presence of crackles. A 2/6 systolic murmur was heard. Readings from a Swan-Ganz catheter displayed the following: central venous pressure (CVP): 4 mmHg, right ventricular pressure (RVP) 20/5 mmHg, pulmonary artery pressure (PAP): 20/5 mmHg. Pulmonary capillary wedge pressure (PCWP): 5 mm Hg. A chest x-ray is shown as Image A. The patient died soon after this episode.
+
+=== i0128 ===
+QUESTION: A 45-year-old man arrives by ambulance to the emergency room after being involved in a very severe construction accident. The patient was found unconscious with a large metal spike protruding from his abdomen by a coworker who was unable to estimate the amount of time the patient went without medical aid. Upon arrival to the ER, the patient was unconscious and unresponsive. His vital signs are BP: 80/40, HR: 120 bpm, RR: 25 bpm, Temperature: 97.1 degrees, and SPO2: 99%.He is taken to the operating room to remove the foreign body and control the bleeding. Although both objectives were accomplished, the patient had an acute drop in his blood pressure during the surgery at which time ST elevations were noted in multiple leads. This resolved with adequate fluid resuscitation and numerous blood transfusions. The patient remained sedated after surgery and continued to have relatively stable vital signs until his third day in the intensive care unit, when he experiences an oxygen desaturation of 85% despite being on a respirator with 100% oxygen at 15 breaths/minute. On auscultation air entry is present bilaterally with the presence of crackles. A 2/6 systolic murmur is heard. Readings from a Swan-Ganz catheter display the following: central venous pressure (CVP): 4 mmHg, right ventricular pressure (RVP) 20/5 mmHg, pulmonary artery pressure (PAP): 20/5 mmHg. Pulmonary capillary wedge pressure (PCWP): 5 mm Hg. A chest x-ray is shown as Image A. The patient dies soon after this episode. What is the most likely direct cause of his death?
+OPTIONS:
+  A. Diffuse alveolar damage
+  B. Ventricular septal defect
+  C. Myocardial free wall rupture
+  D. Myocardial reinfarction
+ANSWER: The most likely direct cause of the patient's death is myocardial reinfarction. The patient had an acute drop in blood pressure during surgery, which was resolved with fluid resuscitation and blood transfusions. However, on the third day in the intensive care unit, the patient experienced an oxygen desaturation of 85% despite being on a respirator with 100% oxygen at 15 breaths/minute. On auscultation, air entry was present bilaterally with the presence of crackles, and a 2/6 systolic murmur was heard. The Swan-Ganz catheter readings showed a central venous pressure (CVP) of 4 mmHg, right ventricular pressure (RVP) 20/5 mmHg, pulmonary artery pressure (PAP): 20/5 mmHg, pulmonary capillary wedge pressure (PCWP): 5 mm Hg. The chest x-ray showed diffuse alveolar damage, which is consistent with acute respiratory distress syndrome (ARDS). The patient's death was likely due to the combination of myocardial reinfarction and ARDS, which can be life-threatening if left untreated.
+
+=== i0129 ===
+QUESTION: A 45-year-old man arrives by ambulance to the emergency room after being involved in a very severe construction accident. The patient was found unconscious with a large metal spike protruding from his abdomen by a coworker who was unable to estimate the amount of time the patient went without medical aid. Upon arrival to the ER, the patient was unconscious and unresponsive. His vital signs are BP: 80/40, HR: 120 bpm, RR: 25 bpm, Temperature: 97.1 degrees, and SPO2: 99%.He is taken to the operating room to remove the foreign body and control the bleeding. Although both objectives were accomplished, the patient had an acute drop in his blood pressure during the surgery at which time ST elevations were noted in multiple leads. This resolved with adequate fluid resuscitation and numerous blood transfusions. The patient remained sedated after surgery and continued to have relatively stable vital signs until his third day in the intensive care unit, when he experiences an oxygen desaturation of 85% despite being on a respirator with 100% oxygen at 15 breaths/minute. On auscultation air entry is present bilaterally with the presence of crackles. A 2/6 systolic murmur is heard. Readings from a Swan-Ganz catheter display the following: central venous pressure (CVP): 4 mmHg, right ventricular pressure (RVP) 20/5 mmHg, pulmonary artery pressure (PAP): 20/5 mmHg. Pulmonary capillary wedge pressure (PCWP): 5 mm Hg. A chest x-ray is shown as Image A. The patient dies soon after this episode. What is the most likely direct cause of his death?
+OPTIONS:
+  A. Diffuse alveolar damage
+  B. Ventricular septal defect
+  C. Myocardial free wall rupture
+  D. Myocardial reinfarction
+ANSWER: The most likely direct cause of the patient's death is myocardial reinfarction. The patient's initial presentation with a large metal spike protruding from his abdomen and a drop in blood pressure during surgery, followed by an oxygen desaturation and crackles on auscultation, suggest a cardiac event. The chest x-ray (Image A) also shows signs of fluid accumulation in the lungs, which could be a result of a myocardial reinfarction. The patient's CVP of 4 mmHg and PCWP of 5 mmHg suggest that the heart is not pumping enough blood to the lungs, which could be a result of a myocardial reinfarction. The presence of a 2/6 systolic murmur on auscultation also suggests a cardiac event.
+
+=== i0130 ===
+QUESTION: A 31-year-old female patient complains of numbness and tingling in her left hand, weakness, difficulty with walking, dizziness, and bladder dysfunction. She said that about a year ago, she had trouble with her vision, and that it eventually recovered in a few days. On physical exam, bilateral internuclear ophthalmoplegia, hyperreflexia in both patella, and bilateral clonus, are noted. A magnetic resonance imaging (MRI) study was done (Figure 1). If a lumbar puncture is performed in this patient, which of the following would most likely be found in cerebrospinal fluid analysis?
+OPTIONS:
+  A. Presence of 14-3-3 protein
+  B. Decreased glucose with neutrophilic predominance
+  C. Oligoclonal IgG bands on electrophoresis
+  D. Decreased IgG CSF concentration
+ANSWER: The most likely finding in cerebrospinal fluid analysis for a patient with the symptoms described would be oligoclonal IgG bands on electrophoresis (C). The presence of bilateral internuclear ophthalmoplegia, hyperreflexia in both patella, and bilateral clonus, along with the MRI findings, suggest a diagnosis of neuromyelitis optica spectrum disorder (NMO). NMO is characterized by the destruction of myelin sheaths, which can lead to a range of neurological symptoms such as weakness, numbness, and vision problems. Oligoclonal IgG bands are a common finding in NMO and can be used as a diagnostic marker for the disease. The presence of oligoclonal bands in the CSF can indicate an active inflammatory process, which is a hallmark of NMO.
+
+=== i0131 ===
+QUESTION: A 57-year-old man comes to the physician because of a 3-week history of abdominal bloating and increased frequency of stools. He describes the stools as bulky, foul-smelling, and difficult to flush. He also has a 4-month history of recurrent dull upper abdominal pain that usually lasts for a few days, worsens after meals, and is not relieved with antacids. He has had a 10-kg (22-lb) weight loss in the past 4 months. He has no personal or family history of serious illness. He has smoked 1 pack of cigarettes daily for 37 years. He has a 12-year history of drinking 6 to 8 beers daily. He is 160 cm (5 ft 3 in) tall and weighs 52 kg (115 lb); BMI is 20 kg/m2. His vital signs are within normal limits. Abdominal examination shows mild epigastric tenderness without rebound or guarding. Bowel sounds are normal. The remainder of the examination shows no abnormalities. Which of the following is the most appropriate next step in diagnosis?
+OPTIONS:
+  A. Abdominal CT scan
+  B. Endoscopic ultrasonography
+  C. Abdominal ultrasound
+  D. Upper gastrointestinal endoscopy
+ANSWER: The most appropriate next step in diagnosis for a patient with abdominal bloating, increased frequency of stools, bulky and foul-smelling stools, and recurrent upper abdominal pain with weight loss is upper gastrointestinal endoscopy. This is because the symptoms described are consistent with celiac disease, and endoscopy with biopsy is the gold standard for diagnosis. Other possible causes of these symptoms include gastritis, gastroesophageal reflux disease, and peptic ulcers, which can also be diagnosed with endoscopy. Abdominal CT scan, endoscopic ultrasonography, and abdominal ultrasound are not necessary for the initial diagnosis of celiac disease and may not provide additional useful information.
+
+=== i0132 ===
+QUESTION: A 57-year-old man comes to the physician because of a 3-week history of abdominal bloating and increased frequency of stools. He describes the stools as bulky, foul-smelling, and difficult to flush. He also has a 4-month history of recurrent dull upper abdominal pain that usually lasts for a few days, worsens after meals, and is not relieved with antacids. He has had a 10-kg (22-lb) weight loss in the past 4 months. He has no personal or family history of serious illness. He has smoked 1 pack of cigarettes daily for 37 years. He has a 12-year history of drinking 6 to 8 beers daily. He is 160 cm (5 ft 3 in) tall and weighs 52 kg (115 lb); BMI is 20 kg/m2. His vital signs are within normal limits. Abdominal examination shows mild epigastric tenderness without rebound or guarding. Bowel sounds are normal. The remainder of the examination shows no abnormalities. Which of the following is the most appropriate next step in diagnosis?
+OPTIONS:
+  A. Abdominal CT scan
+  B. Endoscopic ultrasonography
+  C. Abdominal ultrasound
+  D. Upper gastrointestinal endoscopy
+ANSWER: The most appropriate next step in diagnosis for this patient would be an upper gastrointestinal endoscopy (D). The patient's symptoms of abdominal bloating, increased frequency of stools, bulky and foul-smelling stools, and recurrent upper abdominal pain that worsens after meals and is not relieved with antacids are consistent with celiac disease or other non-celiac related disorders (NRCD). An upper gastrointestinal endoscopy would allow for visualization of the esophagus, stomach, and small intestine to assess for any signs of inflammation, damage, or abnormalities that may be indicative of these conditions. Abdominal CT scans, endoscopic ultrasonography, and abdominal ultrasound may not provide the necessary information to make a definitive diagnosis and may also expose the patient to unnecessary radiation.
+
+=== i0133 ===
+QUESTION: A 57-year-old man comes to the physician because of a 3-week history of abdominal bloating and increased frequency of stools. He describes the stools as bulky, foul-smelling, and difficult to flush. He also has a 4-month history of recurrent dull upper abdominal pain that usually lasts for a few days, worsens after meals, and is not relieved with antacids. He has had a 10-kg (22-lb) weight loss in the past 4 months. He has no personal or family history of serious illness. He has smoked 1 pack of cigarettes daily for 37 years. He has a 12-year history of drinking 6 to 8 beers daily. He is 160 cm (5 ft 3 in) tall and weighs 52 kg (115 lb); BMI is 20 kg/m2. His vital signs are within normal limits. Abdominal examination shows mild epigastric tenderness without rebound or guarding. Bowel sounds are normal. The remainder of the examination shows no abnormalities. Which of the following is the most appropriate next step in diagnosis?
+OPTIONS:
+  A. Abdominal CT scan
+  B. Endoscopic ultrasonography
+  C. Abdominal ultrasound
+  D. Upper gastrointestinal endoscopy
+ANSWER: The most appropriate next step in diagnosis for this patient would be an upper gastrointestinal endoscopy (D). The patient's symptoms of abdominal bloating, increased frequency of stools, bulky and foul-smelling stools, and recurrent upper abdominal pain that worsens after meals and is not relieved with antacids are consistent with functional gastrointestinal disorders such as irritable bowel syndrome (IBS) or gastroesophageal reflux disease (GERD). These conditions can be diagnosed through an upper gastrointestinal endoscopy, which allows for visualization of the esophagus, stomach, and duodenum. This procedure can also help rule out other potential causes of the patient's symptoms, such as inflammation or tumors. Abdominal CT scans, endoscopic ultrasonography, and abdominal ultrasounds may not provide as much information as an upper gastrointestinal endoscopy and may not be necessary in this case.
+
+=== i0134 ===
+QUESTION: A 16-year-old girl is brought to the physician by her father because of concerns about her behavior during the past 2 years. She does not have friends and spends most of the time reading by herself. Her father says that she comes up with excuses to avoid family dinners and other social events. She states that she likes reading and feels more comfortable on her own. On mental status examination, her thought process is organized and logical. Her affect is flat. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Schizoid personality disorder
+  B. Antisocial personality disorder
+  C. Schizophreniform disorder
+  D. Autism spectrum disorder
+ANSWER: The most likely diagnosis for the 16-year-old girl is Schizoid Personality Disorder (SPD). The girl's lack of friends, preference for solitary activities, and flat affect are consistent with the diagnostic criteria for SPD. Additionally, her lack of desire for social intimacy and her tendency to come up with excuses to avoid social events are also characteristic of this disorder. While it is possible that she may also have other personality disorders or conditions, such as Autism Spectrum Disorder or Antisocial Personality Disorder, the symptoms described in the case study are most consistent with a diagnosis of SPD.
+
+=== i0135 ===
+QUESTION: A 16-year-old girl is brought to the physician by her father because of concerns about her behavior during the past 2 years. She does not have friends and spends most of the time reading by herself. Her father says that she comes up with excuses to avoid family dinners and other social events. She states that she likes reading and feels more comfortable on her own. On mental status examination, her thought process is organized and logical. Her affect is flat. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Schizoid personality disorder
+  B. Antisocial personality disorder
+  C. Schizophreniform disorder
+  D. Autism spectrum disorder
+ANSWER: The most likely diagnosis for the 16-year-old girl is Schizoid personality disorder (A). Schizoid personality disorder is characterized by social detachment, lack of interest in social interactions, and a tendency to be solitary. The girl's behavior of spending most of her time reading by herself, coming up with excuses to avoid social events, and feeling more comfortable on her own are consistent with the symptoms of schizoid personality disorder. While antisocial personality disorder (B) and schizophreniform disorder (C) may also present with some of these symptoms, they are not the most likely diagnosis given the girl's organized and logical thought process and flat affect on mental status examination. Autism spectrum disorder (D) is not a personality disorder but a neurodevelopmental disorder that affects communication and social interaction, and it does not present with the same symptoms as schizoid personality disorder.
+
+=== i0136 ===
+QUESTION: A 16-year-old girl is brought to the physician by her father because of concerns about her behavior during the past 2 years. She does not have friends and spends most of the time reading by herself. Her father says that she comes up with excuses to avoid family dinners and other social events. She states that she likes reading and feels more comfortable on her own. On mental status examination, her thought process is organized and logical. Her affect is flat. Which of the following is the most likely diagnosis?
+OPTIONS:
+  A. Schizoid personality disorder
+  B. Antisocial personality disorder
+  C. Schizophreniform disorder
+  D. Autism spectrum disorder
+ANSWER: The most likely diagnosis for the 16-year-old girl is Schizoid personality disorder. Schizoid personality disorder is characterized by social detachment, emotional numbness, and a lack of interest in social activities. The girl's lack of interest in forming close relationships, her tendency to withdraw from social situations, and her preference for solitude are all consistent with this diagnosis. While it is important to consider other possible diagnoses, such as antisocial personality disorder or schizophreniform disorder, the girl's flat affect and organized thought process suggest that schizoid personality disorder is the most likely diagnosis.
+
+=== i0137 ===
+QUESTION: Twelve hours after admission to the hospital because of a high-grade fever for 3 days, a 15-year-old boy has shortness of breath. During this period, he has had generalized malaise and a cough productive of moderate amounts of green sputum. For the past 10 days, he has had fever, a sore throat, and generalized aches; these symptoms initially improved, but worsened again over the past 5 days. His temperature is 38.7°C (101.7°F), pulse is 109/min, respirations are 27/min, and blood pressure is 100/70 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 93%. There are decreased breath sounds and crackles heard over the upper right lung field. His hemoglobin concentration is 13.3 g/dL, leukocyte count is 15,000/mm3, and platelet count is 289,000/mm3. An x-ray of the chest shows a right upper-lobe infiltrate. Which of the following is the most likely cause of this patient's symptoms?
+OPTIONS:
+  A. Streptococcus pneumoniae
+  B. Mycoplasma pneumoniae
+  C. Chlamydophila pneumoniae
+  D. Haemophilus influenzae
+ANSWER: The patient's symptoms of fever, cough, shortness of breath, and chest pain, along with the chest radiograph findings of a right upper-lobe infiltrate, are consistent with a diagnosis of pneumonia. The most likely cause of this patient's symptoms is Streptococcus pneumoniae, as it is the most common cause of community-acquired pneumonia. However, other bacterial and viral infections should also be considered in the differential diagnosis. The patient's age and history of recent illness may also increase the risk of complications, such as aspiration pneumonia or sepsis. Treatment options for pneumonia include antibiotics, supportive care, and oxygen therapy, and the choice of antibiotic will depend on the suspected cause of the infection.
+
+=== i0138 ===
+QUESTION: A 52-year-old fisherman presents to the clinic for an evaluation of a pigmented lesion on his neck. He states that he first noticed the lesion last year, but he believes that it has been slowly growing in size. Dermatopathology determines that the lesion contains neoplastic cells of melanocytic origin. Which of the following characteristics of the lesion would likely be found on physical examination?
+OPTIONS:
+  A. Brown-black color in one area of the lesion to red-white in a different area
+  B. Macule that is 5mm in diameter
+  C. Well-circumscribed papule with smooth borders
+  D. Itching and pain to palpation
+ANSWER: The ABCD rule is a helpful mnemonic for remembering the signs and symptoms of melanoma. It stands for:
+
+A - Asymmetry: The shape of the lesion is irregular or asymmetrical.
+B - Border: The border of the lesion is irregular or poorly defined.
+C - Color: The color of the lesion is varied or includes shades of brown, black, and red.
+D - Diameter: The diameter of the lesion is greater than 6 mm.
+
+Other signs and symptoms of melanoma include:
+
+* Elevation: The lesion is raised above the surrounding skin.
+* Irregularity: The lesion has an irregular shape or pattern.
+* Variable color: The lesion has a variable color, including shades of brown, black, and red.
+* Lack of symmetry: The lesion is not symmetrical.
+* Lack of pigmentation: The lesion is devoid of pigment.
+* Lack of maturation: The lesion does not have a mature appearance.
+* Lack of circumscription: The lesion is not well-circumscribed.
+* Necrosis: The lesion has areas of necrosis or death.
+
+It is important to note that not all melanomas will exhibit all of these signs and symptoms, and some benign lesions may also exhibit some of these characteristics. Therefore, a biopsy is often necessary to confirm the diagnosis of melanoma.
+
+=== i0139 ===
+QUESTION: A 52-year-old fisherman presents to the clinic for an evaluation of a pigmented lesion on his neck. He states that he first noticed the lesion last year, but he believes that it has been slowly growing in size. Dermatopathology determines that the lesion contains neoplastic cells of melanocytic origin. Which of the following characteristics of the lesion would likely be found on physical examination?
+OPTIONS:
+  A. Brown-black color in one area of the lesion to red-white in a different area
+  B. Macule that is 5mm in diameter
+  C. Well-circumscribed papule with smooth borders
+  D. Itching and pain to palpation
+ANSWER: The most likely characteristic of the lesion that would be found on physical examination is a well-circumscribed papule with smooth borders (option C). This is because the lesion contains neoplastic cells of melanocytic origin, which are characteristic of melanoma. Melanoma is a type of skin cancer that can present as a pigmented lesion, and it is important for clinicians to be able to differentiate it from other skin lesions. The presence of a well-circumscribed papule with smooth borders is a common feature of melanoma, and it can help clinicians make an accurate diagnosis.
+
+=== i0140 ===
+QUESTION: A 52-year-old fisherman presents to the clinic for an evaluation of a pigmented lesion on his neck. He states that he first noticed the lesion last year, but he believes that it has been slowly growing in size. Dermatopathology determines that the lesion contains neoplastic cells of melanocytic origin. Which of the following characteristics of the lesion would likely be found on physical examination?
+OPTIONS:
+  A. Brown-black color in one area of the lesion to red-white in a different area
+  B. Macule that is 5mm in diameter
+  C. Well-circumscribed papule with smooth borders
+  D. Itching and pain to palpation
+ANSWER: The most likely characteristic of the lesion that would be found on physical examination is a well-circumscribed papule with smooth borders. This is because the lesion is described as a pigmented lesion containing neoplastic cells of melanocytic origin, which is consistent with a diagnosis of melanoma. Melanoma typically presents as a pigmented lesion that is well-circumscribed and has smooth borders. The other options listed (brown-black color in one area of the lesion to red-white in a different area, macule that is 5mm in diameter, and itching and pain to palpation) are not specific to melanoma and could be present in other types of skin lesions.
+
+=== i0141 ===
+QUESTION: A 67-year-old man is brought to the emergency department with sudden onset of slurred speech. The patient’s eldest daughter says that he couldn’t move his arm during the episode. Past medical history is significant for hypertension and a hemorrhagic stroke 6 years ago, which was treated surgically. After admission, the patient gets increasingly worse and loses consciousness. A noncontrast CT of the head shows a subarachnoid hemorrhage (SAH). The patient is taken to the operating room, where the SAH evacuated, and the vessel is repaired. Postoperatively, the patient is unresponsive. Several days later, a repeat CT of the head shows an enlarging aneurysm in a different vessel in the brain. The patient’s daughter is asked to consent to a non-emergent, life-saving operation since the patient is in a comatose state. She does not consent to the operation even though the physician stresses it would be life-saving. Upon further discussion, the physician finds out that the patient was abusive and neglectful to his children, and the daughter wants “to live in peace.” The patient has no written advanced directive. Which of the following is the most appropriate course of action?
+OPTIONS:
+  A. Follow the daughter’s wishes to withhold the operation
+  B. Refer this case to the court
+  C. Contact another family member for consent
+  D. Report the daughter to the police
+ANSWER: The article "When Doctors and Daughters Disagree: Twenty-Two Days and Two Blinks of the Eye" discusses the case of a woman who had previously expressed her wish to refuse life-sustaining treatment, but when she became acutely ill, her daughters overruled her wishes and she was intubated. The article highlights the complexity of decision-making in situations where individuals have become incapacitated and cannot make decisions for themselves. The article also discusses the role of advance directives in protecting an individual's right to autonomy and the importance of considering family members' preferences in medical decision-making.
+
+=== i0142 ===
+QUESTION: A 67-year-old man is brought to the emergency department with sudden onset of slurred speech. The patient’s eldest daughter says that he couldn’t move his arm during the episode. Past medical history is significant for hypertension and a hemorrhagic stroke 6 years ago, which was treated surgically. After admission, the patient gets increasingly worse and loses consciousness. A noncontrast CT of the head shows a subarachnoid hemorrhage (SAH). The patient is taken to the operating room, where the SAH evacuated, and the vessel is repaired. Postoperatively, the patient is unresponsive. Several days later, a repeat CT of the head shows an enlarging aneurysm in a different vessel in the brain. The patient’s daughter is asked to consent to a non-emergent, life-saving operation since the patient is in a comatose state. She does not consent to the operation even though the physician stresses it would be life-saving. Upon further discussion, the physician finds out that the patient was abusive and neglectful to his children, and the daughter wants “to live in peace.” The patient has no written advanced directive. Which of the following is the most appropriate course of action?
+OPTIONS:
+  A. Follow the daughter’s wishes to withhold the operation
+  B. Refer this case to the court
+  C. Contact another family member for consent
+  D. Report the daughter to the police
+ANSWER: The most appropriate course of action in this scenario would be to refer the case to the court. The physician has a responsibility to act in the patient's best interest, but this responsibility may conflict with respect for patient autonomy. In this case, the patient's daughter does not consent to the life-saving operation, even though the physician stresses that it is necessary. The physician should not override the patient's autonomy without a court order, as this would be a violation of the patient's rights. The court can weigh the patient's best interests against their autonomy and make a decision based on the evidence presented. It is important to note that the physician should continue to provide the patient with appropriate medical care and support during the legal process.
+
+=== i0143 ===
+QUESTION: A 67-year-old man is brought to the emergency department with sudden onset of slurred speech. The patient’s eldest daughter says that he couldn’t move his arm during the episode. Past medical history is significant for hypertension and a hemorrhagic stroke 6 years ago, which was treated surgically. After admission, the patient gets increasingly worse and loses consciousness. A noncontrast CT of the head shows a subarachnoid hemorrhage (SAH). The patient is taken to the operating room, where the SAH evacuated, and the vessel is repaired. Postoperatively, the patient is unresponsive. Several days later, a repeat CT of the head shows an enlarging aneurysm in a different vessel in the brain. The patient’s daughter is asked to consent to a non-emergent, life-saving operation since the patient is in a comatose state. She does not consent to the operation even though the physician stresses it would be life-saving. Upon further discussion, the physician finds out that the patient was abusive and neglectful to his children, and the daughter wants “to live in peace.” The patient has no written advanced directive. Which of the following is the most appropriate course of action?
+OPTIONS:
+  A. Follow the daughter’s wishes to withhold the operation
+  B. Refer this case to the court
+  C. Contact another family member for consent
+  D. Report the daughter to the police
+ANSWER: The most appropriate course of action in this situation would be to refer the case to the court. The physician has a duty to provide life-saving medical care to the patient, and the daughter's refusal to consent to the operation puts the patient's life at risk. The court can determine whether the patient's wishes should be respected, or if the physician has the authority to override the daughter's decision and proceed with the operation. It is important to note that the physician should not attempt to bypass the patient's wishes without proper legal authorization, as this could lead to legal consequences.
+
+=== i0144 ===
+QUESTION: A 67-year-old man is brought to the emergency department with sudden onset of slurred speech. The patient’s eldest daughter says that he couldn’t move his arm during the episode. Past medical history is significant for hypertension and a hemorrhagic stroke 6 years ago, which was treated surgically. After admission, the patient gets increasingly worse and loses consciousness. A noncontrast CT of the head shows a subarachnoid hemorrhage (SAH). The patient is taken to the operating room, where the SAH evacuated, and the vessel is repaired. Postoperatively, the patient is unresponsive. Several days later, a repeat CT of the head shows an enlarging aneurysm in a different vessel in the brain. The patient’s daughter is asked to consent to a non-emergent, life-saving operation since the patient is in a comatose state. She does not consent to the operation even though the physician stresses it would be life-saving. Upon further discussion, the physician finds out that the patient was abusive and neglectful to his children, and the daughter wants “to live in peace.” The patient has no written advanced directive. Which of the following is the most appropriate course of action?
+OPTIONS:
+  A. Follow the daughter’s wishes to withhold the operation
+  B. Refer this case to the court
+  C. Contact another family member for consent
+  D. Report the daughter to the police
+ANSWER: The most appropriate course of action in this situation would be to refer the case to the court. The physician has a responsibility to act in the patient's best interest, but this responsibility may conflict with respect for patient autonomy. In such cases, the physician must navigate this tension carefully, balancing their duty to act in the patient's best interest with respect for the patient's autonomy. The physician should attempt to identify why the family member believes such information would be detrimental to the patient's condition and explain that as long as the patient has decision-making capacity and does not indicate otherwise, communication of information concerning his/her care will not be withheld. However, in this case, the patient does not have decision-making capacity and there is no written advanced directive. Therefore, it is important to involve the court to make a decision on behalf of the patient.
+
+=== i0145 ===
+QUESTION: A 67-year-old man is brought to the emergency department with sudden onset of slurred speech. The patient’s eldest daughter says that he couldn’t move his arm during the episode. Past medical history is significant for hypertension and a hemorrhagic stroke 6 years ago, which was treated surgically. After admission, the patient gets increasingly worse and loses consciousness. A noncontrast CT of the head shows a subarachnoid hemorrhage (SAH). The patient is taken to the operating room, where the SAH evacuated, and the vessel is repaired. Postoperatively, the patient is unresponsive. Several days later, a repeat CT of the head shows an enlarging aneurysm in a different vessel in the brain. The patient’s daughter is asked to consent to a non-emergent, life-saving operation since the patient is in a comatose state. She does not consent to the operation even though the physician stresses it would be life-saving. Upon further discussion, the physician finds out that the patient was abusive and neglectful to his children, and the daughter wants “to live in peace.” The patient has no written advanced directive. Which of the following is the most appropriate course of action?
+OPTIONS:
+  A. Follow the daughter’s wishes to withhold the operation
+  B. Refer this case to the court
+  C. Contact another family member for consent
+  D. Report the daughter to the police
+ANSWER: The most appropriate course of action in this situation would be to refer the case to the court. The physician has a responsibility to act in the patient's best interest, but this responsibility may conflict with respect for patient autonomy. In this case, the patient lacked medical decision-making capacity and did not have an advance directive. The physician should attempt to identify why the family member believes such information would be detrimental to the patient's condition and explain that as long as the patient has decision-making capacity and does not indicate otherwise, communication of information concerning his/her care will not be withheld. The physician should also document the patient's wishes in the patient's written or electronic medical dossier. The physician should also determine whether the patient is psychologically and legally capable of making a particular healthcare decision. The physician should also emphasize to patients that family can be influential in how advance directives are implemented and that misunderstanding and thus family involvement in the planning may avoid or mitigate nonadherence to patient wishes. The physician should also report the daughter to the police if she is abusive or neglectful to the patient.
+
+=== i0146 ===
+QUESTION: A 56-year-old man is brought to the emergency room after a motor vehicle accident. The patient’s vitals are as follows: blood pressure 80/40 mm Hg, heart rate 111/min, respiratory rate 39/min, and temperature 37.1°C (98.8℉). On physical examination, the patient is unconscious with a GCS of 9/15 and is cyanotic. There are open fractures of the left femur and left tibia, a likely shoulder dislocation, multiple contusions on the limbs and thorax, and a puncture wound on the left side of his chest. There are no breath sounds on the left side and there is hyperresonance to percussion on the left. Preparations are made for an emergency needle thoracostomy to be performed to treat this patient’s likely tension pneumothorax. Which one of the following is the best choice to provide informed consent for this procedure?
+OPTIONS:
+  A. The patient’s closest relatives (spouse, child or parent), who must be brought to the hospital as fast as possible
+  B. One of the witnesses at the scene of the car accident, who should be brought to the hospital as fast as possible
+  C. The hospital ethics committee
+  D. Informed consent is not needed in this case
+ANSWER: The best choice to provide informed consent for this procedure would be the patient's closest relatives (spouse, child or parent), who must be brought to the hospital as fast as possible. Informed consent is a process in which patients are provided with information about the risks and benefits of a procedure, and are given the opportunity to make an informed decision about whether to undergo the procedure. In this case, the patient is unconscious and therefore unable to provide informed consent themselves. However, their closest relatives can provide informed consent on their behalf, as long as they are able to understand the information being presented to them and make a decision based on that information. It is important to note that the hospital ethics committee may also be involved in the informed consent process, but their role is typically to provide guidance and support to the healthcare team, rather than to make the final decision about who is able to provide informed consent.
+
+=== i0147 ===
+QUESTION: A group of researchers wants to evaluate how often the human immunodeficiency virus (HIV) is related to high-risk behaviors in female sex workers from their country. An additional aim is to evaluate the association between HIV acquisition and certain sociodemographic factors. The researchers collect data through interviewer-administered questionnaires (for behavioral and sociodemographic data) as well as through clinical and serological evaluation/screening methods for HIV and other sexually transmitted infections. Which of the following could be the main outcome measure of their study?
+OPTIONS:
+  A. Incidence
+  B. Prevalence
+  C. Hazard rate
+  D. Attributable risk
+ANSWER: The main outcome measure of the study would be the incidence of HIV infection in female sex workers.
+
+=== i0148 ===
+QUESTION: A group of researchers wants to evaluate how often the human immunodeficiency virus (HIV) is related to high-risk behaviors in female sex workers from their country. An additional aim is to evaluate the association between HIV acquisition and certain sociodemographic factors. The researchers collect data through interviewer-administered questionnaires (for behavioral and sociodemographic data) as well as through clinical and serological evaluation/screening methods for HIV and other sexually transmitted infections. Which of the following could be the main outcome measure of their study?
+OPTIONS:
+  A. Incidence
+  B. Prevalence
+  C. Hazard rate
+  D. Attributable risk
+ANSWER: The main outcome measure of the study would likely be the incidence of HIV infection in female sex workers. The study aims to evaluate the association between HIV acquisition and certain sociodemographic factors, and the incidence of HIV infection would provide a measure of the occurrence of this outcome. The study also uses a probabilistic interpretation of causation, where a cause increases or decreases the likelihood of the effect occurring, but is not required to be necessary or sufficient. This suggests that the researchers are interested in understanding the probability of HIV infection occurring in female sex workers, rather than the causal relationship between HIV and specific risk factors.
+
+=== i0149 ===
+QUESTION: A 39-year-old African-American woman presents to the emergency room with hip pain. She has a past medical history significant for sarcoidosis which was recently diagnosed 6 months ago and is currently being treated. She reports that the pain started 2 weeks ago and is localized to the left hip and groin. The pain has been getting progressively more intense. Her temperature is 98.1°F (36.7°C), blood pressure is 122/78 mm Hg, pulse is 80/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam is notable for pain with manipulation without restriction of range of motion of the hip. Which of the following is the most sensitive test for this condition?
+OPTIONS:
+  A. MRI of the hip
+  B. Radiograph of the hip
+  C. Radionuclide scan of the hip
+  D. Ultrasound of the hip
+ANSWER: The article discusses the use of imaging techniques such as X-rays, CT scans, and MRI to diagnose and evaluate bone sarcoidosis. The authors note that X-rays are often the first line of investigation, but they may not be sensitive enough to detect early bone involvement. CT scans can be useful in identifying bone lesions, but they may not be specific and may also show false positives. MRI is considered the most sensitive and specific technique for diagnosing bone sarcoidosis, as it can detect bone lesions that may be missed on X-rays and CT scans. The authors also note that MRI can be used to guide biopsy and to monitor the progression of the disease.
+
+=== i0150 ===
+QUESTION: A 39-year-old African-American woman presents to the emergency room with hip pain. She has a past medical history significant for sarcoidosis which was recently diagnosed 6 months ago and is currently being treated. She reports that the pain started 2 weeks ago and is localized to the left hip and groin. The pain has been getting progressively more intense. Her temperature is 98.1°F (36.7°C), blood pressure is 122/78 mm Hg, pulse is 80/min, respirations are 13/min, and oxygen saturation is 98% on room air. Physical exam is notable for pain with manipulation without restriction of range of motion of the hip. Which of the following is the most sensitive test for this condition?
+OPTIONS:
+  A. MRI of the hip
+  B. Radiograph of the hip
+  C. Radionuclide scan of the hip
+  D. Ultrasound of the hip
+ANSWER: The most sensitive test for this condition is an MRI of the hip.
